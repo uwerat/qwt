@@ -22,7 +22,7 @@ class QwtText;
 class QBrush;
 class QPen;
 
-class QWT_EXPORT QwtPlotCurveTracker : public QwtPicker
+class QWT_EXPORT QwtPlotItemTracker : public QwtPicker
 {
     Q_OBJECT
 
@@ -31,35 +31,14 @@ class QWT_EXPORT QwtPlotCurveTracker : public QwtPicker
     Q_PROPERTY( QBrush backgroundBrush READ backgroundBrush WRITE setBackgroundBrush )
 
   public:
-    enum TrackerAttribute
-    {
-        PositionInfo = 0x01,
-        ItemInfo     = 0x02
-    };
-
-    Q_DECLARE_FLAGS( TrackerAttributes, TrackerAttribute )
-
-    enum InfoMode // find a better name TODO ...
-    {
-        ClosestPoint,
-        InterpolatedX,
-        InterpolatedY
-    };
-
-    explicit QwtPlotCurveTracker( QWidget* );
-    virtual ~QwtPlotCurveTracker();
+    explicit QwtPlotItemTracker( QWidget* );
+    virtual ~QwtPlotItemTracker();
 
     QwtPlot* plot();
     const QwtPlot* plot() const;
 
     QWidget* canvas();
     const QWidget* canvas() const;
-
-    void setTrackerAttribute( TrackerAttribute, bool on = true );
-    bool testTrackerAttribute( TrackerAttribute ) const;
-
-    void setInfoMode( InfoMode );
-    InfoMode infoMode() const;
 
     void setMaxColumns( uint numColums );
     uint maxColumns() const;
@@ -76,7 +55,9 @@ class QWT_EXPORT QwtPlotCurveTracker : public QwtPicker
     void setTitleFont( const QFont& );
     QFont titleFont() const;
 
-    virtual QwtText title() const;
+#if 1
+    virtual QwtText titleAt( const QPoint& ) const;
+#endif
 
     virtual QRegion trackerMask() const QWT_OVERRIDE;
     virtual QwtText trackerText( const QPoint& ) const QWT_OVERRIDE;
@@ -88,12 +69,39 @@ class QWT_EXPORT QwtPlotCurveTracker : public QwtPicker
 
     virtual QSize minimumSize( const QwtGraphic&, const QwtText& ) const;
 
-    virtual QwtText trackerInfoAt( const QwtPlotItem*, const QPointF& ) const;
-    virtual QString trackerValueText( QwtAxisId, double value ) const;
+    virtual QwtText infoAt( const QwtPlotItem*, const QPointF& ) const = 0;
 
   protected:
-    virtual void drawTrackerData( QPainter*,
+    virtual void drawCell( QPainter*,
         const QwtGraphic&, const QwtText&, const QRect& ) const;
+
+  private:
+    class PrivateData;
+    PrivateData* m_data;
+};
+
+class QWT_EXPORT QwtPlotCurveTracker : public QwtPlotItemTracker
+{
+    Q_OBJECT
+
+  public:
+    enum InfoMode // find a better name TODO ...
+    {
+        ClosestPoint,
+        InterpolatedX,
+        InterpolatedY
+    };
+
+    explicit QwtPlotCurveTracker( QWidget* );
+    virtual ~QwtPlotCurveTracker();
+
+    void setInfoMode( InfoMode );
+    InfoMode infoMode() const;
+
+    QwtText titleAt( const QPoint& ) const QWT_OVERRIDE;
+
+    virtual QwtText infoAt( const QwtPlotItem*, const QPointF& ) const QWT_OVERRIDE;
+    virtual QString valueText( QwtAxisId, double value ) const;
 
   private:
     class PrivateData;

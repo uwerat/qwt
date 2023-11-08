@@ -26,7 +26,7 @@ namespace
     class LayoutItem QWT_FINAL : public QLayoutItem
     {
       public:
-        LayoutItem( const QwtPlotCurveTracker* );
+        LayoutItem( const QwtPlotItemTracker* );
 
         virtual Qt::Orientations expandingDirections() const QWT_OVERRIDE;
         virtual QRect geometry() const QWT_OVERRIDE;
@@ -46,7 +46,7 @@ namespace
         inline const QwtText& text() const { return m_text; }
 
       private:
-        const QwtPlotCurveTracker* m_tracker;
+        const QwtPlotItemTracker* m_tracker;
 
         QwtGraphic m_icon;
         QwtText m_text;
@@ -54,7 +54,7 @@ namespace
         QRect m_rect;
     };
 
-    LayoutItem::LayoutItem( const QwtPlotCurveTracker* tracker )
+    LayoutItem::LayoutItem( const QwtPlotItemTracker* tracker )
         : m_tracker( tracker )
     {
     }
@@ -130,7 +130,7 @@ namespace
                 delete takeAt( i );
         }
 
-        void updateItems( const QwtPlotCurveTracker* tracker, const QPointF& trackerPosition )
+        void updateItems( const QwtPlotItemTracker* tracker, const QPointF& trackerPosition )
         {
             const QwtPlot* plot = tracker->plot();
             if ( plot == NULL )
@@ -163,7 +163,7 @@ namespace
                 const QPointF trackerPos(
                     pos[ plotItem->xAxis() ], pos[ plotItem->yAxis() ] );
 
-                const QwtText label = tracker->trackerInfoAt( plotItem, trackerPos );
+                const QwtText label = tracker->infoAt( plotItem, trackerPos );
 
                 if ( !label.isEmpty() )
                 {
@@ -198,7 +198,7 @@ namespace
     };
 }
 
-class QwtPlotCurveTracker::PrivateData
+class QwtPlotItemTracker::PrivateData
 {
   public:
     PrivateData()
@@ -206,8 +206,6 @@ class QwtPlotCurveTracker::PrivateData
         , borderPen( Qt::NoPen )
         , itemMargin( 4 )
         , itemSpacing( 4 )
-        , trackerAttributes( PositionInfo )
-        , infoMode( ClosestPoint )
     {
     }
 
@@ -221,12 +219,10 @@ class QwtPlotCurveTracker::PrivateData
     int itemMargin;
     int itemSpacing;
 
-    TrackerAttributes trackerAttributes;
-    InfoMode infoMode;
     Layout layout;
 };
 
-QwtPlotCurveTracker::QwtPlotCurveTracker( QWidget* canvas )
+QwtPlotItemTracker::QwtPlotItemTracker( QWidget* canvas )
     : QwtPicker( canvas )
 {
     m_data = new PrivateData;
@@ -235,25 +231,25 @@ QwtPlotCurveTracker::QwtPlotCurveTracker( QWidget* canvas )
     setTrackerMode( AlwaysOn );
 }
 
-QwtPlotCurveTracker::~QwtPlotCurveTracker()
+QwtPlotItemTracker::~QwtPlotItemTracker()
 {
     delete m_data;
 }
 
 //! \return Observed plot canvas
-QWidget* QwtPlotCurveTracker::canvas()
+QWidget* QwtPlotItemTracker::canvas()
 {
     return parentWidget();
 }
 
 //! \return Observed plot canvas
-const QWidget* QwtPlotCurveTracker::canvas() const
+const QWidget* QwtPlotItemTracker::canvas() const
 {
     return parentWidget();
 }
 
 //! \return Plot widget, containing the observed plot canvas
-QwtPlot* QwtPlotCurveTracker::plot()
+QwtPlot* QwtPlotItemTracker::plot()
 {
     QWidget* w = canvas();
     if ( w )
@@ -263,7 +259,7 @@ QwtPlot* QwtPlotCurveTracker::plot()
 }
 
 //! \return Plot widget, containing the observed plot canvas
-const QwtPlot* QwtPlotCurveTracker::plot() const
+const QwtPlot* QwtPlotItemTracker::plot() const
 {
     const QWidget* w = canvas();
     if ( w )
@@ -272,153 +268,51 @@ const QwtPlot* QwtPlotCurveTracker::plot() const
     return qobject_cast< const QwtPlot* >( w );
 }
 
-void QwtPlotCurveTracker::setMaxColumns( uint numColums )
+void QwtPlotItemTracker::setMaxColumns( uint numColums )
 {
     m_data->layout.setMaxColumns( numColums );
 }
 
-uint QwtPlotCurveTracker::maxColumns() const
+uint QwtPlotItemTracker::maxColumns() const
 {
     return m_data->layout.maxColumns();
 }
 
-void QwtPlotCurveTracker::setTrackerAttribute( TrackerAttribute attribute, bool on )
-{
-    if ( on )
-        m_data->trackerAttributes |= attribute;
-    else
-        m_data->trackerAttributes &= ~attribute;
-}
-
-bool QwtPlotCurveTracker::testTrackerAttribute( TrackerAttribute attribute ) const
-{
-    return m_data->trackerAttributes.testFlag( attribute );
-}
-
-void QwtPlotCurveTracker::setInfoMode( InfoMode mode )
-{
-    m_data->infoMode = mode;
-}
-
-QwtPlotCurveTracker::InfoMode QwtPlotCurveTracker::infoMode() const
-{
-    return m_data->infoMode;
-}
-
-void QwtPlotCurveTracker::setBorderRadius( double radius )
+void QwtPlotItemTracker::setBorderRadius( double radius )
 {
     m_data->borderRadius = qwtMaxF( 0.0, radius );
 }
 
-double QwtPlotCurveTracker::borderRadius() const
+double QwtPlotItemTracker::borderRadius() const
 {
     return m_data->borderRadius;
 }
 
-void QwtPlotCurveTracker::setBorderPen( const QPen& pen )
+void QwtPlotItemTracker::setBorderPen( const QPen& pen )
 {
     m_data->borderPen = pen;
 }
 
-QPen QwtPlotCurveTracker::borderPen() const
+QPen QwtPlotItemTracker::borderPen() const
 {
     return m_data->borderPen;
 }
 
-void QwtPlotCurveTracker::setBackgroundBrush( const QBrush& brush )
+void QwtPlotItemTracker::setBackgroundBrush( const QBrush& brush )
 {
     m_data->backgroundBrush = brush;
 }
 
-QBrush QwtPlotCurveTracker::backgroundBrush() const
+QBrush QwtPlotItemTracker::backgroundBrush() const
 {
     return m_data->backgroundBrush;
 }
 
-QwtText QwtPlotCurveTracker::trackerInfoAt(
-    const QwtPlotItem* plotItem, const QPointF& pos ) const
-{
-    if ( plotItem == nullptr || plotItem->rtti() != QwtPlotItem::Rtti_PlotCurve )
-        return QwtText();
-
-    auto curve = static_cast< const QwtPlotCurve* >( plotItem );
-
-    const QRectF br = curve->boundingRect();
-    if ( br.width() <= 0.0 )
-        return QwtText();
-
-    const QwtAxisId xAxis = curve->xAxis();
-    const QwtAxisId yAxis = curve->yAxis();
-
-    QString valueString;
-
-    switch( m_data->infoMode )
-    {
-        case InterpolatedX:
-        {
-            const double x = curve->interpolatedValueAt( Qt::Vertical, pos.y() );
-            if ( qIsNaN( x ) )
-                return QwtText();
-
-            valueString = trackerValueText( xAxis, x );
-            break;
-        }
-
-        case InterpolatedY:
-        {
-            const double y = curve->interpolatedValueAt( Qt::Horizontal, pos.x() );
-            if ( qIsNaN( y ) )
-                return QwtText();
-
-            valueString = trackerValueText( yAxis, y );
-            break;
-        }
-
-        case ClosestPoint:
-        default:
-        {
-            const auto plot = this->plot();
-
-            // searching in paint device coordinates
-            const double x = plot->transform( xAxis, pos.x() );
-            const double y = plot->transform( yAxis, pos.y() );
-
-            double dist;
-            const int index = curve->closestPoint( QPointF( x, y ), &dist );
-
-            const double maxDist = 25.0; // should be adjustable for the user
-
-            if ( index < 0 || dist >= maxDist )
-                return QwtText();
-
-            const QPointF curvePos = curve->sample( index );
-
-            valueString = trackerValueText( xAxis, curvePos.x() )
-                + ", " + trackerValueText( yAxis, curvePos.y() );
-        }
-    }
-
-    QwtText info( valueString + ": " + curve->title().text() );
-    info.setRenderFlags( Qt::AlignLeft | Qt::AlignVCenter );
-
-    return info;
-}
-
-QString QwtPlotCurveTracker::trackerValueText( QwtAxisId axisId, double value ) const
-{
-    Q_UNUSED( axisId );
-
-    const int precision = 2;
-    const int fieldWidth = 1 + 2 + 1 + precision;
-    
-    return QString( "%1" ).arg( value, fieldWidth, 'f', precision );
-}
-
-void QwtPlotCurveTracker::drawTracker( QPainter* painter ) const
+void QwtPlotItemTracker::drawTracker( QPainter* painter ) const
 {
     const Layout& layout = m_data->layout;
 
-    const QwtText title = this->title();
+    const QwtText title = this->titleAt( trackerPosition() );
 
     int titleHeight = 0.0;
     if ( !title.isEmpty() )
@@ -486,15 +380,15 @@ void QwtPlotCurveTracker::drawTracker( QPainter* painter ) const
 
             painter->save();
 
-            drawTrackerData( painter,
-                layoutItem->icon(), layoutItem->text(), layoutItem->geometry() );
+            drawCell( painter, layoutItem->icon(),
+                layoutItem->text(), layoutItem->geometry() );
 
             painter->restore();
         }
     }
 }
 
-void QwtPlotCurveTracker::drawTrackerData( QPainter* painter,
+void QwtPlotItemTracker::drawCell( QPainter* painter,
     const QwtGraphic& icon, const QwtText& text, const QRect& rect ) const
 {
     const int m = m_data->itemMargin;
@@ -527,26 +421,28 @@ void QwtPlotCurveTracker::drawTrackerData( QPainter* painter,
     }
 }
 
-void QwtPlotCurveTracker::setTitleFont( const QFont& font )
+void QwtPlotItemTracker::setTitleFont( const QFont& font )
 {
     m_data->titleFont = font;
 }
 
-QFont QwtPlotCurveTracker::titleFont() const
+QFont QwtPlotItemTracker::titleFont() const
 {
     return m_data->titleFont;
 }
 
-QRegion QwtPlotCurveTracker::trackerMask() const
+QRegion QwtPlotItemTracker::trackerMask() const
 {
+    const auto pos = trackerPosition();
+
     Layout& layout = m_data->layout;
 
-    layout.updateItems( this, trackerPosition() );
+    layout.updateItems( this, pos );
 
     const QSize size = m_data->layout.sizeHint();
 
     int h = 0;
-    if ( !title().isEmpty() )
+    if ( !titleAt( pos ).isEmpty() )
     {
         h = QFontMetricsF( titleFont() ).height();
         h += 2 * m_data->itemMargin;
@@ -561,17 +457,17 @@ QRegion QwtPlotCurveTracker::trackerMask() const
     return rect;
 }
 
-QwtText QwtPlotCurveTracker::title() const
+QwtText QwtPlotItemTracker::titleAt( const QPoint& ) const
 {
     return QwtText();
 }
 
-QwtText QwtPlotCurveTracker::trackerText( const QPoint& pos ) const
+QwtText QwtPlotItemTracker::trackerText( const QPoint& pos ) const
 {
     return QwtPicker::trackerText( pos );
 }
 
-int QwtPlotCurveTracker::heightForWidth(
+int QwtPlotItemTracker::heightForWidth(
     const QwtGraphic& icon, const QwtText& text, int width ) const
 {
     width -= 2 * m_data->itemMargin;
@@ -588,7 +484,7 @@ int QwtPlotCurveTracker::heightForWidth(
     return qMax( icon.height(), h );
 }
 
-QSize QwtPlotCurveTracker::minimumSize(
+QSize QwtPlotItemTracker::minimumSize(
     const QwtGraphic& icon, const QwtText& text ) const
 {
     QSize size( 2 * m_data->itemMargin, 2 * m_data->itemMargin );
@@ -615,6 +511,174 @@ QSize QwtPlotCurveTracker::minimumSize(
 
     size += QSize( w, h );
     return size;
+}
+
+class QwtPlotCurveTracker::PrivateData
+{
+  public:
+    PrivateData()
+        : infoMode( ClosestPoint )
+    {
+    }
+
+    InfoMode infoMode;
+};
+
+QwtPlotCurveTracker::QwtPlotCurveTracker( QWidget* canvas )
+    : QwtPlotItemTracker( canvas )
+    , m_data( new PrivateData() )
+{
+    m_data = new PrivateData;
+}
+
+QwtPlotCurveTracker::~QwtPlotCurveTracker()
+{
+    delete m_data;
+}
+
+void QwtPlotCurveTracker::setInfoMode( InfoMode mode )
+{
+    m_data->infoMode = mode;
+}
+
+QwtPlotCurveTracker::InfoMode QwtPlotCurveTracker::infoMode() const
+{
+    return m_data->infoMode;
+}
+
+QwtText QwtPlotCurveTracker::infoAt( const QwtPlotItem* plotItem, const QPointF& pos ) const
+{
+    if ( plotItem == nullptr || plotItem->rtti() != QwtPlotItem::Rtti_PlotCurve )
+        return QwtText();
+
+    auto curve = static_cast< const QwtPlotCurve* >( plotItem );
+
+    const QRectF br = curve->boundingRect();
+    if ( br.width() <= 0.0 )
+        return QwtText();
+
+    const QwtAxisId xAxis = curve->xAxis();
+    const QwtAxisId yAxis = curve->yAxis();
+
+    QString valueString;
+
+    switch( m_data->infoMode )
+    {
+        case InterpolatedX:
+        {
+            const double x = curve->interpolatedValueAt( Qt::Vertical, pos.y() );
+            if ( qIsNaN( x ) )
+                return QwtText();
+
+            valueString = valueText( xAxis, x );
+            break;
+        }
+
+        case InterpolatedY:
+        {
+            const double y = curve->interpolatedValueAt( Qt::Horizontal, pos.x() );
+            if ( qIsNaN( y ) )
+                return QwtText();
+
+            valueString = valueText( yAxis, y );
+            break;
+        }
+
+        case ClosestPoint:
+        default:
+        {
+            const auto plot = this->plot();
+
+            // searching in paint device coordinates
+            const double x = plot->transform( xAxis, pos.x() );
+            const double y = plot->transform( yAxis, pos.y() );
+
+            double dist;
+            const int index = curve->closestPoint( QPointF( x, y ), &dist );
+
+            const double maxDist = 25.0; // should be adjustable for the user
+
+            if ( index < 0 || dist >= maxDist )
+                return QwtText();
+
+            const QPointF sample = curve->sample( index );
+
+            valueString = valueText( xAxis, sample.x() )
+                + ", " + valueText( yAxis, sample.y() );
+        }
+    }
+
+    QwtText info( valueString + ": " + curve->title().text() );
+    info.setRenderFlags( Qt::AlignLeft | Qt::AlignVCenter );
+
+    return info;
+}
+
+
+QString QwtPlotCurveTracker::valueText( QwtAxisId axisId, double value ) const
+{
+    Q_UNUSED( axisId );
+
+    const int precision = 2;
+    const int fieldWidth = 1 + 2 + 1 + precision;
+    
+    return QString( "%1" ).arg( value, fieldWidth, 'f', precision );
+}
+
+static inline QString qwtTitleInfo( const QwtPlotCurveTracker* tracker,
+    QwtAxisId axisId, const QPoint& pos )
+{
+    const auto plot = tracker->plot();
+
+    QString info = plot->axisTitle( axisId ).text();
+    if ( info.isEmpty() )
+        info = QwtAxis::isXAxis( axisId ) ? "X" : "Y";
+
+    info += ": ";
+
+    double value = QwtAxis::isXAxis( axisId ) ? pos.x() : pos.y();
+    value = plot->invTransform( axisId, value );
+
+    info += tracker->valueText( axisId, value );
+
+    return info;
+}
+
+QwtText QwtPlotCurveTracker::titleAt( const QPoint& pos ) const
+{
+    QString info;
+
+    // what about YRight/XTop TODO ...
+    const QString infoX = qwtTitleInfo( this, QwtAxis::XBottom, pos );
+    const QString infoY = qwtTitleInfo( this, QwtAxis::YLeft, pos );
+
+    switch( m_data->infoMode )
+    {
+        case InterpolatedX:
+        {
+            info = infoY;
+            break;
+        }
+        case InterpolatedY:
+        {
+            info = infoX;
+            break;
+        }
+        case ClosestPoint:
+        default:
+        {
+            info = infoX;
+            if ( !( infoX.isEmpty() || infoY.isEmpty() ) )
+                info += ", ";
+
+            info += infoY;
+        }
+    }
+
+    QwtText text( info );
+    text.setRenderFlags( Qt::AlignRight | Qt::AlignVCenter );
+
+    return text;
 }
 
 #if QWT_MOC_INCLUDE

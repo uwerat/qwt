@@ -64,13 +64,16 @@ namespace
         {
             setTitle( colorName );
 
+            // for the tracker
+            setLegendAttributes( QwtPlotCurve::LegendShowSymbol );
+
             const QColor color( colorName );
 
             setPen( color, 1 );
             setRenderHint( QwtPlotItem::RenderAntialiased, true );
 
             QwtSymbol* symbol = new QwtSymbol( QwtSymbol::Ellipse,
-                QBrush( Qt::white ), QPen( color, 2 ), QSize( 2, 2 ) );
+                QBrush( color ), Qt::NoPen, QSize( 2, 2 ) );
             setSymbol( symbol );
 
             setData( new CurveData( offset, amplitude ) );
@@ -101,26 +104,7 @@ namespace
             setTrackerPen( QPen( Qt::white ) );
             setInfoMode( InterpolatedY );
         }
-
-     protected:
-        QwtText title() const QWT_OVERRIDE
-        {
-            QString title;
-
-            const QwtPlot* plot = this->plot();
-            if ( plot == NULL )
-                return QString();
-
-            const double x = plot->invTransform(
-                QwtAxis::XBottom, trackerPosition().x() );
-
-            QwtText text( QString( "X: " ) + QString::number( x, 'f', 2 ) );
-            text.setRenderFlags( Qt::AlignRight | Qt::AlignVCenter );
-
-            return text;
-        }
     };
-
 }
 
 Plot::Plot( QWidget* parent )
