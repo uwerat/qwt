@@ -129,6 +129,7 @@ contains(QWT_CONFIG, QwtPlot) {
         QwtPlotSpectroCurve \
         QwtPlotSpectrogram \
         QwtPlotTextLabel \
+        QwtPlotCurveTracker \
         QwtPlotTradingCurve \
         QwtPlotVectorField \
         QwtPlotZoneItem \
