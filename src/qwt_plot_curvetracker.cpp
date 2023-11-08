@@ -18,40 +18,8 @@
 #include "qwt_math.h"
 #include "qwt_plot_curve.h"
 
-#include <qvariant.h>
 #include <qlayoutitem.h>
 #include <qpainter.h>
-
-static inline QwtText qwtText( const QList< QVariant >& values )
-{
-    QwtText text;
-
-    for ( int i = 0; i < values.size(); i++ )
-    {
-        const QVariant& v = values[i];
-
-        if ( v.canConvert< QwtText >() )
-            return qvariant_cast< QwtText >( v );
-
-        if ( v.canConvert< QString >() )
-            return qvariant_cast< QString >( v );
-    }
-
-    return QwtText();
-}
-
-static inline QwtGraphic qwtGraphic( const QList< QVariant >& values )
-{
-    for ( int i = 0; i < values.size(); i++ )
-    {   
-        const QVariant& v = values[i];
-
-        if ( v.canConvert< QwtGraphic >() )
-            return qvariant_cast< QwtGraphic >( v );
-    }
-
-    return QwtGraphic();
-}
 
 namespace
 {
@@ -71,45 +39,24 @@ namespace
         virtual void setGeometry( const QRect& ) QWT_OVERRIDE;
         virtual QSize sizeHint() const QWT_OVERRIDE;
 
-        void setTrackerData( const QList< QVariant >& );
-        const QList< QVariant >& trackerData() const;
+        inline void setIcon( const QwtGraphic& icon ) { m_icon = icon; };
+        inline const QwtGraphic& icon() const { return m_icon; }
 
-        void setPlotItem( const QwtPlotItem* );
-        const QwtPlotItem* plotItem() const;
+        inline void setText( const QwtText& text ) { m_text = text; };
+        inline const QwtText& text() const { return m_text; }
 
       private:
         const QwtPlotCurveTracker* m_tracker;
 
-        const QwtPlotItem* m_plotItem;
-        QList< QVariant > m_trackerData;
+        QwtGraphic m_icon;
+        QwtText m_text;
 
         QRect m_rect;
     };
 
     LayoutItem::LayoutItem( const QwtPlotCurveTracker* tracker )
         : m_tracker( tracker )
-        , m_plotItem( NULL)
     {
-    }
-
-    inline void LayoutItem::setPlotItem( const QwtPlotItem* plotItem )
-    {
-        m_plotItem = plotItem;
-    }
-
-    inline const QwtPlotItem* LayoutItem::plotItem() const
-    {
-        return m_plotItem;
-    }
-
-    inline void LayoutItem::setTrackerData( const QList< QVariant >& trackerData )
-    {
-        m_trackerData = trackerData;
-    }
-
-    inline const QList< QVariant >& LayoutItem::trackerData() const
-    {
-        return m_trackerData;
     }
 
     Qt::Orientations LayoutItem::expandingDirections() const
@@ -129,12 +76,12 @@ namespace
 
     int LayoutItem::minimumHeightForWidth( int width ) const
     {
-        return m_tracker->heightForWidth( m_plotItem, m_trackerData, width );
+        return m_tracker->heightForWidth( icon(), text(), width );
     }
 
     int LayoutItem::heightForWidth( int width ) const
     {
-        return m_tracker->heightForWidth( m_plotItem, m_trackerData, width );
+        return m_tracker->heightForWidth( icon(), text(), width );
     }
 
     QSize LayoutItem::maximumSize() const
@@ -144,7 +91,7 @@ namespace
 
     QSize LayoutItem::minimumSize() const
     {
-        return m_tracker->minimumSize( m_plotItem, m_trackerData );
+        return m_tracker->minimumSize( icon(), text() );
     }
 
     QSize LayoutItem::sizeHint() const
@@ -216,10 +163,9 @@ namespace
                 const QPointF trackerPos(
                     pos[ plotItem->xAxis() ], pos[ plotItem->yAxis() ] );
 
-                const QList< QVariant > data
-                    = tracker->trackerDataAt( plotItem, trackerPos );
+                const QwtText label = tracker->trackerInfoAt( plotItem, trackerPos );
 
-                if ( !data.isEmpty() )
+                if ( !label.isEmpty() )
                 {
                     LayoutItem* layoutItem = nullptr;
                     if ( index < count() )
@@ -232,8 +178,12 @@ namespace
                         addItem( layoutItem );
                     }
 
-                    layoutItem->setPlotItem( plotItem );
-                    layoutItem->setTrackerData( data );
+                    layoutItem->setText( label );
+
+                    const QwtGraphic icon = plotItem->legendIcon(
+                        0, plotItem->legendIconSize() );
+
+                    layoutItem->setIcon( icon );
 
                     index++;
                 }
@@ -383,27 +333,6 @@ void QwtPlotCurveTracker::setBackgroundBrush( const QBrush& brush )
 QBrush QwtPlotCurveTracker::backgroundBrush() const
 {
     return m_data->backgroundBrush;
-}
-
-QList< QVariant > QwtPlotCurveTracker::trackerDataAt(
-     const QwtPlotItem* plotItem, const QPointF& pos ) const
-{
-    QList< QVariant > data;
-
-    if ( plotItem )
-    {
-        const QwtText label = trackerInfoAt( plotItem, pos );
-        if ( !label.isEmpty() )
-        {
-            const QwtGraphic graphic = plotItem->legendIcon( 0, plotItem->legendIconSize() );
-            if ( !graphic.isNull() )
-                data += QVariant::fromValue( graphic );
-
-            data += QVariant::fromValue( label );
-        }
-    }
-
-    return data;
 }
 
 QwtText QwtPlotCurveTracker::trackerInfoAt(
@@ -557,8 +486,8 @@ void QwtPlotCurveTracker::drawTracker( QPainter* painter ) const
 
             painter->save();
 
-            drawTrackerData( painter, layoutItem->plotItem(),
-                layoutItem->trackerData(), layoutItem->geometry() );
+            drawTrackerData( painter,
+                layoutItem->icon(), layoutItem->text(), layoutItem->geometry() );
 
             painter->restore();
         }
@@ -566,11 +495,8 @@ void QwtPlotCurveTracker::drawTracker( QPainter* painter ) const
 }
 
 void QwtPlotCurveTracker::drawTrackerData( QPainter* painter,
-    const QwtPlotItem* plotItem, const QList< QVariant >& data,
-    const QRect& rect ) const
+    const QwtGraphic& icon, const QwtText& text, const QRect& rect ) const
 {
-    Q_UNUSED( plotItem );
-
     const int m = m_data->itemMargin;
 
     const QRect r = rect.adjusted( m, m, -m, -m );
@@ -579,20 +505,18 @@ void QwtPlotCurveTracker::drawTrackerData( QPainter* painter,
 
     int titleOff = 0;
 
-    const QwtGraphic graphic = qwtGraphic( data );
-    if ( !graphic.isEmpty() )
+    if ( !icon.isEmpty() )
     {
-        QRectF iconRect( r.topLeft(), graphic.defaultSize() );
+        QRectF iconRect( r.topLeft(), icon.defaultSize() );
 
         iconRect.moveCenter(
             QPoint( iconRect.center().x(), rect.center().y() ) );
 
-        graphic.render( painter, iconRect, Qt::KeepAspectRatio );
+        icon.render( painter, iconRect, Qt::KeepAspectRatio );
 
         titleOff += iconRect.width() + m_data->itemSpacing;
     }
 
-    const QwtText text = qwtText( data );
     if ( !text.isEmpty() )
     {
         painter->setPen( trackerPen() );
@@ -647,45 +571,35 @@ QwtText QwtPlotCurveTracker::trackerText( const QPoint& pos ) const
     return QwtPicker::trackerText( pos );
 }
 
-int QwtPlotCurveTracker::heightForWidth( const QwtPlotItem* plotItem,
-    const QList< QVariant >& data, int width ) const
+int QwtPlotCurveTracker::heightForWidth(
+    const QwtGraphic& icon, const QwtText& text, int width ) const
 {
-    Q_UNUSED( plotItem );
-
     width -= 2 * m_data->itemMargin;
 
-    const QwtGraphic graphic = qwtGraphic( data );
-    const QwtText text = qwtText( data );
-
     if ( text.isEmpty() )
-        return graphic.height();
+        return icon.height();
 
-    if ( graphic.width() > 0 )
-        width -= graphic.width() + m_data->itemSpacing;
+    if ( icon.width() > 0 )
+        width -= icon.width() + m_data->itemSpacing;
 
     int h = text.heightForWidth( width, trackerFont() );
     h += 2 * m_data->itemMargin;
 
-    return qMax( graphic.height(), h );
+    return qMax( icon.height(), h );
 }
 
-QSize QwtPlotCurveTracker::minimumSize( const QwtPlotItem* plotItem,
-    const QList< QVariant >& data ) const
+QSize QwtPlotCurveTracker::minimumSize(
+    const QwtGraphic& icon, const QwtText& text ) const
 {
-    Q_UNUSED( plotItem );
-
     QSize size( 2 * m_data->itemMargin, 2 * m_data->itemMargin );
-
-    const QwtGraphic graphic = qwtGraphic( data );
-    const QwtText text = qwtText( data );
 
     int w = 0;
     int h = 0;
 
-    if ( !graphic.isNull() )
+    if ( !icon.isNull() )
     {
-        w = graphic.width();
-        h = graphic.height();
+        w = icon.width();
+        h = icon.height();
     }
 
     if ( !text.isEmpty() )
@@ -696,7 +610,7 @@ QSize QwtPlotCurveTracker::minimumSize( const QwtPlotItem* plotItem,
         h = qMax( h, qwtCeil( sz.height() ) );
     }
 
-    if ( graphic.width() > 0 && !text.isEmpty() )
+    if ( icon.width() > 0 && !text.isEmpty() )
         w += m_data->itemSpacing;
 
     size += QSize( w, h );

@@ -16,12 +16,11 @@
 
 class QwtPlot;
 class QwtPlotItem;
-class QVariant;
+class QwtGraphic;
+class QwtText;
 
 class QBrush;
 class QPen;
-
-template< typename T > class QList;
 
 class QWT_EXPORT QwtPlotCurveTracker : public QwtPicker
 {
@@ -84,22 +83,17 @@ class QWT_EXPORT QwtPlotCurveTracker : public QwtPicker
 
     virtual void drawTracker( QPainter* ) const QWT_OVERRIDE;
 
-    virtual int heightForWidth( const QwtPlotItem*,
-        const QList< QVariant >&, int width ) const;
+    virtual int heightForWidth(
+        const QwtGraphic&, const QwtText&, int width ) const;
 
-    virtual QSize minimumSize(
-        const QwtPlotItem*, const QList< QVariant >& ) const;
-
-#if 1
-    QList< QVariant > trackerDataAt( const QwtPlotItem*, const QPointF& ) const;
-#endif
+    virtual QSize minimumSize( const QwtGraphic&, const QwtText& ) const;
 
     virtual QwtText trackerInfoAt( const QwtPlotItem*, const QPointF& ) const;
     virtual QString trackerValueText( QwtAxisId, double value ) const;
 
   protected:
-    virtual void drawTrackerData( QPainter*, const QwtPlotItem*,
-        const QList< QVariant >&, const QRect& ) const;
+    virtual void drawTrackerData( QPainter*,
+        const QwtGraphic&, const QwtText&, const QRect& ) const;
 
   private:
     class PrivateData;
