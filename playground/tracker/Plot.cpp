@@ -37,6 +37,11 @@ static const char* colors[] =
 
 namespace
 {
+    inline QColor gray( int value, int alpha )
+    {
+        return QColor( value, value, value, alpha );
+    }
+
     class CurveData : public QwtSyntheticPointData
     {
       public:
@@ -91,18 +96,19 @@ namespace
             setRubberBand( VLineRubberBand );
             setRubberBandPen( QPen( "MediumOrchid" ) );
 
-            setBorderPen( QPen( QColor( 100, 100, 100, 180 ) ) );
+            setBorderPen( QPen( gray( 220, 180 ), 2 ) );
             setBorderRadius( 10 );
 
-            setBackgroundBrush( QColor( 40, 40, 40, 180 ) );
-            setMaxColumns( 3 );
-
-            setTitleFont( QFont( "Helvetica", 12, QFont::Bold ) );
+            setBackgroundBrush( gray( 20, 180 ) );
+            setMaxColumns( 2 );
 
             // a monospace font to have the numbers aligned
-            setTrackerFont( QFont( "Courier", 10 ) );
-            setTrackerPen( QPen( Qt::white ) );
+            setTrackerFont( QFont( "monospace", 10 ) );
+            setTrackerPen( QPen( gray( 255, 255 ) ) );
             setInfoMode( InterpolatedY );
+
+            setTitleFont( QFont( "monospace", 12 ) );
+            setTitlePen( QPen( gray( 255, 255 ) ) );
         }
     };
 }
@@ -147,7 +153,7 @@ Plot::Plot( QWidget* parent )
 
     // curves
 
-    for ( int i = 0; i < 17; i++ )
+    for ( int i = 0; i < 8; i++ )
     {
         const int index = static_cast< int >
             ( i % ( sizeof( colors ) / sizeof( colors[0] ) ) );
