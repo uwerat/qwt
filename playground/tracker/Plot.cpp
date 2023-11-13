@@ -121,7 +121,7 @@ namespace
             // a monospace font to have the numbers aligned
             setTrackerFont( QFont( "monospace", 8 ) );
             setTrackerPen( QPen( gray( 255, 255 ) ) );
-            setInfoMode( InterpolatedY );
+            setInterpolationMode( InterpolatedY );
 
             setTitleFont( QFont( "monospace", 10 ) );
             setTitlePen( QPen( gray( 255, 255 ) ) );

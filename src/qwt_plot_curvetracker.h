@@ -18,19 +18,26 @@ class QWT_EXPORT QwtPlotCurveTracker : public QwtPlotTracker
 {
     Q_OBJECT
 
+    Q_ENUMS( InterpolationMode )
+
+    Q_PROPERTY( InterpolationMode InterpolationMode
+        READ interpolationMode WRITE setInterpolationMode )
+
   public:
-    enum InfoMode // find a better name TODO ...
+    enum InterpolationMode // find a better name TODO ...
     {
-        ClosestPoint,
+        ClosestPoint, // no interpolation
+
+        Interpolated,
         InterpolatedX,
-        InterpolatedY
+        InterpolatedY,
     };
 
     explicit QwtPlotCurveTracker( QWidget* );
     virtual ~QwtPlotCurveTracker();
 
-    void setInfoMode( InfoMode );
-    InfoMode infoMode() const;
+    void setInterpolationMode( InterpolationMode );
+    InterpolationMode interpolationMode() const;
 
     QwtText titleAt( const QPoint& ) const QWT_OVERRIDE;
 

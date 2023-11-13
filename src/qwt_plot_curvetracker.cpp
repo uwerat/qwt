@@ -16,11 +16,11 @@ class QwtPlotCurveTracker::PrivateData
 {
   public:
     PrivateData()
-        : infoMode( ClosestPoint )
+        : interpolationMode( ClosestPoint )
     {
     }
 
-    InfoMode infoMode;
+    InterpolationMode interpolationMode;
 };
 
 QwtPlotCurveTracker::QwtPlotCurveTracker( QWidget* canvas )
@@ -35,14 +35,14 @@ QwtPlotCurveTracker::~QwtPlotCurveTracker()
     delete m_data;
 }
 
-void QwtPlotCurveTracker::setInfoMode( InfoMode mode )
+void QwtPlotCurveTracker::setInterpolationMode( InterpolationMode mode )
 {
-    m_data->infoMode = mode;
+    m_data->interpolationMode = mode;
 }
 
-QwtPlotCurveTracker::InfoMode QwtPlotCurveTracker::infoMode() const
+QwtPlotCurveTracker::InterpolationMode QwtPlotCurveTracker::interpolationMode() const
 {
-    return m_data->infoMode;
+    return m_data->interpolationMode;
 }
 
 QwtText QwtPlotCurveTracker::infoAt(
@@ -62,7 +62,7 @@ QwtText QwtPlotCurveTracker::infoAt(
 
     QString valueString;
 
-    switch( m_data->infoMode )
+    switch( m_data->interpolationMode )
     {
         case InterpolatedX:
         {
@@ -81,6 +81,12 @@ QwtText QwtPlotCurveTracker::infoAt(
                 return QwtText();
 
             valueString = valueText( yAxis, y );
+            break;
+        }
+
+        case Interpolated:
+        {
+            // TODO ...
             break;
         }
 
@@ -151,7 +157,7 @@ QwtText QwtPlotCurveTracker::titleAt( const QPoint& pos ) const
     const QString infoX = qwtTitleInfo( this, QwtAxis::XBottom, pos );
     const QString infoY = qwtTitleInfo( this, QwtAxis::YLeft, pos );
 
-    switch( m_data->infoMode )
+    switch( m_data->interpolationMode )
     {
         case InterpolatedX:
         {
@@ -163,6 +169,7 @@ QwtText QwtPlotCurveTracker::titleAt( const QPoint& pos ) const
             info = infoX;
             break;
         }
+        case Interpolated:
         case ClosestPoint:
         default:
         {
