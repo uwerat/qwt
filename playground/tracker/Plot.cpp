@@ -7,7 +7,6 @@
 
 #include <QwtPickerMachine>
 #include <QwtPlotCanvas>
-#include <QwtPlotGrid>
 #include <QwtPlotTextLabel>
 #include <QwtPlotCurve>
 #include <QwtPlotLayout>
@@ -85,6 +84,23 @@ namespace
         }
     };
 
+    class TitleLabel : public QwtPlotTextLabel
+    {
+      public:
+        TitleLabel( const char* title )
+        {
+            QwtText text( title );
+            text.setColor( Qt::white );
+            text.setRenderFlags( Qt::AlignHCenter | Qt::AlignTop );
+
+            QFont font;
+            font.setBold( true );
+            text.setFont( font );
+
+            setText( text );
+        };
+    };
+
     class Tracker : public QwtPlotCurveTracker
     {
       public:
@@ -103,11 +119,11 @@ namespace
             setMaxColumns( 2 );
 
             // a monospace font to have the numbers aligned
-            setTrackerFont( QFont( "monospace", 10 ) );
+            setTrackerFont( QFont( "monospace", 8 ) );
             setTrackerPen( QPen( gray( 255, 255 ) ) );
             setInfoMode( InterpolatedY );
 
-            setTitleFont( QFont( "monospace", 12 ) );
+            setTitleFont( QFont( "monospace", 10 ) );
             setTitlePen( QPen( gray( 255, 255 ) ) );
         }
     };
@@ -132,24 +148,8 @@ Plot::Plot( QWidget* parent )
     setCanvas( canvas );
 
     // a title
-    QwtText title( "Tracker Demo" );
-    title.setColor( Qt::white );
-    title.setRenderFlags( Qt::AlignHCenter | Qt::AlignTop );
-
-    QFont font;
-    font.setBold( true );
-    title.setFont( font );
-
-    QwtPlotTextLabel* titleItem = new QwtPlotTextLabel();
-    titleItem->setText( title );
-    titleItem->attach( this );
-
-    // grid
-
-    QwtPlotGrid* grid = new QwtPlotGrid();
-    grid->setMajorPen( Qt::white, 0, Qt::DotLine );
-    grid->setMinorPen( Qt::gray, 0, Qt::DotLine );
-    grid->attach( this );
+    TitleLabel* titleLabel = new TitleLabel( "Tracker Demo" );
+    titleLabel->attach( this );
 
     // curves
 

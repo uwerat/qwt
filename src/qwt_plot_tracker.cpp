@@ -22,6 +22,23 @@
 
 namespace
 {
+    inline bool isTrackerVisible(
+        const QwtPlotTracker* tracker, const QPoint& pos )
+    {
+        const QwtPicker::DisplayMode mode = tracker->trackerMode();
+
+        if ( mode == QwtPicker::AlwaysOff )
+            return false;
+
+        if ( ( mode == QwtPicker::ActiveOnly && !tracker->isActive() ) )
+            return false;
+            
+        if ( pos.x() < 0 || pos.y() < 0 )
+            return false;
+
+        return true;
+    }
+
     class LayoutItem QWT_FINAL : public QLayoutItem
     {
       public:
@@ -29,8 +46,10 @@ namespace
 
         virtual Qt::Orientations expandingDirections() const QWT_OVERRIDE;
         virtual QRect geometry() const QWT_OVERRIDE;
+
         virtual bool hasHeightForWidth() const QWT_OVERRIDE;
         virtual int heightForWidth( int ) const QWT_OVERRIDE;
+
         virtual bool isEmpty() const QWT_OVERRIDE;
         virtual QSize maximumSize() const QWT_OVERRIDE;
         virtual int minimumHeightForWidth( int ) const QWT_OVERRIDE;
@@ -75,12 +94,15 @@ namespace
 
     int LayoutItem::minimumHeightForWidth( int width ) const
     {
-        return m_tracker->heightForWidth( icon(), text(), width );
+        return heightForWidth( width );
     }
 
     int LayoutItem::heightForWidth( int width ) const
     {
-        return m_tracker->heightForWidth( icon(), text(), width );
+        const QSize hint = m_tracker->cellSizeHint(
+            icon(), text(), QSize( width, -1 ) );
+
+        return hint.height();
     }
 
     QSize LayoutItem::maximumSize() const
@@ -90,12 +112,12 @@ namespace
 
     QSize LayoutItem::minimumSize() const
     {
-        return m_tracker->minimumSize( icon(), text() );
+        return m_tracker->cellSizeHint( icon(), text() );
     }
 
     QSize LayoutItem::sizeHint() const
     {
-        return minimumSize();
+        return m_tracker->cellSizeHint( icon(), text() );
     }
 
     void LayoutItem::setGeometry( const QRect& rect )
@@ -203,8 +225,9 @@ class QwtPlotTracker::PrivateData
     PrivateData()
         : borderRadius( 0 )
         , borderPen( Qt::NoPen )
-        , itemMargin( 4 )
-        , itemSpacing( 4 )
+        , cellMargin( 4 )
+        , cellSpacing( 4 )
+        , titleHeight( 0 )
     {
     }
 
@@ -216,10 +239,11 @@ class QwtPlotTracker::PrivateData
     QPen titlePen;
     QFont titleFont;
 
-    int itemMargin;
-    int itemSpacing;
+    int cellMargin;
+    int cellSpacing;
 
     Layout layout;
+    int titleHeight;
 };
 
 QwtPlotTracker::QwtPlotTracker( QWidget* canvas )
@@ -314,17 +338,10 @@ void QwtPlotTracker::drawTracker( QPainter* painter ) const
 
     const QwtText title = this->titleAt( trackerPosition() );
 
-    int titleHeight = 0.0;
-    if ( !title.isEmpty() )
-    {
-        titleHeight = QFontMetricsF( titleFont() ).height();
-        titleHeight += 2 * m_data->itemMargin;
-    }
-
     const QRect rect = layout.geometry();
 
     QRect backgroundRect = rect;
-    backgroundRect.setY( rect.y() - titleHeight );
+    backgroundRect.setY( rect.y() - m_data->titleHeight );
 
     if ( backgroundRect.isEmpty() )
         return;
@@ -353,7 +370,7 @@ void QwtPlotTracker::drawTracker( QPainter* painter ) const
         painter->restore();
     }
 
-    if ( titleHeight > 0 )
+    if ( m_data->titleHeight > 0 )
     {
         painter->save();
 
@@ -361,9 +378,9 @@ void QwtPlotTracker::drawTracker( QPainter* painter ) const
         painter->setFont( titleFont() );
 
         QRect titleRect = backgroundRect;
-        titleRect.setHeight( titleHeight );
+        titleRect.setHeight( m_data->titleHeight );
 
-        const int m = m_data->itemMargin;
+        const int m = m_data->cellMargin;
         titleRect.adjust( m, m, -m, -m );
 
         title.draw( painter, titleRect );
@@ -391,7 +408,7 @@ void QwtPlotTracker::drawTracker( QPainter* painter ) const
 void QwtPlotTracker::drawCell( QPainter* painter,
     const QwtGraphic& icon, const QwtText& text, const QRect& rect ) const
 {
-    const int m = m_data->itemMargin;
+    const int m = m_data->cellMargin;
 
     const QRect r = rect.adjusted( m, m, -m, -m );
 
@@ -408,7 +425,7 @@ void QwtPlotTracker::drawCell( QPainter* painter,
 
         icon.render( painter, iconRect, Qt::KeepAspectRatio );
 
-        titleOff += iconRect.width() + m_data->itemSpacing;
+        titleOff += iconRect.width() + m_data->cellSpacing;
     }
 
     if ( !text.isEmpty() )
@@ -441,86 +458,100 @@ QFont QwtPlotTracker::titleFont() const
     return m_data->titleFont;
 }
 
-QRegion QwtPlotTracker::trackerMask() const
-{
-    const auto pos = trackerPosition();
-
-    Layout& layout = m_data->layout;
-
-    layout.updateItems( this, pos );
-
-    const QSize size = m_data->layout.sizeHint();
-
-    int h = 0;
-    if ( !titleAt( pos ).isEmpty() )
-    {
-        h = QFontMetricsF( titleFont() ).height();
-        h += 2 * m_data->itemMargin;
-    }
-
-    const QRect rect = trackerRect( QSize( size.width(), size.height() + h ) );
-
-    const QRect layoutRect( rect.x(), rect.y() + h, rect.width(), rect.height() - h );
-    layout.setGeometry( layoutRect );
-
-    // expanding rect by borderPen/borderRadius. TODO ...
-    return rect;
-}
-
 QwtText QwtPlotTracker::titleAt( const QPoint& ) const
 {
     return QwtText();
 }
 
-QwtText QwtPlotTracker::trackerText( const QPoint& pos ) const
+void QwtPlotTracker::updateDisplay()
 {
-    return QwtPicker::trackerText( pos );
-}
+    const auto pos = trackerPosition();
 
-int QwtPlotTracker::heightForWidth(
-    const QwtGraphic& icon, const QwtText& text, int width ) const
-{
-    width -= 2 * m_data->itemMargin;
-
-    if ( text.isEmpty() )
-        return icon.height();
-
-    if ( icon.width() > 0 )
-        width -= icon.width() + m_data->itemSpacing;
-
-    int h = text.heightForWidth( width, trackerFont() );
-    h += 2 * m_data->itemMargin;
-
-    return qMax( icon.height(), h );
-}
-
-QSize QwtPlotTracker::minimumSize(
-    const QwtGraphic& icon, const QwtText& text ) const
-{
-    QSize size( 2 * m_data->itemMargin, 2 * m_data->itemMargin );
-
-    int w = 0;
-    int h = 0;
-
-    if ( !icon.isNull() )
+    if ( isTrackerVisible( this, pos ) )
     {
-        w = icon.width();
-        h = icon.height();
+        Layout& layout = m_data->layout;
+        layout.updateItems( this, pos );
+
+        const QSize size = layout.sizeHint();
+
+        int h = 0;
+        if ( !titleAt( pos ).isEmpty() )
+        {
+            h = QFontMetricsF( titleFont() ).height();
+            h += 2 * m_data->cellMargin;
+        }
+
+        const QRect rect = QwtPicker::trackerRect(
+            QSize( size.width(), size.height() + h ) );
+
+        const QRect layoutRect( rect.x(), rect.y() + h, rect.width(), rect.height() - h );
+        layout.setGeometry( layoutRect );
+
+        m_data->titleHeight = h;
+        // expanding rect by borderPen/borderRadius. TODO ...
     }
 
-    if ( !text.isEmpty() )
-    {
-        const QSizeF sz = text.textSize( trackerFont() );
+    QwtPicker::updateDisplay();
+}
 
-        w += qwtCeil( sz.width() );
-        h = qMax( h, qwtCeil( sz.height() ) );
+QRect QwtPlotTracker::trackerRect( const QFont& ) const
+{
+    if ( !isTrackerVisible( this, trackerPosition() ) )
+        return QRect();
+
+    auto rect = m_data->layout.geometry();
+    rect.setTop( rect.top() - m_data->titleHeight );
+
+    return rect;
+}
+
+QwtText QwtPlotTracker::trackerText( const QPoint& ) const
+{
+    // we don't have a simple text here
+    return QwtText();
+}
+
+QSize QwtPlotTracker::cellSizeHint(
+    const QwtGraphic& icon, const QwtText& text, const QSize& constraint ) const
+{
+    if ( !constraint.isEmpty() )
+        return constraint;
+
+    const int margins = 2 * m_data->cellMargin;
+
+    QSize hint = constraint;
+
+    if ( constraint.width() > 0.0 ) // heightForWidth
+    {
+        int textHeight = 0;
+
+        if ( !text.isEmpty() )
+        {
+            int width = constraint.width() - margins;
+            if ( icon.width() > 0 )
+                width -= icon.width() + m_data->cellSpacing;
+    
+            textHeight = text.heightForWidth( width, trackerFont() );
+        }
+
+        hint.setHeight( margins + qMax( icon.height(), textHeight ) );
+    }
+    else
+    {
+        const QSizeF textSize = text.textSize( trackerFont() );
+        const QSizeF iconSize = icon.defaultSize();
+
+        double width = iconSize.width() + textSize.width();
+        if ( iconSize.width() > 0 && textSize.width() > 0 )
+            width += m_data->cellSpacing;
+
+        const double height = qMax( iconSize.height(), textSize.height() );
+
+        hint.setWidth( margins + qwtCeil( width ) );
+        hint.setHeight( margins + qwtCeil( height ) );
     }
 
-    if ( icon.width() > 0 && !text.isEmpty() )
-        w += m_data->itemSpacing;
-
-    size += QSize( w, h );
-    return size;
+    return hint;
 }
 
 #if QWT_MOC_INCLUDE

@@ -114,7 +114,6 @@ QwtText QwtPlotCurveTracker::infoAt(
     return info;
 }
 
-
 QString QwtPlotCurveTracker::valueText( QwtAxisId axisId, double value ) const
 {
     Q_UNUSED( axisId );

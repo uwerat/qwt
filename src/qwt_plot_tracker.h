@@ -13,6 +13,7 @@
 #include "qwt_global.h"
 #include "qwt_picker.h"
 #include "qwt_axis_id.h"
+#include <qsize.h>
 
 class QwtPlot;
 class QwtPlotItem;
@@ -30,6 +31,9 @@ class QWT_EXPORT QwtPlotTracker : public QwtPicker
     Q_PROPERTY( QPen borderPen READ borderPen WRITE setBorderPen )
     Q_PROPERTY( QBrush backgroundBrush READ backgroundBrush WRITE setBackgroundBrush )
 
+    Q_PROPERTY( QPen titlePen READ titlePen WRITE setTitlePen )
+    Q_PROPERTY( QFont titleFont READ titleFont WRITE setTitleFont )
+
   public:
     explicit QwtPlotTracker( QWidget* );
     virtual ~QwtPlotTracker();
@@ -39,9 +43,6 @@ class QWT_EXPORT QwtPlotTracker : public QwtPicker
 
     QWidget* canvas();
     const QWidget* canvas() const;
-
-    void setMaxColumns( uint numColums );
-    uint maxColumns() const;
 
     void setBorderRadius( double );
     double borderRadius() const;
@@ -58,19 +59,21 @@ class QWT_EXPORT QwtPlotTracker : public QwtPicker
     void setTitleFont( const QFont& );
     QFont titleFont() const;
 
+    void setMaxColumns( uint numColums );
+    uint maxColumns() const;
+
 #if 1
     virtual QwtText titleAt( const QPoint& ) const;
 #endif
 
-    virtual QRegion trackerMask() const QWT_OVERRIDE;
-    virtual QwtText trackerText( const QPoint& ) const QWT_OVERRIDE;
+    void updateDisplay() QWT_OVERRIDE;
+
+    virtual QRect trackerRect( const QFont& ) const QWT_OVERRIDE;
 
     virtual void drawTracker( QPainter* ) const QWT_OVERRIDE;
 
-    virtual int heightForWidth(
-        const QwtGraphic&, const QwtText&, int width ) const;
-
-    virtual QSize minimumSize( const QwtGraphic&, const QwtText& ) const;
+    virtual QSize cellSizeHint( const QwtGraphic&,
+        const QwtText&, const QSize& constraint = QSize()  ) const;
 
     virtual QwtText infoAt( const QwtPlotItem*, const QPointF& ) const = 0;
 
@@ -79,6 +82,8 @@ class QWT_EXPORT QwtPlotTracker : public QwtPicker
         const QwtGraphic&, const QwtText&, const QRect& ) const;
 
   private:
+    virtual QwtText trackerText( const QPoint& ) const QWT_OVERRIDE QWT_FINAL;
+
     class PrivateData;
     PrivateData* m_data;
 };
