@@ -440,7 +440,11 @@ void QwtPlotTracker::drawCell( QPainter* painter,
 
 void QwtPlotTracker::setTitlePen( const QPen& pen )
 {
-    m_data->titlePen = pen;
+    if ( pen != m_data->titlePen )
+    {
+        m_data->titlePen = pen;
+        updateDisplay();
+    }
 }
 
 QPen QwtPlotTracker::titlePen() const
@@ -450,7 +454,11 @@ QPen QwtPlotTracker::titlePen() const
 
 void QwtPlotTracker::setTitleFont( const QFont& font )
 {
-    m_data->titleFont = font;
+    if ( font != m_data->titleFont )
+    {
+        m_data->titleFont = font;
+        updateDisplay();
+    }
 }
 
 QFont QwtPlotTracker::titleFont() const
