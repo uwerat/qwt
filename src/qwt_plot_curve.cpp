@@ -1044,7 +1044,7 @@ double QwtPlotCurve::baseline() const
 
    \param pos Position, where to look for the closest curve point
    \param dist If dist != NULL, closestPoint() returns the distance between
-              the position and the closest curve point
+              the position and the closest curve point in paint device coordinates
    \return Index of the closest curve point, or -1 if none can be found
           ( f.e when the curve has no points )
    \note closestPoint() implements a dumb algorithm, that iterates
