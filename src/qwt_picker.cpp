@@ -840,7 +840,9 @@ QRect QwtPicker::trackerRect( const QFont& font ) const
         alignment |= ( pos.y() > last.y() ) ? Qt::AlignBottom : Qt::AlignTop;
     }
     else
+    {
         alignment = Qt::AlignTop | Qt::AlignRight;
+    }
 
     const int margin = 5;
 
