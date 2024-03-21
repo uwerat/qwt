@@ -51,6 +51,7 @@ HEADERS += \
     qwt_text_engine.h \
     qwt_text_label.h \
     qwt_text.h \
+    qwt_tracker.h \
     qwt_transform.h \
     qwt_widget_overlay.h
 
@@ -97,6 +98,7 @@ SOURCES += \
     qwt_text_engine.cpp \
     qwt_text_label.cpp \
     qwt_text.cpp \
+    qwt_tracker.cpp \
     qwt_transform.cpp \
     qwt_widget_overlay.cpp
 

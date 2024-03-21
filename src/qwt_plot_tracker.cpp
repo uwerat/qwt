@@ -13,246 +13,344 @@
 #include "qwt_text.h"
 #include "qwt_graphic.h"
 #include "qwt_dyngrid_layout.h"
-#include "qwt_picker_machine.h"
-#include "qwt_painter.h"
+#include "qwt_text_label.h"
 #include "qwt_math.h"
 
-#include <qlayoutitem.h>
 #include <qpainter.h>
+#include <qevent.h>
 
 namespace
 {
-    inline bool isTrackerVisible(
-        const QwtPlotTracker* tracker, const QPoint& pos )
+    class CellWidget : public QWidget
     {
-        const QwtPicker::DisplayMode mode = tracker->trackerMode();
+        Q_OBJECT
 
-        if ( mode == QwtPicker::AlwaysOff )
-            return false;
-
-        if ( ( mode == QwtPicker::ActiveOnly && !tracker->isActive() ) )
-            return false;
-            
-        if ( pos.x() < 0 || pos.y() < 0 )
-            return false;
-
-        return true;
-    }
-
-    class LayoutItem QWT_FINAL : public QLayoutItem
-    {
       public:
-        LayoutItem( const QwtPlotTracker* );
+        CellWidget( QWidget* parent = NULL );
 
-        virtual Qt::Orientations expandingDirections() const QWT_OVERRIDE;
-        virtual QRect geometry() const QWT_OVERRIDE;
+        void setSpacing( int );
+        int spacing() const;
 
-        virtual bool hasHeightForWidth() const QWT_OVERRIDE;
+        void setIcon( const QwtGraphic& );
+        const QwtGraphic& icon() const;
+
+        void setText( const QwtText& );
+        const QwtText& text() const;
+
+        virtual QSize sizeHint() const QWT_OVERRIDE;
         virtual int heightForWidth( int ) const QWT_OVERRIDE;
 
-        virtual bool isEmpty() const QWT_OVERRIDE;
-        virtual QSize maximumSize() const QWT_OVERRIDE;
-        virtual int minimumHeightForWidth( int ) const QWT_OVERRIDE;
-        virtual QSize minimumSize() const QWT_OVERRIDE;
-        virtual void setGeometry( const QRect& ) QWT_OVERRIDE;
-        virtual QSize sizeHint() const QWT_OVERRIDE;
-
-        inline void setIcon( const QwtGraphic& icon ) { m_icon = icon; };
-        inline const QwtGraphic& icon() const { return m_icon; }
-
-        inline void setText( const QwtText& text ) { m_text = text; };
-        inline const QwtText& text() const { return m_text; }
+      protected:
+        virtual void paintEvent( QPaintEvent* ) QWT_OVERRIDE;
 
       private:
-        const QwtPlotTracker* m_tracker;
+        QSize sizeConstraint( const QSize& ) const;
 
         QwtGraphic m_icon;
         QwtText m_text;
 
-        QRect m_rect;
+        int m_spacing;
     };
 
-    LayoutItem::LayoutItem( const QwtPlotTracker* tracker )
-        : m_tracker( tracker )
+    CellWidget::CellWidget( QWidget* parent )
+        : QWidget( parent )
+        , m_spacing( 4 )
     {
+        QSizePolicy policy( QSizePolicy::MinimumExpanding, QSizePolicy::Fixed );
+        policy.setHeightForWidth( true );
+
+        setSizePolicy( policy );
+        setContentsMargins( 4, 4, 4, 4 );
     }
 
-    Qt::Orientations LayoutItem::expandingDirections() const
+#if 0
+    void CellWidget::setSpacing( int spacing )
     {
-        return Qt::Horizontal;
+        spacing = qMax( spacing, 0 );
+        if ( m_spacing != spacing )
+        {
+            m_spacing = spacing;
+            updateGeometry();
+        }
     }
 
-    bool LayoutItem::isEmpty() const
+    int CellWidget::spacing() const
     {
-        return false;
+        return m_spacing;
+    }
+#endif
+
+    void CellWidget::setIcon( const QwtGraphic& icon )
+    {
+        m_icon = icon;
+        updateGeometry();
     }
 
-    bool LayoutItem::hasHeightForWidth() const
+    const QwtGraphic& CellWidget::icon() const
     {
-        return true;
+        return m_icon;
     }
 
-    int LayoutItem::minimumHeightForWidth( int width ) const
+    void CellWidget::setText( const QwtText& text )
     {
-        return heightForWidth( width );
+        m_text = text;
+        updateGeometry();
     }
 
-    int LayoutItem::heightForWidth( int width ) const
+    const QwtText& CellWidget::text() const
     {
-        const QSize hint = m_tracker->cellSizeHint(
-            icon(), text(), QSize( width, -1 ) );
-
-        return hint.height();
+        return m_text;
     }
 
-    QSize LayoutItem::maximumSize() const
+    QSize CellWidget::sizeHint() const
     {
-        return QSize( QLAYOUTSIZE_MAX, QLAYOUTSIZE_MAX );
+        return sizeConstraint( QSize( -1, -1 ) );
     }
 
-    QSize LayoutItem::minimumSize() const
+    int CellWidget::heightForWidth( int width ) const
     {
-        return m_tracker->cellSizeHint( icon(), text() );
+        return sizeConstraint( QSize( width, -1 ) ).height();
     }
 
-    QSize LayoutItem::sizeHint() const
+    QSize CellWidget::sizeConstraint( const QSize& constraint ) const
     {
-        return m_tracker->cellSizeHint( icon(), text() );
+        if ( !constraint.isEmpty() )
+            return constraint;
+
+        const QMargins margins = contentsMargins();
+
+        QSize hint = constraint;
+
+        if ( constraint.width() > 0.0 ) // heightForWidth
+        {
+            int textHeight = 0;
+
+            if ( !text().isEmpty() )
+            {
+                int width = constraint.width();
+                width -= margins.left() + margins.right();
+
+                if ( icon().width() > 0 )
+                    width -= icon().width() + m_spacing;
+
+                textHeight = text().heightForWidth( width, font() );
+            }
+
+            hint.rheight() = qMax( icon().height(), textHeight );
+        }
+        else
+        {
+            const QSizeF textSize = text().textSize( font() );
+            const QSizeF iconSize = icon().defaultSize();
+
+            double width = iconSize.width() + textSize.width();
+            if ( iconSize.width() > 0 && textSize.width() > 0 )
+                width += m_spacing;
+
+            const double height = qMax( iconSize.height(), textSize.height() );
+
+            hint.rwidth() = qwtCeil( width );
+            hint.rheight() = qwtCeil( height );
+        }
+
+        if ( hint.width() > 0 )
+            hint.rwidth() += margins.top() + margins.bottom();
+
+        if ( hint.height() > 0 )
+            hint.rheight() += margins.top() + margins.bottom();
+
+
+        return hint;
     }
 
-    void LayoutItem::setGeometry( const QRect& rect )
+    void CellWidget::paintEvent( QPaintEvent* event )
     {
-        m_rect = rect;
-    }
+        QPainter painter( this );
+        painter.setClipRegion( event->region() );
 
-    QRect LayoutItem::geometry() const
-    {
-        return m_rect;
-    }
+        QRect rect = contentsRect();
 
-    class Layout : public QwtDynGridLayout
+        if ( !icon().isEmpty() )
+        {
+            QRectF r( rect.topLeft(), icon().defaultSize() );
+            r.moveCenter( QPoint( r.center().x(), rect.center().y() ) );
+
+            icon().render( &painter, r, Qt::KeepAspectRatio );
+
+            rect.setLeft( rect.left() + r.width() + m_spacing );
+        }
+
+        if ( !text().isEmpty() )
+        {
+            painter.setFont( font() );
+            text().draw( &painter, rect );
+        }
+    }
+}
+
+namespace
+{
+    class InfoBox : public QWidget
     {
+        Q_OBJECT
+
       public:
-        Layout()
-        {
-            setMaxColumns( 2 );
-            setSpacing( 0 );
-            setContentsMargins( 0, 0, 0, 0 );
-        }
+        InfoBox( QwtPlotTracker*, QWidget* parent = NULL );
+        QwtTextLabel* titleLabel() const { return m_titleLabel; }
 
-        ~Layout()
-        {
-            clear();
-        }
+      public Q_SLOTS:
+        void updateBox();
 
-        void clear()
-        {
-            for ( int i = count() - 1; i >= 0; i-- )
-                delete takeAt( i );
-        }
+      private:
+        void updateTitle();
 
-        void updateItems( const QwtPlotTracker* tracker, const QPointF& trackerPosition )
-        {
-            const QwtPlot* plot = tracker->plot();
-            if ( plot == NULL )
-            {
-                clear();
-                return;
-            }
+        void updateItems();
+        void shrinkItems( int size );
 
-            int index = 0;
+        QwtPlotTracker* m_tracker;
 
-            double pos[ QwtAxis::AxisPositions ];
+      public:
+        QColor m_titleColor;
+        QColor m_textColor;
 
-            {
-                using namespace QwtAxis;
-
-                const double x = trackerPosition.x();
-                const double y = trackerPosition.y();
-
-                pos[ YLeft ] = plot->canvasMap( YLeft ).invTransform( y );
-                pos[ YRight ] = plot->canvasMap( YRight ).invTransform( y );
-                pos[ XBottom ] = plot->canvasMap( XBottom ).invTransform( x );
-                pos[ XTop ] = plot->canvasMap( XTop ).invTransform( x );
-            }
-
-            const QwtPlotItemList& items = plot->itemList();
-            for ( QwtPlotItemIterator it = items.begin(); it != items.end(); ++it )
-            {
-                const QwtPlotItem* plotItem = *it;
-
-                const QPointF trackerPos(
-                    pos[ plotItem->xAxis() ], pos[ plotItem->yAxis() ] );
-
-                const QwtText label = tracker->infoAt( plotItem, trackerPos );
-
-                if ( !label.isEmpty() )
-                {
-                    LayoutItem* layoutItem = nullptr;
-                    if ( index < count() )
-                    {
-                        layoutItem = static_cast< LayoutItem* >( itemAt( index ) );
-                    }
-                    else
-                    {
-                        layoutItem = new LayoutItem( tracker );
-                        addItem( layoutItem );
-                    }
-
-                    layoutItem->setText( label );
-
-                    const QwtGraphic icon = plotItem->legendIcon(
-                        0, plotItem->legendIconSize() );
-
-                    layoutItem->setIcon( icon );
-
-                    index++;
-                }
-            }
-
-            for ( int i = count() - 1; i >= index; i-- )
-                delete takeAt( i );
-
-            invalidate();
-            activate();
-        }
+        QwtTextLabel* m_titleLabel;
+        mutable QwtDynGridLayout* m_layout;
     };
+
+    InfoBox::InfoBox( QwtPlotTracker* tracker, QWidget* parent )
+        : QWidget( parent )
+        , m_tracker( tracker )
+    {
+        setAttribute( Qt::WA_TransparentForMouseEvents, true );
+
+        m_layout = new QwtDynGridLayout();
+        m_layout->setMaxColumns( 2 );
+
+        m_titleLabel = new QwtTextLabel( this );
+        m_titleLabel->setContentsMargins( 4, 4, 4, 4 );
+        m_titleLabel->setVisible( false );
+
+        QVBoxLayout* layout = new QVBoxLayout( this );
+        layout->addWidget( m_titleLabel );
+        layout->addLayout( m_layout );
+    }
+
+    void InfoBox::updateBox()
+    {
+        updateTitle();
+        updateItems();
+    }
+
+    void InfoBox::updateTitle()
+    {
+        QwtText text = m_tracker->titleAt( m_tracker->position() );
+        text.setColor( text.usedColor( m_titleColor ) );
+
+        m_titleLabel->setText( text );
+        m_titleLabel->setVisible( !m_titleLabel->text().isEmpty() );
+    }
+
+    void InfoBox::updateItems()
+    {
+        const QwtPlot* plot = m_tracker->plot();
+        if ( plot == NULL )
+        {
+            shrinkItems( 0 );
+            return;
+        }
+
+        int index = 0;
+
+        double pos[ QwtAxis::AxisPositions ];
+
+        {
+            using namespace QwtAxis;
+
+            const double x = m_tracker->position().x();
+            const double y = m_tracker->position().y();
+
+            pos[ YLeft ] = plot->canvasMap( YLeft ).invTransform( y );
+            pos[ YRight ] = plot->canvasMap( YRight ).invTransform( y );
+            pos[ XBottom ] = plot->canvasMap( XBottom ).invTransform( x );
+            pos[ XTop ] = plot->canvasMap( XTop ).invTransform( x );
+        }
+
+        const QwtPlotItemList& items = plot->itemList();
+        for ( QwtPlotItemIterator it = items.begin(); it != items.end(); ++it )
+        {
+            const QwtPlotItem* plotItem = *it;
+
+            const QPointF trackerPos(
+                pos[ plotItem->xAxis() ], pos[ plotItem->yAxis() ] );
+
+            QwtText label = m_tracker->infoAt( plotItem, trackerPos );
+            label.setColor( label.usedColor( m_textColor ) );
+
+            if ( !label.isEmpty() )
+            {
+                CellWidget* cellWidget = nullptr;
+                if ( index < m_layout->count() )
+                {
+                    cellWidget = qobject_cast< CellWidget* >(
+                        m_layout->itemAt( index )->widget() );
+                }
+                else
+                {
+                    cellWidget = new CellWidget( this );
+                    m_layout->addWidget( cellWidget );
+                }
+
+                cellWidget->setText( label );
+
+                const QwtGraphic icon = plotItem->legendIcon(
+                    0, plotItem->legendIconSize() );
+
+                cellWidget->setIcon( icon );
+
+                index++;
+            }
+        }
+
+        shrinkItems( index );
+    }
+
+    void InfoBox::shrinkItems( int count )
+    {
+        for ( int i = m_layout->count() - 1; i >= count; i-- )
+        {
+            auto item = m_layout->takeAt( i );
+
+            delete item->widget();
+            delete item;
+        }
+    }
 }
 
 class QwtPlotTracker::PrivateData
 {
   public:
-    PrivateData()
-        : borderRadius( 0 )
-        , borderPen( Qt::NoPen )
-        , cellMargin( 4 )
-        , cellSpacing( 4 )
-        , titleHeight( 0 )
-    {
-    }
-
-    double borderRadius;
-    QPen borderPen;
-
-    QBrush backgroundBrush;
-
-    QPen titlePen;
-    QFont titleFont;
-
-    int cellMargin;
-    int cellSpacing;
-
-    Layout layout;
-    int titleHeight;
+    InfoBox* infoBox;
 };
 
 QwtPlotTracker::QwtPlotTracker( QWidget* canvas )
-    : QwtPicker( canvas )
+    : QwtTracker( canvas )
 {
     m_data = new PrivateData;
+    m_data->infoBox = new InfoBox( this );
 
-    setStateMachine( new QwtPickerTrackerMachine() );
-    setTrackerMode( AlwaysOn );
+    InfoBox* infoBox = m_data->infoBox;
+
+#if 1
+    if ( canvas )
+    {
+        infoBox->setFont( canvas->font() );
+    }
+#endif
+
+    setInfoBox( infoBox );
+
+    connect( this, SIGNAL(tracked(const QPoint&)),
+        infoBox, SLOT(updateBox()) );
 }
 
 QwtPlotTracker::~QwtPlotTracker()
@@ -260,19 +358,16 @@ QwtPlotTracker::~QwtPlotTracker()
     delete m_data;
 }
 
-//! \return Observed plot canvas
 QWidget* QwtPlotTracker::canvas()
 {
     return parentWidget();
 }
 
-//! \return Observed plot canvas
 const QWidget* QwtPlotTracker::canvas() const
 {
     return parentWidget();
 }
 
-//! \return Plot widget, containing the observed plot canvas
 QwtPlot* QwtPlotTracker::plot()
 {
     QWidget* w = canvas();
@@ -282,7 +377,6 @@ QwtPlot* QwtPlotTracker::plot()
     return qobject_cast< QwtPlot* >( w );
 }
 
-//! \return Plot widget, containing the observed plot canvas
 const QwtPlot* QwtPlotTracker::plot() const
 {
     const QWidget* w = canvas();
@@ -294,176 +388,58 @@ const QwtPlot* QwtPlotTracker::plot() const
 
 void QwtPlotTracker::setMaxColumns( uint numColums )
 {
-    m_data->layout.setMaxColumns( numColums );
+    m_data->infoBox->m_layout->setMaxColumns( numColums );
 }
 
 uint QwtPlotTracker::maxColumns() const
 {
-    return m_data->layout.maxColumns();
+    return m_data->infoBox->m_layout->maxColumns();
 }
 
-void QwtPlotTracker::setBorderRadius( double radius )
+void QwtPlotTracker::setTitleColor( const QColor& color )
 {
-    m_data->borderRadius = qwtMaxF( 0.0, radius );
-}
-
-double QwtPlotTracker::borderRadius() const
-{
-    return m_data->borderRadius;
-}
-
-void QwtPlotTracker::setBorderPen( const QPen& pen )
-{
-    m_data->borderPen = pen;
-}
-
-QPen QwtPlotTracker::borderPen() const
-{
-    return m_data->borderPen;
-}
-
-void QwtPlotTracker::setBackgroundBrush( const QBrush& brush )
-{
-    m_data->backgroundBrush = brush;
-}
-
-QBrush QwtPlotTracker::backgroundBrush() const
-{
-    return m_data->backgroundBrush;
-}
-
-void QwtPlotTracker::drawTracker( QPainter* painter ) const
-{
-    const Layout& layout = m_data->layout;
-
-    const QwtText title = this->titleAt( trackerPosition() );
-
-    const QRect rect = layout.geometry();
-
-    QRect backgroundRect = rect;
-    backgroundRect.setY( rect.y() - m_data->titleHeight );
-
-    if ( backgroundRect.isEmpty() )
-        return;
-
-    if ( m_data->borderPen != Qt::NoPen
-        || m_data->backgroundBrush.style() != Qt::NoBrush )
+    if ( color != m_data->infoBox->m_titleColor )
     {
-        // expanding rect by borderPen/borderRadius. TODO ...
-
-        painter->save();
-
-        painter->setPen( m_data->borderPen );
-        painter->setBrush( m_data->backgroundBrush );
-
-        if ( m_data->borderRadius == 0 )
-        {
-            QwtPainter::drawRect( painter, backgroundRect );
-        }
-        else
-        {
-            painter->setRenderHint( QPainter::Antialiasing, true );
-            painter->drawRoundedRect( backgroundRect,
-                m_data->borderRadius, m_data->borderRadius );
-        }
-
-        painter->restore();
-    }
-
-    if ( m_data->titleHeight > 0 )
-    {
-        painter->save();
-
-        painter->setPen( titlePen() );
-        painter->setFont( titleFont() );
-
-        QRect titleRect = backgroundRect;
-        titleRect.setHeight( m_data->titleHeight );
-
-        const int m = m_data->cellMargin;
-        titleRect.adjust( m, m, -m, -m );
-
-        title.draw( painter, titleRect );
-
-        painter->restore();
-    }
-
-    if ( !rect.isEmpty() )
-    {
-        for ( int i = 0; i < layout.count(); i++ )
-        {
-            const LayoutItem* layoutItem =
-                static_cast< LayoutItem* >( layout.itemAt( i ) );
-
-            painter->save();
-
-            drawCell( painter, layoutItem->icon(),
-                layoutItem->text(), layoutItem->geometry() );
-
-            painter->restore();
-        }
+        m_data->infoBox->m_titleColor = color;
     }
 }
 
-void QwtPlotTracker::drawCell( QPainter* painter,
-    const QwtGraphic& icon, const QwtText& text, const QRect& rect ) const
+QColor QwtPlotTracker::titleColor() const
 {
-    const int m = m_data->cellMargin;
-
-    const QRect r = rect.adjusted( m, m, -m, -m );
-
-    painter->setClipRect( r, Qt::IntersectClip );
-
-    int titleOff = 0;
-
-    if ( !icon.isEmpty() )
-    {
-        QRectF iconRect( r.topLeft(), icon.defaultSize() );
-
-        iconRect.moveCenter(
-            QPoint( iconRect.center().x(), rect.center().y() ) );
-
-        icon.render( painter, iconRect, Qt::KeepAspectRatio );
-
-        titleOff += iconRect.width() + m_data->cellSpacing;
-    }
-
-    if ( !text.isEmpty() )
-    {
-        painter->setPen( trackerPen() );
-        painter->setFont( trackerFont() );
-
-        const QRect textRect = r.adjusted( titleOff, 0, 0, 0 );
-        text.draw( painter, textRect );
-    }
-}
-
-void QwtPlotTracker::setTitlePen( const QPen& pen )
-{
-    if ( pen != m_data->titlePen )
-    {
-        m_data->titlePen = pen;
-        updateDisplay();
-    }
-}
-
-QPen QwtPlotTracker::titlePen() const
-{
-    return m_data->titlePen;
+    return m_data->infoBox->m_titleColor;
 }
 
 void QwtPlotTracker::setTitleFont( const QFont& font )
 {
-    if ( font != m_data->titleFont )
-    {
-        m_data->titleFont = font;
-        updateDisplay();
-    }
+    m_data->infoBox->titleLabel()->setFont( font );
 }
 
 QFont QwtPlotTracker::titleFont() const
 {
-    return m_data->titleFont;
+    return m_data->infoBox->titleLabel()->font();
+}
+
+void QwtPlotTracker::setTextFont( const QFont& font )
+{
+    m_data->infoBox->setFont( font );
+}
+
+QFont QwtPlotTracker::textFont() const
+{
+    return m_data->infoBox->font();
+}
+
+void QwtPlotTracker::setTextColor( const QColor& color )
+{
+    if ( color != m_data->infoBox->m_textColor )
+    {
+        m_data->infoBox->m_textColor = color;
+    }
+}
+
+QColor QwtPlotTracker::textColor() const
+{
+    return m_data->infoBox->m_textColor;
 }
 
 QwtText QwtPlotTracker::titleAt( const QPoint& ) const
@@ -471,97 +447,7 @@ QwtText QwtPlotTracker::titleAt( const QPoint& ) const
     return QwtText();
 }
 
-void QwtPlotTracker::updateDisplay()
-{
-    const auto pos = trackerPosition();
-
-    if ( isTrackerVisible( this, pos ) )
-    {
-        Layout& layout = m_data->layout;
-        layout.updateItems( this, pos );
-
-        const QSize size = layout.sizeHint();
-
-        int h = 0;
-        if ( !titleAt( pos ).isEmpty() )
-        {
-            h = QFontMetricsF( titleFont() ).height();
-            h += 2 * m_data->cellMargin;
-        }
-
-        const QRect rect = QwtPicker::trackerRect(
-            QSize( size.width(), size.height() + h ) );
-
-        const QRect layoutRect( rect.x(), rect.y() + h, rect.width(), rect.height() - h );
-        layout.setGeometry( layoutRect );
-
-        m_data->titleHeight = h;
-        // expanding rect by borderPen/borderRadius. TODO ...
-    }
-
-    QwtPicker::updateDisplay();
-}
-
-QRect QwtPlotTracker::trackerRect( const QFont& ) const
-{
-    if ( !isTrackerVisible( this, trackerPosition() ) )
-        return QRect();
-
-    auto rect = m_data->layout.geometry();
-    rect.setTop( rect.top() - m_data->titleHeight );
-
-    return rect;
-}
-
-QwtText QwtPlotTracker::trackerText( const QPoint& ) const
-{
-    // we don't have a simple text here
-    return QwtText();
-}
-
-QSize QwtPlotTracker::cellSizeHint(
-    const QwtGraphic& icon, const QwtText& text, const QSize& constraint ) const
-{
-    if ( !constraint.isEmpty() )
-        return constraint;
-
-    const int margins = 2 * m_data->cellMargin;
-
-    QSize hint = constraint;
-
-    if ( constraint.width() > 0.0 ) // heightForWidth
-    {
-        int textHeight = 0;
-
-        if ( !text.isEmpty() )
-        {
-            int width = constraint.width() - margins;
-            if ( icon.width() > 0 )
-                width -= icon.width() + m_data->cellSpacing;
-    
-            textHeight = text.heightForWidth( width, trackerFont() );
-        }
-
-        hint.setHeight( margins + qMax( icon.height(), textHeight ) );
-    }
-    else
-    {
-        const QSizeF textSize = text.textSize( trackerFont() );
-        const QSizeF iconSize = icon.defaultSize();
-
-        double width = iconSize.width() + textSize.width();
-        if ( iconSize.width() > 0 && textSize.width() > 0 )
-            width += m_data->cellSpacing;
-
-        const double height = qMax( iconSize.height(), textSize.height() );
-
-        hint.setWidth( margins + qwtCeil( width ) );
-        hint.setHeight( margins + qwtCeil( height ) );
-    }
-
-    return hint;
-}
-
 #if QWT_MOC_INCLUDE
 #include "moc_qwt_plot_tracker.cpp"
+#include "qwt_plot_tracker.moc"
 #endif

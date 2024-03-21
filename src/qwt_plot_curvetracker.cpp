@@ -154,25 +154,35 @@ QwtText QwtPlotCurveTracker::titleAt( const QPoint& pos ) const
     QString info;
 
     // what about YRight/XTop TODO ...
-    const QString infoX = qwtTitleInfo( this, QwtAxis::XBottom, pos );
-    const QString infoY = qwtTitleInfo( this, QwtAxis::YLeft, pos );
 
     switch( m_data->interpolationMode )
     {
         case InterpolatedX:
         {
-            info = infoY;
+            if ( pos.y() < 0 || pos.y() > parentWidget()->height() )
+                return QwtText();
+
+            info = qwtTitleInfo( this, QwtAxis::YLeft, pos );
             break;
         }
         case InterpolatedY:
         {
-            info = infoX;
+            if ( pos.x() < 0 || pos.x() > parentWidget()->width() )
+                return QwtText();
+
+            info = qwtTitleInfo( this, QwtAxis::XBottom, pos );
             break;
         }
         case Interpolated:
         case ClosestPoint:
         default:
         {
+            if ( !parentWidget()->contentsRect().contains( pos ) )
+                return QwtText();
+
+            const QString infoX = qwtTitleInfo( this, QwtAxis::XBottom, pos );
+            const QString infoY = qwtTitleInfo( this, QwtAxis::YLeft, pos );
+
             info = infoX;
             if ( !( infoX.isEmpty() || infoY.isEmpty() ) )
                 info += ", ";

@@ -109,8 +109,8 @@ namespace
         {
             const QPen pen( "MediumOrchid" );
 
-            setRubberBand( VLineRubberBand );
-            setRubberBandPen( QPen( "MediumOrchid" ) );
+            setCrossHair( Qt::Vertical );
+            setCrossHairPen( QPen( "MediumOrchid" ) );
 
             setBorderPen( QPen( gray( 220, 180 ), 2 ) );
             setBorderRadius( 10 );
@@ -119,12 +119,16 @@ namespace
             setMaxColumns( 2 );
 
             // a monospace font to have the numbers aligned
-            setTrackerFont( QFont( "monospace", 8 ) );
-            setTrackerPen( QPen( gray( 255, 255 ) ) );
+            setTextFont( QFont( "monospace", 8 ) );
+            setTextColor( gray( 255, 255 ) );
             setInterpolationMode( InterpolatedY );
 
             setTitleFont( QFont( "monospace", 10 ) );
-            setTitlePen( QPen( gray( 255, 255 ) ) );
+            setTitleColor( gray( 255, 255 ) );
+
+#if 0
+            setActivationButtons( Qt::LeftButton );
+#endif
         }
     };
 }

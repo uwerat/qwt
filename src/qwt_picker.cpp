@@ -42,25 +42,14 @@ static inline QRegion qwtMaskRegion( const QRect& r, int penWidth )
     return region;
 }
 
-static inline QRegion qwtMaskRegion( const QLine& l, int penWidth )
+static inline QRect qwtLineRect( int x1, int y1, int x2, int y2, int extent )
 {
-    const int pw = qMax( penWidth, 1 );
-    const int pw2 = penWidth / 2;
+    extent = qMax( extent, 1 );
 
-    QRegion region;
-
-    if ( l.x1() == l.x2() )
-    {
-        region += QRect( l.x1() - pw2, l.y1(),
-            pw, l.y2() ).normalized();
-    }
-    else if ( l.y1() == l.y2() )
-    {
-        region += QRect( l.x1(), l.y1() - pw2,
-            l.x2(), pw ).normalized();
-    }
-
-    return region;
+    if ( x1 == x2 )
+        return QRect( x1 - extent / 2, y1, extent, y2 - y1 );
+    else
+        return QRect( x1, y1 - extent / 2, x2 - x1, extent );
 }
 
 namespace
@@ -554,27 +543,24 @@ QRegion QwtPicker::rubberBandMask() const
 
             const QPoint pos = pa[0];
 
-            const QRect pRect = pickArea().boundingRect().toRect();
+            const QRect r = pickArea().boundingRect().toRect();
             switch ( rubberBand() )
             {
                 case VLineRubberBand:
                 {
-                    mask += qwtMaskRegion( QLine( pos.x(), pRect.top(),
-                        pos.x(), pRect.bottom() ), pw );
+                    mask += qwtLineRect( pos.x(), r.top(), pos.x(), r.bottom(), pw );
                     break;
                 }
                 case HLineRubberBand:
                 {
-                    mask += qwtMaskRegion( QLine( pRect.left(), pos.y(),
-                        pRect.right(), pos.y() ), pw );
+                    mask += qwtLineRect( r.left(), pos.y(), r.right(), pos.y(), pw );
                     break;
                 }
                 case CrossRubberBand:
                 {
-                    mask += qwtMaskRegion( QLine( pos.x(), pRect.top(),
-                        pos.x(), pRect.bottom() ), pw );
-                    mask += qwtMaskRegion( QLine( pRect.left(), pos.y(),
-                        pRect.right(), pos.y() ), pw );
+                    mask += qwtLineRect( pos.x(), r.top(), pos.x(), r.bottom(), pw );
+                    mask += qwtLineRect( r.left(), pos.y(), r.right(), pos.y(), pw );
+
                     break;
                 }
                 default:

@@ -11,8 +11,7 @@
 #define QWT_PLOT_TRACKER_H
 
 #include "qwt_global.h"
-#include "qwt_picker.h"
-#include "qwt_axis_id.h"
+#include "qwt_tracker.h"
 #include <qsize.h>
 
 class QwtPlot;
@@ -23,7 +22,7 @@ class QwtText;
 class QBrush;
 class QPen;
 
-class QWT_EXPORT QwtPlotTracker : public QwtPicker
+class QWT_EXPORT QwtPlotTracker : public QwtTracker
 {
     Q_OBJECT
 
@@ -31,8 +30,11 @@ class QWT_EXPORT QwtPlotTracker : public QwtPicker
     Q_PROPERTY( QPen borderPen READ borderPen WRITE setBorderPen )
     Q_PROPERTY( QBrush backgroundBrush READ backgroundBrush WRITE setBackgroundBrush )
 
-    Q_PROPERTY( QPen titlePen READ titlePen WRITE setTitlePen )
+    Q_PROPERTY( QColor titleColor READ titleColor WRITE setTitleColor )
     Q_PROPERTY( QFont titleFont READ titleFont WRITE setTitleFont )
+
+    Q_PROPERTY( QColor textColor READ textColor WRITE setTextColor )
+    Q_PROPERTY( QFont textFont READ textFont WRITE setTextFont )
 
   public:
     explicit QwtPlotTracker( QWidget* );
@@ -44,46 +46,25 @@ class QWT_EXPORT QwtPlotTracker : public QwtPicker
     QWidget* canvas();
     const QWidget* canvas() const;
 
-    void setBorderRadius( double );
-    double borderRadius() const;
-
-    void setBorderPen( const QPen& );
-    QPen borderPen() const;
-
-    void setBackgroundBrush( const QBrush& );
-    QBrush backgroundBrush() const;
-
-    void setTitlePen( const QPen& );
-    QPen titlePen() const;
+    void setTitleColor( const QColor& );
+    QColor titleColor() const;
 
     void setTitleFont( const QFont& );
     QFont titleFont() const;
 
+    void setTextColor( const QColor& );
+    QColor textColor() const;
+
+    void setTextFont( const QFont& );
+    QFont textFont() const;
+
     void setMaxColumns( uint numColums );
     uint maxColumns() const;
 
-#if 1
     virtual QwtText titleAt( const QPoint& ) const;
-#endif
-
-    void updateDisplay() QWT_OVERRIDE;
-
-    virtual QRect trackerRect( const QFont& ) const QWT_OVERRIDE;
-
-    virtual void drawTracker( QPainter* ) const QWT_OVERRIDE;
-
-    virtual QSize cellSizeHint( const QwtGraphic&,
-        const QwtText&, const QSize& constraint = QSize()  ) const;
-
     virtual QwtText infoAt( const QwtPlotItem*, const QPointF& ) const = 0;
 
-  protected:
-    virtual void drawCell( QPainter*,
-        const QwtGraphic&, const QwtText&, const QRect& ) const;
-
   private:
-    virtual QwtText trackerText( const QPoint& ) const QWT_OVERRIDE QWT_FINAL;
-
     class PrivateData;
     PrivateData* m_data;
 };
