@@ -340,14 +340,7 @@ QwtPlotTracker::QwtPlotTracker( QWidget* canvas )
 
     InfoBox* infoBox = m_data->infoBox;
 
-#if 1
-    if ( canvas )
-    {
-        infoBox->setFont( canvas->font() );
-    }
-#endif
-
-    setInfoBox( infoBox );
+    setInfoWidget( infoBox );
 
     connect( this, SIGNAL(tracked(const QPoint&)),
         infoBox, SLOT(updateBox()) );

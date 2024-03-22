@@ -51,8 +51,6 @@ class QWT_EXPORT QwtTracker : public QObject
 
     QPoint position() const;
 
-    virtual bool eventFilter( QObject*, QEvent* ) QWT_OVERRIDE;
-
     QWidget* parentWidget();
     const QWidget* parentWidget() const;
 
@@ -65,10 +63,13 @@ class QWT_EXPORT QwtTracker : public QObject
     void setBackgroundBrush( const QBrush& );
     QBrush backgroundBrush() const;
 
-    void setInfoBox( QWidget* );
+    void setInfoWidget( QWidget* );
 
-    QWidget* infoBox();
-    const QWidget* infoBox() const;
+    QWidget* infoWidget();
+    const QWidget* infoWidget() const;
+
+    virtual bool event( QEvent* ) QWT_OVERRIDE;
+    virtual bool eventFilter( QObject*, QEvent* ) QWT_OVERRIDE;
 
   public Q_SLOTS:
     void setEnabled( bool );
@@ -90,6 +91,7 @@ class QWT_EXPORT QwtTracker : public QObject
   private:
     void setActive( bool );
     void setMouseTracking( bool );
+    void reset();
 
     class PrivateData;
     PrivateData* m_data;

@@ -124,10 +124,10 @@ namespace
 
 namespace
 {
-    class InfoBackground : public QWidget
+    class InfoArea : public QWidget
     {
       public:
-        InfoBackground( QWidget* parent = NULL );
+        InfoArea( QWidget* parent = NULL );
 
         void setContent( QWidget* );
         QWidget* content() const;
@@ -152,7 +152,7 @@ namespace
         QPen m_borderPen;
     };
 
-    InfoBackground::InfoBackground( QWidget* parent )
+    InfoArea::InfoArea( QWidget* parent )
         : QWidget( parent )
         , m_borderRadius( 0.0 )
         , m_borderPen( Qt::NoPen )
@@ -160,7 +160,7 @@ namespace
         setAttribute( Qt::WA_TransparentForMouseEvents, true );
     }
 
-    void InfoBackground::setContent( QWidget* widget )
+    void InfoArea::setContent( QWidget* widget )
     {
         if ( widget != content() )
         {
@@ -171,12 +171,12 @@ namespace
         updateGeometry();
     }
 
-    QWidget* InfoBackground::content() const
+    QWidget* InfoArea::content() const
     {
         return findChild< QWidget* >();
     }
 
-    void InfoBackground::setBorderRadius( double radius )
+    void InfoArea::setBorderRadius( double radius )
     {
         radius = qMax( radius, 0.0 );
         if ( radius != m_borderRadius )
@@ -187,12 +187,12 @@ namespace
         }
     }
 
-    double InfoBackground::borderRadius() const
+    double InfoArea::borderRadius() const
     {
         return m_borderRadius;
     }
 
-    void InfoBackground::setBorderPen( const QPen& pen )
+    void InfoArea::setBorderPen( const QPen& pen )
     {
         if ( pen != m_borderPen )
         {
@@ -201,12 +201,12 @@ namespace
         }
     }
 
-    QPen InfoBackground::borderPen() const
+    QPen InfoArea::borderPen() const
     {
         return m_borderPen;
     }
 
-    void InfoBackground::setBackgroundBrush( const QBrush& brush )
+    void InfoArea::setBackgroundBrush( const QBrush& brush )
     {
         QPalette pal = palette();
         pal.setBrush( backgroundRole(), brush );
@@ -214,12 +214,12 @@ namespace
         setPalette( pal );
     }
 
-    QBrush InfoBackground::backgroundBrush() const
+    QBrush InfoArea::backgroundBrush() const
     {
         return palette().brush( backgroundRole() );
     }
 
-    QSize InfoBackground::sizeHint() const
+    QSize InfoArea::sizeHint() const
     {
         QSize hint;
 
@@ -238,14 +238,14 @@ namespace
         return hint;
     }
 
-    void InfoBackground::resizeEvent( QResizeEvent* )
+    void InfoArea::resizeEvent( QResizeEvent* )
     {
         QWidget* box = content();
         if ( box )
             box->setGeometry( contentsRect() );
     }
 
-    void InfoBackground::paintEvent( QPaintEvent* event )
+    void InfoArea::paintEvent( QPaintEvent* event )
     {
         QPainter painter( this );
         painter.setClipRegion( event->region() );
@@ -275,7 +275,7 @@ class QwtTracker::PrivateData
     PrivateData()
         : enabled( false )
         , active( false )
-        , mouseTracking( false )
+        , mouseTracking( -1 )
     {
     }
 
@@ -283,10 +283,10 @@ class QwtTracker::PrivateData
     bool active;
 
     Qt::MouseButtons activationButtons;
-    bool mouseTracking; // used to save previous value
+    int mouseTracking;
 
     CrossHairOverlay* crossHair;
-    InfoBackground* infoBackground;
+    InfoArea* infoArea;
 };
 
 QwtTracker::QwtTracker( QWidget* parent ):
@@ -297,14 +297,11 @@ QwtTracker::QwtTracker( QWidget* parent ):
     m_data->crossHair = new CrossHairOverlay( NULL ); // NULL -> no extra event filter
     m_data->crossHair->setObjectName( "CrossHair" );
 
-    m_data->infoBackground = new InfoBackground( NULL );
-    m_data->infoBackground->setObjectName( "InfoBackground" );
+    m_data->infoArea = new InfoArea( NULL );
+    m_data->infoArea->setObjectName( "InfoArea" );
 
     if ( parent )
-    {
-        m_data->mouseTracking = parent->hasMouseTracking();
         setEnabled( true );
-    }
 }
 
 QwtTracker::~QwtTracker()
@@ -312,7 +309,7 @@ QwtTracker::~QwtTracker()
     setMouseTracking( false );
 
     delete m_data->crossHair;
-    delete m_data->infoBackground;
+    delete m_data->infoArea;
     delete m_data;
 }
 
@@ -335,20 +332,20 @@ const QWidget* QwtTracker::parentWidget() const
     return NULL;
 }
 
-void QwtTracker::setInfoBox( QWidget* infoBox )
+void QwtTracker::setInfoWidget( QWidget* infoBox )
 {
-    m_data->infoBackground->setContent( infoBox );
+    m_data->infoArea->setContent( infoBox );
     updateDisplay();
 }
 
-QWidget* QwtTracker::infoBox()
+QWidget* QwtTracker::infoWidget()
 {
-    return m_data->infoBackground->content();
+    return m_data->infoArea->content();
 }
 
-const QWidget* QwtTracker::infoBox() const
+const QWidget* QwtTracker::infoWidget() const
 {
-    return m_data->infoBackground->content();
+    return m_data->infoArea->content();
 }
 
 void QwtTracker::setCrossHair( Qt::Orientations orientations )
@@ -422,6 +419,30 @@ QPoint QwtTracker::position() const
         return parentWidget()->mapFromGlobal( QCursor::pos() );
 
     return QPoint( -1, -1 );
+}
+
+bool QwtTracker::event( QEvent* event )
+{
+    switch( static_cast< int >( event->type() ) )
+    {
+        case QEvent::ParentAboutToChange:
+        {
+            setMouseTracking( false );
+            setEnabled( false );
+
+            break;
+        }
+        case QEvent::ParentChange:
+        {
+            QWidget* w = parentWidget();
+            if ( w )
+                setEnabled( true );
+
+            break;
+        }
+    }
+
+    return QObject::event( event );
 }
 
 bool QwtTracker::eventFilter( QObject* object, QEvent* event )
@@ -531,12 +552,16 @@ void QwtTracker::setMouseTracking( bool enable )
 
     if ( enable )
     {
-        m_data->mouseTracking = widget->hasMouseTracking();
+        m_data->mouseTracking = widget->hasMouseTracking() ? 1 : 0;
         widget->setMouseTracking( true );
     }
     else
     {
-        widget->setMouseTracking( m_data->mouseTracking );
+        if ( m_data->mouseTracking >= 0 )
+        {
+            widget->setMouseTracking( m_data->mouseTracking );
+            m_data->mouseTracking = -1;
+        }
     }
 }
 
@@ -553,7 +578,7 @@ void QwtTracker::updateDisplay()
     if ( isActive() )
     {
         showCrossHair = m_data->crossHair->isDisplayable();
-        infoSize = m_data->infoBackground->sizeHint();
+        infoSize = m_data->infoArea->sizeHint();
     }
 
     CrossHairOverlay* crossHair = m_data->crossHair;
@@ -569,52 +594,52 @@ void QwtTracker::updateDisplay()
         crossHair->setParent( NULL );
     }
 
-    QWidget* infoBackground = m_data->infoBackground;
+    QWidget* area = m_data->infoArea;
 
     if ( !infoSize.isEmpty() )
     {
-        infoBackground->setParent( w );
-        infoBackground->show();
+        area->setParent( w );
+        area->show();
 
         const QRect rect = qwtAlignedRect(
             w->contentsRect(), position(), infoSize );
 
-        infoBackground->setGeometry( rect );
+        area->setGeometry( rect );
     }
     else
     {
-        infoBackground->setParent( NULL );
+        area->setParent( NULL );
     }
 }
 
 void QwtTracker::setBorderRadius( double radius )
 {
-    m_data->infoBackground->setBorderRadius( radius );
+    m_data->infoArea->setBorderRadius( radius );
 }
 
 double QwtTracker::borderRadius() const
 {
-    return m_data->infoBackground->borderRadius();
+    return m_data->infoArea->borderRadius();
 }
 
 void QwtTracker::setBorderPen( const QPen& pen )
 {
-    m_data->infoBackground->setBorderPen( pen );
+    m_data->infoArea->setBorderPen( pen );
 }
 
 QPen QwtTracker::borderPen() const
 {
-    return m_data->infoBackground->borderPen();
+    return m_data->infoArea->borderPen();
 }
 
 void QwtTracker::setBackgroundBrush( const QBrush& brush )
 {
-    m_data->infoBackground->setBackgroundBrush( brush );
+    m_data->infoArea->setBackgroundBrush( brush );
 }
 
 QBrush QwtTracker::backgroundBrush() const
 {
-    return m_data->infoBackground->backgroundBrush();
+    return m_data->infoArea->backgroundBrush();
 }
 
 #if QWT_MOC_INCLUDE
