@@ -51,7 +51,6 @@ HEADERS += \
     qwt_text_engine.h \
     qwt_text_label.h \
     qwt_text.h \
-    qwt_tracker.h \
     qwt_transform.h \
     qwt_widget_overlay.h
 
@@ -98,7 +97,6 @@ SOURCES += \
     qwt_text_engine.cpp \
     qwt_text_label.cpp \
     qwt_text.cpp \
-    qwt_tracker.cpp \
     qwt_transform.cpp \
     qwt_widget_overlay.cpp
 
@@ -147,6 +145,7 @@ contains(QWT_CONFIG, QwtPlot) {
         qwt_plot_panner.h \
         qwt_plot_picker.h \
         qwt_plot_tracker.h \
+        qwt_plot_trackerbox.h \
         qwt_plot_curvetracker.h \
         qwt_plot_zoomer.h \
         qwt_plot_magnifier.h \
@@ -200,6 +199,7 @@ contains(QWT_CONFIG, QwtPlot) {
         qwt_plot_canvas.cpp \
         qwt_plot_panner.cpp \
         qwt_plot_tracker.cpp \
+        qwt_plot_trackerbox.cpp \
         qwt_plot_curvetracker.cpp \
         qwt_plot_rasteritem.cpp \
         qwt_plot_picker.cpp \

@@ -15,6 +15,7 @@
 #include <QwtSymbol>
 #include <QwtSyntheticPointData>
 #include <QwtMath>
+#include <qwt_plot_trackerbox.h>
 
 #include <QtMath>
 
@@ -116,19 +117,32 @@ namespace
             setBorderRadius( 10 );
 
             setBackgroundBrush( gray( 20, 180 ) );
-            setMaxColumns( 2 );
 
-            // a monospace font to have the numbers aligned
-            setTextFont( QFont( "monospace", 8 ) );
-            setTextColor( gray( 255, 255 ) );
             setInterpolationMode( InterpolatedY );
-
-            setTitleFont( QFont( "monospace", 10 ) );
-            setTitleColor( gray( 255, 255 ) );
-
 #if 0
             setActivationButtons( Qt::LeftButton );
 #endif
+        }
+
+        QwtText titleAt( const QPoint& pos ) const QWT_OVERRIDE
+        {
+            QwtText title = QwtPlotCurveTracker::titleAt( pos );
+            title.setFont( QFont( "monospace", 10 ) );
+            title.setColor( gray( 255, 255 ) );
+
+            return title;
+        }
+
+        QwtText infoAt( const QwtPlotItem* plotItem,
+            const QPointF& pos ) const QWT_OVERRIDE
+        {
+            QwtText text = QwtPlotCurveTracker::infoAt( plotItem, pos );
+
+            // a monospace font to have the numbers aligned
+            text.setFont( QFont( "monospace", 8 ) );
+            text.setColor( gray( 255, 255 ) );
+
+            return text;
         }
     };
 }

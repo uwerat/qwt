@@ -159,7 +159,7 @@ QwtText QwtPlotCurveTracker::titleAt( const QPoint& pos ) const
     {
         case InterpolatedX:
         {
-            if ( pos.y() < 0 || pos.y() > parentWidget()->height() )
+            if ( pos.y() < 0 || pos.y() > canvas()->height() )
                 return QwtText();
 
             info = qwtTitleInfo( this, QwtAxis::YLeft, pos );
@@ -167,7 +167,7 @@ QwtText QwtPlotCurveTracker::titleAt( const QPoint& pos ) const
         }
         case InterpolatedY:
         {
-            if ( pos.x() < 0 || pos.x() > parentWidget()->width() )
+            if ( pos.x() < 0 || pos.x() > canvas()->width() )
                 return QwtText();
 
             info = qwtTitleInfo( this, QwtAxis::XBottom, pos );
@@ -177,7 +177,7 @@ QwtText QwtPlotCurveTracker::titleAt( const QPoint& pos ) const
         case ClosestPoint:
         default:
         {
-            if ( !parentWidget()->contentsRect().contains( pos ) )
+            if ( !canvas()->contentsRect().contains( pos ) )
                 return QwtText();
 
             const QString infoX = qwtTitleInfo( this, QwtAxis::XBottom, pos );

@@ -8,320 +8,265 @@
  *****************************************************************************/
 
 #include "qwt_plot_tracker.h"
+#include "qwt_painter.h"
+#include "qwt_widget_overlay.h"
 #include "qwt_plot.h"
-#include "qwt_scale_map.h"
-#include "qwt_text.h"
-#include "qwt_graphic.h"
-#include "qwt_dyngrid_layout.h"
-#include "qwt_text_label.h"
-#include "qwt_math.h"
+#include "qwt_plot_trackerbox.h"
 
-#include <qpainter.h>
 #include <qevent.h>
+#include <qpainter.h>
+#include <qcursor.h>
+#include <qmath.h>
+
+static inline QRect qwtAlignedRect( const QRect& outerRect,
+    const QPoint& pos,  const QSize& size )
+{
+    const int margin = 5;
+
+    const QRect br = outerRect.adjusted( margin, margin, -margin, -margin );
+
+    const int x = pos.x() + margin;
+    const int y = pos.y() - size.height() - margin;
+
+    QRect r( x, y, size.width(), size.height() );
+
+    r.moveRight( qMin( r.right(), br.right() ) );
+    r.moveLeft( qMax( r.left(), br.left() ) );
+    r.moveBottom( qMin( r.bottom(), br.bottom() ) );
+    r.moveTop( qMax( r.top(), br.top() ) );
+
+    return r;
+}
 
 namespace
 {
-    class CellWidget : public QWidget
+    class CrossHairOverlay QWT_FINAL : public QwtWidgetOverlay
     {
-        Q_OBJECT
-
       public:
-        CellWidget( QWidget* parent = NULL );
+        CrossHairOverlay( QWidget * = NULL );
 
-        void setSpacing( int );
-        int spacing() const;
+        inline bool isDisplayable() const
+            { return m_orientations && m_pen.style() != Qt::NoPen; }
+        
+        void setOrientations( Qt::Orientations );
+        inline Qt::Orientations orientations() const { return m_orientations; }
 
-        void setIcon( const QwtGraphic& );
-        const QwtGraphic& icon() const;
-
-        void setText( const QwtText& );
-        const QwtText& text() const;
-
-        virtual QSize sizeHint() const QWT_OVERRIDE;
-        virtual int heightForWidth( int ) const QWT_OVERRIDE;
+        void setPen( const QPen& );
+        inline QPen pen() const { return m_pen; }
 
       protected:
-        virtual void paintEvent( QPaintEvent* ) QWT_OVERRIDE;
+        virtual QRegion maskHint() const QWT_OVERRIDE;
+        void drawOverlay( QPainter* ) const QWT_OVERRIDE;
 
       private:
-        QSize sizeConstraint( const QSize& ) const;
-
-        QwtGraphic m_icon;
-        QwtText m_text;
-
-        int m_spacing;
+        Qt::Orientations m_orientations;
+        QPen m_pen;
     };
 
-    CellWidget::CellWidget( QWidget* parent )
-        : QWidget( parent )
-        , m_spacing( 4 )
+    CrossHairOverlay::CrossHairOverlay( QWidget* widget )
+        : QwtWidgetOverlay( widget )
+        , m_orientations( Qt::Horizontal | Qt::Vertical )
     {
-        QSizePolicy policy( QSizePolicy::MinimumExpanding, QSizePolicy::Fixed );
-        policy.setHeightForWidth( true );
-
-        setSizePolicy( policy );
-        setContentsMargins( 4, 4, 4, 4 );
+        setMaskMode( QwtWidgetOverlay::MaskHint );
     }
 
-#if 0
-    void CellWidget::setSpacing( int spacing )
+    void CrossHairOverlay::setOrientations( Qt::Orientations orientations )
     {
-        spacing = qMax( spacing, 0 );
-        if ( m_spacing != spacing )
+        if ( orientations != m_orientations )
         {
-            m_spacing = spacing;
-            updateGeometry();
+            m_orientations = orientations;
+            update();
         }
     }
 
-    int CellWidget::spacing() const
+    void CrossHairOverlay::setPen( const QPen& pen )
     {
-        return m_spacing;
-    }
-#endif
-
-    void CellWidget::setIcon( const QwtGraphic& icon )
-    {
-        m_icon = icon;
-        updateGeometry();
-    }
-
-    const QwtGraphic& CellWidget::icon() const
-    {
-        return m_icon;
-    }
-
-    void CellWidget::setText( const QwtText& text )
-    {
-        m_text = text;
-        updateGeometry();
-    }
-
-    const QwtText& CellWidget::text() const
-    {
-        return m_text;
-    }
-
-    QSize CellWidget::sizeHint() const
-    {
-        return sizeConstraint( QSize( -1, -1 ) );
-    }
-
-    int CellWidget::heightForWidth( int width ) const
-    {
-        return sizeConstraint( QSize( width, -1 ) ).height();
-    }
-
-    QSize CellWidget::sizeConstraint( const QSize& constraint ) const
-    {
-        if ( !constraint.isEmpty() )
-            return constraint;
-
-        const QMargins margins = contentsMargins();
-
-        QSize hint = constraint;
-
-        if ( constraint.width() > 0.0 ) // heightForWidth
+        if ( pen != m_pen )
         {
-            int textHeight = 0;
-
-            if ( !text().isEmpty() )
-            {
-                int width = constraint.width();
-                width -= margins.left() + margins.right();
-
-                if ( icon().width() > 0 )
-                    width -= icon().width() + m_spacing;
-
-                textHeight = text().heightForWidth( width, font() );
-            }
-
-            hint.rheight() = qMax( icon().height(), textHeight );
+            m_pen = pen;
+            update();
         }
-        else
-        {
-            const QSizeF textSize = text().textSize( font() );
-            const QSizeF iconSize = icon().defaultSize();
-
-            double width = iconSize.width() + textSize.width();
-            if ( iconSize.width() > 0 && textSize.width() > 0 )
-                width += m_spacing;
-
-            const double height = qMax( iconSize.height(), textSize.height() );
-
-            hint.rwidth() = qwtCeil( width );
-            hint.rheight() = qwtCeil( height );
-        }
-
-        if ( hint.width() > 0 )
-            hint.rwidth() += margins.top() + margins.bottom();
-
-        if ( hint.height() > 0 )
-            hint.rheight() += margins.top() + margins.bottom();
-
-
-        return hint;
     }
 
-    void CellWidget::paintEvent( QPaintEvent* event )
+    void CrossHairOverlay::drawOverlay( QPainter* painter ) const
     {
-        QPainter painter( this );
-        painter.setClipRegion( event->region() );
+        const QRect r = rect();
+        const QPoint pos = mapFromGlobal( QCursor::pos() );
 
-        QRect rect = contentsRect();
+        painter->setPen( m_pen );
 
-        if ( !icon().isEmpty() )
-        {
-            QRectF r( rect.topLeft(), icon().defaultSize() );
-            r.moveCenter( QPoint( r.center().x(), rect.center().y() ) );
+        if ( m_orientations & Qt::Horizontal )
+            painter->drawLine( r.left(), pos.y(), r.right(), pos.y() );
 
-            icon().render( &painter, r, Qt::KeepAspectRatio );
+        if ( m_orientations & Qt::Vertical )
+            painter->drawLine( pos.x(), r.top(), pos.x(), r.bottom() );
+    }
 
-            rect.setLeft( rect.left() + r.width() + m_spacing );
-        }
+    QRegion CrossHairOverlay::maskHint() const
+    {
+        const QRect r = rect();
+        const QPoint pos = mapFromGlobal( QCursor::pos() );
 
-        if ( !text().isEmpty() )
-        {
-            painter.setFont( font() );
-            text().draw( &painter, rect );
-        }
+        int extent = qCeil( m_pen.widthF()
+            * QwtPainter::devicePixelRatio( parentWidget() ) );
+
+        extent = qMax( extent, 1 );
+
+        QRegion region;
+
+        if ( m_orientations & Qt::Horizontal )
+            region += QRect( r.left(), pos.y() - extent / 2, r.right(), extent );
+
+        if ( m_orientations & Qt::Vertical )
+            region += QRect( pos.x() - extent / 2, r.top(), extent, r.bottom() );
+
+        return region;
     }
 }
 
 namespace
 {
-    class InfoBox : public QWidget
+    class InfoArea : public QWidget
     {
-        Q_OBJECT
-
       public:
-        InfoBox( QwtPlotTracker*, QWidget* parent = NULL );
-        QwtTextLabel* titleLabel() const { return m_titleLabel; }
+        InfoArea( QWidget* parent = NULL );
 
-      public Q_SLOTS:
-        void updateBox();
+        void setContent( QWidget* );
+        QWidget* content() const;
+
+        void setBorderRadius( double );
+        double borderRadius() const;
+
+        void setBorderPen( const QPen& );
+        QPen borderPen() const;
+
+        void setBackgroundBrush( const QBrush& );
+        QBrush backgroundBrush() const;
+
+        virtual QSize sizeHint() const QWT_OVERRIDE;
+
+      protected:
+        virtual void paintEvent( QPaintEvent* ) QWT_OVERRIDE;
+        virtual void resizeEvent( QResizeEvent* ) QWT_OVERRIDE;
 
       private:
-        void updateTitle();
-
-        void updateItems();
-        void shrinkItems( int size );
-
-        QwtPlotTracker* m_tracker;
-
-      public:
-        QColor m_titleColor;
-        QColor m_textColor;
-
-        QwtTextLabel* m_titleLabel;
-        mutable QwtDynGridLayout* m_layout;
+        double m_borderRadius;
+        QPen m_borderPen;
     };
 
-    InfoBox::InfoBox( QwtPlotTracker* tracker, QWidget* parent )
+    InfoArea::InfoArea( QWidget* parent )
         : QWidget( parent )
-        , m_tracker( tracker )
+        , m_borderRadius( 0.0 )
+        , m_borderPen( Qt::NoPen )
     {
         setAttribute( Qt::WA_TransparentForMouseEvents, true );
-
-        m_layout = new QwtDynGridLayout();
-        m_layout->setMaxColumns( 2 );
-
-        m_titleLabel = new QwtTextLabel( this );
-        m_titleLabel->setContentsMargins( 4, 4, 4, 4 );
-        m_titleLabel->setVisible( false );
-
-        QVBoxLayout* layout = new QVBoxLayout( this );
-        layout->addWidget( m_titleLabel );
-        layout->addLayout( m_layout );
     }
 
-    void InfoBox::updateBox()
+    void InfoArea::setContent( QWidget* widget )
     {
-        updateTitle();
-        updateItems();
-    }
-
-    void InfoBox::updateTitle()
-    {
-        QwtText text = m_tracker->titleAt( m_tracker->position() );
-        text.setColor( text.usedColor( m_titleColor ) );
-
-        m_titleLabel->setText( text );
-        m_titleLabel->setVisible( !m_titleLabel->text().isEmpty() );
-    }
-
-    void InfoBox::updateItems()
-    {
-        const QwtPlot* plot = m_tracker->plot();
-        if ( plot == NULL )
+        if ( widget != content() )
         {
-            shrinkItems( 0 );
-            return;
+            delete content();
+            widget->setParent( this );
         }
 
-        int index = 0;
+        updateGeometry();
+    }
 
-        double pos[ QwtAxis::AxisPositions ];
+    QWidget* InfoArea::content() const
+    {
+        return findChild< QWidget* >();
+    }
 
+    void InfoArea::setBorderRadius( double radius )
+    {
+        radius = qMax( radius, 0.0 );
+        if ( radius != m_borderRadius )
         {
-            using namespace QwtAxis;
-
-            const double x = m_tracker->position().x();
-            const double y = m_tracker->position().y();
-
-            pos[ YLeft ] = plot->canvasMap( YLeft ).invTransform( y );
-            pos[ YRight ] = plot->canvasMap( YRight ).invTransform( y );
-            pos[ XBottom ] = plot->canvasMap( XBottom ).invTransform( x );
-            pos[ XTop ] = plot->canvasMap( XTop ).invTransform( x );
+            m_borderRadius = radius;
+            // setContentsMargins ...
+            updateGeometry();
         }
+    }
 
-        const QwtPlotItemList& items = plot->itemList();
-        for ( QwtPlotItemIterator it = items.begin(); it != items.end(); ++it )
+    double InfoArea::borderRadius() const
+    {
+        return m_borderRadius;
+    }
+
+    void InfoArea::setBorderPen( const QPen& pen )
+    {
+        if ( pen != m_borderPen )
         {
-            const QwtPlotItem* plotItem = *it;
+            m_borderPen = pen;
+            update();
+        }
+    }
 
-            const QPointF trackerPos(
-                pos[ plotItem->xAxis() ], pos[ plotItem->yAxis() ] );
+    QPen InfoArea::borderPen() const
+    {
+        return m_borderPen;
+    }
 
-            QwtText label = m_tracker->infoAt( plotItem, trackerPos );
-            label.setColor( label.usedColor( m_textColor ) );
+    void InfoArea::setBackgroundBrush( const QBrush& brush )
+    {
+        QPalette pal = palette();
+        pal.setBrush( backgroundRole(), brush );
 
-            if ( !label.isEmpty() )
+        setPalette( pal );
+    }
+
+    QBrush InfoArea::backgroundBrush() const
+    {
+        return palette().brush( backgroundRole() );
+    }
+
+    QSize InfoArea::sizeHint() const
+    {
+        QSize hint;
+
+        QWidget* box = content();
+        if ( box )
+        {
+            hint = box->sizeHint();
+            if ( !hint.isEmpty() )
             {
-                CellWidget* cellWidget = nullptr;
-                if ( index < m_layout->count() )
-                {
-                    cellWidget = qobject_cast< CellWidget* >(
-                        m_layout->itemAt( index )->widget() );
-                }
-                else
-                {
-                    cellWidget = new CellWidget( this );
-                    m_layout->addWidget( cellWidget );
-                }
-
-                cellWidget->setText( label );
-
-                const QwtGraphic icon = plotItem->legendIcon(
-                    0, plotItem->legendIconSize() );
-
-                cellWidget->setIcon( icon );
-
-                index++;
+                const QMargins m = contentsMargins();
+                hint.rwidth() += m.left() + m.right();
+                hint.rheight() += m.top() + m.bottom();
             }
         }
 
-        shrinkItems( index );
+        return hint;
     }
 
-    void InfoBox::shrinkItems( int count )
+    void InfoArea::resizeEvent( QResizeEvent* )
     {
-        for ( int i = m_layout->count() - 1; i >= count; i-- )
-        {
-            auto item = m_layout->takeAt( i );
+        QWidget* box = content();
+        if ( box )
+            box->setGeometry( contentsRect() );
+    }
 
-            delete item->widget();
-            delete item;
+    void InfoArea::paintEvent( QPaintEvent* event )
+    {
+        QPainter painter( this );
+        painter.setClipRegion( event->region() );
+
+        const QBrush brush = backgroundBrush();
+        if ( brush.style() == Qt::NoBrush && m_borderPen == Qt::NoPen )
+            return;
+
+        painter.setPen( m_borderPen );
+        painter.setBrush( brush );
+
+        if ( m_borderRadius == 0 )
+        {
+            painter.drawRect( rect() );
+        }
+        else
+        {
+            painter.setRenderHint( QPainter::Antialiasing, true );
+            painter.drawRoundedRect( rect(), m_borderRadius, m_borderRadius );
         }
     }
 }
@@ -329,37 +274,69 @@ namespace
 class QwtPlotTracker::PrivateData
 {
   public:
-    InfoBox* infoBox;
+    PrivateData()
+        : enabled( false )
+        , active( false )
+        , mouseTracking( -1 )
+    {
+    }
+
+    bool enabled;
+    bool active;
+
+    Qt::MouseButtons activationButtons;
+    int mouseTracking;
+
+    CrossHairOverlay* crossHair;
+    InfoArea* infoArea;
 };
 
-QwtPlotTracker::QwtPlotTracker( QWidget* canvas )
-    : QwtTracker( canvas )
+QwtPlotTracker::QwtPlotTracker( QWidget* parent ):
+    QObject( parent )
 {
     m_data = new PrivateData;
-    m_data->infoBox = new InfoBox( this );
 
-    InfoBox* infoBox = m_data->infoBox;
+    m_data->crossHair = new CrossHairOverlay( NULL ); // NULL -> no extra event filter
+    m_data->crossHair->setObjectName( "CrossHair" );
 
-    setInfoWidget( infoBox );
+    m_data->infoArea = new InfoArea( NULL );
+    m_data->infoArea->setObjectName( "InfoArea" );
 
-    connect( this, SIGNAL(tracked(const QPoint&)),
-        infoBox, SLOT(updateBox()) );
+#if 1
+    setInfoWidget( new QwtPlotTrackerBox( this ) );
+#endif
+
+    if ( parent )
+        setEnabled( true );
 }
 
 QwtPlotTracker::~QwtPlotTracker()
 {
+    setMouseTracking( false );
+
+    delete m_data->crossHair;
+    delete m_data->infoArea;
     delete m_data;
 }
 
 QWidget* QwtPlotTracker::canvas()
 {
-    return parentWidget();
+    QObject* obj = parent();
+    if ( obj && obj->isWidgetType() )
+        return static_cast< QWidget* >( obj );
+
+    return NULL;
 }
 
 const QWidget* QwtPlotTracker::canvas() const
 {
-    return parentWidget();
+    QObject* obj = parent();
+    if ( obj && obj->isWidgetType() )
+        return static_cast< const QWidget* >( obj );
+
+    return NULL;
 }
+
 
 QwtPlot* QwtPlotTracker::plot()
 {
@@ -379,68 +356,324 @@ const QwtPlot* QwtPlotTracker::plot() const
     return qobject_cast< const QwtPlot* >( w );
 }
 
-void QwtPlotTracker::setMaxColumns( uint numColums )
+void QwtPlotTracker::setInfoWidget( QWidget* infoBox )
 {
-    m_data->infoBox->m_layout->setMaxColumns( numColums );
-}
+    m_data->infoArea->setContent( infoBox );
 
-uint QwtPlotTracker::maxColumns() const
-{
-    return m_data->infoBox->m_layout->maxColumns();
-}
-
-void QwtPlotTracker::setTitleColor( const QColor& color )
-{
-    if ( color != m_data->infoBox->m_titleColor )
+#if 1
+    if ( infoBox )
     {
-        m_data->infoBox->m_titleColor = color;
+        connect( this, SIGNAL(tracked(const QPoint&)),
+            infoBox, SLOT(updateBox()) );
+    }
+#endif
+    updateDisplay();
+}
+
+QWidget* QwtPlotTracker::infoWidget()
+{
+    return m_data->infoArea->content();
+}
+
+const QWidget* QwtPlotTracker::infoWidget() const
+{
+    return m_data->infoArea->content();
+}
+
+void QwtPlotTracker::setCrossHair( Qt::Orientations orientations )
+{
+    m_data->crossHair->setOrientations( orientations );
+}
+
+Qt::Orientations QwtPlotTracker::crossHair() const
+{
+    return m_data->crossHair->orientations();
+}
+
+void QwtPlotTracker::setActivationButtons( Qt::MouseButtons buttons )
+{
+    if ( m_data->activationButtons != buttons )
+    {
+        m_data->activationButtons = buttons;
+        setMouseTracking( buttons == Qt::NoButton );
     }
 }
 
-QColor QwtPlotTracker::titleColor() const
+Qt::MouseButtons QwtPlotTracker::activationButtons() const
 {
-    return m_data->infoBox->m_titleColor;
+    return m_data->activationButtons;
 }
 
-void QwtPlotTracker::setTitleFont( const QFont& font )
+void QwtPlotTracker::setEnabled( bool enabled )
 {
-    m_data->infoBox->titleLabel()->setFont( font );
-}
-
-QFont QwtPlotTracker::titleFont() const
-{
-    return m_data->infoBox->titleLabel()->font();
-}
-
-void QwtPlotTracker::setTextFont( const QFont& font )
-{
-    m_data->infoBox->setFont( font );
-}
-
-QFont QwtPlotTracker::textFont() const
-{
-    return m_data->infoBox->font();
-}
-
-void QwtPlotTracker::setTextColor( const QColor& color )
-{
-    if ( color != m_data->infoBox->m_textColor )
+    if ( m_data->enabled != enabled )
     {
-        m_data->infoBox->m_textColor = color;
+        m_data->enabled = enabled;
+
+        QWidget* w = canvas();
+        if ( w )
+        {
+            if ( enabled )
+                w->installEventFilter( this );
+            else
+                w->removeEventFilter( this );
+        }
+
+        if ( !enabled )
+            setActive( false );
+
+        updateDisplay();
     }
 }
 
-QColor QwtPlotTracker::textColor() const
+bool QwtPlotTracker::isEnabled() const
 {
-    return m_data->infoBox->m_textColor;
+    return m_data->enabled;
 }
 
-QwtText QwtPlotTracker::titleAt( const QPoint& ) const
+void QwtPlotTracker::setCrossHairPen( const QPen& pen )
 {
-    return QwtText();
+    if ( pen != m_data->crossHair->pen() )
+    {
+        m_data->crossHair->setPen( pen );
+        updateDisplay();
+    }
+}
+
+QPen QwtPlotTracker::crossHairPen() const
+{
+    return m_data->crossHair->pen();
+}
+
+QPoint QwtPlotTracker::position() const
+{
+    if ( isActive() && canvas() )
+        return canvas()->mapFromGlobal( QCursor::pos() );
+
+    return QPoint( -1, -1 );
+}
+
+bool QwtPlotTracker::event( QEvent* event )
+{
+    switch( static_cast< int >( event->type() ) )
+    {
+        case QEvent::ParentAboutToChange:
+        {
+            setMouseTracking( false );
+            setEnabled( false );
+
+            break;
+        }
+        case QEvent::ParentChange:
+        {
+            QWidget* w = canvas();
+            if ( w )
+                setEnabled( true );
+
+            break;
+        }
+    }
+
+    return QObject::event( event );
+}
+
+bool QwtPlotTracker::eventFilter( QObject* object, QEvent* event )
+{
+    if ( object && object == canvas() )
+    {
+        switch ( static_cast< int >( event->type() ) )
+        {
+            case QEvent::Resize:
+            {
+                updateDisplay();
+                break;
+            }
+            case QEvent::Enter:
+            {
+                if ( activationButtons() == Qt::NoButton )
+                {
+                    setMouseTracking( true );
+                    setActive( true );
+                }
+
+                break;
+            }
+            case QEvent::Leave:
+            {
+                setMouseTracking( false );
+                setActive( false );
+
+                break;
+            }
+            case QEvent::MouseButtonPress:
+            {
+                const QMouseEvent* mouseEvent
+                    = static_cast< const QMouseEvent* >( event );
+
+                if ( mouseEvent->buttons() == activationButtons() )
+                    setActive( true );
+
+                break;
+            }
+            case QEvent::MouseButtonRelease:
+            {
+                if ( m_data->activationButtons )
+                    setActive( false );
+
+                break;
+            }
+            case QEvent::MouseMove:
+            {
+                if ( isActive() )
+                {
+                    Q_EMIT tracked( position() );
+                    updateDisplay();
+                }
+
+                break;
+            }
+            case QEvent::LayoutRequest:
+            {
+                if ( isActive() )
+                    updateDisplay();
+
+                break;
+            }
+            case QEvent::ParentChange:
+            {
+                if ( parent() )
+                {
+                    // TODO ...
+                }
+                else
+                {
+                    setActive( false );
+                }
+
+
+                break;
+            }
+        }
+    }
+    return false;
+}
+
+void QwtPlotTracker::setActive( bool on )
+{
+    if ( on != m_data->active )
+    {
+        m_data->active = on;
+
+        Q_EMIT activated( on );
+        Q_EMIT tracked( position() );
+
+        updateDisplay();
+    }
+}
+
+bool QwtPlotTracker::isActive() const
+{
+    return m_data->active;
+}
+
+void QwtPlotTracker::setMouseTracking( bool enable )
+{
+    QWidget* widget = canvas();
+    if ( !widget )
+        return;
+
+    if ( enable )
+    {
+        m_data->mouseTracking = widget->hasMouseTracking() ? 1 : 0;
+        widget->setMouseTracking( true );
+    }
+    else
+    {
+        if ( m_data->mouseTracking >= 0 )
+        {
+            widget->setMouseTracking( m_data->mouseTracking );
+            m_data->mouseTracking = -1;
+        }
+    }
+}
+
+void QwtPlotTracker::updateDisplay()
+{
+    QWidget* w = canvas();
+
+    if ( w == NULL )
+        return;
+
+    bool showCrossHair = false;
+    QSize infoSize;
+
+    if ( isActive() )
+    {
+        showCrossHair = m_data->crossHair->isDisplayable();
+        infoSize = m_data->infoArea->sizeHint();
+    }
+
+    CrossHairOverlay* crossHair = m_data->crossHair;
+
+    if ( showCrossHair )
+    {
+        crossHair->setParent( w );
+        crossHair->resize( w->size() );
+        crossHair->updateOverlay();
+    }
+    else
+    {
+        crossHair->setParent( NULL );
+    }
+
+    QWidget* area = m_data->infoArea;
+
+    if ( !infoSize.isEmpty() )
+    {
+        area->setParent( w );
+        area->show();
+
+        const QRect rect = qwtAlignedRect(
+            w->contentsRect(), position(), infoSize );
+
+        area->setGeometry( rect );
+    }
+    else
+    {
+        area->setParent( NULL );
+    }
+}
+
+void QwtPlotTracker::setBorderRadius( double radius )
+{
+    m_data->infoArea->setBorderRadius( radius );
+}
+
+double QwtPlotTracker::borderRadius() const
+{
+    return m_data->infoArea->borderRadius();
+}
+
+void QwtPlotTracker::setBorderPen( const QPen& pen )
+{
+    m_data->infoArea->setBorderPen( pen );
+}
+
+QPen QwtPlotTracker::borderPen() const
+{
+    return m_data->infoArea->borderPen();
+}
+
+void QwtPlotTracker::setBackgroundBrush( const QBrush& brush )
+{
+    m_data->infoArea->setBackgroundBrush( brush );
+}
+
+QBrush QwtPlotTracker::backgroundBrush() const
+{
+    return m_data->infoArea->backgroundBrush();
 }
 
 #if QWT_MOC_INCLUDE
 #include "moc_qwt_plot_tracker.cpp"
-#include "qwt_plot_tracker.moc"
 #endif
