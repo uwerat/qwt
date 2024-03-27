@@ -16,197 +16,10 @@
 #include "qwt_plot_tracker.h"
 #include "qwt_plot.h"
 #include "qwt_scale_map.h"
+#include "qwt_legend_label.h"
 
-#include <qpainter.h>
+#include <qpixmap.h>
 #include <qevent.h>
-
-namespace
-{
-    class QWT_EXPORT CellWidget : public QWidget
-    {
-        Q_OBJECT
-
-      public:
-        CellWidget( QWidget* parent = NULL );
-        virtual ~CellWidget();
-
-        void setSpacing( int );
-        int spacing() const;
-
-        // QPixmap ???
-        void setIcon( const QwtGraphic& );
-        const QwtGraphic& icon() const;
-
-        void setText( const QwtText& );
-        const QwtText& text() const;
-
-        virtual QSize sizeHint() const QWT_OVERRIDE;
-        virtual int heightForWidth( int ) const QWT_OVERRIDE;
-
-      protected:
-        virtual void paintEvent( QPaintEvent* ) QWT_OVERRIDE;
-
-      private:
-        QSize sizeConstraint( const QSize& ) const;
-
-        class PrivateData;
-        PrivateData* m_data;
-    };
-
-    class CellWidget::PrivateData
-    {
-      public:
-        PrivateData()
-            : spacing( 4 )
-        {
-        }
-
-        QwtGraphic icon;
-        QwtText text;
-
-        int spacing;
-    };
-
-    CellWidget::CellWidget( QWidget* parent )
-        : QWidget( parent )
-        , m_data ( new PrivateData() )
-    {
-        QSizePolicy policy( QSizePolicy::MinimumExpanding, QSizePolicy::Fixed );
-        policy.setHeightForWidth( true );
-
-        setSizePolicy( policy );
-        setContentsMargins( 4, 4, 4, 4 );
-    }
-
-    CellWidget::~CellWidget()
-    {
-        delete m_data;
-    }
-
-#if 0
-    void CellWidget::setSpacing( int spacing )
-    {
-        spacing = qMax( spacing, 0 );
-        if ( m_data->spacing != spacing )
-        {
-            m_data->spacing = spacing;
-            updateGeometry();
-        }
-    }
-
-    int CellWidget::spacing() const
-    {
-        return m_data->spacing;
-    }
-#endif
-
-    void CellWidget::setIcon( const QwtGraphic& icon )
-    {
-        m_data->icon = icon;
-        updateGeometry();
-    }
-
-    const QwtGraphic& CellWidget::icon() const
-    {
-        return m_data->icon;
-    }
-
-    void CellWidget::setText( const QwtText& text )
-    {
-        m_data->text = text;
-        updateGeometry();
-    }
-
-    const QwtText& CellWidget::text() const
-    {
-        return m_data->text;
-    }
-
-    QSize CellWidget::sizeHint() const
-    {
-        return sizeConstraint( QSize( -1, -1 ) );
-    }
-
-    int CellWidget::heightForWidth( int width ) const
-    {
-        return sizeConstraint( QSize( width, -1 ) ).height();
-    }
-
-    QSize CellWidget::sizeConstraint( const QSize& constraint ) const
-    {
-        if ( !constraint.isEmpty() )
-            return constraint;
-
-        const QMargins margins = contentsMargins();
-
-        QSize hint = constraint;
-
-        if ( constraint.width() > 0.0 ) // heightForWidth
-        {
-            int textHeight = 0;
-
-            if ( !text().isEmpty() )
-            {
-                int width = constraint.width();
-                width -= margins.left() + margins.right();
-
-                if ( icon().width() > 0 )
-                    width -= icon().width() + m_data->spacing;
-
-                textHeight = text().heightForWidth( width, font() );
-            }
-
-            hint.rheight() = qMax( icon().height(), textHeight );
-        }
-        else
-        {
-            const QSizeF textSize = text().textSize( font() );
-            const QSizeF iconSize = icon().defaultSize();
-
-            double width = iconSize.width() + textSize.width();
-            if ( iconSize.width() > 0 && textSize.width() > 0 )
-                width += m_data->spacing;
-
-            const double height = qMax( iconSize.height(), textSize.height() );
-
-            hint.rwidth() = qwtCeil( width );
-            hint.rheight() = qwtCeil( height );
-        }
-
-        if ( hint.width() > 0 )
-            hint.rwidth() += margins.top() + margins.bottom();
-
-        if ( hint.height() > 0 )
-            hint.rheight() += margins.top() + margins.bottom();
-
-
-        return hint;
-    }
-
-    void CellWidget::paintEvent( QPaintEvent* event )
-    {
-        QPainter painter( this );
-        painter.setClipRegion( event->region() );
-
-        QRect rect = contentsRect();
-
-        if ( !icon().isEmpty() )
-        {
-            QRectF r( rect.topLeft(), icon().defaultSize() );
-            r.moveCenter( QPoint( r.center().x(), rect.center().y() ) );
-
-            icon().render( &painter, r, Qt::KeepAspectRatio );
-
-            rect.setLeft( rect.left() + r.width() + m_data->spacing );
-        }
-
-        if ( !text().isEmpty() )
-        {
-            painter.setFont( font() );
-            text().draw( &painter, rect );
-        }
-    }
-}
 
 class QwtPlotTrackerBox::PrivateData
 {
@@ -263,12 +76,21 @@ void QwtPlotTrackerBox::updateTitle()
     m_data->titleLabel->setVisible( !m_data->titleLabel->text().isEmpty() );
 }
 
-void QwtPlotTrackerBox::updateItems()
+QList< QwtPlotItem* > QwtPlotTrackerBox::trackedItems() const
 {
     const QwtPlot* plot = m_data->tracker->plot();
-    if ( plot == NULL )
+    if ( plot )
+        return plot->itemList();
+
+    return QList< QwtPlotItem* >();
+}
+
+void QwtPlotTrackerBox::updateItems()
+{
+    const QwtPlotItemList items = trackedItems();
+    if ( items.isEmpty() )
     {
-        shrinkItems( 0 );
+        shrinkLayout( 0 );
         return;
     }
 
@@ -281,51 +103,77 @@ void QwtPlotTrackerBox::updateItems()
 
         const QPoint trackerPos = m_data->tracker->position();
 
+        const QwtPlot* plot = m_data->tracker->plot();
+
         pos[ YLeft ] = plot->canvasMap( YLeft ).invTransform( trackerPos.y() );
         pos[ YRight ] = plot->canvasMap( YRight ).invTransform( trackerPos.y() );
         pos[ XBottom ] = plot->canvasMap( XBottom ).invTransform( trackerPos.x() );
         pos[ XTop ] = plot->canvasMap( XTop ).invTransform( trackerPos.x() );
     }
 
-    const QwtPlotItemList& items = plot->itemList();
     for ( QwtPlotItemIterator it = items.begin(); it != items.end(); ++it )
     {
+        QwtDynGridLayout* layout = m_data->layout;
+
         const QwtPlotItem* plotItem = *it;
 
         const QPointF trackerPos(
             pos[ plotItem->xAxis() ], pos[ plotItem->yAxis() ] );
 
-        const QwtText label = m_data->tracker->infoAt( plotItem, trackerPos );
+        QWidget* oldWidget = nullptr;
+        if ( index < layout->count() )
+            oldWidget = layout->itemAt( index )->widget();
 
-        if ( !label.isEmpty() )
+        QWidget* widget = updateCell( plotItem, trackerPos, oldWidget );
+
+        if ( widget )
         {
-            CellWidget* cellWidget = nullptr;
-            if ( index < m_data->layout->count() )
+            if ( widget != oldWidget )
             {
-                cellWidget = qobject_cast< CellWidget* >(
-                    m_data->layout->itemAt( index )->widget() );
+                if ( oldWidget )
+                {
+                    QLayoutItem* layoutItem = layout->replaceWidget(
+                        oldWidget, widget, Qt::FindDirectChildrenOnly );
+
+                    if ( layoutItem )
+                    {
+                        delete layoutItem->widget();
+                        delete layoutItem;
+                    }
+                }
+                else
+                {
+                    layout->addWidget( widget );
+                }
             }
-            else
-            {
-                cellWidget = new CellWidget( this );
-                m_data->layout->addWidget( cellWidget );
-            }
-
-            cellWidget->setText( label );
-
-            const QwtGraphic icon = plotItem->legendIcon(
-                0, plotItem->legendIconSize() );
-
-            cellWidget->setIcon( icon );
 
             index++;
         }
     }
 
-    shrinkItems( index );
+    shrinkLayout( index );
 }
 
-void QwtPlotTrackerBox::shrinkItems( int count )
+QWidget* QwtPlotTrackerBox::updateCell(
+    const QwtPlotItem* plotItem, const QPointF& pos, QWidget* cellWidget ) const
+{
+    const QwtText label = m_data->tracker->infoAt( plotItem, pos );
+    if ( label.isEmpty() )
+        return nullptr;
+
+    const QwtGraphic icon = plotItem->legendIcon( 0, plotItem->legendIconSize() );
+
+    QwtLegendLabel* w = qobject_cast< QwtLegendLabel* >( cellWidget );
+    if ( w == nullptr )
+        w = new QwtLegendLabel();
+
+    w->setText( label );
+    w->setIcon( icon.toPixmap() );
+
+    return w;
+}
+
+void QwtPlotTrackerBox::shrinkLayout( int count )
 {
     for ( int i = m_data->layout->count() - 1; i >= count; i-- )
     {
@@ -338,5 +186,4 @@ void QwtPlotTrackerBox::shrinkItems( int count )
 
 #if QWT_MOC_INCLUDE
 #include "moc_qwt_plot_trackerbox.cpp"
-#include "qwt_plot_trackerbox.moc"
 #endif

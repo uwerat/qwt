@@ -14,6 +14,7 @@
 #include <qwidget.h>
 
 class QwtPlotTracker;
+class QwtPlotItem;
 
 class QwtPlotTrackerBox : public QWidget
 {
@@ -29,11 +30,17 @@ class QwtPlotTrackerBox : public QWidget
   public Q_SLOTS:
     void updateBox();
 
+  protected:
+    virtual QWidget* updateCell( const QwtPlotItem*,
+        const QPointF&, QWidget* ) const;
+
+    virtual QList< QwtPlotItem* > trackedItems() const;
+
   private:
     void updateTitle();
-
     void updateItems();
-    void shrinkItems( int size );
+
+    void shrinkLayout( int size );
 
     class PrivateData;
     PrivateData* m_data;
