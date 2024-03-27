@@ -21,9 +21,22 @@ class QwtPlotTrackerBox : public QWidget
 {
     Q_OBJECT
 
+    Q_PROPERTY( double borderRadius READ borderRadius WRITE setBorderRadius )
+    Q_PROPERTY( QPen borderPen READ borderPen WRITE setBorderPen )
+    Q_PROPERTY( QBrush backgroundBrush READ backgroundBrush WRITE setBackgroundBrush )
+
   public:
     QwtPlotTrackerBox( QWidget* parent = NULL );
     virtual ~QwtPlotTrackerBox();
+
+    void setBorderRadius( double );
+    double borderRadius() const;
+
+    void setBorderPen( const QPen& );
+    QPen borderPen() const;
+
+    void setBackgroundBrush( const QBrush& );
+    QBrush backgroundBrush() const;
 
     void setMaxColumns( uint numColums );
     uint maxColumns() const;
@@ -37,6 +50,8 @@ class QwtPlotTrackerBox : public QWidget
     void updateBox( const QPoint& );
 
   protected:
+    virtual void paintEvent( QPaintEvent* ) QWT_OVERRIDE;
+
     virtual QwtText titleAt( const QPoint& ) const = 0;
     virtual QwtText infoAt( const QwtPlotItem*, const QPointF& ) const = 0;
 

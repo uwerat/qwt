@@ -35,6 +35,16 @@ static void qwtShrinkLayout( QLayout* layout, int count )
 class QwtPlotTrackerBox::PrivateData
 {
   public:
+    PrivateData()
+        : borderRadius( 0.0 )
+        , borderPen( Qt::NoPen )
+        , trackerPos( -1, -1 )
+    {
+    }
+
+    double borderRadius;
+    QPen borderPen;
+
     QwtTextLabel* titleLabel;
     mutable QwtDynGridLayout* layout;
 
@@ -45,6 +55,8 @@ QwtPlotTrackerBox::QwtPlotTrackerBox( QWidget* parent )
     : QWidget( parent )
     , m_data( new PrivateData )
 {
+    setAttribute( Qt::WA_TransparentForMouseEvents, true );
+
     m_data->trackerPos = QPoint( -1, -1 );
     m_data->layout = new QwtDynGridLayout();
     m_data->layout->setMaxColumns( 2 );
@@ -61,6 +73,49 @@ QwtPlotTrackerBox::QwtPlotTrackerBox( QWidget* parent )
 QwtPlotTrackerBox::~QwtPlotTrackerBox()
 {
     delete m_data;
+}
+
+void QwtPlotTrackerBox::setBorderRadius( double radius )
+{
+    radius = qMax( radius, 0.0 );
+    if ( radius != m_data->borderRadius )
+    {
+        m_data->borderRadius = radius;
+        // setContentsMargins ...
+        updateGeometry();
+    }
+}
+
+double QwtPlotTrackerBox::borderRadius() const
+{
+    return m_data->borderRadius;
+}
+
+void QwtPlotTrackerBox::setBorderPen( const QPen& pen )
+{
+    if ( pen != m_data->borderPen )
+    {
+        m_data->borderPen = pen;
+        update();
+    }
+}
+
+QPen QwtPlotTrackerBox::borderPen() const
+{
+    return m_data->borderPen;
+}
+
+void QwtPlotTrackerBox::setBackgroundBrush( const QBrush& brush )
+{
+    QPalette pal = palette();
+    pal.setBrush( backgroundRole(), brush );
+
+    setPalette( pal );
+}
+
+QBrush QwtPlotTrackerBox::backgroundBrush() const
+{
+    return palette().brush( backgroundRole() );
 }
 
 QwtPlot* QwtPlotTrackerBox::plot()
@@ -94,6 +149,30 @@ uint QwtPlotTrackerBox::maxColumns() const
 QPoint QwtPlotTrackerBox::trackerPosition() const
 {
     return m_data->trackerPos;
+}
+
+void QwtPlotTrackerBox::paintEvent( QPaintEvent* event )
+{
+    QPainter painter( this );
+    painter.setClipRegion( event->region() );
+
+    const QBrush brush = backgroundBrush();
+    if ( brush.style() == Qt::NoBrush && m_data->borderPen == Qt::NoPen )
+        return;
+
+    painter.setPen( m_data->borderPen );
+    painter.setBrush( brush );
+
+    const double radius = m_data->borderRadius;
+    if ( radius == 0 )
+    {
+        painter.drawRect( rect() );
+    }
+    else
+    {
+        painter.setRenderHint( QPainter::Antialiasing, true );
+        painter.drawRoundedRect( rect(), radius, radius );
+    }
 }
 
 void QwtPlotTrackerBox::updateBox( const QPoint& pos )

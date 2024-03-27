@@ -107,6 +107,10 @@ namespace
       public:
         TrackerBox()
         {
+            setBorderPen( QPen( gray( 220, 180 ), 2 ) );
+            setBorderRadius( 10 );
+            setBackgroundBrush( gray( 20, 180 ) );
+
             setInterpolationMode( InterpolatedY );
         }
 
@@ -144,17 +148,11 @@ namespace
             setCrossHair( Qt::Vertical );
             setCrossHairPen( QPen( "MediumOrchid" ) );
 
-            setBorderPen( QPen( gray( 220, 180 ), 2 ) );
-            setBorderRadius( 10 );
-
-            setBackgroundBrush( gray( 20, 180 ) );
-
 #if 0
             setActivationButtons( Qt::LeftButton );
 #endif
-            setInfoWidget( new TrackerBox() );
+            setTrackerBox( new TrackerBox() );
         }
-
     };
 }
 

@@ -36,10 +36,6 @@ class QWT_EXPORT QwtPlotTracker : public QObject
     Q_PROPERTY( Qt::Orientations crossHair READ crossHair WRITE setCrossHair )
     Q_PROPERTY( QPen crossHairPen READ crossHairPen WRITE setCrossHairPen )
 
-    Q_PROPERTY( double borderRadius READ borderRadius WRITE setBorderRadius )
-    Q_PROPERTY( QPen borderPen READ borderPen WRITE setBorderPen )
-    Q_PROPERTY( QBrush backgroundBrush READ backgroundBrush WRITE setBackgroundBrush )
-
   public:
     explicit QwtPlotTracker( QWidget* parent );
     virtual ~QwtPlotTracker();
@@ -65,19 +61,10 @@ class QWT_EXPORT QwtPlotTracker : public QObject
 
     QPoint position() const;
 
-    void setBorderRadius( double );
-    double borderRadius() const;
+    void setTrackerBox( QWidget*, bool autoDelete = true );
 
-    void setBorderPen( const QPen& );
-    QPen borderPen() const;
-
-    void setBackgroundBrush( const QBrush& );
-    QBrush backgroundBrush() const;
-
-    void setInfoWidget( QWidget* );
-
-    QWidget* infoWidget();
-    const QWidget* infoWidget() const;
+    QWidget* trackerBox();
+    const QWidget* trackerBox() const;
 
     virtual bool event( QEvent* ) QWT_OVERRIDE;
     virtual bool eventFilter( QObject*, QEvent* ) QWT_OVERRIDE;
