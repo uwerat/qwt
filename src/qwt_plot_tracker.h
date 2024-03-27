@@ -82,11 +82,6 @@ class QWT_EXPORT QwtPlotTracker : public QObject
     virtual bool event( QEvent* ) QWT_OVERRIDE;
     virtual bool eventFilter( QObject*, QEvent* ) QWT_OVERRIDE;
 
-#if 1
-    virtual QwtText titleAt( const QPoint& ) const = 0;
-    virtual QwtText infoAt( const QwtPlotItem*, const QPointF& ) const = 0;
-#endif
-
   public Q_SLOTS:
     void setEnabled( bool );
 

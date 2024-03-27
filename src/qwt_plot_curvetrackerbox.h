@@ -7,14 +7,14 @@
  * modify it under the terms of the Qwt License, Version 1.0
  *****************************************************************************/
 
-#ifndef QWT_PLOT_CURVE_TRACKER_H
-#define QWT_PLOT_CURVE_TRACKER_H
+#ifndef QWT_PLOT_CURVE_TRACKER_BOX_H
+#define QWT_PLOT_CURVE_TRACKER_BOX_H
 
 #include "qwt_global.h"
-#include "qwt_plot_tracker.h"
+#include "qwt_plot_trackerbox.h"
 #include "qwt_axis_id.h"
 
-class QWT_EXPORT QwtPlotCurveTracker : public QwtPlotTracker
+class QWT_EXPORT QwtPlotCurveTrackerBox : public QwtPlotTrackerBox
 {
     Q_OBJECT
 
@@ -33,15 +33,15 @@ class QWT_EXPORT QwtPlotCurveTracker : public QwtPlotTracker
         InterpolatedY,
     };
 
-    explicit QwtPlotCurveTracker( QWidget* );
-    virtual ~QwtPlotCurveTracker();
+    explicit QwtPlotCurveTrackerBox( QWidget* = NULL );
+    virtual ~QwtPlotCurveTrackerBox();
 
     void setInterpolationMode( InterpolationMode );
     InterpolationMode interpolationMode() const;
 
-    QwtText titleAt( const QPoint& ) const QWT_OVERRIDE;
-
+    virtual QwtText titleAt( const QPoint& ) const QWT_OVERRIDE;
     virtual QwtText infoAt( const QwtPlotItem*, const QPointF& ) const QWT_OVERRIDE;
+
     virtual QString valueText( QwtAxisId, double value ) const;
 
   private:

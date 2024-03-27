@@ -21,20 +21,31 @@
 #include <qpixmap.h>
 #include <qevent.h>
 
+static void qwtShrinkLayout( QLayout* layout, int count )
+{
+    for ( int i = layout->count() - 1; i >= count; i-- )
+    {
+        auto item = layout->takeAt( i );
+
+        delete item->widget();
+        delete item;
+    }
+}
+
 class QwtPlotTrackerBox::PrivateData
 {
   public:
     QwtTextLabel* titleLabel;
     mutable QwtDynGridLayout* layout;
 
-    QwtPlotTracker* tracker;
+    QPoint trackerPos;
 };
 
-QwtPlotTrackerBox::QwtPlotTrackerBox( QwtPlotTracker* tracker, QWidget* parent )
+QwtPlotTrackerBox::QwtPlotTrackerBox( QWidget* parent )
     : QWidget( parent )
     , m_data( new PrivateData )
 {
-    m_data->tracker = tracker;
+    m_data->trackerPos = QPoint( -1, -1 );
     m_data->layout = new QwtDynGridLayout();
     m_data->layout->setMaxColumns( 2 );
 
@@ -52,6 +63,24 @@ QwtPlotTrackerBox::~QwtPlotTrackerBox()
     delete m_data;
 }
 
+QwtPlot* QwtPlotTrackerBox::plot()
+{
+    for ( QWidget* w = parentWidget(); w != NULL; w = w->parentWidget() )
+    {
+        QwtPlot* plot = qobject_cast< QwtPlot* >( w );
+        if ( plot )
+            return plot;
+    }
+
+    return NULL;
+}
+
+const QwtPlot* QwtPlotTrackerBox::plot() const
+{
+    QwtPlotTrackerBox* that = const_cast< QwtPlotTrackerBox* >( this );
+    return that->plot();
+}
+
 void QwtPlotTrackerBox::setMaxColumns( uint numColums )
 {
     m_data->layout->setMaxColumns( numColums );
@@ -62,15 +91,25 @@ uint QwtPlotTrackerBox::maxColumns() const
     return m_data->layout->maxColumns();
 }
 
-void QwtPlotTrackerBox::updateBox()
+QPoint QwtPlotTrackerBox::trackerPosition() const
 {
-    updateTitle();
-    updateItems();
+    return m_data->trackerPos;
+}
+
+void QwtPlotTrackerBox::updateBox( const QPoint& pos )
+{
+    m_data->trackerPos = pos;
+
+    if ( plot() )
+    {
+        updateTitle();
+        updateItems();
+    }
 }
 
 void QwtPlotTrackerBox::updateTitle()
 {
-    const QwtText text = m_data->tracker->titleAt( m_data->tracker->position() );
+    const QwtText text = titleAt( m_data->trackerPos );
 
     m_data->titleLabel->setText( text );
     m_data->titleLabel->setVisible( !m_data->titleLabel->text().isEmpty() );
@@ -78,7 +117,7 @@ void QwtPlotTrackerBox::updateTitle()
 
 QList< QwtPlotItem* > QwtPlotTrackerBox::trackedItems() const
 {
-    const QwtPlot* plot = m_data->tracker->plot();
+    const QwtPlot* plot = this->plot();
     if ( plot )
         return plot->itemList();
 
@@ -90,7 +129,7 @@ void QwtPlotTrackerBox::updateItems()
     const QwtPlotItemList items = trackedItems();
     if ( items.isEmpty() )
     {
-        shrinkLayout( 0 );
+        qwtShrinkLayout( m_data->layout, 0 );
         return;
     }
 
@@ -101,9 +140,9 @@ void QwtPlotTrackerBox::updateItems()
     {
         using namespace QwtAxis;
 
-        const QPoint trackerPos = m_data->tracker->position();
+        const QPoint trackerPos = m_data->trackerPos;
 
-        const QwtPlot* plot = m_data->tracker->plot();
+        const QwtPlot* plot = this->plot();
 
         pos[ YLeft ] = plot->canvasMap( YLeft ).invTransform( trackerPos.y() );
         pos[ YRight ] = plot->canvasMap( YRight ).invTransform( trackerPos.y() );
@@ -113,7 +152,7 @@ void QwtPlotTrackerBox::updateItems()
 
     for ( QwtPlotItemIterator it = items.begin(); it != items.end(); ++it )
     {
-        QwtDynGridLayout* layout = m_data->layout;
+        QLayout* layout = m_data->layout;
 
         const QwtPlotItem* plotItem = *it;
 
@@ -151,13 +190,13 @@ void QwtPlotTrackerBox::updateItems()
         }
     }
 
-    shrinkLayout( index );
+    qwtShrinkLayout( m_data->layout, index );
 }
 
 QWidget* QwtPlotTrackerBox::updateCell(
     const QwtPlotItem* plotItem, const QPointF& pos, QWidget* cellWidget ) const
 {
-    const QwtText label = m_data->tracker->infoAt( plotItem, pos );
+    const QwtText label = infoAt( plotItem, pos );
     if ( label.isEmpty() )
         return nullptr;
 
@@ -171,17 +210,6 @@ QWidget* QwtPlotTrackerBox::updateCell(
     w->setIcon( icon.toPixmap() );
 
     return w;
-}
-
-void QwtPlotTrackerBox::shrinkLayout( int count )
-{
-    for ( int i = m_data->layout->count() - 1; i >= count; i-- )
-    {
-        auto item = m_data->layout->takeAt( i );
-
-        delete item->widget();
-        delete item;
-    }
 }
 
 #if QWT_MOC_INCLUDE

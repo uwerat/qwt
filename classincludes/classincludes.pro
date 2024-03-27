@@ -106,7 +106,6 @@ contains(QWT_CONFIG, QwtPlot) {
         QwtPlotBarChart \
         QwtPlotCanvas \
         QwtPlotCurve \
-        QwtPlotCurveTracker \
         QwtPlotDict \
         QwtPlotDirectPainter \
         QwtPlotGraphicItem \

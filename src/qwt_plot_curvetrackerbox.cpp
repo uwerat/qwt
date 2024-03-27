@@ -7,12 +7,12 @@
  * modify it under the terms of the Qwt License, Version 1.0
  *****************************************************************************/
 
-#include "qwt_plot_curvetracker.h"
+#include "qwt_plot_curvetrackerbox.h"
 #include "qwt_plot.h"
 #include "qwt_plot_curve.h"
 #include "qwt_text.h"
 
-class QwtPlotCurveTracker::PrivateData
+class QwtPlotCurveTrackerBox::PrivateData
 {
   public:
     PrivateData()
@@ -23,29 +23,29 @@ class QwtPlotCurveTracker::PrivateData
     InterpolationMode interpolationMode;
 };
 
-QwtPlotCurveTracker::QwtPlotCurveTracker( QWidget* canvas )
-    : QwtPlotTracker( canvas )
+QwtPlotCurveTrackerBox::QwtPlotCurveTrackerBox( QWidget* parent )
+    : QwtPlotTrackerBox( parent )
     , m_data( new PrivateData() )
 {
     m_data = new PrivateData;
 }
 
-QwtPlotCurveTracker::~QwtPlotCurveTracker()
+QwtPlotCurveTrackerBox::~QwtPlotCurveTrackerBox()
 {
     delete m_data;
 }
 
-void QwtPlotCurveTracker::setInterpolationMode( InterpolationMode mode )
+void QwtPlotCurveTrackerBox::setInterpolationMode( InterpolationMode mode )
 {
     m_data->interpolationMode = mode;
 }
 
-QwtPlotCurveTracker::InterpolationMode QwtPlotCurveTracker::interpolationMode() const
+QwtPlotCurveTrackerBox::InterpolationMode QwtPlotCurveTrackerBox::interpolationMode() const
 {
     return m_data->interpolationMode;
 }
 
-QwtText QwtPlotCurveTracker::infoAt(
+QwtText QwtPlotCurveTrackerBox::infoAt(
     const QwtPlotItem* plotItem, const QPointF& pos ) const
 {
     if ( plotItem == nullptr || plotItem->rtti() != QwtPlotItem::Rtti_PlotCurve )
@@ -120,7 +120,7 @@ QwtText QwtPlotCurveTracker::infoAt(
     return info;
 }
 
-QString QwtPlotCurveTracker::valueText( QwtAxisId axisId, double value ) const
+QString QwtPlotCurveTrackerBox::valueText( QwtAxisId axisId, double value ) const
 {
     Q_UNUSED( axisId );
 
@@ -130,10 +130,10 @@ QString QwtPlotCurveTracker::valueText( QwtAxisId axisId, double value ) const
     return QString( "%1" ).arg( value, fieldWidth, 'f', precision );
 }
 
-static inline QString qwtTitleInfo( const QwtPlotCurveTracker* tracker,
+static inline QString qwtTitleInfo( const QwtPlotCurveTrackerBox* box,
     QwtAxisId axisId, const QPoint& pos )
 {
-    const auto plot = tracker->plot();
+    const auto plot = box->plot();
 
     QString info = plot->axisTitle( axisId ).text();
     if ( info.isEmpty() )
@@ -144,22 +144,24 @@ static inline QString qwtTitleInfo( const QwtPlotCurveTracker* tracker,
     double value = QwtAxis::isXAxis( axisId ) ? pos.x() : pos.y();
     value = plot->invTransform( axisId, value );
 
-    info += tracker->valueText( axisId, value );
+    info += box->valueText( axisId, value );
 
     return info;
 }
 
-QwtText QwtPlotCurveTracker::titleAt( const QPoint& pos ) const
+QwtText QwtPlotCurveTrackerBox::titleAt( const QPoint& pos ) const
 {
     QString info;
 
     // what about YRight/XTop TODO ...
 
+    const QWidget* canvas = plot()->canvas();
+
     switch( m_data->interpolationMode )
     {
         case InterpolatedX:
         {
-            if ( pos.y() < 0 || pos.y() > canvas()->height() )
+            if ( pos.y() < 0 || pos.y() > canvas->height() )
                 return QwtText();
 
             info = qwtTitleInfo( this, QwtAxis::YLeft, pos );
@@ -167,7 +169,7 @@ QwtText QwtPlotCurveTracker::titleAt( const QPoint& pos ) const
         }
         case InterpolatedY:
         {
-            if ( pos.x() < 0 || pos.x() > canvas()->width() )
+            if ( pos.x() < 0 || pos.x() > canvas->width() )
                 return QwtText();
 
             info = qwtTitleInfo( this, QwtAxis::XBottom, pos );
@@ -177,7 +179,7 @@ QwtText QwtPlotCurveTracker::titleAt( const QPoint& pos ) const
         case ClosestPoint:
         default:
         {
-            if ( !canvas()->contentsRect().contains( pos ) )
+            if ( !canvas->contentsRect().contains( pos ) )
                 return QwtText();
 
             const QString infoX = qwtTitleInfo( this, QwtAxis::XBottom, pos );
@@ -198,5 +200,5 @@ QwtText QwtPlotCurveTracker::titleAt( const QPoint& pos ) const
 }
 
 #if QWT_MOC_INCLUDE
-#include "moc_qwt_plot_curvetracker.cpp"
+#include "moc_qwt_plot_curvetrackerbox.cpp"
 #endif

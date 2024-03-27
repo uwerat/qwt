@@ -13,24 +13,33 @@
 #include "qwt_global.h"
 #include <qwidget.h>
 
-class QwtPlotTracker;
 class QwtPlotItem;
+class QwtPlot;
+class QwtText;
 
 class QwtPlotTrackerBox : public QWidget
 {
     Q_OBJECT
 
   public:
-    QwtPlotTrackerBox( QwtPlotTracker*, QWidget* parent = NULL );
+    QwtPlotTrackerBox( QWidget* parent = NULL );
     virtual ~QwtPlotTrackerBox();
 
     void setMaxColumns( uint numColums );
     uint maxColumns() const;
 
+    QwtPlot* plot();
+    const QwtPlot* plot() const;
+
+    QPoint trackerPosition() const;
+
   public Q_SLOTS:
-    void updateBox();
+    void updateBox( const QPoint& );
 
   protected:
+    virtual QwtText titleAt( const QPoint& ) const = 0;
+    virtual QwtText infoAt( const QwtPlotItem*, const QPointF& ) const = 0;
+
     virtual QWidget* updateCell( const QwtPlotItem*,
         const QPointF&, QWidget* ) const;
 
@@ -39,8 +48,6 @@ class QwtPlotTrackerBox : public QWidget
   private:
     void updateTitle();
     void updateItems();
-
-    void shrinkLayout( int size );
 
     class PrivateData;
     PrivateData* m_data;

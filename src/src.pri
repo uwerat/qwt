@@ -146,7 +146,7 @@ contains(QWT_CONFIG, QwtPlot) {
         qwt_plot_picker.h \
         qwt_plot_tracker.h \
         qwt_plot_trackerbox.h \
-        qwt_plot_curvetracker.h \
+        qwt_plot_curvetrackerbox.h \
         qwt_plot_zoomer.h \
         qwt_plot_magnifier.h \
         qwt_plot_rescaler.h \
@@ -200,7 +200,7 @@ contains(QWT_CONFIG, QwtPlot) {
         qwt_plot_panner.cpp \
         qwt_plot_tracker.cpp \
         qwt_plot_trackerbox.cpp \
-        qwt_plot_curvetracker.cpp \
+        qwt_plot_curvetrackerbox.cpp \
         qwt_plot_rasteritem.cpp \
         qwt_plot_picker.cpp \
         qwt_plot_zoomer.cpp \

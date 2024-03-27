@@ -11,7 +11,7 @@
 #include "qwt_painter.h"
 #include "qwt_widget_overlay.h"
 #include "qwt_plot.h"
-#include "qwt_plot_trackerbox.h"
+#include "qwt_plot_curvetrackerbox.h"
 
 #include <qevent.h>
 #include <qpainter.h>
@@ -303,7 +303,7 @@ QwtPlotTracker::QwtPlotTracker( QWidget* parent ):
     m_data->infoArea->setObjectName( "InfoArea" );
 
 #if 1
-    setInfoWidget( new QwtPlotTrackerBox( this ) );
+    setInfoWidget( new QwtPlotCurveTrackerBox() );
 #endif
 
     if ( parent )
@@ -364,7 +364,7 @@ void QwtPlotTracker::setInfoWidget( QWidget* infoBox )
     if ( infoBox )
     {
         connect( this, SIGNAL(tracked(const QPoint&)),
-            infoBox, SLOT(updateBox()) );
+            infoBox, SLOT(updateBox(const QPoint&)) );
     }
 #endif
     updateDisplay();

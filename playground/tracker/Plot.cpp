@@ -11,11 +11,11 @@
 #include <QwtPlotCurve>
 #include <QwtPlotLayout>
 #include <QwtScaleWidget>
-#include <QwtPlotCurveTracker>
 #include <QwtSymbol>
 #include <QwtSyntheticPointData>
 #include <QwtMath>
-#include <qwt_plot_trackerbox.h>
+#include <qwt_plot_tracker.h>
+#include <qwt_plot_curvetrackerbox.h>
 
 #include <QtMath>
 
@@ -102,11 +102,42 @@ namespace
         };
     };
 
-    class Tracker : public QwtPlotCurveTracker
+    class TrackerBox : public QwtPlotCurveTrackerBox
+    {
+      public:
+        TrackerBox()
+        {
+            setInterpolationMode( InterpolatedY );
+        }
+
+      protected:
+        QwtText titleAt( const QPoint& pos ) const QWT_OVERRIDE
+        {
+            QwtText title = QwtPlotCurveTrackerBox::titleAt( pos );
+            title.setFont( QFont( "monospace", 10 ) );
+            title.setColor( gray( 255, 255 ) );
+
+            return title;
+        }
+
+        QwtText infoAt( const QwtPlotItem* plotItem,
+            const QPointF& pos ) const QWT_OVERRIDE
+        {
+            QwtText text = QwtPlotCurveTrackerBox::infoAt( plotItem, pos );
+
+            // a monospace font to have the numbers aligned
+            text.setFont( QFont( "monospace", 8 ) );
+            text.setColor( gray( 255, 255 ) );
+
+            return text;
+        }
+    };
+
+    class Tracker : public QwtPlotTracker
     {
       public:
         Tracker( QWidget* canvas )
-            : QwtPlotCurveTracker( canvas )
+            : QwtPlotTracker( canvas )
         {
             const QPen pen( "MediumOrchid" );
 
@@ -118,32 +149,12 @@ namespace
 
             setBackgroundBrush( gray( 20, 180 ) );
 
-            setInterpolationMode( InterpolatedY );
 #if 0
             setActivationButtons( Qt::LeftButton );
 #endif
+            setInfoWidget( new TrackerBox() );
         }
 
-        QwtText titleAt( const QPoint& pos ) const QWT_OVERRIDE
-        {
-            QwtText title = QwtPlotCurveTracker::titleAt( pos );
-            title.setFont( QFont( "monospace", 10 ) );
-            title.setColor( gray( 255, 255 ) );
-
-            return title;
-        }
-
-        QwtText infoAt( const QwtPlotItem* plotItem,
-            const QPointF& pos ) const QWT_OVERRIDE
-        {
-            QwtText text = QwtPlotCurveTracker::infoAt( plotItem, pos );
-
-            // a monospace font to have the numbers aligned
-            text.setFont( QFont( "monospace", 8 ) );
-            text.setColor( gray( 255, 255 ) );
-
-            return text;
-        }
     };
 }
 
