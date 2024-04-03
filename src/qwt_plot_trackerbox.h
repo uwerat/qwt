@@ -41,8 +41,6 @@ class QWT_EXPORT QwtPlotTrackerBox : public QWidget
     QwtPlot* plot();
     const QwtPlot* plot() const;
 
-    QPoint trackerPosition() const;
-
   public Q_SLOTS:
     void updateBox( const QPoint& );
 

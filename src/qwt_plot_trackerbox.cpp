@@ -8,19 +8,18 @@
  *****************************************************************************/
 
 #include "qwt_plot_trackerbox.h"
+#include "qwt_plot.h"
+#include "qwt_text_label.h"
+#include "qwt_legend_label.h"
 #include "qwt_graphic.h"
 #include "qwt_text.h"
 #include "qwt_math.h"
-#include "qwt_text_label.h"
-#include "qwt_plot_tracker.h"
-#include "qwt_plot.h"
-#include "qwt_legend_label.h"
 
 #include <qpixmap.h>
 #include <qevent.h>
 #include <qgridlayout.h>
 
-static void qwtShrinkLayout( QLayout* layout, int count )
+static inline void qwtShrinkLayout( QLayout* layout, int count )
 {
     for ( int i = layout->count() - 1; i >= count; i-- )
     {
@@ -31,20 +30,49 @@ static void qwtShrinkLayout( QLayout* layout, int count )
     }
 }
 
+static inline void qwtReplaceWidget( QLayout* layout,
+    QWidget* oldWidget, QWidget* newWidget )
+{
+    if ( newWidget == NULL || newWidget == oldWidget )
+        return;
+
+    if ( oldWidget )
+    {
+        QLayoutItem* layoutItem = layout->replaceWidget(
+            oldWidget, newWidget, Qt::FindDirectChildrenOnly );
+
+        if ( layoutItem )
+        {
+            delete layoutItem->widget();
+            delete layoutItem;
+        }
+    }
+    else
+    {
+        layout->addWidget( newWidget );
+    }
+}
+
+static inline QWidget* qwtWidgetAt( QLayout* layout, int index )
+{
+    if ( index < layout->count() )
+        return layout->itemAt( index )->widget();
+
+    return NULL;
+}
+
+
 class QwtPlotTrackerBox::PrivateData
 {
   public:
     PrivateData()
         : borderRadius( 0.0 )
         , borderPen( Qt::NoPen )
-        , trackerPos( -1, -1 )
     {
     }
 
     double borderRadius;
     QPen borderPen;
-
-    QPoint trackerPos;
 };
 
 QwtPlotTrackerBox::QwtPlotTrackerBox( QWidget* parent )
@@ -52,8 +80,6 @@ QwtPlotTrackerBox::QwtPlotTrackerBox( QWidget* parent )
     , m_data( new PrivateData )
 {
     setAttribute( Qt::WA_TransparentForMouseEvents, true );
-
-    m_data->trackerPos = QPoint( -1, -1 );
 
     QGridLayout* layout = new QGridLayout( this );
     layout->setDefaultPositioning( 2, Qt::Horizontal );
@@ -131,11 +157,6 @@ const QwtPlot* QwtPlotTrackerBox::plot() const
     return that->plot();
 }
 
-QPoint QwtPlotTrackerBox::trackerPosition() const
-{
-    return m_data->trackerPos;
-}
-
 void QwtPlotTrackerBox::paintEvent( QPaintEvent* event )
 {
     QPainter painter( this );
@@ -169,73 +190,41 @@ QList< QwtPlotItem* > QwtPlotTrackerBox::trackedItems() const
     return QList< QwtPlotItem* >();
 }
 
-void QwtPlotTrackerBox::updateBox( const QPoint& trackerPos )
+void QwtPlotTrackerBox::updateBox( const QPoint& pos )
 {
     const QwtPlot* plot = this->plot();
-    if ( plot == nullptr )
+    if ( plot == NULL )
         return;
-
-    m_data->trackerPos = trackerPos;
-
-    QLayout* layout = this->layout();
 
     int index = 0;
 
     {
-        const QwtText text = titleAt( trackerPos );
-
-        QWidget* oldWidget = nullptr;
-        if ( index < layout->count() )
-            oldWidget = layout->itemAt( index )->widget();
-
+        QWidget* oldWidget = qwtWidgetAt( layout(), index );
         QwtTextLabel* label = qobject_cast< QwtTextLabel* >( oldWidget );
-        if ( label == NULL )
-            label = new QwtTextLabel();
 
-        label->setText( text );
-        label->setVisible( !text.isEmpty() );
-
-        if ( oldWidget == NULL )
-            layout->addWidget( label );
-
-        index++;
-    }
-
-    const QwtPlotItemList items = trackedItems();
-    for ( QwtPlotItemIterator it = items.begin(); it != items.end(); ++it )
-    {
-        QWidget* oldWidget = nullptr;
-        if ( index < layout->count() )
-            oldWidget = layout->itemAt( index )->widget();
-
-        QWidget* widget = updateCell( *it, trackerPos, oldWidget );
-
-        if ( widget )
+        if ( label )
         {
-            if ( widget != oldWidget )
-            {
-                if ( oldWidget )
-                {
-                    QLayoutItem* layoutItem = layout->replaceWidget(
-                        oldWidget, widget, Qt::FindDirectChildrenOnly );
-
-                    if ( layoutItem )
-                    {
-                        delete layoutItem->widget();
-                        delete layoutItem;
-                    }
-                }
-                else
-                {
-                    layout->addWidget( widget );
-                }
-            }
+            label->setText( titleAt( pos ) );
+            label->setVisible( !label->text().isEmpty() );
 
             index++;
         }
     }
 
-    qwtShrinkLayout( layout, index );
+    const QwtPlotItemList items = trackedItems();
+    for ( QwtPlotItemIterator it = items.begin(); it != items.end(); ++it )
+    {
+        QWidget* oldWidget = qwtWidgetAt( layout(), index );
+        QWidget* widget = updateCell( *it, pos, oldWidget );
+
+        if ( widget )
+        {
+            qwtReplaceWidget( layout(), oldWidget, widget );
+            index++;
+        }
+    }
+
+    qwtShrinkLayout( layout(), index );
 }
 
 QWidget* QwtPlotTrackerBox::updateCell(
@@ -243,12 +232,12 @@ QWidget* QwtPlotTrackerBox::updateCell(
 {
     const QwtText text = infoAt( plotItem, pos );
     if ( text.isEmpty() )
-        return nullptr;
+        return NULL;
 
     const QwtGraphic icon = plotItem->legendIcon( 0, plotItem->legendIconSize() );
 
     QwtLegendLabel* label = qobject_cast< QwtLegendLabel* >( cellWidget );
-    if ( label == nullptr )
+    if ( label == NULL )
         label = new QwtLegendLabel();
 
     label->setText( text );
