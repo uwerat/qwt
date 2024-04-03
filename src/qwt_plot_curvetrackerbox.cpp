@@ -46,7 +46,7 @@ QwtPlotCurveTrackerBox::InterpolationMode QwtPlotCurveTrackerBox::interpolationM
 }
 
 QwtText QwtPlotCurveTrackerBox::infoAt(
-    const QwtPlotItem* plotItem, const QPointF& pos ) const
+    const QwtPlotItem* plotItem, const QPoint& pos ) const
 {
     if ( plotItem == nullptr || plotItem->rtti() != QwtPlotItem::Rtti_PlotCurve )
         return QwtText();
@@ -59,6 +59,7 @@ QwtText QwtPlotCurveTrackerBox::infoAt(
 
     const QwtAxisId xAxis = curve->xAxis();
     const QwtAxisId yAxis = curve->yAxis();
+    const QwtPlot* plot = curve->plot();
 
     QString valueString;
 
@@ -66,7 +67,8 @@ QwtText QwtPlotCurveTrackerBox::infoAt(
     {
         case InterpolatedX:
         {
-            const double x = curve->interpolatedValueAt( Qt::Vertical, pos.y() );
+            const double y = plot->invTransform( yAxis, pos.y() );
+            const double x = curve->interpolatedValueAt( Qt::Vertical, y );
             if ( qIsNaN( x ) )
                 return QwtText();
 
@@ -76,7 +78,8 @@ QwtText QwtPlotCurveTrackerBox::infoAt(
 
         case InterpolatedY:
         {
-            const double y = curve->interpolatedValueAt( Qt::Horizontal, pos.x() );
+            const double x = plot->invTransform( xAxis, pos.x() );
+            const double y = curve->interpolatedValueAt( Qt::Horizontal, x );
             if ( qIsNaN( y ) )
                 return QwtText();
 
@@ -93,14 +96,8 @@ QwtText QwtPlotCurveTrackerBox::infoAt(
         case ClosestPoint:
         default:
         {
-            const auto plot = this->plot();
-
-            // searching in paint device coordinates
-            const double x = plot->transform( xAxis, pos.x() );
-            const double y = plot->transform( yAxis, pos.y() );
-
             double dist;
-            const int index = curve->closestPoint( QPointF( x, y ), &dist );
+            const int index = curve->closestPoint( pos, &dist );
 
             const double maxDist = 25.0; // should be adjustable for the user
 

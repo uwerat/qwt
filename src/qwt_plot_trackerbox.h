@@ -17,7 +17,7 @@ class QwtPlotItem;
 class QwtPlot;
 class QwtText;
 
-class QwtPlotTrackerBox : public QWidget
+class QWT_EXPORT QwtPlotTrackerBox : public QWidget
 {
     Q_OBJECT
 
@@ -50,17 +50,14 @@ class QwtPlotTrackerBox : public QWidget
     virtual void paintEvent( QPaintEvent* ) QWT_OVERRIDE;
 
     virtual QwtText titleAt( const QPoint& ) const = 0;
-    virtual QwtText infoAt( const QwtPlotItem*, const QPointF& ) const = 0;
+    virtual QwtText infoAt( const QwtPlotItem*, const QPoint& ) const = 0;
 
     virtual QWidget* updateCell( const QwtPlotItem*,
-        const QPointF&, QWidget* ) const;
+        const QPoint&, QWidget* ) const;
 
     virtual QList< QwtPlotItem* > trackedItems() const;
 
   private:
-    void updateTitle();
-    void updateItems();
-
     class PrivateData;
     PrivateData* m_data;
 };

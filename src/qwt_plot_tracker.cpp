@@ -422,7 +422,9 @@ void QwtPlotTracker::setActive( bool on )
         m_data->active = on;
 
         Q_EMIT activated( on );
-        Q_EMIT tracked( position() );
+
+        if ( on )
+            Q_EMIT tracked( position() );
 
         updateDisplay();
     }

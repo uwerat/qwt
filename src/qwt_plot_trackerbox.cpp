@@ -14,7 +14,6 @@
 #include "qwt_text_label.h"
 #include "qwt_plot_tracker.h"
 #include "qwt_plot.h"
-#include "qwt_scale_map.h"
 #include "qwt_legend_label.h"
 
 #include <qpixmap.h>
@@ -45,9 +44,6 @@ class QwtPlotTrackerBox::PrivateData
     double borderRadius;
     QPen borderPen;
 
-    QwtTextLabel* titleLabel;
-    mutable QGridLayout* layout;
-
     QPoint trackerPos;
 };
 
@@ -58,16 +54,15 @@ QwtPlotTrackerBox::QwtPlotTrackerBox( QWidget* parent )
     setAttribute( Qt::WA_TransparentForMouseEvents, true );
 
     m_data->trackerPos = QPoint( -1, -1 );
-    m_data->layout = new QGridLayout();
-    m_data->layout->setDefaultPositioning( 2, Qt::Horizontal );
 
-    m_data->titleLabel = new QwtTextLabel( this );
-    m_data->titleLabel->setContentsMargins( 4, 4, 4, 4 );
-    m_data->titleLabel->setVisible( false );
+    QGridLayout* layout = new QGridLayout( this );
+    layout->setDefaultPositioning( 2, Qt::Horizontal );
 
-    QVBoxLayout* layout = new QVBoxLayout( this );
-    layout->addWidget( m_data->titleLabel );
-    layout->addLayout( m_data->layout );
+    QwtTextLabel* titleLabel = new QwtTextLabel();
+    titleLabel->setContentsMargins( 4, 4, 4, 4 );
+    titleLabel->setVisible( false );
+
+    layout->addWidget( titleLabel, 0, 0, 1, -1 );
 }
 
 QwtPlotTrackerBox::~QwtPlotTrackerBox()
@@ -165,25 +160,6 @@ void QwtPlotTrackerBox::paintEvent( QPaintEvent* event )
     }
 }
 
-void QwtPlotTrackerBox::updateBox( const QPoint& pos )
-{
-    m_data->trackerPos = pos;
-
-    if ( plot() )
-    {
-        updateTitle();
-        updateItems();
-    }
-}
-
-void QwtPlotTrackerBox::updateTitle()
-{
-    const QwtText text = titleAt( m_data->trackerPos );
-
-    m_data->titleLabel->setText( text );
-    m_data->titleLabel->setVisible( !m_data->titleLabel->text().isEmpty() );
-}
-
 QList< QwtPlotItem* > QwtPlotTrackerBox::trackedItems() const
 {
     const QwtPlot* plot = this->plot();
@@ -193,46 +169,46 @@ QList< QwtPlotItem* > QwtPlotTrackerBox::trackedItems() const
     return QList< QwtPlotItem* >();
 }
 
-void QwtPlotTrackerBox::updateItems()
+void QwtPlotTrackerBox::updateBox( const QPoint& trackerPos )
 {
-    const QwtPlotItemList items = trackedItems();
-    if ( items.isEmpty() )
-    {
-        qwtShrinkLayout( m_data->layout, 0 );
+    const QwtPlot* plot = this->plot();
+    if ( plot == nullptr )
         return;
-    }
+
+    m_data->trackerPos = trackerPos;
+
+    QLayout* layout = this->layout();
 
     int index = 0;
 
-    double pos[ QwtAxis::AxisPositions ];
-
     {
-        using namespace QwtAxis;
-
-        const QPoint trackerPos = m_data->trackerPos;
-
-        const QwtPlot* plot = this->plot();
-
-        pos[ YLeft ] = plot->canvasMap( YLeft ).invTransform( trackerPos.y() );
-        pos[ YRight ] = plot->canvasMap( YRight ).invTransform( trackerPos.y() );
-        pos[ XBottom ] = plot->canvasMap( XBottom ).invTransform( trackerPos.x() );
-        pos[ XTop ] = plot->canvasMap( XTop ).invTransform( trackerPos.x() );
-    }
-
-    for ( QwtPlotItemIterator it = items.begin(); it != items.end(); ++it )
-    {
-        QLayout* layout = m_data->layout;
-
-        const QwtPlotItem* plotItem = *it;
-
-        const QPointF trackerPos(
-            pos[ plotItem->xAxis() ], pos[ plotItem->yAxis() ] );
+        const QwtText text = titleAt( trackerPos );
 
         QWidget* oldWidget = nullptr;
         if ( index < layout->count() )
             oldWidget = layout->itemAt( index )->widget();
 
-        QWidget* widget = updateCell( plotItem, trackerPos, oldWidget );
+        QwtTextLabel* label = qobject_cast< QwtTextLabel* >( oldWidget );
+        if ( label == NULL )
+            label = new QwtTextLabel();
+
+        label->setText( text );
+        label->setVisible( !text.isEmpty() );
+
+        if ( oldWidget == NULL )
+            layout->addWidget( label );
+
+        index++;
+    }
+
+    const QwtPlotItemList items = trackedItems();
+    for ( QwtPlotItemIterator it = items.begin(); it != items.end(); ++it )
+    {
+        QWidget* oldWidget = nullptr;
+        if ( index < layout->count() )
+            oldWidget = layout->itemAt( index )->widget();
+
+        QWidget* widget = updateCell( *it, trackerPos, oldWidget );
 
         if ( widget )
         {
@@ -259,11 +235,11 @@ void QwtPlotTrackerBox::updateItems()
         }
     }
 
-    qwtShrinkLayout( m_data->layout, index );
+    qwtShrinkLayout( layout, index );
 }
 
 QWidget* QwtPlotTrackerBox::updateCell(
-    const QwtPlotItem* plotItem, const QPointF& pos, QWidget* cellWidget ) const
+    const QwtPlotItem* plotItem, const QPoint& pos, QWidget* cellWidget ) const
 {
     const QwtText text = infoAt( plotItem, pos );
     if ( text.isEmpty() )

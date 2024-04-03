@@ -106,6 +106,7 @@ contains(QWT_CONFIG, QwtPlot) {
         QwtPlotBarChart \
         QwtPlotCanvas \
         QwtPlotCurve \
+        QwtPlotCurveTrackerBox \
         QwtPlotDict \
         QwtPlotDirectPainter \
         QwtPlotGraphicItem \
@@ -130,6 +131,7 @@ contains(QWT_CONFIG, QwtPlot) {
         QwtPlotSpectrogram \
         QwtPlotTextLabel \
         QwtPlotTracker \
+        QwtPlotTrackerBox \
         QwtPlotTradingCurve \
         QwtPlotVectorField \
         QwtPlotZoneItem \

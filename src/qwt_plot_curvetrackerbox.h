@@ -40,7 +40,7 @@ class QWT_EXPORT QwtPlotCurveTrackerBox : public QwtPlotTrackerBox
     InterpolationMode interpolationMode() const;
 
     virtual QwtText titleAt( const QPoint& ) const QWT_OVERRIDE;
-    virtual QwtText infoAt( const QwtPlotItem*, const QPointF& ) const QWT_OVERRIDE;
+    virtual QwtText infoAt( const QwtPlotItem*, const QPoint& ) const QWT_OVERRIDE;
 
     virtual QString valueText( QwtAxisId, double value ) const;
 

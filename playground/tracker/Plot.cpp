@@ -14,8 +14,8 @@
 #include <QwtSymbol>
 #include <QwtSyntheticPointData>
 #include <QwtMath>
-#include <qwt_plot_tracker.h>
-#include <qwt_plot_curvetrackerbox.h>
+#include <QwtPlotTracker>
+#include <QwtPlotCurveTrackerBox>
 
 #include <QtMath>
 
@@ -125,7 +125,7 @@ namespace
         }
 
         QwtText infoAt( const QwtPlotItem* plotItem,
-            const QPointF& pos ) const QWT_OVERRIDE
+            const QPoint& pos ) const QWT_OVERRIDE
         {
             QwtText text = QwtPlotCurveTrackerBox::infoAt( plotItem, pos );
 
