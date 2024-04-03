@@ -48,7 +48,7 @@ QwtPlotCurveTrackerBox::InterpolationMode QwtPlotCurveTrackerBox::interpolationM
 QwtText QwtPlotCurveTrackerBox::infoAt(
     const QwtPlotItem* plotItem, const QPoint& pos ) const
 {
-    if ( plotItem == nullptr || plotItem->rtti() != QwtPlotItem::Rtti_PlotCurve )
+    if ( plotItem == NULL || plotItem->rtti() != QwtPlotItem::Rtti_PlotCurve )
         return QwtText();
 
     auto curve = static_cast< const QwtPlotCurve* >( plotItem );
