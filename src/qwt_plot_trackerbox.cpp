@@ -11,7 +11,6 @@
 #include "qwt_graphic.h"
 #include "qwt_text.h"
 #include "qwt_math.h"
-#include "qwt_dyngrid_layout.h"
 #include "qwt_text_label.h"
 #include "qwt_plot_tracker.h"
 #include "qwt_plot.h"
@@ -20,6 +19,7 @@
 
 #include <qpixmap.h>
 #include <qevent.h>
+#include <qgridlayout.h>
 
 static void qwtShrinkLayout( QLayout* layout, int count )
 {
@@ -46,7 +46,7 @@ class QwtPlotTrackerBox::PrivateData
     QPen borderPen;
 
     QwtTextLabel* titleLabel;
-    mutable QwtDynGridLayout* layout;
+    mutable QGridLayout* layout;
 
     QPoint trackerPos;
 };
@@ -58,8 +58,8 @@ QwtPlotTrackerBox::QwtPlotTrackerBox( QWidget* parent )
     setAttribute( Qt::WA_TransparentForMouseEvents, true );
 
     m_data->trackerPos = QPoint( -1, -1 );
-    m_data->layout = new QwtDynGridLayout();
-    m_data->layout->setMaxColumns( 2 );
+    m_data->layout = new QGridLayout();
+    m_data->layout->setDefaultPositioning( 2, Qt::Horizontal );
 
     m_data->titleLabel = new QwtTextLabel( this );
     m_data->titleLabel->setContentsMargins( 4, 4, 4, 4 );
@@ -134,16 +134,6 @@ const QwtPlot* QwtPlotTrackerBox::plot() const
 {
     QwtPlotTrackerBox* that = const_cast< QwtPlotTrackerBox* >( this );
     return that->plot();
-}
-
-void QwtPlotTrackerBox::setMaxColumns( uint numColums )
-{
-    m_data->layout->setMaxColumns( numColums );
-}
-
-uint QwtPlotTrackerBox::maxColumns() const
-{
-    return m_data->layout->maxColumns();
 }
 
 QPoint QwtPlotTrackerBox::trackerPosition() const
@@ -275,20 +265,20 @@ void QwtPlotTrackerBox::updateItems()
 QWidget* QwtPlotTrackerBox::updateCell(
     const QwtPlotItem* plotItem, const QPointF& pos, QWidget* cellWidget ) const
 {
-    const QwtText label = infoAt( plotItem, pos );
-    if ( label.isEmpty() )
+    const QwtText text = infoAt( plotItem, pos );
+    if ( text.isEmpty() )
         return nullptr;
 
     const QwtGraphic icon = plotItem->legendIcon( 0, plotItem->legendIconSize() );
 
-    QwtLegendLabel* w = qobject_cast< QwtLegendLabel* >( cellWidget );
-    if ( w == nullptr )
-        w = new QwtLegendLabel();
+    QwtLegendLabel* label = qobject_cast< QwtLegendLabel* >( cellWidget );
+    if ( label == nullptr )
+        label = new QwtLegendLabel();
 
-    w->setText( label );
-    w->setIcon( icon.toPixmap() );
+    label->setText( text );
+    label->setIcon( icon.toPixmap() );
 
-    return w;
+    return label;
 }
 
 #if QWT_MOC_INCLUDE

@@ -38,9 +38,6 @@ class QwtPlotTrackerBox : public QWidget
     void setBackgroundBrush( const QBrush& );
     QBrush backgroundBrush() const;
 
-    void setMaxColumns( uint numColums );
-    uint maxColumns() const;
-
     QwtPlot* plot();
     const QwtPlot* plot() const;
 
