@@ -8,8 +8,6 @@
  *****************************************************************************/
 
 #include "qwt_plot_multi_barchart.h"
-#include "qwt_plot.h"
-#include "qwt_plot_zoomer.h"
 #include "qwt_scale_map.h"
 #include "qwt_column_symbol.h"
 #include "qwt_text.h"
