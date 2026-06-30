@@ -10,6 +10,7 @@
 #include <QwtColumnSymbol>
 #include <QwtPlotLayout>
 #include <QwtLegend>
+#include <QwtLegendLabel>
 #include <QwtScaleDraw>
 #include <QwtText>
 #include <QwtMath>
@@ -34,7 +35,11 @@ BarChart::BarChart( QWidget* parent )
 
     m_barChartItem->attach( this );
 
-    insertLegend( new QwtLegend() );
+    QwtLegend* lgd = new QwtLegend();
+    lgd->setDefaultItemMode( QwtLegendData::Checkable );
+    connect( lgd, SIGNAL(checked(const QVariant&,bool,int)),
+             this, SLOT(legendChecked(const QVariant&,bool,int)) );
+    insertLegend( lgd );
 
     populate();
     setOrientation( 0 );
@@ -79,6 +84,31 @@ void BarChart::populate()
     }
 
     m_barChartItem->setSamples( series );
+
+    syncLegendCheckedState();
+}
+
+void BarChart::legendChecked( const QVariant& itemInfo, bool on, int index )
+{
+    if ( infoToItem( itemInfo ) == m_barChartItem )
+        m_barChartItem->setBarVisible( index, on );
+}
+
+void BarChart::syncLegendCheckedState()
+{
+    QwtLegend* lgd = qobject_cast< QwtLegend* >( legend() );
+    if ( !lgd )
+        return;
+
+    const QList< QWidget* > widgets =
+        lgd->legendWidgets( itemToInfo( m_barChartItem ) );
+
+    for ( int i = 0; i < widgets.size(); i++ )
+    {
+        QwtLegendLabel* label = qobject_cast< QwtLegendLabel* >( widgets[i] );
+        if ( label )
+            label->setChecked( m_barChartItem->isBarVisible( i ) );
+    }
 }
 
 void BarChart::setMode( int mode )
@@ -136,6 +166,12 @@ void BarChart::exportChart()
 {
     QwtPlotRenderer renderer;
     renderer.exportTo( this, "barchart.pdf" );
+}
+
+void BarChart::showAllBars()
+{
+    m_barChartItem->setAllBarsVisible();
+    syncLegendCheckedState();
 }
 
 #include "moc_BarChart.cpp"

@@ -43,9 +43,15 @@ MainWindow::MainWindow( QWidget* parent )
     btnExport->setToolButtonStyle( Qt::ToolButtonTextUnderIcon );
     connect( btnExport, SIGNAL(clicked()), chart, SLOT(exportChart()) );
 
+    QToolButton* btnShowAll = new QToolButton( toolBar );
+    btnShowAll->setText( "Show all" );
+    btnShowAll->setToolButtonStyle( Qt::ToolButtonTextUnderIcon );
+    connect( btnShowAll, SIGNAL(clicked()), chart, SLOT(showAllBars()) );
+
     toolBar->addWidget( typeBox );
     toolBar->addWidget( orientationBox );
     toolBar->addWidget( btnExport );
+    toolBar->addWidget( btnShowAll );
     addToolBar( toolBar );
 
     chart->setMode( typeBox->currentIndex() );

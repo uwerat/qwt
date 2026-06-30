@@ -20,9 +20,14 @@ class BarChart : public QwtPlot
     void setMode( int );
     void setOrientation( int );
     void exportChart();
+    void showAllBars();
+
+  private Q_SLOTS:
+    void legendChecked( const QVariant& itemInfo, bool on, int index );
 
   private:
     void populate();
+    void syncLegendCheckedState();
 
     QwtPlotMultiBarChart* m_barChartItem;
 };

@@ -8,6 +8,8 @@
  *****************************************************************************/
 
 #include "qwt_plot_multi_barchart.h"
+#include "qwt_plot.h"
+#include "qwt_plot_zoomer.h"
 #include "qwt_scale_map.h"
 #include "qwt_column_symbol.h"
 #include "qwt_text.h"
@@ -43,6 +45,10 @@ class QwtPlotMultiBarChart::PrivateData
     QwtPlotMultiBarChart::ChartStyle style;
     QList< QwtText > barTitles;
     QMap< int, QwtColumnSymbol* > symbolMap;
+
+    /*! Explicit visibility overrides.  A key absent from the map means the
+        value index is visible (default). */
+    QMap< int, bool > barVisible;
 };
 
 /*!
@@ -241,6 +247,63 @@ void QwtPlotMultiBarChart::resetSymbolMap()
 }
 
 /*!
+   Show or hide all bars at position \a valueIndex across every sample group.
+
+   Hidden value indices are excluded from drawing and from the bounding-rect
+   computation, so the value axis auto-scales to the visible bars only.
+
+   \param valueIndex Index of the value within each sample set
+   \param visible     True to show, false to hide
+   \sa isBarVisible(), setAllBarsVisible()
+ */
+void QwtPlotMultiBarChart::setBarVisible( int valueIndex, bool visible )
+{
+    if ( valueIndex < 0 )
+        return;
+
+    const bool current = m_data->barVisible.value( valueIndex, true );
+    if ( current == visible )
+        return;
+
+    m_data->barVisible[ valueIndex ] = visible;
+    legendChanged();
+    itemChanged();
+}
+
+/*!
+   \param valueIndex Index of the value within each sample set
+   \return True when bars at \a valueIndex are currently visible (default).
+   \sa setBarVisible(), setAllBarsVisible()
+ */
+bool QwtPlotMultiBarChart::isBarVisible( int valueIndex ) const
+{
+    return m_data->barVisible.value( valueIndex, true );
+}
+
+/*!
+   \brief Make all value indices visible by clearing the visibility map.
+
+   Restores the default state in which every bar is drawn.  This is
+   equivalent to calling setBarVisible( i, true ) for every value index,
+   but more efficient: the internal visibility map is erased in a single
+   step and only one repaint and one zoomer update are triggered.
+
+   If no value index was hidden at the time of the call the function
+   returns without doing anything.
+
+   \sa setBarVisible(), isBarVisible()
+ */
+void QwtPlotMultiBarChart::setAllBarsVisible()
+{
+    if ( m_data->barVisible.isEmpty() )
+        return;
+
+    m_data->barVisible.clear();
+    legendChanged();
+    itemChanged();
+}
+
+/*!
    \brief Create a symbol for special values
 
    Usually the symbols for displaying a bar are set by setSymbols() and
@@ -296,7 +359,9 @@ QwtPlotMultiBarChart::ChartStyle QwtPlotMultiBarChart::style() const
 }
 
 /*!
-   \return Bounding rectangle of all samples.
+   \return Bounding rectangle of all visible samples.
+   Hidden value indices (see setBarVisible()) are excluded so that axis
+   auto-scaling responds only to the bars that are actually drawn.
    For an empty series the rectangle is invalid.
  */
 QRectF QwtPlotMultiBarChart::boundingRect() const
@@ -308,50 +373,114 @@ QRectF QwtPlotMultiBarChart::boundingRect() const
 
     const double baseLine = baseline();
 
-    QRectF rect;
-
-    if ( m_data->style != QwtPlotMultiBarChart::Stacked )
+    // Fast path: no value index has been explicitly hidden.
+    bool anyHidden = false;
+    for ( QMap< int, bool >::const_iterator it = m_data->barVisible.constBegin();
+          it != m_data->barVisible.constEnd(); ++it )
     {
-        rect = QwtPlotSeriesItem::boundingRect();
-
-        if ( rect.height() >= 0 )
-        {
-            if ( rect.bottom() < baseLine )
-                rect.setBottom( baseLine );
-            if ( rect.top() > baseLine )
-                rect.setTop( baseLine );
-        }
-    }
-    else
-    {
-        double xMin, xMax, yMin, yMax;
-
-        xMin = xMax = 0.0;
-        yMin = yMax = baseLine;
-
-        const QwtSeriesData< QwtSetSample >* series = data();
-
-        for ( size_t i = 0; i < numSamples; i++ )
-        {
-            const QwtSetSample sample = series->sample( i );
-            if ( i == 0 )
-            {
-                xMin = xMax = sample.value;
-            }
-            else
-            {
-                xMin = qwtMinF( xMin, sample.value );
-                xMax = qwtMaxF( xMax, sample.value );
-            }
-
-            const double y = baseLine + sample.added();
-
-            yMin = qwtMinF( yMin, y );
-            yMax = qwtMaxF( yMax, y );
-        }
-        rect.setRect( xMin, yMin, xMax - xMin, yMax - yMin );
+        if ( !it.value() ) { anyHidden = true; break; }
     }
 
+    if ( !anyHidden )
+    {
+        QRectF rect;
+
+        if ( m_data->style != QwtPlotMultiBarChart::Stacked )
+        {
+            rect = QwtPlotSeriesItem::boundingRect();
+
+            if ( rect.height() >= 0 )
+            {
+                if ( rect.bottom() < baseLine )
+                    rect.setBottom( baseLine );
+                if ( rect.top() > baseLine )
+                    rect.setTop( baseLine );
+            }
+        }
+        else
+        {
+            double xMin, xMax, yMin, yMax;
+
+            xMin = xMax = 0.0;
+            yMin = yMax = baseLine;
+
+            const QwtSeriesData< QwtSetSample >* series = data();
+
+            for ( size_t i = 0; i < numSamples; i++ )
+            {
+                const QwtSetSample s = series->sample( i );
+                if ( i == 0 )
+                {
+                    xMin = xMax = s.value;
+                }
+                else
+                {
+                    xMin = qwtMinF( xMin, s.value );
+                    xMax = qwtMaxF( xMax, s.value );
+                }
+
+                const double y = baseLine + s.added();
+
+                yMin = qwtMinF( yMin, y );
+                yMax = qwtMaxF( yMax, y );
+            }
+            rect.setRect( xMin, yMin, xMax - xMin, yMax - yMin );
+        }
+
+        if ( orientation() == Qt::Horizontal )
+            rect.setRect( rect.y(), rect.x(), rect.height(), rect.width() );
+
+        return rect;
+    }
+
+    // Slow path: iterate over samples considering only visible value indices.
+    const QwtSeriesData< QwtSetSample >* series = data();
+
+    double xMin = 0.0, xMax = 0.0;
+    double yMin = baseLine, yMax = baseLine;
+
+    for ( size_t i = 0; i < numSamples; i++ )
+    {
+        const QwtSetSample s = series->sample( i );
+
+        if ( i == 0 )
+        {
+            xMin = xMax = s.value;
+        }
+        else
+        {
+            xMin = qwtMinF( xMin, s.value );
+            xMax = qwtMaxF( xMax, s.value );
+        }
+
+        if ( m_data->style == QwtPlotMultiBarChart::Stacked )
+        {
+            double sum = baseLine;
+            for ( int j = 0; j < s.set.size(); j++ )
+            {
+                if ( !m_data->barVisible.value( j, true ) )
+                    continue;
+                sum += s.set[ j ];
+            }
+            yMin = qwtMinF( yMin, sum );
+            yMax = qwtMaxF( yMax, sum );
+        }
+        else
+        {
+            for ( int j = 0; j < s.set.size(); j++ )
+            {
+                if ( !m_data->barVisible.value( j, true ) )
+                    continue;
+                yMin = qwtMinF( yMin, s.set[ j ] );
+                yMax = qwtMaxF( yMax, s.set[ j ] );
+            }
+        }
+    }
+
+    yMin = qwtMinF( yMin, baseLine );
+    yMax = qwtMaxF( yMax, baseLine );
+
+    QRectF rect( xMin, yMin, xMax - xMin, yMax - yMin );
     if ( orientation() == Qt::Horizontal )
         rect.setRect( rect.y(), rect.x(), rect.height(), rect.width() );
 
@@ -469,16 +598,29 @@ void QwtPlotMultiBarChart::drawGroupedBars( QPainter* painter,
     if ( numBars == 0 )
         return;
 
+    // Count visible bars so the remaining ones fill the full sampleWidth.
+    int numVisibleBars = 0;
+    for ( int i = 0; i < numBars; i++ )
+        if ( m_data->barVisible.value( i, true ) )
+            numVisibleBars++;
+
+    if ( numVisibleBars == 0 )
+        return;
+
     if ( orientation() == Qt::Vertical )
     {
-        const double barWidth = sampleWidth / numBars;
+        const double barWidth = sampleWidth / numVisibleBars;
 
         const double y1 = yMap.transform( baseline() );
         const double x0 = xMap.transform( sample.value ) - 0.5 * sampleWidth;
 
+        int vi = 0;
         for ( int i = 0; i < numBars; i++ )
         {
-            const double x1 = x0 + i * barWidth;
+            if ( !m_data->barVisible.value( i, true ) )
+                continue;
+
+            const double x1 = x0 + vi * barWidth;
             const double x2 = x1 + barWidth;
 
             const double y2 = yMap.transform( sample.set[i] );
@@ -488,27 +630,32 @@ void QwtPlotMultiBarChart::drawGroupedBars( QPainter* painter,
                 QwtColumnRect::TopToBottom : QwtColumnRect::BottomToTop;
 
             barRect.hInterval = QwtInterval( x1, x2 ).normalized();
-            if ( i != 0 )
+            if ( vi != 0 )
                 barRect.hInterval.setBorderFlags( QwtInterval::ExcludeMinimum );
 
             barRect.vInterval = QwtInterval( y1, y2 ).normalized();
 
             drawBar( painter, index, i, barRect );
+            vi++;
         }
     }
     else
     {
-        const double barHeight = sampleWidth / numBars;
+        const double barHeight = sampleWidth / numVisibleBars;
 
         const double x1 = xMap.transform( baseline() );
         const double y0 = yMap.transform( sample.value ) - 0.5 * sampleWidth;
 
+        int vi = 0;
         for ( int i = 0; i < numBars; i++ )
         {
-            double y1 = y0 + i * barHeight;
-            double y2 = y1 + barHeight;
+            if ( !m_data->barVisible.value( i, true ) )
+                continue;
 
-            double x2 = xMap.transform( sample.set[i] );
+            const double y1 = y0 + vi * barHeight;
+            const double y2 = y1 + barHeight;
+
+            const double x2 = xMap.transform( sample.set[i] );
 
             QwtColumnRect barRect;
             barRect.direction = x1 < x2 ?
@@ -517,10 +664,11 @@ void QwtPlotMultiBarChart::drawGroupedBars( QPainter* painter,
             barRect.hInterval = QwtInterval( x1, x2 ).normalized();
 
             barRect.vInterval = QwtInterval( y1, y2 );
-            if ( i != 0 )
+            if ( vi != 0 )
                 barRect.vInterval.setBorderFlags( QwtInterval::ExcludeMinimum );
 
             drawBar( painter, index, i, barRect );
+            vi++;
         }
     }
 }
@@ -568,6 +716,9 @@ void QwtPlotMultiBarChart::drawStackedBars( QPainter* painter,
 
         for ( int i = 0; i < numBars; i++ )
         {
+            if ( !m_data->barVisible.value( i, true ) )
+                continue;
+
             const double si = sample.set[ i ];
             if ( si == 0.0 )
                 continue;
@@ -610,6 +761,9 @@ void QwtPlotMultiBarChart::drawStackedBars( QPainter* painter,
 
         for ( int i = 0; i < sample.set.size(); i++ )
         {
+            if ( !m_data->barVisible.value( i, true ) )
+                continue;
+
             const double si = sample.set[ i ];
             if ( si == 0.0 )
                 continue;

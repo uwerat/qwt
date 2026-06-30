@@ -84,6 +84,10 @@ class QWT_EXPORT QwtPlotMultiBarChart
 
     void resetSymbolMap();
 
+    void setBarVisible( int valueIndex, bool visible );
+    bool isBarVisible( int valueIndex ) const;
+    void setAllBarsVisible();
+
     virtual void drawSeries( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
         const QRectF& canvasRect, int from, int to ) const QWT_OVERRIDE;
