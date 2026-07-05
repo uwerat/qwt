@@ -612,11 +612,7 @@ void QwtPlotMultiBarChart::drawGroupedBars( QPainter* painter,
         return;
 
     // Count visible bars so the remaining ones fill the full sampleWidth.
-    int numVisibleBars = 0;
-    for ( int i = 0; i < numBars; i++ )
-        if ( !m_data->invisibleSampleIndexes.contains( i ) )
-            numVisibleBars++;
-
+    const int numVisibleBars = numBars - m_data->invisibleSampleIndexes.size();
     if ( numVisibleBars == 0 )
         return;
 
