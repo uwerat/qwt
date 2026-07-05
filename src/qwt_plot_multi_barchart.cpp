@@ -275,14 +275,14 @@ void QwtPlotMultiBarChart::setBarVisible( int valueIndex, bool visible )
     if ( valueIndex < 0 )
         return;
 
-    const bool currentIsVisible = !m_data->invisibleSampleIndexes.contains(valueIndex);
-    if (currentIsVisible == visible)
+    if ( visible == isBarVisible( valueIndex ) )
         return;
 
-    if (visible)
-        m_data->invisibleSampleIndexes.remove(valueIndex);
+    if ( visible )
+        m_data->invisibleSampleIndexes.remove( valueIndex );
     else
-        m_data->invisibleSampleIndexes.insert(valueIndex);
+        m_data->invisibleSampleIndexes.insert( valueIndex );
+
     legendChanged();
     itemChanged();
 }
@@ -294,7 +294,7 @@ void QwtPlotMultiBarChart::setBarVisible( int valueIndex, bool visible )
  */
 bool QwtPlotMultiBarChart::isBarVisible( int valueIndex ) const
 {
-    return !m_data->invisibleSampleIndexes.contains(valueIndex);
+    return !m_data->invisibleSampleIndexes.contains( valueIndex );
 }
 
 /*!
@@ -405,6 +405,7 @@ QRectF QwtPlotMultiBarChart::boundingRect() const
             {
                 if ( rect.bottom() < baseLine )
                     rect.setBottom( baseLine );
+
                 if ( rect.top() > baseLine )
                     rect.setTop( baseLine );
             }
@@ -629,7 +630,7 @@ void QwtPlotMultiBarChart::drawGroupedBars( QPainter* painter,
         int vi = 0;
         for ( int i = 0; i < numBars; i++ )
         {
-            if ( m_data->invisibleSampleIndexes.contains( i ) )
+            if ( !isBarVisible( i ) )
                 continue;
 
             const double x1 = x0 + vi * barWidth;
@@ -661,7 +662,7 @@ void QwtPlotMultiBarChart::drawGroupedBars( QPainter* painter,
         int vi = 0;
         for ( int i = 0; i < numBars; i++ )
         {
-            if ( m_data->invisibleSampleIndexes.contains( i ) )
+            if ( !isBarVisible( i ) )
                 continue;
 
             const double y1 = y0 + vi * barHeight;
@@ -728,7 +729,7 @@ void QwtPlotMultiBarChart::drawStackedBars( QPainter* painter,
 
         for ( int i = 0; i < numBars; i++ )
         {
-            if ( m_data->invisibleSampleIndexes.contains( i ) )
+            if ( !isBarVisible( i ) )
                 continue;
 
             const double si = sample.set[ i ];
@@ -773,7 +774,7 @@ void QwtPlotMultiBarChart::drawStackedBars( QPainter* painter,
 
         for ( int i = 0; i < sample.set.size(); i++ )
         {
-            if ( m_data->invisibleSampleIndexes.contains( i ) )
+            if ( !isBarVisible( i ) )
                 continue;
 
             const double si = sample.set[ i ];
