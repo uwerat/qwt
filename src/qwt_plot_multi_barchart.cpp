@@ -390,12 +390,11 @@ QRectF QwtPlotMultiBarChart::boundingRect() const
 
     const double baseLine = baseline();
 
-    // Fast path: no value index has been explicitly hidden.
-    bool anyHidden = !m_data->invisibleSampleIndexes.isEmpty();
+    QRectF rect;
 
-    if ( !anyHidden )
+    if ( m_data->invisibleSampleIndexes.isEmpty() )
     {
-        QRectF rect;
+        // Fast path: no value index has been explicitly hidden.
 
         if ( m_data->style != QwtPlotMultiBarChart::Stacked )
         {
@@ -439,61 +438,61 @@ QRectF QwtPlotMultiBarChart::boundingRect() const
             }
             rect.setRect( xMin, yMin, xMax - xMin, yMax - yMin );
         }
-
-        if ( orientation() == Qt::Horizontal )
-            rect.setRect( rect.y(), rect.x(), rect.height(), rect.width() );
-
-        return rect;
     }
-
-    // Slow path: iterate over samples considering only visible value indices.
-    const QwtSeriesData< QwtSetSample >* series = data();
-
-    double xMin = 0.0, xMax = 0.0;
-    double yMin = baseLine, yMax = baseLine;
-
-    for ( size_t i = 0; i < numSamples; i++ )
+    else
     {
-        const QwtSetSample s = series->sample( i );
+        // Slow path: iterate over samples considering only visible value indices.
+        const QwtSeriesData< QwtSetSample >* series = data();
 
-        if ( i == 0 )
+        double xMin = 0.0, xMax = 0.0;
+        double yMin = baseLine, yMax = baseLine;
+
+        for ( size_t i = 0; i < numSamples; i++ )
         {
-            xMin = xMax = s.value;
-        }
-        else
-        {
-            xMin = qwtMinF( xMin, s.value );
-            xMax = qwtMaxF( xMax, s.value );
+            const QwtSetSample s = series->sample( i );
+
+            if ( i == 0 )
+            {
+                xMin = xMax = s.value;
+            }
+            else
+            {
+                xMin = qwtMinF( xMin, s.value );
+                xMax = qwtMaxF( xMax, s.value );
+            }
+
+            if ( m_data->style == QwtPlotMultiBarChart::Stacked )
+            {
+                double sum = baseLine;
+                for ( int j = 0; j < s.set.size(); j++ )
+                {
+                    if ( !isBarVisible( j ) )
+                        continue;
+
+                    sum += s.set[ j ];
+                }
+                yMin = qwtMinF( yMin, sum );
+                yMax = qwtMaxF( yMax, sum );
+            }
+            else
+            {
+                for ( int j = 0; j < s.set.size(); j++ )
+                {
+                    if ( !isBarVisible( j ) )
+                        continue;
+
+                    yMin = qwtMinF( yMin, s.set[ j ] );
+                    yMax = qwtMaxF( yMax, s.set[ j ] );
+                }
+            }
         }
 
-        if ( m_data->style == QwtPlotMultiBarChart::Stacked )
-        {
-            double sum = baseLine;
-            for ( int j = 0; j < s.set.size(); j++ )
-            {
-                if ( m_data->invisibleSampleIndexes.contains( j ) )
-                    continue;
-                sum += s.set[ j ];
-            }
-            yMin = qwtMinF( yMin, sum );
-            yMax = qwtMaxF( yMax, sum );
-        }
-        else
-        {
-            for ( int j = 0; j < s.set.size(); j++ )
-            {
-                if ( m_data->invisibleSampleIndexes.contains( j ) )
-                    continue;
-                yMin = qwtMinF( yMin, s.set[ j ] );
-                yMax = qwtMaxF( yMax, s.set[ j ] );
-            }
-        }
+        yMin = qwtMinF( yMin, baseLine );
+        yMax = qwtMaxF( yMax, baseLine );
+
+        rect.setRect( xMin, yMin, xMax - xMin, yMax - yMin );
     }
 
-    yMin = qwtMinF( yMin, baseLine );
-    yMax = qwtMaxF( yMax, baseLine );
-
-    QRectF rect( xMin, yMin, xMax - xMin, yMax - yMin );
     if ( orientation() == Qt::Horizontal )
         rect.setRect( rect.y(), rect.x(), rect.height(), rect.width() );
 
