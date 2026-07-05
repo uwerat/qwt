@@ -16,6 +16,7 @@
 #include "qwt_math.h"
 
 #include <qset.h>
+#include <qvarlengtharray.h>
 
 inline static bool qwtIsIncreasing(
     const QwtScaleMap& map, const QVector< double >& values )
@@ -441,6 +442,12 @@ QRectF QwtPlotMultiBarChart::boundingRect() const
     }
     else
     {
+        QVarLengthArray< bool > visibleBars( numSamples, true );
+
+        auto it = m_data->invisibleSampleIndexes.constBegin();
+        while ( it != m_data->invisibleSampleIndexes.constEnd() )
+            visibleBars[ *it++ ] = false;
+        
         // Slow path: iterate over samples considering only visible value indices.
         const QwtSeriesData< QwtSetSample >* series = data();
 
@@ -466,7 +473,7 @@ QRectF QwtPlotMultiBarChart::boundingRect() const
                 double sum = baseLine;
                 for ( int j = 0; j < s.set.size(); j++ )
                 {
-                    if ( !isBarVisible( j ) )
+                    if ( !visibleBars[ j ] )
                         continue;
 
                     sum += s.set[ j ];
@@ -478,7 +485,7 @@ QRectF QwtPlotMultiBarChart::boundingRect() const
             {
                 for ( int j = 0; j < s.set.size(); j++ )
                 {
-                    if ( !isBarVisible( j ) )
+                    if ( !visibleBars[ j ] )
                         continue;
 
                     yMin = qwtMinF( yMin, s.set[ j ] );
