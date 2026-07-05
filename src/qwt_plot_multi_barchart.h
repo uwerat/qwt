@@ -125,6 +125,7 @@ class QWT_EXPORT QwtPlotMultiBarChart
 
   private:
     void init();
+    void pruneInvisibleSampleIndexes();
 
     class PrivateData;
     PrivateData* m_data;

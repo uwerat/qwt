@@ -15,7 +15,7 @@
 #include "qwt_legend_data.h"
 #include "qwt_math.h"
 
-#include <qmap.h>
+#include <qset.h>
 
 inline static bool qwtIsIncreasing(
     const QwtScaleMap& map, const QVector< double >& values )
@@ -46,7 +46,7 @@ class QwtPlotMultiBarChart::PrivateData
 
     /*! Explicit visibility overrides.  A key absent from the map means the
         value index is visible (default). */
-    QMap< int, bool > barVisible;
+    QSet< unsigned int > invisibleSampleIndexes;
 };
 
 /*!
@@ -89,13 +89,27 @@ int QwtPlotMultiBarChart::rtti() const
 }
 
 /*!
-   Initialize data with an array of samples.
-   \param samples Vector of points
- */
+   Removes all sample indexes that are outside the data range.
+   This function should be called whenever the samples change.
+*/
+void QwtPlotMultiBarChart::pruneInvisibleSampleIndexes()
+{
+    const size_t numSamples = dataSize();
+    auto it = m_data->invisibleSampleIndexes.begin();
+    while ( it != m_data->invisibleSampleIndexes.end() )
+    {
+        if ( *it >= numSamples )
+            it = m_data->invisibleSampleIndexes.erase( it );
+        else
+            ++it;
+    }
+}
+
 void QwtPlotMultiBarChart::setSamples(
     const QVector< QwtSetSample >& samples )
 {
     setData( new QwtSetSeriesData( samples ) );
+    pruneInvisibleSampleIndexes();
 }
 
 /*!
@@ -112,6 +126,7 @@ void QwtPlotMultiBarChart::setSamples(
         s += QwtSetSample( i, samples[ i ] );
 
     setData( new QwtSetSeriesData( s ) );
+    pruneInvisibleSampleIndexes();
 }
 
 /*!
@@ -128,6 +143,7 @@ void QwtPlotMultiBarChart::setSamples(
     QwtSeriesData< QwtSetSample >* data )
 {
     setData( data );
+    pruneInvisibleSampleIndexes();
 }
 
 /*!
@@ -259,11 +275,14 @@ void QwtPlotMultiBarChart::setBarVisible( int valueIndex, bool visible )
     if ( valueIndex < 0 )
         return;
 
-    const bool current = m_data->barVisible.value( valueIndex, true );
-    if ( current == visible )
+    const bool currentIsVisible = !m_data->invisibleSampleIndexes.contains(valueIndex);
+    if (currentIsVisible == visible)
         return;
 
-    m_data->barVisible[ valueIndex ] = visible;
+    if (visible)
+        m_data->invisibleSampleIndexes.remove(valueIndex);
+    else
+        m_data->invisibleSampleIndexes.insert(valueIndex);
     legendChanged();
     itemChanged();
 }
@@ -275,7 +294,7 @@ void QwtPlotMultiBarChart::setBarVisible( int valueIndex, bool visible )
  */
 bool QwtPlotMultiBarChart::isBarVisible( int valueIndex ) const
 {
-    return m_data->barVisible.value( valueIndex, true );
+    return !m_data->invisibleSampleIndexes.contains(valueIndex);
 }
 
 /*!
@@ -293,10 +312,10 @@ bool QwtPlotMultiBarChart::isBarVisible( int valueIndex ) const
  */
 void QwtPlotMultiBarChart::setAllBarsVisible()
 {
-    if ( m_data->barVisible.isEmpty() )
+    if ( m_data->invisibleSampleIndexes.isEmpty() )
         return;
 
-    m_data->barVisible.clear();
+    m_data->invisibleSampleIndexes.clear();
     legendChanged();
     itemChanged();
 }
@@ -372,12 +391,7 @@ QRectF QwtPlotMultiBarChart::boundingRect() const
     const double baseLine = baseline();
 
     // Fast path: no value index has been explicitly hidden.
-    bool anyHidden = false;
-    for ( QMap< int, bool >::const_iterator it = m_data->barVisible.constBegin();
-          it != m_data->barVisible.constEnd(); ++it )
-    {
-        if ( !it.value() ) { anyHidden = true; break; }
-    }
+    bool anyHidden = !m_data->invisibleSampleIndexes.isEmpty();
 
     if ( !anyHidden )
     {
@@ -456,7 +470,7 @@ QRectF QwtPlotMultiBarChart::boundingRect() const
             double sum = baseLine;
             for ( int j = 0; j < s.set.size(); j++ )
             {
-                if ( !m_data->barVisible.value( j, true ) )
+                if ( m_data->invisibleSampleIndexes.contains( j ) )
                     continue;
                 sum += s.set[ j ];
             }
@@ -467,7 +481,7 @@ QRectF QwtPlotMultiBarChart::boundingRect() const
         {
             for ( int j = 0; j < s.set.size(); j++ )
             {
-                if ( !m_data->barVisible.value( j, true ) )
+                if ( m_data->invisibleSampleIndexes.contains( j ) )
                     continue;
                 yMin = qwtMinF( yMin, s.set[ j ] );
                 yMax = qwtMaxF( yMax, s.set[ j ] );
@@ -599,7 +613,7 @@ void QwtPlotMultiBarChart::drawGroupedBars( QPainter* painter,
     // Count visible bars so the remaining ones fill the full sampleWidth.
     int numVisibleBars = 0;
     for ( int i = 0; i < numBars; i++ )
-        if ( m_data->barVisible.value( i, true ) )
+        if ( !m_data->invisibleSampleIndexes.contains( i ) )
             numVisibleBars++;
 
     if ( numVisibleBars == 0 )
@@ -615,7 +629,7 @@ void QwtPlotMultiBarChart::drawGroupedBars( QPainter* painter,
         int vi = 0;
         for ( int i = 0; i < numBars; i++ )
         {
-            if ( !m_data->barVisible.value( i, true ) )
+            if ( m_data->invisibleSampleIndexes.contains( i ) )
                 continue;
 
             const double x1 = x0 + vi * barWidth;
@@ -647,7 +661,7 @@ void QwtPlotMultiBarChart::drawGroupedBars( QPainter* painter,
         int vi = 0;
         for ( int i = 0; i < numBars; i++ )
         {
-            if ( !m_data->barVisible.value( i, true ) )
+            if ( m_data->invisibleSampleIndexes.contains( i ) )
                 continue;
 
             const double y1 = y0 + vi * barHeight;
@@ -714,7 +728,7 @@ void QwtPlotMultiBarChart::drawStackedBars( QPainter* painter,
 
         for ( int i = 0; i < numBars; i++ )
         {
-            if ( !m_data->barVisible.value( i, true ) )
+            if ( m_data->invisibleSampleIndexes.contains( i ) )
                 continue;
 
             const double si = sample.set[ i ];
@@ -759,7 +773,7 @@ void QwtPlotMultiBarChart::drawStackedBars( QPainter* painter,
 
         for ( int i = 0; i < sample.set.size(); i++ )
         {
-            if ( !m_data->barVisible.value( i, true ) )
+            if ( m_data->invisibleSampleIndexes.contains( i ) )
                 continue;
 
             const double si = sample.set[ i ];
