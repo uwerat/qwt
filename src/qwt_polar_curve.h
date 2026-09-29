@@ -87,10 +87,10 @@ class QWT_EXPORT QwtPolarCurve : public QwtPolarItem
     bool testLegendAttribute( LegendAttribute ) const;
 
     void setData( QwtSeriesData< QwtPointPolar >* data );
-    const QwtSeriesData< QwtPointPolar >* data() const;
+    inline const QwtSeriesData< QwtPointPolar >* data() const;
 
     size_t dataSize() const;
-    QwtPointPolar sample( int i ) const;
+    inline QwtPointPolar sample( int i ) const;
 
     void setPen( const QPen& );
     const QPen& pen() const;

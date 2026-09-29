@@ -275,10 +275,10 @@ class QWT_EXPORT QwtPlotCurve
 
     qreal interpolatedValueAt( Qt::Orientation, double ) const;
 
-    double minXValue() const;
-    double maxXValue() const;
-    double minYValue() const;
-    double maxYValue() const;
+    inline double minXValue() const;
+    inline double maxXValue() const;
+    inline double minYValue() const;
+    inline double maxYValue() const;
 
     void setCurveAttribute( CurveAttribute, bool on = true );
     bool testCurveAttribute( CurveAttribute ) const;

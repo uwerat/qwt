@@ -210,8 +210,8 @@ class QWT_EXPORT QwtSymbol
 #endif
 
     void drawSymbol( QPainter*, const QRectF& ) const;
-    void drawSymbol( QPainter*, const QPointF& ) const;
-    void drawSymbols( QPainter*, const QPolygonF& ) const;
+    inline void drawSymbol( QPainter*, const QPointF& ) const;
+    inline void drawSymbols( QPainter*, const QPolygonF& ) const;
     void drawSymbols( QPainter*,
         const QPointF*, int numPoints ) const;
 

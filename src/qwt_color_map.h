@@ -64,7 +64,7 @@ class QWT_EXPORT QwtColorMap
     virtual ~QwtColorMap();
 
     void setFormat( Format );
-    Format format() const;
+    inline Format format() const;
 
     /*!
        Map a value of a given interval into a RGB value.
@@ -78,7 +78,7 @@ class QWT_EXPORT QwtColorMap
     virtual uint colorIndex( int numColors,
         const QwtInterval& interval, double value ) const;
 
-    QColor color( const QwtInterval&, double value ) const;
+    inline QColor color( const QwtInterval&, double value ) const;
     virtual QVector< QRgb > colorTable( int numColors ) const;
     virtual QVector< QRgb > colorTable256() const;
 

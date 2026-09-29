@@ -63,7 +63,7 @@ class QWT_EXPORT QwtScaleDraw : public QwtAbstractScaleDraw
     int minLength( const QFont& ) const;
     virtual double extent( const QFont& ) const QWT_OVERRIDE;
 
-    void move( double x, double y );
+    inline void move( double x, double y );
     void move( const QPointF& );
     void setLength( double length );
 

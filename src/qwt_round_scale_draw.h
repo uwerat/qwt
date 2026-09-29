@@ -37,7 +37,7 @@ class QWT_EXPORT QwtRoundScaleDraw : public QwtAbstractScaleDraw
     void setRadius( double radius );
     double radius() const;
 
-    void moveCenter( double x, double y );
+    inline void moveCenter( double x, double y );
     void moveCenter( const QPointF& );
     QPointF center() const;
 
