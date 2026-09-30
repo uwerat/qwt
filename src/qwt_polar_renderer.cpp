@@ -25,43 +25,15 @@
 #ifndef QWT_NO_SVG
 #ifdef QT_SVG_LIB
 #define QWT_FORMAT_SVG 1
+#include <qsvggenerator.h>
 #endif
-#endif
-
-#ifndef QT_NO_PRINTER
-#define QWT_FORMAT_PDF 1
 #endif
 
 #ifndef QT_NO_PDF
 
-// QPdfWriter::setResolution() has been introduced with
-// Qt 5.3. Guess it is o.k. to stay with QPrinter for older
-// versions.
-
-#if QT_VERSION >= 0x050300
-
-#ifndef QWT_FORMAT_PDF
 #define QWT_FORMAT_PDF 1
-#endif
-
-#define QWT_PDF_WRITER 1
-
-#endif
-#endif
-
-#ifndef QT_NO_PRINTER
-// postscript support has been dropped in Qt5
-#if QT_VERSION < 0x050000
-#define QWT_FORMAT_POSTSCRIPT 1
-#endif
-#endif
-
-#if QWT_FORMAT_SVG
-#include <qsvggenerator.h>
-#endif
-
-#if QWT_PDF_WRITER
 #include <qpdfwriter.h>
+
 #endif
 
 static inline double qwtDistance(
@@ -155,7 +127,6 @@ void QwtPolarRenderer::renderDocument( QwtPolarPlot* plot,
     if ( format == "pdf" )
     {
 #if QWT_FORMAT_PDF
-#if QWT_PDF_WRITER
         QPdfWriter pdfWriter( fileName );
         pdfWriter.setPageSize( QPageSize( sizeMM, QPageSize::Millimeter ) );
         pdfWriter.setTitle( title );
@@ -163,36 +134,6 @@ void QwtPolarRenderer::renderDocument( QwtPolarPlot* plot,
         pdfWriter.setResolution( resolution );
 
         QPainter painter( &pdfWriter );
-        render( plot, &painter, documentRect );
-
-#else
-        QPrinter printer;
-        printer.setOutputFormat( QPrinter::PdfFormat );
-        printer.setColorMode( QPrinter::Color );
-        printer.setFullPage( true );
-        printer.setPaperSize( sizeMM, QPrinter::Millimeter );
-        printer.setDocName( title );
-        printer.setOutputFileName( fileName );
-        printer.setResolution( resolution );
-
-        QPainter painter( &printer );
-        render( plot, &painter, documentRect );
-#endif
-#endif
-    }
-    else if ( format == "ps" )
-    {
-#if QWT_FORMAT_POSTSCRIPT
-        QPrinter printer;
-        printer.setColorMode( QPrinter::Color );
-        printer.setFullPage( true );
-        printer.setPaperSize( sizeMM, QPrinter::Millimeter );
-        printer.setDocName( title );
-        printer.setOutputFileName( fileName );
-        printer.setOutputFormat( QPrinter::PostScriptFormat );
-        printer.setResolution( resolution );
-
-        QPainter painter( &printer );
         render( plot, &painter, documentRect );
 #endif
     }

@@ -15,9 +15,8 @@
 
 #include <limits>
 
-typedef qint64 QwtJulianDay;
-static const QwtJulianDay minJulianDayD = Q_INT64_C( -784350574879 );
-static const QwtJulianDay maxJulianDayD = Q_INT64_C( 784354017364 );
+static const qint64 minJulianDayD = Q_INT64_C( -784350574879 );
+static const qint64 maxJulianDayD = Q_INT64_C( 784354017364 );
 
 static QString qwtExpandedFormat( const QString& format,
     const QDateTime& dateTime, QwtDate::Week0Type week0Type )
@@ -230,7 +229,7 @@ QDateTime QwtDate::toDateTime( double value, Qt::TimeSpec timeSpec )
         return QDateTime();
     }
 
-    const QDate d = QDate::fromJulianDay( static_cast< QwtJulianDay >( jd ) );
+    const QDate d = QDate::fromJulianDay( static_cast< qint64 >( jd ) );
 
     const int msecs = static_cast< int >( value - days * msecsPerDay );
 
