@@ -26,7 +26,7 @@ class AmplifierBox : public QFrame
     void setMaster( double v );
 
   protected:
-    virtual void timerEvent( QTimerEvent* ) QWT_OVERRIDE;
+    void timerEvent( QTimerEvent* ) override;
 
   private:
     Knob* m_knobVolume;

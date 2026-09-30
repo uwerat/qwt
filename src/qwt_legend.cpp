@@ -141,7 +141,7 @@ class QwtLegend::PrivateData
     LegendView* view;
 };
 
-class QwtLegend::PrivateData::LegendView QWT_FINAL : public QScrollArea
+class QwtLegend::PrivateData::LegendView final : public QScrollArea
 {
   public:
     explicit LegendView( QWidget * parent ) :
@@ -161,7 +161,7 @@ class QwtLegend::PrivateData::LegendView QWT_FINAL : public QScrollArea
         viewport()->setAutoFillBackground( false );
     }
 
-    virtual bool event( QEvent* event ) QWT_OVERRIDE
+    bool event( QEvent* event ) override
     {
         if ( event->type() == QEvent::PolishRequest )
         {
@@ -189,7 +189,7 @@ class QwtLegend::PrivateData::LegendView QWT_FINAL : public QScrollArea
         return QScrollArea::event( event );
     }
 
-    virtual bool viewportEvent( QEvent* event ) QWT_OVERRIDE
+    bool viewportEvent( QEvent* event ) override
     {
         bool ok = QScrollArea::viewportEvent( event );
 

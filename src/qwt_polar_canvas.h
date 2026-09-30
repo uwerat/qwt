@@ -50,7 +50,7 @@ class QWT_EXPORT QwtPolarCanvas : public QFrame
     Q_DECLARE_FLAGS( PaintAttributes, PaintAttribute )
 
     explicit QwtPolarCanvas( QwtPolarPlot* );
-    virtual ~QwtPolarCanvas();
+    ~QwtPolarCanvas() override;
 
     QwtPolarPlot* plot();
     const QwtPolarPlot* plot() const;
@@ -65,8 +65,8 @@ class QWT_EXPORT QwtPolarCanvas : public QFrame
     QPoint transform( const QwtPointPolar& ) const;
 
   protected:
-    virtual void paintEvent( QPaintEvent* ) QWT_OVERRIDE;
-    virtual void resizeEvent( QResizeEvent* ) QWT_OVERRIDE;
+    void paintEvent( QPaintEvent* ) override;
+    void resizeEvent( QResizeEvent* ) override;
 
   private:
     class PrivateData;

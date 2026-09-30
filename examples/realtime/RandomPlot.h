@@ -17,7 +17,7 @@ class RandomPlot : public IncrementalPlot
   public:
     RandomPlot( QWidget* parent = NULL );
 
-    virtual QSize sizeHint() const QWT_OVERRIDE;
+    QSize sizeHint() const override;
 
   Q_SIGNALS:
     void running( bool );

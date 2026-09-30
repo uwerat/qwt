@@ -83,7 +83,7 @@ class QWT_EXPORT QwtPlotRescaler : public QObject
         QwtAxisId referenceAxis = QwtAxis::XBottom,
         RescalePolicy = Expanding );
 
-    virtual ~QwtPlotRescaler();
+    ~QwtPlotRescaler() override;
 
     void setEnabled( bool );
     bool isEnabled() const;
@@ -111,7 +111,7 @@ class QWT_EXPORT QwtPlotRescaler : public QObject
     QwtPlot* plot();
     const QwtPlot* plot() const;
 
-    virtual bool eventFilter( QObject*, QEvent* ) QWT_OVERRIDE;
+    bool eventFilter( QObject*, QEvent* ) override;
 
     void rescale() const;
 

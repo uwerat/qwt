@@ -43,7 +43,7 @@ namespace
             setPalette( QPalette( QColor( 192, 192, 192 ) ) );
         }
 
-        virtual void resizeEvent( QResizeEvent* ) QWT_OVERRIDE
+        void resizeEvent( QResizeEvent* ) override
         {
             // Qt 4.7.1: QGradient::StretchToDeviceMode is buggy on X11
 

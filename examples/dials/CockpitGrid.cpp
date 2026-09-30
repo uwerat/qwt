@@ -82,7 +82,7 @@ namespace
         }
 
       protected:
-        virtual void timerEvent( QTimerEvent* event ) QWT_OVERRIDE
+        void timerEvent( QTimerEvent* event ) override
         {
             if ( event->timerId() == m_timerId )
             {
@@ -134,7 +134,7 @@ namespace
         }
 
       protected:
-        virtual void timerEvent( QTimerEvent* event ) QWT_OVERRIDE
+        void timerEvent( QTimerEvent* event ) override
         {
             if ( event->timerId() == m_timerId )
             {

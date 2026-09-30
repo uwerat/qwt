@@ -18,7 +18,7 @@ class Plot : public QwtPlot
   public:
     Plot( bool parametric, QWidget* parent = NULL );
 
-    virtual bool eventFilter( QObject*, QEvent* ) QWT_OVERRIDE;
+    bool eventFilter( QObject*, QEvent* ) override;
 
   public Q_SLOTS:
     void updateMarker( int axis, double base );

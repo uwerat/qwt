@@ -20,7 +20,7 @@
 
 namespace
 {
-    class QwtStyleSheetRecorder QWT_FINAL : public QwtNullPaintDevice
+    class QwtStyleSheetRecorder final : public QwtNullPaintDevice
     {
       public:
         explicit QwtStyleSheetRecorder( const QSize& size )
@@ -28,7 +28,7 @@ namespace
         {
         }
 
-        virtual void updateState( const QPaintEngineState& state ) QWT_OVERRIDE
+        void updateState( const QPaintEngineState& state ) override
         {
             if ( state.state() & QPaintEngine::DirtyPen )
             {
@@ -44,19 +44,19 @@ namespace
             }
         }
 
-        virtual void drawRects(const QRectF* rects, int count ) QWT_OVERRIDE
+        void drawRects(const QRectF* rects, int count ) override
         {
             for ( int i = 0; i < count; i++ )
                 border.rectList += rects[i];
         }
 
-        virtual void drawRects(const QRect* rects, int count ) QWT_OVERRIDE
+        void drawRects(const QRect* rects, int count ) override
         {
             for ( int i = 0; i < count; i++ )
                 border.rectList += rects[i];
         }
 
-        virtual void drawPath( const QPainterPath& path ) QWT_OVERRIDE
+        void drawPath( const QPainterPath& path ) override
         {
             const QRectF rect( QPointF( 0.0, 0.0 ), m_size );
             if ( path.controlPointRect().contains( rect.center() ) )
@@ -120,7 +120,7 @@ namespace
         }
 
       protected:
-        virtual QSize sizeMetrics() const QWT_OVERRIDE
+        QSize sizeMetrics() const override
         {
             return m_size;
         }

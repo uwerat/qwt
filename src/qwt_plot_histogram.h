@@ -81,9 +81,10 @@ class QWT_EXPORT QwtPlotHistogram
 
     explicit QwtPlotHistogram( const QString& title = QString() );
     explicit QwtPlotHistogram( const QwtText& title );
-    virtual ~QwtPlotHistogram();
 
-    virtual int rtti() const QWT_OVERRIDE;
+    ~QwtPlotHistogram() override;
+
+    int rtti() const override;
 
     void setPen( const QColor&,
         qreal width = 0.0, Qt::PenStyle = Qt::SolidLine );
@@ -106,14 +107,13 @@ class QWT_EXPORT QwtPlotHistogram
     void setSymbol( const QwtColumnSymbol* );
     const QwtColumnSymbol* symbol() const;
 
-    virtual void drawSeries( QPainter*,
+    void drawSeries( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const QWT_OVERRIDE;
+        const QRectF& canvasRect, int from, int to ) const override;
 
-    virtual QRectF boundingRect() const QWT_OVERRIDE;
+    QRectF boundingRect() const override;
 
-    virtual QwtGraphic legendIcon(
-        int index, const QSizeF& ) const QWT_OVERRIDE;
+    QwtGraphic legendIcon( int index, const QSizeF& ) const override;
 
   protected:
     virtual QwtColumnRect columnRect( const QwtIntervalSample&,

@@ -32,7 +32,7 @@ class QWT_EXPORT QwtRoundScaleDraw : public QwtAbstractScaleDraw
 {
   public:
     QwtRoundScaleDraw();
-    virtual ~QwtRoundScaleDraw();
+    ~QwtRoundScaleDraw() override;
 
     void setRadius( double radius );
     double radius() const;
@@ -43,17 +43,12 @@ class QWT_EXPORT QwtRoundScaleDraw : public QwtAbstractScaleDraw
 
     void setAngleRange( double angle1, double angle2 );
 
-    virtual double extent( const QFont& ) const QWT_OVERRIDE;
+    double extent( const QFont& ) const override;
 
   protected:
-    virtual void drawTick( QPainter*,
-        double value, double len ) const QWT_OVERRIDE;
-
-    virtual void drawBackbone(
-        QPainter* ) const QWT_OVERRIDE;
-
-    virtual void drawLabel(
-        QPainter*, double value ) const QWT_OVERRIDE;
+    void drawTick( QPainter*, double value, double len ) const override;
+    void drawBackbone( QPainter* ) const override;
+    void drawLabel( QPainter*, double value ) const override;
 
   private:
     class PrivateData;

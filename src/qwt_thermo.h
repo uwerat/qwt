@@ -101,7 +101,7 @@ class QWT_EXPORT QwtThermo : public QwtAbstractScale
     };
 
     explicit QwtThermo( QWidget* parent = NULL );
-    virtual ~QwtThermo();
+    ~QwtThermo() override;
 
     void setOrientation( Qt::Orientation );
     Qt::Orientation orientation() const;
@@ -145,8 +145,8 @@ class QWT_EXPORT QwtThermo : public QwtAbstractScale
 
     double value() const;
 
-    virtual QSize sizeHint() const QWT_OVERRIDE;
-    virtual QSize minimumSizeHint() const QWT_OVERRIDE;
+    QSize sizeHint() const override;
+    QSize minimumSizeHint() const override;
 
     void setScaleDraw( QwtScaleDraw* );
     const QwtScaleDraw* scaleDraw() const;
@@ -156,11 +156,11 @@ class QWT_EXPORT QwtThermo : public QwtAbstractScale
 
   protected:
     virtual void drawLiquid( QPainter*, const QRect& ) const;
-    virtual void scaleChange() QWT_OVERRIDE;
+    void scaleChange() override;
 
-    virtual void paintEvent( QPaintEvent* ) QWT_OVERRIDE;
-    virtual void resizeEvent( QResizeEvent* ) QWT_OVERRIDE;
-    virtual void changeEvent( QEvent* ) QWT_OVERRIDE;
+    void paintEvent( QPaintEvent* ) override;
+    void resizeEvent( QResizeEvent* ) override;
+    void changeEvent( QEvent* ) override;
 
     QwtScaleDraw* scaleDraw();
 

@@ -53,7 +53,7 @@ class QWT_EXPORT QwtDateScaleDraw : public QwtScaleDraw
 {
   public:
     explicit QwtDateScaleDraw( Qt::TimeSpec = Qt::LocalTime );
-    virtual ~QwtDateScaleDraw();
+    ~QwtDateScaleDraw() override;
 
     void setDateFormat( QwtDate::IntervalType, const QString& );
     QString dateFormat( QwtDate::IntervalType ) const;
@@ -67,7 +67,7 @@ class QWT_EXPORT QwtDateScaleDraw : public QwtScaleDraw
     void setWeek0Type( QwtDate::Week0Type );
     QwtDate::Week0Type week0Type() const;
 
-    virtual QwtText label( double ) const QWT_OVERRIDE;
+    QwtText label( double ) const override;
 
     QDateTime toDateTime( double ) const;
 

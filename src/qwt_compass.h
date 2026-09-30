@@ -35,12 +35,12 @@ class QWT_EXPORT QwtCompassScaleDraw : public QwtRoundScaleDraw
     explicit QwtCompassScaleDraw();
     explicit QwtCompassScaleDraw( const QMap< double, QString >& map );
 
-    virtual ~QwtCompassScaleDraw();
+    ~QwtCompassScaleDraw() override;
 
     void setLabelMap( const QMap< double, QString >& map );
     QMap< double, QString > labelMap() const;
 
-    virtual QwtText label( double value ) const QWT_OVERRIDE;
+    QwtText label( double value ) const override;
 
   private:
     class PrivateData;
@@ -64,7 +64,7 @@ class QWT_EXPORT QwtCompass : public QwtDial
 
   public:
     explicit QwtCompass( QWidget* parent = NULL );
-    virtual ~QwtCompass();
+    ~QwtCompass() override;
 
     void setRose( QwtCompassRose* rose );
     const QwtCompassRose* rose() const;
@@ -74,10 +74,10 @@ class QWT_EXPORT QwtCompass : public QwtDial
     virtual void drawRose( QPainter*, const QPointF& center,
         double radius, double north, QPalette::ColorGroup ) const;
 
-    virtual void drawScaleContents( QPainter*,
-        const QPointF& center, double radius ) const QWT_OVERRIDE;
+    void drawScaleContents( QPainter*,
+        const QPointF& center, double radius ) const override;
 
-    virtual void keyPressEvent( QKeyEvent* ) QWT_OVERRIDE;
+    void keyPressEvent( QKeyEvent* ) override;
 
   private:
     class PrivateData;

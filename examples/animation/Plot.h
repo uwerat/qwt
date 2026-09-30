@@ -18,7 +18,7 @@ class Plot : public QwtPlot
     Plot( QWidget* = NULL);
 
   protected:
-    virtual void timerEvent( QTimerEvent* ) QWT_OVERRIDE;
+    void timerEvent( QTimerEvent* ) override;
 
   private:
     void updateCurves();

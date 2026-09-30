@@ -48,8 +48,8 @@ class LegendTreeView : public QTreeView
 
     QList< QStandardItem* > itemList( const QwtPlotItem* );
 
-    virtual QSize sizeHint() const QWT_OVERRIDE;
-    virtual QSize minimumSizeHint() const QWT_OVERRIDE;
+    QSize sizeHint() const override;
+    QSize minimumSizeHint() const override;
 };
 
 LegendTreeView::LegendTreeView( Legend* legend )

@@ -34,7 +34,8 @@ class QWT_EXPORT QwtTextLabel : public QFrame
   public:
     explicit QwtTextLabel( QWidget* parent = NULL );
     explicit QwtTextLabel( const QwtText&, QWidget* parent = NULL );
-    virtual ~QwtTextLabel();
+
+    ~QwtTextLabel() override;
 
     void setPlainText( const QString& );
     QString plainText() const;
@@ -55,17 +56,17 @@ class QWT_EXPORT QwtTextLabel : public QFrame
     int margin() const;
     void setMargin( int );
 
-    virtual QSize sizeHint() const QWT_OVERRIDE;
-    virtual QSize minimumSizeHint() const QWT_OVERRIDE;
-    virtual int heightForWidth( int ) const QWT_OVERRIDE;
+    QSize sizeHint() const override;
+    QSize minimumSizeHint() const override;
+    int heightForWidth( int ) const override;
 
     QRect textRect() const;
 
     virtual void drawText( QPainter*, const QRectF& );
 
   protected:
-    virtual void paintEvent( QPaintEvent* ) QWT_OVERRIDE;
-    virtual void drawContents( QPainter* );
+    void paintEvent( QPaintEvent* ) override;
+    void drawContents( QPainter* );
 
   private:
     void init();

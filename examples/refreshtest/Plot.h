@@ -24,7 +24,7 @@ class Plot : public QwtPlot
     void setSettings( const Settings& );
 
   protected:
-    virtual void timerEvent( QTimerEvent* ) QWT_OVERRIDE;
+    void timerEvent( QTimerEvent* ) override;
 
   private:
     void alignScales();

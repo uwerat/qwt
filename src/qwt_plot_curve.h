@@ -236,9 +236,9 @@ class QWT_EXPORT QwtPlotCurve
     explicit QwtPlotCurve( const QString& title = QString() );
     explicit QwtPlotCurve( const QwtText& title );
 
-    virtual ~QwtPlotCurve();
+    ~QwtPlotCurve() override;
 
-    virtual int rtti() const QWT_OVERRIDE;
+    int rtti() const override;
 
     void setPaintAttribute( PaintAttribute, bool on = true );
     bool testPaintAttribute( PaintAttribute ) const;
@@ -302,11 +302,11 @@ class QWT_EXPORT QwtPlotCurve
     void setCurveFitter( QwtCurveFitter* );
     QwtCurveFitter* curveFitter() const;
 
-    virtual void drawSeries( QPainter*,
+    void drawSeries( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const QWT_OVERRIDE;
+        const QRectF& canvasRect, int from, int to ) const override;
 
-    virtual QwtGraphic legendIcon( int index, const QSizeF& ) const QWT_OVERRIDE;
+    QwtGraphic legendIcon( int index, const QSizeF& ) const override;
 
   protected:
 

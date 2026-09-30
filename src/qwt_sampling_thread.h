@@ -30,7 +30,7 @@ class QWT_EXPORT QwtSamplingThread : public QThread
     Q_OBJECT
 
   public:
-    virtual ~QwtSamplingThread();
+    ~QwtSamplingThread() override;
 
     double interval() const;
     double elapsed() const;
@@ -42,7 +42,7 @@ class QWT_EXPORT QwtSamplingThread : public QThread
   protected:
     explicit QwtSamplingThread( QObject* parent = NULL );
 
-    virtual void run() QWT_OVERRIDE;
+    void run() override;
 
     /*!
        Collect a sample

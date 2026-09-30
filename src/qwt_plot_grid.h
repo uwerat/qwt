@@ -34,9 +34,9 @@ class QWT_EXPORT QwtPlotGrid : public QwtPlotItem
 {
   public:
     explicit QwtPlotGrid();
-    virtual ~QwtPlotGrid();
+    ~QwtPlotGrid() override;
 
-    virtual int rtti() const QWT_OVERRIDE;
+    int rtti() const override;
 
     void enableX( bool );
     bool xEnabled() const;
@@ -71,12 +71,12 @@ class QWT_EXPORT QwtPlotGrid : public QwtPlotItem
     void setMinorPen( const QPen& );
     const QPen& minorPen() const;
 
-    virtual void draw( QPainter*,
+    void draw( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect ) const QWT_OVERRIDE;
+        const QRectF& canvasRect ) const override;
 
-    virtual void updateScaleDiv(
-        const QwtScaleDiv& xScaleDiv, const QwtScaleDiv& yScaleDiv ) QWT_OVERRIDE;
+    void updateScaleDiv(
+        const QwtScaleDiv& xScaleDiv, const QwtScaleDiv& yScaleDiv ) override;
 
   private:
     void drawLines( QPainter*, const QRectF&,

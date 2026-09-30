@@ -65,7 +65,7 @@ static inline QRegion qwtMaskRegion( const QLine& l, int penWidth )
 
 namespace
 {
-    class Rubberband QWT_FINAL : public QwtWidgetOverlay
+    class Rubberband final : public QwtWidgetOverlay
     {
       public:
         Rubberband( QwtPicker* picker, QWidget* parent )
@@ -76,13 +76,13 @@ namespace
         }
 
       protected:
-        virtual void drawOverlay( QPainter* painter ) const QWT_OVERRIDE
+        void drawOverlay( QPainter* painter ) const override
         {
             painter->setPen( m_picker->rubberBandPen() );
             m_picker->drawRubberBand( painter );
         }
 
-        virtual QRegion maskHint() const QWT_OVERRIDE
+        QRegion maskHint() const override
         {
             return m_picker->rubberBandMask();
         }
@@ -90,7 +90,7 @@ namespace
         QwtPicker* m_picker;
     };
 
-    class Tracker QWT_FINAL : public QwtWidgetOverlay
+    class Tracker final : public QwtWidgetOverlay
     {
       public:
         Tracker( QwtPicker* picker, QWidget* parent )
@@ -101,13 +101,13 @@ namespace
         }
 
       protected:
-        virtual void drawOverlay( QPainter* painter ) const QWT_OVERRIDE
+        void drawOverlay( QPainter* painter ) const override
         {
             painter->setPen( m_picker->trackerPen() );
             m_picker->drawTracker( painter );
         }
 
-        virtual QRegion maskHint() const QWT_OVERRIDE
+        QRegion maskHint() const override
         {
             return m_picker->trackerMask();
         }

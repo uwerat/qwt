@@ -35,7 +35,7 @@ class QWT_EXPORT QwtPlotPanner : public QwtPanner
 
   public:
     explicit QwtPlotPanner( QWidget* );
-    virtual ~QwtPlotPanner();
+    ~QwtPlotPanner() override;
 
     QWidget* canvas();
     const QWidget* canvas() const;
@@ -50,8 +50,8 @@ class QWT_EXPORT QwtPlotPanner : public QwtPanner
     virtual void moveCanvas( int dx, int dy );
 
   protected:
-    virtual QBitmap contentsMask() const QWT_OVERRIDE;
-    virtual QPixmap grab() const QWT_OVERRIDE;
+    QBitmap contentsMask() const override;
+    QPixmap grab() const override;
 
   private:
     class PrivateData;

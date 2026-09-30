@@ -42,8 +42,8 @@ class Plot : public QwtPlot
 #endif
 
   private:
-    virtual void drawItems( QPainter*, const QRectF&,
-        const QwtScaleMap maps[QwtAxis::AxisPositions] ) const QWT_OVERRIDE;
+    void drawItems( QPainter*, const QRectF&,
+        const QwtScaleMap maps[QwtAxis::AxisPositions] ) const override;
 
     QwtPlotSpectrogram* m_spectrogram;
 

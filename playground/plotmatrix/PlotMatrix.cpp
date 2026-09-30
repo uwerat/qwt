@@ -45,7 +45,7 @@ namespace
             setCanvas( canvas );
         }
 
-        virtual QSize sizeHint() const QWT_OVERRIDE
+        QSize sizeHint() const override
         {
             return minimumSizeHint();
         }

@@ -24,17 +24,17 @@ class QWT_EXPORT QwtArrowButton : public QPushButton
 {
   public:
     explicit QwtArrowButton ( int num, Qt::ArrowType, QWidget* parent = NULL );
-    virtual ~QwtArrowButton();
+    ~QwtArrowButton() override;
 
     Qt::ArrowType arrowType() const;
     int num() const;
 
-    virtual QSize sizeHint() const QWT_OVERRIDE;
-    virtual QSize minimumSizeHint() const QWT_OVERRIDE;
+    QSize sizeHint() const override;
+    QSize minimumSizeHint() const override;
 
   protected:
-    virtual void paintEvent( QPaintEvent*) QWT_OVERRIDE;
-    virtual void keyPressEvent( QKeyEvent* ) QWT_OVERRIDE;
+    void paintEvent( QPaintEvent*) override;
+    void keyPressEvent( QKeyEvent* ) override;
 
     virtual void drawButtonLabel( QPainter* );
     virtual void drawArrow( QPainter*,

@@ -46,8 +46,8 @@ namespace
             setMinorPen( Qt::gray, 0, Qt::DotLine );
         }
 
-        virtual void updateScaleDiv( const QwtScaleDiv& xScaleDiv,
-            const QwtScaleDiv& yScaleDiv ) QWT_OVERRIDE
+        void updateScaleDiv( const QwtScaleDiv& xScaleDiv,
+            const QwtScaleDiv& yScaleDiv ) override
         {
             QwtScaleDiv scaleDiv( xScaleDiv.lowerBound(),
                 xScaleDiv.upperBound() );
@@ -77,7 +77,7 @@ namespace
             setSpacing( 15 );
         }
 
-        virtual QwtText label( double value ) const QWT_OVERRIDE
+        QwtText label( double value ) const override
         {
             const int month = int( value / 30 ) + 1;
             return QLocale::system().monthName( month, QLocale::LongFormat );

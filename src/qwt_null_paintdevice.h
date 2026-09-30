@@ -70,14 +70,14 @@ class QWT_EXPORT QwtNullPaintDevice : public QPaintDevice
     };
 
     QwtNullPaintDevice();
-    virtual ~QwtNullPaintDevice();
+    ~QwtNullPaintDevice() override;
 
     void setMode( Mode );
     Mode mode() const;
 
-    virtual QPaintEngine* paintEngine() const QWT_OVERRIDE;
+    QPaintEngine* paintEngine() const override;
 
-    virtual int metric( PaintDeviceMetric ) const QWT_OVERRIDE;
+    int metric( PaintDeviceMetric ) const override;
 
     virtual void drawRects(const QRect*, int );
     virtual void drawRects(const QRectF*, int );

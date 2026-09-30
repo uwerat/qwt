@@ -22,48 +22,43 @@ class QwtNullPaintDevice::PrivateData
     QwtNullPaintDevice::Mode mode;
 };
 
-class QwtNullPaintDevice::PaintEngine QWT_FINAL : public QPaintEngine
+class QwtNullPaintDevice::PaintEngine final : public QPaintEngine
 {
   public:
     PaintEngine();
 
-    virtual bool begin( QPaintDevice* ) QWT_OVERRIDE;
-    virtual bool end() QWT_OVERRIDE;
+    bool begin( QPaintDevice* ) override;
+    bool end() override;
 
-    virtual Type type () const QWT_OVERRIDE;
-    virtual void updateState(const QPaintEngineState&) QWT_OVERRIDE;
+    Type type () const override;
+    void updateState( const QPaintEngineState& ) override;
 
-    virtual void drawRects(const QRect*, int ) QWT_OVERRIDE;
-    virtual void drawRects(const QRectF*, int ) QWT_OVERRIDE;
+    void drawRects( const QRect*, int ) override;
+    void drawRects( const QRectF*, int ) override;
 
-    virtual void drawLines(const QLine*, int ) QWT_OVERRIDE;
-    virtual void drawLines(const QLineF*, int ) QWT_OVERRIDE;
+    void drawLines( const QLine*, int ) override;
+    void drawLines( const QLineF*, int ) override;
 
-    virtual void drawEllipse(const QRectF&) QWT_OVERRIDE;
-    virtual void drawEllipse(const QRect&) QWT_OVERRIDE;
+    void drawEllipse( const QRectF& ) override;
+    void drawEllipse( const QRect& ) override;
 
-    virtual void drawPath(const QPainterPath&) QWT_OVERRIDE;
+    void drawPath( const QPainterPath& ) override;
 
-    virtual void drawPoints(const QPointF*, int ) QWT_OVERRIDE;
-    virtual void drawPoints(const QPoint*, int ) QWT_OVERRIDE;
+    void drawPoints( const QPointF*, int ) override;
+    void drawPoints( const QPoint*, int ) override;
 
-    virtual void drawPolygon(
-        const QPointF*, int, PolygonDrawMode ) QWT_OVERRIDE;
+    void drawPolygon( const QPointF*, int, PolygonDrawMode ) override;
+    void drawPolygon( const QPoint*, int, PolygonDrawMode ) override;
 
-    virtual void drawPolygon(
-        const QPoint*, int, PolygonDrawMode ) QWT_OVERRIDE;
+    void drawPixmap( const QRectF&, const QPixmap&, const QRectF& ) override;
 
-    virtual void drawPixmap(const QRectF&,
-        const QPixmap&, const QRectF&) QWT_OVERRIDE;
+    void drawTextItem( const QPointF&, const QTextItem& ) override;
 
-    virtual void drawTextItem(
-        const QPointF&, const QTextItem&) QWT_OVERRIDE;
+    void drawTiledPixmap( const QRectF&,
+        const QPixmap&, const QPointF& ) override;
 
-    virtual void drawTiledPixmap(const QRectF&,
-        const QPixmap&, const QPointF& s) QWT_OVERRIDE;
-
-    virtual void drawImage(const QRectF&, const QImage&,
-        const QRectF&, Qt::ImageConversionFlags ) QWT_OVERRIDE;
+    void drawImage( const QRectF&, const QImage&,
+        const QRectF&, Qt::ImageConversionFlags ) override;
 
   private:
     QwtNullPaintDevice* nullDevice();

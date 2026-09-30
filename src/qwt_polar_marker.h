@@ -37,9 +37,9 @@ class QWT_EXPORT QwtPolarMarker : public QwtPolarItem
 {
   public:
     explicit QwtPolarMarker();
-    virtual ~QwtPolarMarker();
+    ~QwtPolarMarker() override;
 
-    virtual int rtti() const QWT_OVERRIDE;
+    int rtti() const override;
 
     void setPosition( const QwtPointPolar& );
     QwtPointPolar position() const;
@@ -53,12 +53,12 @@ class QWT_EXPORT QwtPolarMarker : public QwtPolarItem
     void setLabelAlignment( Qt::Alignment );
     Qt::Alignment labelAlignment() const;
 
-    virtual void draw( QPainter* painter,
+    void draw( QPainter* painter,
         const QwtScaleMap& azimuthMap, const QwtScaleMap& radialMap,
         const QPointF& pole, double radius,
-        const QRectF& canvasRect ) const QWT_OVERRIDE;
+        const QRectF& canvasRect ) const override;
 
-    virtual QwtInterval boundingInterval( int scaleId ) const QWT_OVERRIDE;
+    QwtInterval boundingInterval( int scaleId ) const override;
 
   private:
     class PrivateData;

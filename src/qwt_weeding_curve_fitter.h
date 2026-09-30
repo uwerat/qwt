@@ -39,7 +39,7 @@ class QWT_EXPORT QwtWeedingCurveFitter : public QwtCurveFitter
 {
   public:
     explicit QwtWeedingCurveFitter( double tolerance = 1.0 );
-    virtual ~QwtWeedingCurveFitter();
+    ~QwtWeedingCurveFitter() override;
 
     void setTolerance( double );
     double tolerance() const;
@@ -47,8 +47,8 @@ class QWT_EXPORT QwtWeedingCurveFitter : public QwtCurveFitter
     void setChunkSize( uint );
     uint chunkSize() const;
 
-    virtual QPolygonF fitCurve( const QPolygonF& ) const QWT_OVERRIDE;
-    virtual QPainterPath fitCurvePath( const QPolygonF& ) const QWT_OVERRIDE;
+    QPolygonF fitCurve( const QPolygonF& ) const override;
+    QPainterPath fitCurvePath( const QPolygonF& ) const override;
 
   private:
     virtual QPolygonF simplify( const QPolygonF& ) const;

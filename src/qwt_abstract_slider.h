@@ -48,7 +48,7 @@ class QWT_EXPORT QwtAbstractSlider : public QwtAbstractScale
 
   public:
     explicit QwtAbstractSlider( QWidget* parent = NULL );
-    virtual ~QwtAbstractSlider();
+    ~QwtAbstractSlider() override;
 
     void setValid( bool );
     bool isValid() const;
@@ -119,11 +119,11 @@ class QWT_EXPORT QwtAbstractSlider : public QwtAbstractScale
     void sliderMoved( double value );
 
   protected:
-    virtual void mousePressEvent( QMouseEvent* ) QWT_OVERRIDE;
-    virtual void mouseReleaseEvent( QMouseEvent* ) QWT_OVERRIDE;
-    virtual void mouseMoveEvent( QMouseEvent* ) QWT_OVERRIDE;
-    virtual void keyPressEvent( QKeyEvent* ) QWT_OVERRIDE;
-    virtual void wheelEvent( QWheelEvent* ) QWT_OVERRIDE;
+    void mousePressEvent( QMouseEvent* ) override;
+    void mouseReleaseEvent( QMouseEvent* ) override;
+    void mouseMoveEvent( QMouseEvent* ) override;
+    void keyPressEvent( QKeyEvent* ) override;
+    void wheelEvent( QWheelEvent* ) override;
 
     /*!
        \brief Determine what to do when the user presses a mouse button.
@@ -148,7 +148,7 @@ class QWT_EXPORT QwtAbstractSlider : public QwtAbstractScale
 
     void incrementValue( int stepCount );
 
-    virtual void scaleChange() QWT_OVERRIDE;
+    void scaleChange() override;
 
   protected:
     virtual void sliderChange();

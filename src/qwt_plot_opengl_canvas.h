@@ -47,26 +47,27 @@ class QWT_EXPORT QwtPlotOpenGLCanvas : public QOpenGLWidget, public QwtPlotAbstr
   public:
     explicit QwtPlotOpenGLCanvas( QwtPlot* = NULL );
     explicit QwtPlotOpenGLCanvas( int samples, QwtPlot* = NULL);
-    virtual ~QwtPlotOpenGLCanvas();
 
-    Q_INVOKABLE virtual void invalidateBackingStore() QWT_OVERRIDE;
+    ~QwtPlotOpenGLCanvas() override;
+
+    Q_INVOKABLE void invalidateBackingStore() override;
     Q_INVOKABLE QPainterPath borderPath( const QRect& ) const;
 
-    virtual bool event( QEvent* ) QWT_OVERRIDE;
+    bool event( QEvent* ) override;
 
   public Q_SLOTS:
     void replot();
 
   protected:
-    virtual void paintEvent( QPaintEvent* ) QWT_OVERRIDE;
+    void paintEvent( QPaintEvent* ) override;
 
-    virtual void initializeGL() QWT_OVERRIDE;
-    virtual void paintGL() QWT_OVERRIDE;
-    virtual void resizeGL( int width, int height ) QWT_OVERRIDE;
+    void initializeGL() override;
+    void paintGL() override;
+    void resizeGL( int width, int height ) override;
 
   private:
     void init();
-    virtual void clearBackingStore() QWT_OVERRIDE;
+    void clearBackingStore() override;
 
     class PrivateData;
     PrivateData* m_data;

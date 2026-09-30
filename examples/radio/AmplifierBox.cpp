@@ -47,7 +47,7 @@ class Knob : public QWidget
             QSizePolicy::MinimumExpanding );
     }
 
-    virtual QSize sizeHint() const QWT_OVERRIDE
+    QSize sizeHint() const override
     {
         QSize sz1 = m_knob->sizeHint();
         QSize sz2 = m_label->sizeHint();
@@ -72,7 +72,7 @@ class Knob : public QWidget
     }
 
   protected:
-    virtual void resizeEvent( QResizeEvent* event ) QWT_OVERRIDE
+    void resizeEvent( QResizeEvent* event ) override
     {
         const QSize sz = event->size();
 

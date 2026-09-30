@@ -15,7 +15,7 @@ class PlotMatrix : public QFrame
 
   public:
     PlotMatrix( int rows, int columns, QWidget* parent = NULL );
-    virtual ~PlotMatrix();
+    ~PlotMatrix() override;
 
     int numRows() const;
     int numColumns() const;

@@ -84,7 +84,7 @@ class QWT_EXPORT QwtPlotZoomer : public QwtPlotPicker
     explicit QwtPlotZoomer( QwtAxisId xAxis, QwtAxisId yAxis,
         QWidget*, bool doReplot = true );
 
-    virtual ~QwtPlotZoomer();
+    ~QwtPlotZoomer() override;
 
     virtual void setZoomBase( bool doReplot = true );
     virtual void setZoomBase( const QRectF& );
@@ -92,7 +92,7 @@ class QWT_EXPORT QwtPlotZoomer : public QwtPlotPicker
     QRectF zoomBase() const;
     QRectF zoomRect() const;
 
-    virtual void setAxes( QwtAxisId xAxis, QwtAxisId yAxis ) QWT_OVERRIDE;
+    void setAxes( QwtAxisId xAxis, QwtAxisId yAxis ) override;
 
     void setMaxStackDepth( int );
     int maxStackDepth() const;
@@ -125,12 +125,12 @@ class QWT_EXPORT QwtPlotZoomer : public QwtPlotPicker
 
     virtual QSizeF minZoomSize() const;
 
-    virtual void widgetMouseReleaseEvent( QMouseEvent* ) QWT_OVERRIDE;
-    virtual void widgetKeyPressEvent( QKeyEvent* ) QWT_OVERRIDE;
+    void widgetMouseReleaseEvent( QMouseEvent* ) override;
+    void widgetKeyPressEvent( QKeyEvent* ) override;
 
-    virtual void begin() QWT_OVERRIDE;
-    virtual bool end( bool ok = true ) QWT_OVERRIDE;
-    virtual bool accept( QPolygon& ) const QWT_OVERRIDE;
+    void begin() override;
+    bool end( bool ok = true ) override;
+    bool accept( QPolygon& ) const override;
 
   private:
     void init( bool doReplot );

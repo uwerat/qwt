@@ -79,9 +79,9 @@ class QWT_EXPORT QwtPolarCurve : public QwtPolarItem
     explicit QwtPolarCurve( const QwtText& title );
     explicit QwtPolarCurve( const QString& title );
 
-    virtual ~QwtPolarCurve();
+    ~QwtPolarCurve() override;
 
-    virtual int rtti() const QWT_OVERRIDE;
+    int rtti() const override;
 
     void setLegendAttribute( LegendAttribute, bool on = true );
     bool testLegendAttribute( LegendAttribute ) const;
@@ -104,18 +104,17 @@ class QWT_EXPORT QwtPolarCurve : public QwtPolarItem
     void setCurveFitter( QwtCurveFitter* );
     QwtCurveFitter* curveFitter() const;
 
-    virtual void draw( QPainter* p,
+    void draw( QPainter*,
         const QwtScaleMap& azimuthMap, const QwtScaleMap& radialMap,
         const QPointF& pole, double radius,
-        const QRectF& canvasRect ) const QWT_OVERRIDE;
+        const QRectF& canvasRect ) const override;
 
-    virtual void draw( QPainter* p,
+    virtual void draw( QPainter*,
         const QwtScaleMap& azimuthMap, const QwtScaleMap& radialMap,
         const QPointF& pole, int from, int to ) const;
 
-    virtual QwtInterval boundingInterval( int scaleId ) const QWT_OVERRIDE;
-
-    virtual QwtGraphic legendIcon( int index, const QSizeF& ) const QWT_OVERRIDE;
+    QwtInterval boundingInterval( int scaleId ) const override;
+    QwtGraphic legendIcon( int index, const QSizeF& ) const override;
 
   protected:
 
