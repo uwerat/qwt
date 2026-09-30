@@ -191,7 +191,7 @@ class QWT_EXPORT QwtPicker : public QObject, public QwtEventPattern
     explicit QwtPicker( RubberBand rubberBand,
         DisplayMode trackerMode, QWidget* );
 
-    virtual ~QwtPicker();
+    ~QwtPicker() override;
 
     void setStateMachine( QwtPickerMachine* );
     const QwtPickerMachine* stateMachine() const;
@@ -218,7 +218,7 @@ class QWT_EXPORT QwtPicker : public QObject, public QwtEventPattern
     bool isEnabled() const;
     bool isActive() const;
 
-    virtual bool eventFilter( QObject*, QEvent* ) QWT_OVERRIDE;
+    bool eventFilter( QObject*, QEvent* ) override;
 
     QWidget* parentWidget();
     const QWidget* parentWidget() const;

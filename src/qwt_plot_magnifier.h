@@ -33,7 +33,7 @@ class QWT_EXPORT QwtPlotMagnifier : public QwtMagnifier
 
   public:
     explicit QwtPlotMagnifier( QWidget* );
-    virtual ~QwtPlotMagnifier();
+    ~QwtPlotMagnifier() override;
 
     void setAxisEnabled( QwtAxisId, bool on );
     bool isAxisEnabled( QwtAxisId ) const;
@@ -45,7 +45,7 @@ class QWT_EXPORT QwtPlotMagnifier : public QwtMagnifier
     const QwtPlot* plot() const;
 
   public Q_SLOTS:
-    virtual void rescale( double factor ) QWT_OVERRIDE;
+    void rescale( double factor ) override;
 
   private:
     class PrivateData;

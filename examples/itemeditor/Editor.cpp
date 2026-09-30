@@ -60,12 +60,12 @@ namespace
         }
 
       protected:
-        virtual void drawOverlay( QPainter* painter ) const QWT_OVERRIDE
+        void drawOverlay( QPainter* painter ) const override
         {
             m_editor->drawOverlay( painter );
         }
 
-        virtual QRegion maskHint() const QWT_OVERRIDE
+        QRegion maskHint() const override
         {
             return m_editor->maskHint();
         }

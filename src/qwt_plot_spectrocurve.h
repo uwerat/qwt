@@ -36,9 +36,9 @@ class QWT_EXPORT QwtPlotSpectroCurve
     explicit QwtPlotSpectroCurve( const QString& title = QString() );
     explicit QwtPlotSpectroCurve( const QwtText& title );
 
-    virtual ~QwtPlotSpectroCurve();
+    ~QwtPlotSpectroCurve() override;
 
-    virtual int rtti() const QWT_OVERRIDE;
+    int rtti() const override;
 
     void setPaintAttribute( PaintAttribute, bool on = true );
     bool testPaintAttribute( PaintAttribute ) const;
@@ -53,9 +53,8 @@ class QWT_EXPORT QwtPlotSpectroCurve
     void setColorRange( const QwtInterval& );
     QwtInterval& colorRange() const;
 
-    virtual void drawSeries( QPainter*,
-        const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const QWT_OVERRIDE;
+    void drawSeries( QPainter*, const QwtScaleMap& xMap, const QwtScaleMap& yMap,
+        const QRectF& canvasRect, int from, int to ) const override;
 
     void setPenWidth( double );
     double penWidth() const;

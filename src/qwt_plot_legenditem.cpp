@@ -21,27 +21,27 @@
 
 namespace
 {
-    class LayoutItem QWT_FINAL : public QLayoutItem
+    class LayoutItem final : public QLayoutItem
     {
       public:
         LayoutItem( const QwtPlotLegendItem*, const QwtPlotItem* );
-        virtual ~LayoutItem();
+        ~LayoutItem() override;
 
         const QwtPlotItem* plotItem() const;
 
         void setData( const QwtLegendData& );
         const QwtLegendData& data() const;
 
-        virtual Qt::Orientations expandingDirections() const QWT_OVERRIDE;
-        virtual QRect geometry() const QWT_OVERRIDE;
-        virtual bool hasHeightForWidth() const QWT_OVERRIDE;
-        virtual int heightForWidth( int ) const QWT_OVERRIDE;
-        virtual bool isEmpty() const QWT_OVERRIDE;
-        virtual QSize maximumSize() const QWT_OVERRIDE;
-        virtual int minimumHeightForWidth( int ) const QWT_OVERRIDE;
-        virtual QSize minimumSize() const QWT_OVERRIDE;
-        virtual void setGeometry( const QRect& ) QWT_OVERRIDE;
-        virtual QSize sizeHint() const QWT_OVERRIDE;
+        Qt::Orientations expandingDirections() const override;
+        QRect geometry() const override;
+        bool hasHeightForWidth() const override;
+        int heightForWidth( int ) const override;
+        bool isEmpty() const override;
+        QSize maximumSize() const override;
+        int minimumHeightForWidth( int ) const override;
+        QSize minimumSize() const override;
+        void setGeometry( const QRect& ) override;
+        QSize sizeHint() const override;
 
       private:
 

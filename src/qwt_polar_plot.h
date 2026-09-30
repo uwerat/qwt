@@ -84,7 +84,7 @@ class QWT_EXPORT QwtPolarPlot : public QFrame, public QwtPolarItemDict
     explicit QwtPolarPlot( QWidget* parent = NULL );
     QwtPolarPlot( const QwtText& title, QWidget* parent = NULL );
 
-    virtual ~QwtPolarPlot();
+    ~QwtPolarPlot() override;
 
     void setTitle( const QString& );
     void setTitle( const QwtText& );
@@ -196,8 +196,8 @@ class QWT_EXPORT QwtPolarPlot : public QFrame, public QwtPolarItemDict
     void setAzimuthOrigin( double );
 
   protected:
-    virtual bool event( QEvent* ) QWT_OVERRIDE;
-    virtual void resizeEvent( QResizeEvent* ) QWT_OVERRIDE;
+    bool event( QEvent* ) override;
+    void resizeEvent( QResizeEvent* ) override;
 
     virtual void updateLayout();
 

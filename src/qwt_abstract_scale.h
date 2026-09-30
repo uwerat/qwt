@@ -47,7 +47,7 @@ class QWT_EXPORT QwtAbstractScale : public QWidget
 
   public:
     explicit QwtAbstractScale( QWidget* parent = NULL );
-    virtual ~QwtAbstractScale();
+    ~QwtAbstractScale() override;
 
     void setScale( double lowerBound, double upperBound );
     void setScale( const QwtInterval& );
@@ -85,7 +85,7 @@ class QWT_EXPORT QwtAbstractScale : public QWidget
     const QwtScaleMap& scaleMap() const;
 
   protected:
-    virtual void changeEvent( QEvent* ) QWT_OVERRIDE;
+    void changeEvent( QEvent* ) override;
 
     void rescale( double lowerBound,
         double upperBound, double stepSize );

@@ -36,7 +36,7 @@ class QWT_EXPORT QwtPlotPicker : public QwtPicker
 
   public:
     explicit QwtPlotPicker( QWidget* canvas );
-    virtual ~QwtPlotPicker();
+    ~QwtPlotPicker() override;
 
     explicit QwtPlotPicker( QwtAxisId xAxisId, QwtAxisId yAxisId, QWidget* );
 
@@ -105,12 +105,12 @@ class QWT_EXPORT QwtPlotPicker : public QwtPicker
     QPointF invTransform( const QPoint& ) const;
     QPoint transform( const QPointF& ) const;
 
-    virtual QwtText trackerText( const QPoint& ) const QWT_OVERRIDE;
+    QwtText trackerText( const QPoint& ) const override;
     virtual QwtText trackerTextF( const QPointF& ) const;
 
-    virtual void move( const QPoint& ) QWT_OVERRIDE;
-    virtual void append( const QPoint& ) QWT_OVERRIDE;
-    virtual bool end( bool ok = true ) QWT_OVERRIDE;
+    void move( const QPoint& ) override;
+    void append( const QPoint& ) override;
+    bool end( bool ok = true ) override;
 
     virtual void axesChanged();
 

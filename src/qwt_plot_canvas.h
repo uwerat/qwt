@@ -102,7 +102,7 @@ class QWT_EXPORT QwtPlotCanvas : public QFrame, public QwtPlotAbstractCanvas
     Q_DECLARE_FLAGS( PaintAttributes, PaintAttribute )
 
     explicit QwtPlotCanvas( QwtPlot* = NULL );
-    virtual ~QwtPlotCanvas();
+    ~QwtPlotCanvas() override;
 
     void setPaintAttribute( PaintAttribute, bool on = true );
     bool testPaintAttribute( PaintAttribute ) const;
@@ -110,7 +110,7 @@ class QWT_EXPORT QwtPlotCanvas : public QFrame, public QwtPlotAbstractCanvas
     const QPixmap* backingStore() const;
     Q_INVOKABLE void invalidateBackingStore();
 
-    virtual bool event( QEvent* ) QWT_OVERRIDE;
+    bool event( QEvent* ) override;
 
     Q_INVOKABLE QPainterPath borderPath( const QRect& ) const;
 
@@ -118,10 +118,10 @@ class QWT_EXPORT QwtPlotCanvas : public QFrame, public QwtPlotAbstractCanvas
     void replot();
 
   protected:
-    virtual void paintEvent( QPaintEvent* ) QWT_OVERRIDE;
-    virtual void resizeEvent( QResizeEvent* ) QWT_OVERRIDE;
+    void paintEvent( QPaintEvent* ) override;
+    void resizeEvent( QResizeEvent* ) override;
 
-    virtual void drawBorder( QPainter* ) QWT_OVERRIDE;
+    void drawBorder( QPainter* ) override;
 
   private:
     class PrivateData;

@@ -84,7 +84,8 @@ class QWT_EXPORT QwtPlotRasterItem : public QwtPlotItem
 
     explicit QwtPlotRasterItem( const QString& title = QString() );
     explicit QwtPlotRasterItem( const QwtText& title );
-    virtual ~QwtPlotRasterItem();
+
+    ~QwtPlotRasterItem() override;
 
     void setPaintAttribute( PaintAttribute, bool on = true );
     bool testPaintAttribute( PaintAttribute ) const;
@@ -97,14 +98,13 @@ class QWT_EXPORT QwtPlotRasterItem : public QwtPlotItem
 
     void invalidateCache();
 
-    virtual void draw( QPainter*,
-        const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect ) const QWT_OVERRIDE;
+    void draw( QPainter*, const QwtScaleMap& xMap, const QwtScaleMap& yMap,
+        const QRectF& canvasRect ) const override;
 
     virtual QRectF pixelHint( const QRectF& ) const;
 
     virtual QwtInterval interval(Qt::Axis) const;
-    virtual QRectF boundingRect() const QWT_OVERRIDE;
+    QRectF boundingRect() const override;
 
   protected:
     /*!

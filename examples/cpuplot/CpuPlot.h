@@ -33,7 +33,7 @@ class CpuPlot : public QwtPlot
     }
 
   protected:
-    void timerEvent( QTimerEvent* ) QWT_OVERRIDE;
+    void timerEvent( QTimerEvent* ) override;
 
   private Q_SLOTS:
     void legendChecked( const QVariant&, bool on );

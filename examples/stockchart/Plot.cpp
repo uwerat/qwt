@@ -23,7 +23,7 @@
 
 namespace
 {
-    class Zoomer : public QwtPlotZoomer
+    class Zoomer final : public QwtPlotZoomer
     {
       public:
         Zoomer( QWidget* canvas )
@@ -34,7 +34,7 @@ namespace
         }
 
       protected:
-        virtual QwtText trackerTextF( const QPointF& pos ) const QWT_OVERRIDE
+        QwtText trackerTextF( const QPointF& pos ) const override
         {
             const QDateTime dt = QwtDate::toDateTime( pos.x() );
 
@@ -55,7 +55,7 @@ namespace
         }
     };
 
-    class DateScaleDraw : public QwtDateScaleDraw
+    class DateScaleDraw final : public QwtDateScaleDraw
     {
       public:
         DateScaleDraw( Qt::TimeSpec timeSpec )
@@ -74,7 +74,7 @@ namespace
         }
     };
 
-    class ZoneItem : public QwtPlotZoneItem
+    class ZoneItem final : public QwtPlotZoneItem
     {
       public:
         ZoneItem( const QString& title )

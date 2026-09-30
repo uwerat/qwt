@@ -1446,12 +1446,12 @@ QFont QwtPainter::scaledFont( const QFont& font, const QPaintDevice* paintDevice
 #else
         class PaintDevice : public QPaintDevice
         {
-            virtual QPaintEngine* paintEngine() const QWT_OVERRIDE
+            QPaintEngine* paintEngine() const override
             {
                 return NULL;
             }
 
-            virtual int metric( PaintDeviceMetric metric ) const QWT_OVERRIDE
+            int metric( PaintDeviceMetric metric ) const override
             {
                 if ( metric == PdmDpiY )
                 {

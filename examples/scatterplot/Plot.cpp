@@ -16,7 +16,7 @@
 
 namespace
 {
-    class DistancePicker : public QwtPlotPicker
+    class DistancePicker final : public QwtPlotPicker
     {
       public:
         DistancePicker( QWidget* canvas )
@@ -27,7 +27,7 @@ namespace
             setRubberBand( QwtPlotPicker::PolygonRubberBand );
         }
 
-        virtual QwtText trackerTextF( const QPointF& pos ) const QWT_OVERRIDE
+        QwtText trackerTextF( const QPointF& pos ) const override
         {
             QwtText text;
 

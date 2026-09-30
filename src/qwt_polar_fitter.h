@@ -25,13 +25,13 @@ class QWT_EXPORT QwtPolarFitter : public QwtCurveFitter
 {
   public:
     QwtPolarFitter( int stepCount = 5 );
-    virtual ~QwtPolarFitter();
+    ~QwtPolarFitter() override;
 
     void setStepCount( int size );
     int stepCount() const;
 
-    virtual QPolygonF fitCurve( const QPolygonF& ) const QWT_OVERRIDE;
-    virtual QPainterPath fitCurvePath( const QPolygonF& ) const QWT_OVERRIDE;
+    QPolygonF fitCurve( const QPolygonF& ) const override;
+    QPainterPath fitCurvePath( const QPolygonF& ) const override;
 
   private:
     class PrivateData;

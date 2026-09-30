@@ -114,7 +114,7 @@ class QWT_EXPORT QwtWidgetOverlay : public QWidget
     };
 
     explicit QwtWidgetOverlay( QWidget* );
-    virtual ~QwtWidgetOverlay();
+    ~QwtWidgetOverlay() override;
 
     void setMaskMode( MaskMode );
     MaskMode maskMode() const;
@@ -122,14 +122,14 @@ class QWT_EXPORT QwtWidgetOverlay : public QWidget
     void setRenderMode( RenderMode );
     RenderMode renderMode() const;
 
-    virtual bool eventFilter( QObject*, QEvent*) QWT_OVERRIDE;
+    bool eventFilter( QObject*, QEvent*) override;
 
   public Q_SLOTS:
     void updateOverlay();
 
   protected:
-    virtual void paintEvent( QPaintEvent* ) QWT_OVERRIDE;
-    virtual void resizeEvent( QResizeEvent* ) QWT_OVERRIDE;
+    void paintEvent( QPaintEvent* ) override;
+    void resizeEvent( QResizeEvent* ) override;
 
     virtual QRegion maskHint() const;
 

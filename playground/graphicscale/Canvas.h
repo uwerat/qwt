@@ -21,12 +21,12 @@ class Canvas : public QWidget
     };
 
     Canvas( Mode, QWidget* parent = NULL );
-    virtual ~Canvas();
+    ~Canvas() override;
 
     void setSvg( const QByteArray& );
 
   protected:
-    virtual void paintEvent( QPaintEvent* ) QWT_OVERRIDE;
+    void paintEvent( QPaintEvent* ) override;
 
   private:
     void render( QPainter*, const QRect& ) const;

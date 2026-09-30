@@ -100,7 +100,7 @@ class QwtSeriesStore : public virtual QwtAbstractSeriesStore
        \return Number of samples of the series
        \sa setData(), QwtSeriesData<T>::size()
      */
-    virtual size_t dataSize() const QWT_OVERRIDE;
+    size_t dataSize() const override;
 
     /*!
        \return Bounding rectangle of the series
@@ -108,7 +108,7 @@ class QwtSeriesStore : public virtual QwtAbstractSeriesStore
 
        \sa QwtSeriesData<T>::boundingRect()
      */
-    virtual QRectF dataRect() const QWT_OVERRIDE;
+    QRectF dataRect() const override;
 
     /*!
        Set a the "rect of interest" for the series
@@ -116,7 +116,7 @@ class QwtSeriesStore : public virtual QwtAbstractSeriesStore
        \param rect Rectangle of interest
        \sa QwtSeriesData<T>::setRectOfInterest()
      */
-    virtual void setRectOfInterest( const QRectF& rect ) QWT_OVERRIDE;
+    void setRectOfInterest( const QRectF& rect ) override;
 
     /*!
        Replace a series without deleting the previous one

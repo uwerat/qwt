@@ -25,7 +25,7 @@ namespace
             parent->installEventFilter( this );
         }
 
-        virtual bool eventFilter( QObject* object, QEvent* event ) QWT_OVERRIDE
+        bool eventFilter( QObject* object, QEvent* event ) override
         {
             if ( event->type() == QEvent::Wheel && !m_ignoreWheelEvent )
             {

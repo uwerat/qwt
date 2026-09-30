@@ -80,7 +80,7 @@ class QWT_EXPORT QwtCounter : public QWidget
     };
 
     explicit QwtCounter( QWidget* parent = NULL );
-    virtual ~QwtCounter();
+    ~QwtCounter() override;
 
     void setValid( bool );
     bool isValid() const;
@@ -97,7 +97,7 @@ class QWT_EXPORT QwtCounter : public QWidget
     void setIncSteps( QwtCounter::Button, int numSteps );
     int incSteps( QwtCounter::Button ) const;
 
-    virtual QSize sizeHint() const QWT_OVERRIDE;
+    QSize sizeHint() const override;
 
     double singleStep() const;
     void setSingleStep( double stepSize );
@@ -139,9 +139,9 @@ class QWT_EXPORT QwtCounter : public QWidget
     void valueChanged ( double value );
 
   protected:
-    virtual bool event( QEvent* ) QWT_OVERRIDE;
-    virtual void wheelEvent( QWheelEvent* ) QWT_OVERRIDE;
-    virtual void keyPressEvent( QKeyEvent* ) QWT_OVERRIDE;
+    bool event( QEvent* ) override;
+    void wheelEvent( QWheelEvent* ) override;
+    void keyPressEvent( QKeyEvent* ) override;
 
   private Q_SLOTS:
     void btnReleased();

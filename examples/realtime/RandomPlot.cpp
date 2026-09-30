@@ -29,7 +29,7 @@ namespace
             setRubberBandPen( QPen( Qt::red ) );
         }
 
-        virtual QwtText trackerTextF( const QPointF& pos ) const QWT_OVERRIDE
+        QwtText trackerTextF( const QPointF& pos ) const override
         {
             QColor bg( Qt::white );
 
@@ -38,7 +38,7 @@ namespace
             return text;
         }
 
-        virtual void rescale() QWT_OVERRIDE
+        void rescale() override
         {
             QwtScaleWidget* scaleWidget = plot()->axisWidget( yAxis() );
             QwtScaleDraw* sd = scaleWidget->scaleDraw();

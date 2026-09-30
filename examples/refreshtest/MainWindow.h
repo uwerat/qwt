@@ -18,7 +18,7 @@ class MainWindow : public QMainWindow
 
   public:
     MainWindow( QWidget* parent = NULL );
-    virtual bool eventFilter( QObject*, QEvent* ) QWT_OVERRIDE;
+    bool eventFilter( QObject*, QEvent* ) override;
 
   private Q_SLOTS:
     void applySettings( const Settings& );

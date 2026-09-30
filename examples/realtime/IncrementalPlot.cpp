@@ -14,10 +14,10 @@
 
 namespace
 {
-    class CurveData : public QwtArraySeriesData< QPointF >
+    class CurveData final : public QwtArraySeriesData< QPointF >
     {
       public:
-        virtual QRectF boundingRect() const QWT_OVERRIDE
+        QRectF boundingRect() const override
         {
             if ( cachedBoundingRect.width() < 0.0 )
                 cachedBoundingRect = qwtBoundingRect( *this );

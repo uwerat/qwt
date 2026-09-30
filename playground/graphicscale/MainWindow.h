@@ -16,7 +16,7 @@ class MainWindow : public QMainWindow
 
   public:
     MainWindow();
-    virtual ~MainWindow();
+    ~MainWindow() override;
 
   private Q_SLOTS:
     void loadSVG();

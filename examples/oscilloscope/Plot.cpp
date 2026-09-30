@@ -20,7 +20,7 @@
 
 namespace
 {
-    class Canvas : public QwtPlotCanvas
+    class Canvas final : public QwtPlotCanvas
     {
       public:
         Canvas( QwtPlot* plot = NULL )
@@ -86,7 +86,7 @@ namespace
         }
     };
 
-    class CurveData : public QwtSeriesData< QPointF >
+    class CurveData final : public QwtSeriesData< QPointF >
     {
       public:
         const SignalData& values() const
@@ -99,17 +99,17 @@ namespace
             return SignalData::instance();
         }
 
-        virtual QPointF sample( size_t index ) const QWT_OVERRIDE
+        QPointF sample( size_t index ) const override
         {
             return SignalData::instance().value( index );
         }
 
-        virtual size_t size() const QWT_OVERRIDE
+        size_t size() const override
         {
             return SignalData::instance().size();
         }
 
-        virtual QRectF boundingRect() const QWT_OVERRIDE
+        QRectF boundingRect() const override
         {
             return SignalData::instance().boundingRect();
         }
