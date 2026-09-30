@@ -53,7 +53,7 @@ namespace
         QString domXml() const override { return m_domXml; }
         QString includeFile() const override { return m_include; }
         QString name() const override { return m_name; }
-        virtual QString toolTip() const { return m_toolTip; }
+        QString toolTip() const override { return m_toolTip; }
         QString whatsThis() const override { return m_whatsThis; }
 
       protected:
@@ -521,7 +521,7 @@ namespace
             qDeleteAll( m_plugins );
         }
 
-        QList< QDesignerCustomWidgetInterface* > customWidgets() const
+        QList< QDesignerCustomWidgetInterface* > customWidgets() const override
         {
             return m_plugins;
         }
