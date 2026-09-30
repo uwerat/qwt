@@ -24,7 +24,7 @@
 #include <qpainterpath.h>
 #include <qnumeric.h>
 
-#include <climits>
+#include <limits>
 
 static inline QRectF qwtIntersectedClipRect( const QRectF& rect, QPainter* painter )
 {

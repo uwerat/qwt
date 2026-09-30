@@ -12,6 +12,10 @@
 
 #include <qglobal.h>
 
+#if QT_VERSION < QT_VERSION_CHECK( 5, 6, 0 )
+    static_assert( false, "Qwt requires Qt >= 5.6" );
+#endif
+
 // QWT_VERSION is (major << 16) + (minor << 8) + patch.
 
 #define QWT_VERSION       0x060400
