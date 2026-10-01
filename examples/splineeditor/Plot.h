@@ -16,7 +16,7 @@ class Plot : public QwtPlot
     Q_OBJECT
 
   public:
-    Plot( bool parametric, QWidget* parent = NULL );
+    Plot( bool parametric, QWidget* parent = nullptr );
 
     bool eventFilter( QObject*, QEvent* ) override;
 

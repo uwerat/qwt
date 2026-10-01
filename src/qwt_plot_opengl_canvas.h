@@ -73,8 +73,8 @@ class QWT_EXPORT QwtPlotOpenGLCanvas : public QOpenGLWidget, public QwtPlotAbstr
     //! Paint attributes
     Q_DECLARE_FLAGS( PaintAttributes, PaintAttribute )
 
-    explicit QwtPlotOpenGLCanvas( QwtPlot* = NULL );
-    explicit QwtPlotOpenGLCanvas( int samples, QwtPlot* = NULL);
+    explicit QwtPlotOpenGLCanvas( QwtPlot* = nullptr );
+    explicit QwtPlotOpenGLCanvas( int samples, QwtPlot* = nullptr);
 
     ~QwtPlotOpenGLCanvas() override;
 

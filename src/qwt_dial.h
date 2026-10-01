@@ -92,7 +92,7 @@ class QWT_EXPORT QwtDial : public QwtAbstractSlider
         RotateScale
     };
 
-    explicit QwtDial( QWidget* parent = NULL );
+    explicit QwtDial( QWidget* parent = nullptr );
     ~QwtDial() override;
 
     void setFrameShadow( Shadow );

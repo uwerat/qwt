@@ -55,7 +55,7 @@ class QWT_EXPORT QwtWheel : public QWidget
     Q_PROPERTY( int wheelBorderWidth READ wheelBorderWidth WRITE setWheelBorderWidth )
 
   public:
-    explicit QwtWheel( QWidget* parent = NULL );
+    explicit QwtWheel( QWidget* parent = nullptr );
     ~QwtWheel() override;
 
     double value() const;

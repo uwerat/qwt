@@ -157,7 +157,7 @@ uint QwtDynGridLayout::itemCount() const
 QLayoutItem* QwtDynGridLayout::itemAt( int index ) const
 {
     if ( index < 0 || index >= m_data->itemList.count() )
-        return NULL;
+        return nullptr;
 
     return m_data->itemList.at( index );
 }
@@ -172,7 +172,7 @@ QLayoutItem* QwtDynGridLayout::itemAt( int index ) const
 QLayoutItem* QwtDynGridLayout::takeAt( int index )
 {
     if ( index < 0 || index >= m_data->itemList.count() )
-        return NULL;
+        return nullptr;
 
     m_data->isDirty = true;
     return m_data->itemList.takeAt( index );

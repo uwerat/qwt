@@ -63,8 +63,8 @@ class QWT_EXPORT QwtSlider : public QwtAbstractSlider
         TrailingScale
     };
 
-    explicit QwtSlider( QWidget* parent = NULL );
-    explicit QwtSlider( Qt::Orientation, QWidget* parent = NULL );
+    explicit QwtSlider( QWidget* parent = nullptr );
+    explicit QwtSlider( Qt::Orientation, QWidget* parent = nullptr );
 
     ~QwtSlider() override;
 

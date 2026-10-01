@@ -20,7 +20,7 @@ class WheelBox : public QWidget
     Q_OBJECT
   public:
     WheelBox( Qt::Orientation,
-        int type, QWidget* parent = NULL );
+        int type, QWidget* parent = nullptr );
 
   private Q_SLOTS:
     void setNum( double v );

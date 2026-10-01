@@ -20,7 +20,7 @@ class Canvas : public QWidget
         VectorGraphic
     };
 
-    Canvas( Mode, QWidget* parent = NULL );
+    Canvas( Mode, QWidget* parent = nullptr );
     ~Canvas() override;
 
     void setSvg( const QByteArray& );

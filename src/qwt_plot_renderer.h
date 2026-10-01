@@ -93,7 +93,7 @@ class QWT_EXPORT QwtPlotRenderer : public QObject
 
     Q_DECLARE_FLAGS( LayoutFlags, LayoutFlag )
 
-    explicit QwtPlotRenderer( QObject* = NULL );
+    explicit QwtPlotRenderer( QObject* = nullptr );
     ~QwtPlotRenderer() override;
 
     void setDiscardFlag( DiscardFlag flag, bool on = true );

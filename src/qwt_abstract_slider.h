@@ -47,7 +47,7 @@ class QWT_EXPORT QwtAbstractSlider : public QwtAbstractScale
     Q_PROPERTY( bool invertedControls READ invertedControls WRITE setInvertedControls )
 
   public:
-    explicit QwtAbstractSlider( QWidget* parent = NULL );
+    explicit QwtAbstractSlider( QWidget* parent = nullptr );
     ~QwtAbstractSlider() override;
 
     void setValid( bool );

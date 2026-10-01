@@ -101,7 +101,7 @@ QwtLegendLabel::QwtLegendLabel( QWidget* parent )
 QwtLegendLabel::~QwtLegendLabel()
 {
     delete m_data;
-    m_data = NULL;
+    m_data = nullptr;
 }
 
 /*!

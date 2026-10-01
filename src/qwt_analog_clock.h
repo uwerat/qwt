@@ -64,7 +64,7 @@ class QWT_EXPORT QwtAnalogClock : public QwtDial
         NHands
     };
 
-    explicit QwtAnalogClock( QWidget* parent = NULL );
+    explicit QwtAnalogClock( QWidget* parent = nullptr );
     ~QwtAnalogClock() override;
 
     void setHand( Hand, QwtDialNeedle* );

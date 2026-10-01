@@ -12,7 +12,7 @@ class TVPlot : public QwtPlot
     Q_OBJECT
 
   public:
-    TVPlot( QWidget* = NULL );
+    TVPlot( QWidget* = nullptr );
 
   public Q_SLOTS:
     void setMode( int );

@@ -17,7 +17,7 @@ class Legend : public QwtAbstractLegend
     Q_OBJECT
 
   public:
-    explicit Legend( QWidget* parent = NULL );
+    explicit Legend( QWidget* parent = nullptr );
     ~Legend() override;
 
     void renderLegend( QPainter*,

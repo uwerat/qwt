@@ -15,7 +15,7 @@
 class Plot : public QwtPlot
 {
   public:
-    Plot( QWidget* = NULL);
+    Plot( QWidget* = nullptr );
 
   protected:
     void timerEvent( QTimerEvent* ) override;

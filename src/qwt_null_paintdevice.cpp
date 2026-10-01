@@ -95,7 +95,7 @@ void QwtNullPaintDevice::PaintEngine::drawRects(
     const QRect* rects, int rectCount)
 {
     QwtNullPaintDevice* device = nullDevice();
-    if ( device == NULL )
+    if ( device == nullptr )
         return;
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
@@ -111,7 +111,7 @@ void QwtNullPaintDevice::PaintEngine::drawRects(
     const QRectF* rects, int rectCount)
 {
     QwtNullPaintDevice* device = nullDevice();
-    if ( device == NULL )
+    if ( device == nullptr )
         return;
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
@@ -127,7 +127,7 @@ void QwtNullPaintDevice::PaintEngine::drawLines(
     const QLine* lines, int lineCount)
 {
     QwtNullPaintDevice* device = nullDevice();
-    if ( device == NULL )
+    if ( device == nullptr )
         return;
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
@@ -143,7 +143,7 @@ void QwtNullPaintDevice::PaintEngine::drawLines(
     const QLineF* lines, int lineCount)
 {
     QwtNullPaintDevice* device = nullDevice();
-    if ( device == NULL )
+    if ( device == nullptr )
         return;
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
@@ -159,7 +159,7 @@ void QwtNullPaintDevice::PaintEngine::drawEllipse(
     const QRectF& rect)
 {
     QwtNullPaintDevice* device = nullDevice();
-    if ( device == NULL )
+    if ( device == nullptr )
         return;
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
@@ -175,7 +175,7 @@ void QwtNullPaintDevice::PaintEngine::drawEllipse(
     const QRect& rect)
 {
     QwtNullPaintDevice* device = nullDevice();
-    if ( device == NULL )
+    if ( device == nullptr )
         return;
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
@@ -192,7 +192,7 @@ void QwtNullPaintDevice::PaintEngine::drawPath(
     const QPainterPath& path)
 {
     QwtNullPaintDevice* device = nullDevice();
-    if ( device == NULL )
+    if ( device == nullptr )
         return;
 
     device->drawPath( path );
@@ -202,7 +202,7 @@ void QwtNullPaintDevice::PaintEngine::drawPoints(
     const QPointF* points, int pointCount)
 {
     QwtNullPaintDevice* device = nullDevice();
-    if ( device == NULL )
+    if ( device == nullptr )
         return;
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
@@ -218,7 +218,7 @@ void QwtNullPaintDevice::PaintEngine::drawPoints(
     const QPoint* points, int pointCount)
 {
     QwtNullPaintDevice* device = nullDevice();
-    if ( device == NULL )
+    if ( device == nullptr )
         return;
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
@@ -234,7 +234,7 @@ void QwtNullPaintDevice::PaintEngine::drawPolygon(
     const QPointF* points, int pointCount, PolygonDrawMode mode)
 {
     QwtNullPaintDevice* device = nullDevice();
-    if ( device == NULL )
+    if ( device == nullptr )
         return;
 
     if ( device->mode() == QwtNullPaintDevice::PathMode )
@@ -262,7 +262,7 @@ void QwtNullPaintDevice::PaintEngine::drawPolygon(
     const QPoint* points, int pointCount, PolygonDrawMode mode)
 {
     QwtNullPaintDevice* device = nullDevice();
-    if ( device == NULL )
+    if ( device == nullptr )
         return;
 
     if ( device->mode() == QwtNullPaintDevice::PathMode )
@@ -290,7 +290,7 @@ void QwtNullPaintDevice::PaintEngine::drawPixmap(
     const QRectF& rect, const QPixmap& pm, const QRectF& subRect )
 {
     QwtNullPaintDevice* device = nullDevice();
-    if ( device == NULL )
+    if ( device == nullptr )
         return;
 
     device->drawPixmap( rect, pm, subRect );
@@ -300,7 +300,7 @@ void QwtNullPaintDevice::PaintEngine::drawTextItem(
     const QPointF& pos, const QTextItem& textItem)
 {
     QwtNullPaintDevice* device = nullDevice();
-    if ( device == NULL )
+    if ( device == nullptr )
         return;
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
@@ -317,7 +317,7 @@ void QwtNullPaintDevice::PaintEngine::drawTiledPixmap(
     const QPointF& subRect)
 {
     QwtNullPaintDevice* device = nullDevice();
-    if ( device == NULL )
+    if ( device == nullptr )
         return;
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
@@ -334,7 +334,7 @@ void QwtNullPaintDevice::PaintEngine::drawImage(
     const QRectF& subRect, Qt::ImageConversionFlags flags)
 {
     QwtNullPaintDevice* device = nullDevice();
-    if ( device == NULL )
+    if ( device == nullptr )
         return;
 
     device->drawImage( rect, image, subRect, flags );
@@ -344,7 +344,7 @@ void QwtNullPaintDevice::PaintEngine::updateState(
     const QPaintEngineState& engineState)
 {
     QwtNullPaintDevice* device = nullDevice();
-    if ( device == NULL )
+    if ( device == nullptr )
         return;
 
     device->updateState( engineState );
@@ -353,14 +353,14 @@ void QwtNullPaintDevice::PaintEngine::updateState(
 inline QwtNullPaintDevice* QwtNullPaintDevice::PaintEngine::nullDevice()
 {
     if ( !isActive() )
-        return NULL;
+        return nullptr;
 
     return static_cast< QwtNullPaintDevice* >( paintDevice() );
 }
 
 //! Constructor
 QwtNullPaintDevice::QwtNullPaintDevice():
-    m_engine( NULL )
+    m_engine( nullptr )
 {
     m_data = new PrivateData;
 }
@@ -395,7 +395,7 @@ QwtNullPaintDevice::Mode QwtNullPaintDevice::mode() const
 //! See QPaintDevice::paintEngine()
 QPaintEngine* QwtNullPaintDevice::paintEngine() const
 {
-    if ( m_engine == NULL )
+    if ( m_engine == nullptr )
     {
         QwtNullPaintDevice* that =
             const_cast< QwtNullPaintDevice* >( this );

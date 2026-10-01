@@ -72,7 +72,7 @@ MainWindow::~MainWindow()
 void MainWindow::loadSVG()
 {
     QString dir = "/home1/uwe/qwt/qwt/tests/svg";
-    const QString fileName = QFileDialog::getOpenFileName( NULL,
+    const QString fileName = QFileDialog::getOpenFileName( nullptr,
         "Load a Scaleable Vector Graphic (SVG) Document",
         dir, "SVG Files (*.svg)" );
 

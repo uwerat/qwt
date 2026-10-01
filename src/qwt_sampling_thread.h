@@ -40,7 +40,7 @@ class QWT_EXPORT QwtSamplingThread : public QThread
     void stop();
 
   protected:
-    explicit QwtSamplingThread( QObject* parent = NULL );
+    explicit QwtSamplingThread( QObject* parent = nullptr );
 
     void run() override;
 

@@ -96,7 +96,7 @@ class QwtWidgetOverlay::PrivateData
     PrivateData()
         : maskMode( QwtWidgetOverlay::MaskHint )
         , renderMode( QwtWidgetOverlay::AutoRenderMode )
-        , rgbaBuffer( NULL )
+        , rgbaBuffer( nullptr )
     {
     }
 
@@ -110,7 +110,7 @@ class QwtWidgetOverlay::PrivateData
         if ( rgbaBuffer )
         {
             std::free( rgbaBuffer );
-            rgbaBuffer = NULL;
+            rgbaBuffer = nullptr;
         }
     }
 

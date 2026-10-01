@@ -119,7 +119,7 @@ class QWT_EXPORT QwtKnob : public QwtAbstractSlider
         Notch
     };
 
-    explicit QwtKnob( QWidget* parent = NULL );
+    explicit QwtKnob( QWidget* parent = nullptr );
     virtual ~QwtKnob();
 
     void setAlignment( Qt::Alignment );

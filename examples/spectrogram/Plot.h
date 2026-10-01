@@ -24,7 +24,7 @@ class Plot : public QwtPlot
         AlphaMap
     };
 
-    Plot( QWidget* = NULL );
+    Plot( QWidget* = nullptr );
 
   Q_SIGNALS:
     void rendered( const QString& status );

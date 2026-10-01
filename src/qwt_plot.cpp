@@ -69,10 +69,10 @@ static void qwtSetTabOrder(
         QWidget* proxy2 = to->focusProxy();
 
         from->setFocusPolicy( Qt::TabFocus );
-        from->setFocusProxy( NULL);
+        from->setFocusProxy( nullptr);
 
         to->setFocusPolicy( Qt::TabFocus );
-        to->setFocusProxy( NULL);
+        to->setFocusProxy( nullptr);
 
         QWidget::setTabOrder( from, to );
 
@@ -157,7 +157,7 @@ void QwtPlot::initPlot( const QwtText& title )
     m_data->footerLabel->setText( footer );
 
     // legend
-    m_data->legend = NULL;
+    m_data->legend = nullptr;
 
     // axes
     initAxesData();
@@ -968,7 +968,7 @@ void QwtPlot::insertLegend( QwtAbstractLegend* legend,
                 }
             }
 
-            QWidget* previousInChain = NULL;
+            QWidget* previousInChain = nullptr;
             switch ( m_data->layout->legendPosition() )
             {
                 case LeftLegend:
@@ -1026,7 +1026,7 @@ void QwtPlot::updateLegend()
  */
 void QwtPlot::updateLegend( const QwtPlotItem* plotItem )
 {
-    if ( plotItem == NULL )
+    if ( plotItem == nullptr )
         return;
 
     QList< QwtLegendData > legendData;
@@ -1148,7 +1148,7 @@ QVariant QwtPlot::itemToInfo( QwtPlotItem* plotItem ) const
         return qvariant_cast<QwtPlotItem *>( itemInfo );
    \endcode
    \param itemInfo Plot item
-   \return A plot item, when successful, otherwise a NULL pointer.
+   \return A plot item, when successful, otherwise a nullptr.
    \sa itemToInfo()
  */
 QwtPlotItem* QwtPlot::infoToItem( const QVariant& itemInfo ) const
@@ -1156,7 +1156,7 @@ QwtPlotItem* QwtPlot::infoToItem( const QVariant& itemInfo ) const
     if ( itemInfo.canConvert< QwtPlotItem* >() )
         return qvariant_cast< QwtPlotItem* >( itemInfo );
 
-    return NULL;
+    return nullptr;
 }
 
 #include "moc_qwt_plot.cpp"

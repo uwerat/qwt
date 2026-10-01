@@ -105,8 +105,8 @@ class QWT_EXPORT QwtPlot : public QFrame, public QwtPlotDict
         TopLegend
     };
 
-    explicit QwtPlot( QWidget* = NULL );
-    explicit QwtPlot( const QwtText& title, QWidget* = NULL );
+    explicit QwtPlot( QWidget* = nullptr );
+    explicit QwtPlot( const QwtText& title, QWidget* = nullptr );
 
     ~QwtPlot() override;
 

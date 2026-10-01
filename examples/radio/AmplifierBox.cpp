@@ -22,7 +22,7 @@
 class Knob : public QWidget
 {
   public:
-    Knob( const QString& title, double min, double max, QWidget* parent = NULL )
+    Knob( const QString& title, double min, double max, QWidget* parent = nullptr )
         : QWidget( parent )
     {
         m_knob = new QwtKnob( this );
@@ -96,7 +96,7 @@ class Knob : public QWidget
 class Thermo : public QWidget
 {
   public:
-    Thermo( const QString& title, QWidget* parent = NULL )
+    Thermo( const QString& title, QWidget* parent = nullptr )
         : QWidget( parent )
     {
         m_thermo = new QwtThermo( this );

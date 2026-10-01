@@ -228,7 +228,7 @@ void Plot::setMode( int style )
     if ( style == Tube )
     {
         m_intervalCurve->setStyle( QwtPlotIntervalCurve::Tube );
-        m_intervalCurve->setSymbol( NULL );
+        m_intervalCurve->setSymbol( nullptr );
         m_intervalCurve->setRenderHint( QwtPlotItem::RenderAntialiased, true );
     }
     else

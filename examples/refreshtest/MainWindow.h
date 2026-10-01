@@ -17,7 +17,7 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
   public:
-    MainWindow( QWidget* parent = NULL );
+    MainWindow( QWidget* parent = nullptr );
     bool eventFilter( QObject*, QEvent* ) override;
 
   private Q_SLOTS:

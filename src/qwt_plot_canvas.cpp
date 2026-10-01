@@ -19,7 +19,7 @@ class QwtPlotCanvas::PrivateData
 {
   public:
     PrivateData()
-        : backingStore( NULL )
+        : backingStore( nullptr )
     {
     }
 
@@ -83,7 +83,7 @@ void QwtPlotCanvas::setPaintAttribute( PaintAttribute attribute, bool on )
         {
             if ( on )
             {
-                if ( m_data->backingStore == NULL )
+                if ( m_data->backingStore == nullptr )
                     m_data->backingStore = new QPixmap();
 
                 if ( isVisible() )
@@ -94,7 +94,7 @@ void QwtPlotCanvas::setPaintAttribute( PaintAttribute attribute, bool on )
             else
             {
                 delete m_data->backingStore;
-                m_data->backingStore = NULL;
+                m_data->backingStore = nullptr;
             }
             break;
         }
@@ -176,7 +176,7 @@ void QwtPlotCanvas::paintEvent( QPaintEvent* event )
     painter.setClipRegion( event->region() );
 
     if ( testPaintAttribute( QwtPlotCanvas::BackingStore ) &&
-        m_data->backingStore != NULL )
+        m_data->backingStore != nullptr )
     {
         QPixmap& bs = *m_data->backingStore;
         if ( bs.size() != size() * QwtPainter::devicePixelRatio( &bs ) )

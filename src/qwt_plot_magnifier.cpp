@@ -111,7 +111,7 @@ const QwtPlot* QwtPlotMagnifier::plot() const
 void QwtPlotMagnifier::rescale( double factor )
 {
     QwtPlot* plt = plot();
-    if ( plt == NULL )
+    if ( plt == nullptr )
         return;
 
     factor = qAbs( factor );

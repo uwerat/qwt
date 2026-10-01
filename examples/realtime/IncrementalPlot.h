@@ -15,7 +15,7 @@ class IncrementalPlot : public QwtPlot
     Q_OBJECT
 
   public:
-    IncrementalPlot( QWidget* parent = NULL );
+    IncrementalPlot( QWidget* parent = nullptr );
     ~IncrementalPlot() override;
 
     void appendPoint( const QPointF& );

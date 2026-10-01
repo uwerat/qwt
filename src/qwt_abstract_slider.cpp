@@ -672,7 +672,7 @@ double QwtAbstractSlider::incrementedValue(
     const QwtTransform* transformation =
         scaleMap().transformation();
 
-    if ( transformation == NULL )
+    if ( transformation == nullptr )
     {
         const double range = maximum() - minimum();
         value += stepCount * range / m_data->totalSteps;
@@ -757,7 +757,7 @@ double QwtAbstractSlider::alignedValue( double value ) const
 
     double stepSize;
 
-    if ( scaleMap().transformation() == NULL )
+    if ( scaleMap().transformation() == nullptr )
     {
         stepSize = ( maximum() - minimum() ) / m_data->totalSteps;
         if ( stepSize > 0.0 )

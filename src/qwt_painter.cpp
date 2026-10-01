@@ -1367,7 +1367,7 @@ qreal QwtPainter::horizontalAdvance(
  */
 QFont QwtPainter::scaledFont( const QFont& font, const QPaintDevice* paintDevice )
 {
-    if ( paintDevice == NULL )
+    if ( paintDevice == nullptr )
     {
 #if QT_VERSION < 0x060000
         paintDevice = QApplication::desktop();
@@ -1376,7 +1376,7 @@ QFont QwtPainter::scaledFont( const QFont& font, const QPaintDevice* paintDevice
         {
             QPaintEngine* paintEngine() const override
             {
-                return NULL;
+                return nullptr;
             }
 
             int metric( PaintDeviceMetric metric ) const override

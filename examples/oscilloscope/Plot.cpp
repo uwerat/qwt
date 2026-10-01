@@ -23,7 +23,7 @@ namespace
     class Canvas final : public QwtPlotCanvas
     {
       public:
-        Canvas( QwtPlot* plot = NULL )
+        Canvas( QwtPlot* plot = nullptr )
             : QwtPlotCanvas( plot )
         {
             /*

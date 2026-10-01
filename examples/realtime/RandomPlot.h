@@ -15,7 +15,7 @@ class RandomPlot : public IncrementalPlot
     Q_OBJECT
 
   public:
-    RandomPlot( QWidget* parent = NULL );
+    RandomPlot( QWidget* parent = nullptr );
 
     QSize sizeHint() const override;
 

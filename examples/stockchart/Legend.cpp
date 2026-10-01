@@ -82,7 +82,7 @@ QStandardItem* LegendTreeView::rootItem( int rtti )
             return item;
     }
 
-    return NULL;
+    return nullptr;
 }
 
 QList< QStandardItem* > LegendTreeView::itemList(
@@ -291,7 +291,7 @@ void Legend::updateLegend( const QVariant& itemInfo,
 
     if ( !legendData.isEmpty() )
     {
-        if ( rootItem == NULL )
+        if ( rootItem == nullptr )
             rootItem = m_treeView->insertRootItem( plotItem->rtti() );
 
         while ( itemList.size() < legendData.size() )

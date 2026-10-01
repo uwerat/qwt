@@ -18,7 +18,7 @@ class SliderBox : public QWidget
 {
     Q_OBJECT
   public:
-    SliderBox( int sliderType, QWidget* parent = NULL );
+    SliderBox( int sliderType, QWidget* parent = nullptr );
 
   private Q_SLOTS:
     void setNum( double v );

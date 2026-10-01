@@ -964,7 +964,7 @@ class QwtSplineCubic::PrivateData
    The default setting is a non closing natural spline with no parametrization.
  */
 QwtSplineCubic::QwtSplineCubic()
-    : m_data( NULL )
+    : m_data( nullptr )
 {
     // a natural spline
 

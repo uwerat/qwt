@@ -81,8 +81,8 @@ class QWT_EXPORT QwtPolarPlot : public QFrame, public QwtPolarItemDict
         ExternalLegend
     };
 
-    explicit QwtPolarPlot( QWidget* parent = NULL );
-    QwtPolarPlot( const QwtText& title, QWidget* parent = NULL );
+    explicit QwtPolarPlot( QWidget* parent = nullptr );
+    QwtPolarPlot( const QwtText& title, QWidget* parent = nullptr );
 
     ~QwtPolarPlot() override;
 

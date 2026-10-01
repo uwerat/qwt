@@ -100,7 +100,7 @@ class QWT_EXPORT QwtThermo : public QwtAbstractScale
         OriginCustom
     };
 
-    explicit QwtThermo( QWidget* parent = NULL );
+    explicit QwtThermo( QWidget* parent = nullptr );
     ~QwtThermo() override;
 
     void setOrientation( Qt::Orientation );

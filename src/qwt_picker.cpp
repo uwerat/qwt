@@ -121,7 +121,7 @@ class QwtPicker::PrivateData
   public:
     PrivateData():
         enabled( false ),
-        stateMachine( NULL ),
+        stateMachine( nullptr ),
         resizeMode( QwtPicker::Stretch ),
         rubberBand( QwtPicker::NoRubberBand ),
         trackerMode( QwtPicker::AlwaysOff ),
@@ -266,7 +266,7 @@ QWidget* QwtPicker::parentWidget()
     if ( obj && obj->isWidgetType() )
         return static_cast< QWidget* >( obj );
 
-    return NULL;
+    return nullptr;
 }
 
 //! Return the parent widget, where the selection happens
@@ -276,7 +276,7 @@ const QWidget* QwtPicker::parentWidget() const
     if ( obj && obj->isWidgetType() )
         return static_cast< const QWidget* >( obj );
 
-    return NULL;
+    return nullptr;
 }
 
 /*!
@@ -923,7 +923,7 @@ bool QwtPicker::eventFilter( QObject* object, QEvent* event )
                    Adding/deleting additional event filters inside of an event filter
                    is not safe dues to the implementation in Qt ( changing a list while iterating ).
                    So we create the overlays in a way, that they don't install en event filter
-                   ( parent set to NULL ) and do the resizing here.
+                   ( parent set to nullptr ) and do the resizing here.
                  */
                 if ( m_data->trackerOverlay )
                     m_data->trackerOverlay->resize( re->size() );
@@ -1528,7 +1528,7 @@ void QwtPicker::updateDisplay()
     {
         if ( rw.isNull() )
         {
-            rw = new Rubberband( this, NULL ); // NULL -> no extra event filter
+            rw = new Rubberband( this, nullptr ); // nullptr -> no extra event filter
             rw->setObjectName( "PickerRubberBand" );
             rw->setParent( w );
             rw->resize( w->size() );
@@ -1550,7 +1550,7 @@ void QwtPicker::updateDisplay()
             {
                 rw->hide();
                 rw->deleteLater();
-                rw = NULL;
+                rw = nullptr;
             }
         }
         else
@@ -1564,7 +1564,7 @@ void QwtPicker::updateDisplay()
     {
         if ( tw.isNull() )
         {
-            tw = new Tracker( this, NULL ); // NULL -> no extra event filter
+            tw = new Tracker( this, nullptr ); // nullptr -> no extra event filter
             tw->setObjectName( "PickerTracker" );
             tw->setParent( w );
             tw->resize( w->size() );
@@ -1581,7 +1581,7 @@ void QwtPicker::updateDisplay()
             {
                 tw->hide();
                 tw->deleteLater();
-                tw = NULL;
+                tw = nullptr;
             }
         }
         else
