@@ -35,12 +35,7 @@ inline static bool qwtIsIncreasing(
 class QwtPlotMultiBarChart::PrivateData
 {
   public:
-    PrivateData()
-        : style( QwtPlotMultiBarChart::Grouped )
-    {
-    }
-
-    QwtPlotMultiBarChart::ChartStyle style;
+    ChartStyle style = Grouped;
     QList< QwtText > barTitles;
     QMap< int, QwtColumnSymbol* > symbolMap;
 };
@@ -52,7 +47,8 @@ class QwtPlotMultiBarChart::PrivateData
 QwtPlotMultiBarChart::QwtPlotMultiBarChart( const QwtText& title )
     : QwtPlotAbstractBarChart( title )
 {
-    init();
+    m_data = new PrivateData;
+    setData( new QwtSetSeriesData() );
 }
 
 /*!
@@ -60,9 +56,8 @@ QwtPlotMultiBarChart::QwtPlotMultiBarChart( const QwtText& title )
    \param title Title of the chart
  */
 QwtPlotMultiBarChart::QwtPlotMultiBarChart( const QString& title )
-    : QwtPlotAbstractBarChart( QwtText( title ) )
+    : QwtPlotMultiBarChart( QwtText( title ) )
 {
-    init();
 }
 
 //! Destructor
@@ -70,12 +65,6 @@ QwtPlotMultiBarChart::~QwtPlotMultiBarChart()
 {
     resetSymbolMap();
     delete m_data;
-}
-
-void QwtPlotMultiBarChart::init()
-{
-    m_data = new PrivateData;
-    setData( new QwtSetSeriesData() );
 }
 
 //! \return QwtPlotItem::Rtti_PlotBarChart

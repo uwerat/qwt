@@ -75,36 +75,24 @@ static inline double qwtBoundedAngle( double min, double angle, double max )
 class QwtDial::PrivateData
 {
   public:
-    PrivateData()
-        : frameShadow( Sunken )
-        , lineWidth( 0 )
-        , mode( RotateNeedle )
-        , origin( 90.0 )
-        , minScaleArc( 0.0 )
-        , maxScaleArc( 0.0 )
-        , needle( nullptr )
-        , arcOffset( 0.0 )
-        , mouseOffset( 0.0 )
-    {
-    }
-
     ~PrivateData()
     {
         delete needle;
     }
-    Shadow frameShadow;
-    int lineWidth;
 
-    QwtDial::Mode mode;
+    Shadow frameShadow = Sunken;
+    int lineWidth = 0;
 
-    double origin;
-    double minScaleArc;
-    double maxScaleArc;
+    QwtDial::Mode mode = RotateNeedle;
 
-    QwtDialNeedle* needle;
+    double origin = 90.0;
+    double minScaleArc = 0.0;
+    double maxScaleArc = 0.0;
 
-    double arcOffset;
-    double mouseOffset;
+    QwtDialNeedle* needle = nullptr;
+
+    double arcOffset = 0.0;
+    double mouseOffset = 0.0;
 
     QPixmap pixmapCache;
 };

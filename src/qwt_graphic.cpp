@@ -307,18 +307,12 @@ class QwtGraphic::PathInfo
 class QwtGraphic::PrivateData
 {
   public:
-    PrivateData()
-        : boundingRect( 0.0, 0.0, -1.0, -1.0 )
-        , pointRect( 0.0, 0.0, -1.0, -1.0 )
-    {
-    }
-
     QSizeF defaultSize;
     QVector< QwtPainterCommand > commands;
     QVector< QwtGraphic::PathInfo > pathInfos;
 
-    QRectF boundingRect;
-    QRectF pointRect;
+    QRectF boundingRect = QRectF( 0.0, 0.0, -1.0, -1.0 );
+    QRectF pointRect = QRectF( 0.0, 0.0, -1.0, -1.0 );
 
     QwtGraphic::CommandTypes commandTypes;
     QwtGraphic::RenderHints renderHints;

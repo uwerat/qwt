@@ -17,12 +17,6 @@
 class QwtIntervalSymbol::PrivateData
 {
   public:
-    PrivateData()
-        : style( QwtIntervalSymbol::NoSymbol )
-        , width( 6 )
-    {
-    }
-
     bool operator==( const PrivateData& other ) const
     {
         return ( style == other.style )
@@ -31,8 +25,8 @@ class QwtIntervalSymbol::PrivateData
                && ( pen == other.pen );
     }
 
-    QwtIntervalSymbol::Style style;
-    int width;
+    Style style = NoSymbol;
+    int width = 6;
 
     QPen pen;
     QBrush brush;

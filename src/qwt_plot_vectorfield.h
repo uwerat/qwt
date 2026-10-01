@@ -155,8 +155,6 @@ class QWT_EXPORT QwtPlotVectorField
     void dataChanged() override;
 
   private:
-    void init();
-
     class PrivateData;
     PrivateData* m_data;
 };

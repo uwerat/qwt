@@ -127,8 +127,6 @@ class QWT_EXPORT QwtScaleWidget : public QWidget
     void layoutScale( bool update_geometry = true );
 
   private:
-    void initScale( QwtScaleDraw::Alignment );
-
     class PrivateData;
     PrivateData* m_data;
 };

@@ -57,7 +57,7 @@ class QwtPlotDict::PrivateData
     };
 
     ItemList itemList;
-    bool autoDelete;
+    bool autoDelete = true;
 };
 
 /*!
@@ -69,7 +69,6 @@ class QwtPlotDict::PrivateData
 QwtPlotDict::QwtPlotDict()
 {
     m_data = new QwtPlotDict::PrivateData;
-    m_data->autoDelete = true;
 }
 
 /*!

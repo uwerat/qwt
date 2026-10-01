@@ -76,11 +76,6 @@ class QwtPlotCurve::PrivateData
 {
   public:
     PrivateData()
-        : style( QwtPlotCurve::Lines )
-        , baseline( 0.0 )
-        , symbol( nullptr )
-        , pen( Qt::black )
-        , paintAttributes( QwtPlotCurve::ClipPolygons | QwtPlotCurve::FilterPoints )
     {
         curveFitter = new QwtSplineCurveFitter;
     }
@@ -91,19 +86,19 @@ class QwtPlotCurve::PrivateData
         delete curveFitter;
     }
 
-    QwtPlotCurve::CurveStyle style;
-    double baseline;
+    QwtPlotCurve::CurveStyle style = QwtPlotCurve::Lines;
+    double baseline = 0.0;
 
-    const QwtSymbol* symbol;
-    QwtCurveFitter* curveFitter;
+    const QwtSymbol* symbol = nullptr;
+    QwtCurveFitter* curveFitter = nullptr;
 
-    QPen pen;
+    QPen pen = QPen( Qt::black );
     QBrush brush;
 
-    QwtPlotCurve::CurveAttributes attributes;
-    QwtPlotCurve::PaintAttributes paintAttributes;
+    CurveAttributes attributes;
+    PaintAttributes paintAttributes = ClipPolygons | FilterPoints;;
 
-    QwtPlotCurve::LegendAttributes legendAttributes;
+    LegendAttributes legendAttributes;
 };
 
 /*!
@@ -113,28 +108,6 @@ class QwtPlotCurve::PrivateData
 QwtPlotCurve::QwtPlotCurve( const QwtText& title )
     : QwtPlotSeriesItem( title )
 {
-    init();
-}
-
-/*!
-   Constructor
-   \param title Title of the curve
- */
-QwtPlotCurve::QwtPlotCurve( const QString& title )
-    : QwtPlotSeriesItem( QwtText( title ) )
-{
-    init();
-}
-
-//! Destructor
-QwtPlotCurve::~QwtPlotCurve()
-{
-    delete m_data;
-}
-
-//! Initialize internal members
-void QwtPlotCurve::init()
-{
     setItemAttribute( QwtPlotItem::Legend );
     setItemAttribute( QwtPlotItem::AutoScale );
 
@@ -142,6 +115,21 @@ void QwtPlotCurve::init()
     setData( new QwtPointSeriesData() );
 
     setZ( 20.0 );
+}
+
+/*!
+   Constructor
+   \param title Title of the curve
+ */
+QwtPlotCurve::QwtPlotCurve( const QString& title )
+    : QwtPlotCurve( QwtText( title ) )
+{
+}
+
+//! Destructor
+QwtPlotCurve::~QwtPlotCurve()
+{
+    delete m_data;
 }
 
 //! \return QwtPlotItem::Rtti_PlotCurve

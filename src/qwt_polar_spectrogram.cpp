@@ -34,7 +34,6 @@ class QwtPolarSpectrogram::PrivateData
 {
   public:
     PrivateData()
-        : data( nullptr )
     {
         colorMap = new QwtLinearColorMap();
     }
@@ -45,10 +44,10 @@ class QwtPolarSpectrogram::PrivateData
         delete colorMap;
     }
 
-    QwtRasterData* data;
-    QwtColorMap* colorMap;
+    QwtRasterData* data = nullptr;
+    QwtColorMap* colorMap = nullptr;
 
-    QwtPolarSpectrogram::PaintAttributes paintAttributes;
+    PaintAttributes paintAttributes;
 };
 
 //!  Constructor

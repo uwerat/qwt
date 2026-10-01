@@ -115,9 +115,8 @@ class QwtPlot::PrivateData
    \param parent Parent widget
  */
 QwtPlot::QwtPlot( QWidget* parent )
-    : QFrame( parent )
+    : QwtPlot( QwtText(), parent )
 {
-    initPlot( QwtText() );
 }
 
 /*!
@@ -127,26 +126,6 @@ QwtPlot::QwtPlot( QWidget* parent )
  */
 QwtPlot::QwtPlot( const QwtText& title, QWidget* parent )
     : QFrame( parent )
-{
-    initPlot( title );
-}
-
-//! Destructor
-QwtPlot::~QwtPlot()
-{
-    setAutoReplot( false );
-    detachItems( QwtPlotItem::Rtti_PlotItem, autoDelete() );
-
-    delete m_data->layout;
-    deleteAxesData();
-    delete m_data;
-}
-
-/*!
-   \brief Initializes a QwtPlot instance
-   \param title Title text
- */
-void QwtPlot::initPlot( const QwtText& title )
 {
     m_data = new PrivateData;
 
@@ -158,7 +137,7 @@ void QwtPlot::initPlot( const QwtText& title )
     m_data->titleLabel->setObjectName( "QwtPlotTitle" );
     m_data->titleLabel->setFont( QFont( fontInfo().family(), 14, QFont::Bold ) );
 
-    QwtText text( title );
+    auto text = title;
     text.setRenderFlags( Qt::AlignCenter | Qt::TextWordWrap );
     m_data->titleLabel->setText( text );
 
@@ -212,6 +191,18 @@ void QwtPlot::initPlot( const QwtText& title )
 
     qwtEnableLegendItems( this, true );
 }
+
+//! Destructor
+QwtPlot::~QwtPlot()
+{
+    setAutoReplot( false );
+    detachItems( QwtPlotItem::Rtti_PlotItem, autoDelete() );
+
+    delete m_data->layout;
+    deleteAxesData();
+    delete m_data;
+}
+
 
 /*!
    \brief Set the drawing canvas of the plot widget

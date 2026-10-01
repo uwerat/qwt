@@ -776,12 +776,7 @@ class QwtSymbol::PrivateData
         , size( sz )
         , brush( br )
         , pen( pn )
-        , isPinPointEnabled( false )
     {
-        cache.policy = QwtSymbol::AutoCache;
-#ifndef QWT_NO_SVG
-        svg.renderer = nullptr;
-#endif
     }
 
     ~PrivateData()
@@ -796,7 +791,7 @@ class QwtSymbol::PrivateData
     QBrush brush;
     QPen pen;
 
-    bool isPinPointEnabled;
+    bool isPinPointEnabled = false;
     QPointF pinPoint;
 
     struct Path
@@ -821,13 +816,13 @@ class QwtSymbol::PrivateData
 #ifndef QWT_NO_SVG
     struct SVG
     {
-        QSvgRenderer* renderer;
+        QSvgRenderer* renderer = nullptr;
     } svg;
 #endif
 
     struct PaintCache
     {
-        QwtSymbol::CachePolicy policy;
+        QwtSymbol::CachePolicy policy = AutoCache;
         QPixmap pixmap;
 
     } cache;

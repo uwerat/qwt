@@ -25,20 +25,13 @@
 class QwtPlotRasterItem::PrivateData
 {
   public:
-    PrivateData()
-        : alpha( -1 )
-        , paintAttributes( QwtPlotRasterItem::PaintInDeviceResolution )
-    {
-        cache.policy = QwtPlotRasterItem::NoCache;
-    }
+    int alpha = -1;
 
-    int alpha;
-
-    QwtPlotRasterItem::PaintAttributes paintAttributes;
+    PaintAttributes paintAttributes = PaintInDeviceResolution;
 
     struct ImageCache
     {
-        QwtPlotRasterItem::CachePolicy policy;
+        CachePolicy policy = NoCache;
         QRectF area;
         QSizeF size;
         QImage image;
@@ -432,25 +425,13 @@ static void qwtToRgba( const QImage* from, QImage* to,
 
 //! Constructor
 QwtPlotRasterItem::QwtPlotRasterItem( const QString& title )
-    : QwtPlotItem( QwtText( title ) )
+    : QwtPlotRasterItem( QwtText( title ) )
 {
-    init();
 }
 
 //! Constructor
 QwtPlotRasterItem::QwtPlotRasterItem( const QwtText& title )
     : QwtPlotItem( title )
-{
-    init();
-}
-
-//! Destructor
-QwtPlotRasterItem::~QwtPlotRasterItem()
-{
-    delete m_data;
-}
-
-void QwtPlotRasterItem::init()
 {
     m_data = new PrivateData();
 
@@ -458,6 +439,12 @@ void QwtPlotRasterItem::init()
     setItemAttribute( QwtPlotItem::Legend, false );
 
     setZ( 8.0 );
+}
+
+//! Destructor
+QwtPlotRasterItem::~QwtPlotRasterItem()
+{
+    delete m_data;
 }
 
 /*!

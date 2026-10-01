@@ -210,8 +210,6 @@ class QWT_EXPORT QwtPolarPlot : public QFrame, public QwtPolarItemDict
     friend class QwtPolarItem;
     void attachItem( QwtPolarItem*, bool );
 
-    void initPlot( const QwtText& );
-
     class PrivateData;
     PrivateData* m_data;
 };

@@ -19,16 +19,14 @@ class QwtPlotZoneItem::PrivateData
 {
   public:
     PrivateData()
-        : orientation( Qt::Vertical )
-        , pen( Qt::NoPen )
     {
         QColor c( Qt::darkGray );
         c.setAlpha( 100 );
         brush = QBrush( c );
     }
 
-    Qt::Orientation orientation;
-    QPen pen;
+    Qt::Orientation orientation = Qt::Vertical;
+    QPen pen = Qt::NoPen;
     QBrush brush;
     QwtInterval interval;
 };

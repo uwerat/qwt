@@ -309,9 +309,6 @@ class QWT_EXPORT QwtPlotCurve
     QwtGraphic legendIcon( int index, const QSizeF& ) const override;
 
   protected:
-
-    void init();
-
     virtual void drawCurve( QPainter*, int style,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
         const QRectF& canvasRect, int from, int to ) const;

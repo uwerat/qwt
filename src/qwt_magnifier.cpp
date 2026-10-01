@@ -16,43 +16,27 @@
 class QwtMagnifier::PrivateData
 {
   public:
-    PrivateData()
-        : isEnabled( false )
-        , wheelFactor( 0.9 )
-        , wheelModifiers( Qt::NoModifier )
-        , mouseFactor( 0.95 )
-        , mouseButton( Qt::RightButton )
-        , mouseButtonModifiers( Qt::NoModifier )
-        , keyFactor( 0.9 )
-        , zoomInKey( Qt::Key_Plus )
-        , zoomInKeyModifiers( Qt::NoModifier )
-        , zoomOutKey( Qt::Key_Minus )
-        , zoomOutKeyModifiers( Qt::NoModifier )
-        , mousePressed( false )
-        , hasMouseTracking( false )
-    {
-    }
+    bool isEnabled = false;
 
-    bool isEnabled;
+    double wheelFactor = 0.9;
+    Qt::KeyboardModifiers wheelModifiers = Qt::NoModifier;
 
-    double wheelFactor;
-    Qt::KeyboardModifiers wheelModifiers;
+    double mouseFactor = 0.95;
 
-    double mouseFactor;
+    Qt::MouseButton mouseButton = Qt::RightButton;
+    Qt::KeyboardModifiers mouseButtonModifiers = Qt::NoModifier;
 
-    Qt::MouseButton mouseButton;
-    Qt::KeyboardModifiers mouseButtonModifiers;
+    double keyFactor = 0.9;
 
-    double keyFactor;
+    int zoomInKey = Qt::Key_Plus;
+    Qt::KeyboardModifiers zoomInKeyModifiers = Qt::NoModifier;
 
-    int zoomInKey;
-    Qt::KeyboardModifiers zoomInKeyModifiers;
+    int zoomOutKey = Qt::Key_Minus;
+    Qt::KeyboardModifiers zoomOutKeyModifiers = Qt::NoModifier;
 
-    int zoomOutKey;
-    Qt::KeyboardModifiers zoomOutKeyModifiers;
+    bool mousePressed = false;
+    bool hasMouseTracking = false;
 
-    bool mousePressed;
-    bool hasMouseTracking;
     QPoint mousePos;
 };
 

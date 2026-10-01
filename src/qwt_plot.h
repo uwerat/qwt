@@ -302,8 +302,6 @@ class QWT_EXPORT QwtPlot : public QFrame, public QwtPlotDict
     void deleteAxesData();
     void updateScaleDiv();
 
-    void initPlot( const QwtText& title );
-
     class ScaleData;
     ScaleData* m_scaleData;
 

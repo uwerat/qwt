@@ -435,18 +435,9 @@ class QwtSpline::PrivateData
 {
   public:
     PrivateData()
-        : boundaryType( QwtSpline::ConditionalBoundaries )
     {
         parametrization = new QwtSplineParametrization(
             QwtSplineParametrization::ParameterChordal );
-
-        // parabolic runout at both ends
-
-        boundaryConditions[0].type = QwtSpline::Clamped3;
-        boundaryConditions[0].value = 0.0;
-
-        boundaryConditions[1].type = QwtSpline::Clamped3;
-        boundaryConditions[1].value = 0.0;
     }
 
     ~PrivateData()
@@ -454,13 +445,14 @@ class QwtSpline::PrivateData
         delete parametrization;
     }
 
-    QwtSplineParametrization* parametrization;
-    QwtSpline::BoundaryType boundaryType;
+    QwtSplineParametrization* parametrization = nullptr;
+
+    BoundaryType boundaryType = ConditionalBoundaries;
 
     struct
     {
-        int type;
-        double value;
+        int type = Clamped3; 
+        double value = 0.0;
 
     } boundaryConditions[2];
 };

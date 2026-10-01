@@ -17,14 +17,8 @@
 class QwtPlotPicker::PrivateData
 {
   public:
-    PrivateData():
-        xAxisId( -1 ),
-        yAxisId( -1 )
-    {
-    }
-
-    QwtAxisId xAxisId;
-    QwtAxisId yAxisId;
+    QwtAxisId xAxisId = -1;
+    QwtAxisId yAxisId = -1;
 };
 
 /*!

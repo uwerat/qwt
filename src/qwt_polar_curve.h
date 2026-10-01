@@ -74,10 +74,8 @@ class QWT_EXPORT QwtPolarCurve : public QwtPolarItem
 
     Q_DECLARE_FLAGS( LegendAttributes, LegendAttribute )
 
-
-    explicit QwtPolarCurve();
+    explicit QwtPolarCurve( const QString& title = QString() );
     explicit QwtPolarCurve( const QwtText& title );
-    explicit QwtPolarCurve( const QString& title );
 
     ~QwtPolarCurve() override;
 
@@ -117,9 +115,6 @@ class QWT_EXPORT QwtPolarCurve : public QwtPolarItem
     QwtGraphic legendIcon( int index, const QSizeF& ) const override;
 
   protected:
-
-    void init();
-
     virtual void drawCurve( QPainter*, int style,
         const QwtScaleMap& azimuthMap, const QwtScaleMap& radialMap,
         const QPointF& pole, int from, int to ) const;

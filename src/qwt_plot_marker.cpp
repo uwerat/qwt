@@ -20,33 +20,22 @@
 class QwtPlotMarker::PrivateData
 {
   public:
-    PrivateData()
-        : labelAlignment( Qt::AlignCenter )
-        , labelOrientation( Qt::Horizontal )
-        , spacing( 2 )
-        , symbol( nullptr )
-        , style( QwtPlotMarker::NoLine )
-        , xValue( 0.0 )
-        , yValue( 0.0 )
-    {
-    }
-
     ~PrivateData()
     {
         delete symbol;
     }
 
     QwtText label;
-    Qt::Alignment labelAlignment;
-    Qt::Orientation labelOrientation;
-    int spacing;
+    Qt::Alignment labelAlignment = Qt::AlignCenter;
+    Qt::Orientation labelOrientation = Qt::Horizontal;
+    int spacing = 2;
 
     QPen pen;
-    const QwtSymbol* symbol;
-    LineStyle style;
+    const QwtSymbol* symbol = nullptr;
+    LineStyle style = NoLine;
 
-    double xValue;
-    double yValue;
+    double xValue = 0.0;
+    double yValue = 0.0;
 };
 
 //! Sets alignment to Qt::AlignCenter, and style to QwtPlotMarker::NoLine

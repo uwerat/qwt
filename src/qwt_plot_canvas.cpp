@@ -18,18 +18,13 @@
 class QwtPlotCanvas::PrivateData
 {
   public:
-    PrivateData()
-        : backingStore( nullptr )
-    {
-    }
-
     ~PrivateData()
     {
         delete backingStore;
     }
 
     QwtPlotCanvas::PaintAttributes paintAttributes;
-    QPixmap* backingStore;
+    QPixmap* backingStore = nullptr;
 };
 
 /*!

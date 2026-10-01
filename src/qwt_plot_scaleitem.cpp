@@ -20,11 +20,8 @@ class QwtPlotScaleItem::PrivateData
 {
   public:
     PrivateData()
-        : position( 0.0 )
-        , borderDistance( -1 )
-        , scaleDivFromAxis( true )
-        , scaleDraw( new QwtScaleDraw() )
     {
+        scaleDraw = new QwtScaleDraw();
     }
 
     ~PrivateData()
@@ -37,10 +34,10 @@ class QwtPlotScaleItem::PrivateData
 
     QPalette palette;
     QFont font;
-    double position;
-    int borderDistance;
-    bool scaleDivFromAxis;
-    QwtScaleDraw* scaleDraw;
+    double position = 0.0;
+    int borderDistance = -1;
+    bool scaleDivFromAxis = true;
+    QwtScaleDraw* scaleDraw = nullptr;
 };
 
 QwtInterval QwtPlotScaleItem::PrivateData::scaleInterval( const QRectF& canvasRect,

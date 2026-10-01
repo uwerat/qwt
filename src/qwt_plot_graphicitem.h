@@ -45,8 +45,6 @@ class QWT_EXPORT QwtPlotGraphicItem : public QwtPlotItem
     int rtti() const override;
 
   private:
-    void init();
-
     class PrivateData;
     PrivateData* m_data;
 };

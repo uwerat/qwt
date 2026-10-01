@@ -119,42 +119,27 @@ namespace
 class QwtPicker::PrivateData
 {
   public:
-    PrivateData():
-        enabled( false ),
-        stateMachine( nullptr ),
-        resizeMode( QwtPicker::Stretch ),
-        rubberBand( QwtPicker::NoRubberBand ),
-        trackerMode( QwtPicker::AlwaysOff ),
-        isActive( false ),
-        trackerPosition( -1, -1 ),
-        mouseTracking( false ),
-        openGL( false )
-    {
-    }
+    bool enabled = false;
+    bool mouseTracking = false; // used to save previous value
+    bool openGL = false;
+    bool isActive = false;
 
-    bool enabled;
+    QwtPickerMachine* stateMachine = nullptr;
 
-    QwtPickerMachine* stateMachine;
+    QwtPicker::ResizeMode resizeMode = QwtPicker::Stretch;
 
-    QwtPicker::ResizeMode resizeMode;
-
-    QwtPicker::RubberBand rubberBand;
+    QwtPicker::RubberBand rubberBand = QwtPicker::NoRubberBand;
     QPen rubberBandPen;
 
-    QwtPicker::DisplayMode trackerMode;
+    QwtPicker::DisplayMode trackerMode = QwtPicker::AlwaysOff;
     QPen trackerPen;
     QFont trackerFont;
 
     QPolygon pickedPoints;
-    bool isActive;
-    QPoint trackerPosition;
-
-    bool mouseTracking; // used to save previous value
+    QPoint trackerPosition = QPoint( -1, -1 );
 
     QPointer< Rubberband > rubberBandOverlay;
     QPointer< Tracker > trackerOverlay;
-
-    bool openGL;
 };
 
 /*!
@@ -166,10 +151,9 @@ class QwtPicker::PrivateData
    \param parent Parent widget, that will be observed
  */
 
-QwtPicker::QwtPicker( QWidget* parent ):
-    QObject( parent )
+QwtPicker::QwtPicker( QWidget* parent )
+    : QwtPicker( NoRubberBand, AlwaysOff, parent )
 {
-    init( parent, NoRubberBand, AlwaysOff );
 }
 
 /*!
@@ -180,27 +164,8 @@ QwtPicker::QwtPicker( QWidget* parent ):
    \param parent Parent widget, that will be observed
  */
 QwtPicker::QwtPicker( RubberBand rubberBand,
-    DisplayMode trackerMode, QWidget* parent ):
-    QObject( parent )
-{
-    init( parent, rubberBand, trackerMode );
-}
-
-//! Destructor
-QwtPicker::~QwtPicker()
-{
-    setMouseTracking( false );
-
-    delete m_data->stateMachine;
-    delete m_data->rubberBandOverlay;
-    delete m_data->trackerOverlay;
-
-    delete m_data;
-}
-
-//! Initialize the picker - used by the constructors
-void QwtPicker::init( QWidget* parent,
-    RubberBand rubberBand, DisplayMode trackerMode )
+        DisplayMode trackerMode, QWidget* parent )
+    : QObject( parent )
 {
     m_data = new PrivateData;
 
@@ -220,6 +185,19 @@ void QwtPicker::init( QWidget* parent,
 
     setTrackerMode( trackerMode );
 }
+
+//! Destructor
+QwtPicker::~QwtPicker()
+{
+    setMouseTracking( false );
+
+    delete m_data->stateMachine;
+    delete m_data->rubberBandOverlay;
+    delete m_data->trackerOverlay;
+
+    delete m_data;
+}
+
 
 /*!
    Set a state machine and delete the previous one

@@ -53,13 +53,8 @@ static QRect qwtItemRect( int renderFlags,
 class QwtPlotTextLabel::PrivateData
 {
   public:
-    PrivateData()
-        : margin( 5 )
-    {
-    }
-
     QwtText text;
-    int margin;
+    int margin = 5;
 
     QPixmap pixmap;
 };

@@ -19,19 +19,11 @@
 class QwtRoundScaleDraw::PrivateData
 {
   public:
-    PrivateData()
-        : center( 50.0, 50.0 )
-        , radius( 50.0 )
-        , startAngle( -135.0 )
-        , endAngle( 135.0 )
-    {
-    }
+    QPointF center = { 50.0, 50.0 };
+    double radius = 50.0;
 
-    QPointF center;
-    double radius;
-
-    double startAngle;
-    double endAngle;
+    double startAngle = -135.0;
+    double endAngle = 135.0;
 };
 
 /*!

@@ -74,7 +74,6 @@ class QWT_EXPORT QwtDynGridLayout : public QLayout
         QVector< int >& rowHeight, QVector< int >& colWidth ) const;
 
   private:
-    void init();
     int maxRowWidth( int numColumns ) const;
 
     class PrivateData;

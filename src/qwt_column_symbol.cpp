@@ -111,19 +111,11 @@ static void qwtDrawPanel( QPainter* painter, const QRectF& rect,
 class QwtColumnSymbol::PrivateData
 {
   public:
-    PrivateData()
-        : style( QwtColumnSymbol::Box )
-        , frameStyle( QwtColumnSymbol::Raised )
-        , palette( Qt::gray )
-        , lineWidth( 2 )
-    {
-    }
+    Style style = Box;
+    FrameStyle frameStyle = Raised;
 
-    QwtColumnSymbol::Style style;
-    QwtColumnSymbol::FrameStyle frameStyle;
-
-    QPalette palette;
-    int lineWidth;
+    QPalette palette = Qt::gray;
+    int lineWidth = 2;
 };
 
 /*!

@@ -107,14 +107,8 @@ static inline QFont qwtResolvedFont( const QWidget* widget )
 class QwtPlotRenderer::PrivateData
 {
   public:
-    PrivateData()
-        : discardFlags( QwtPlotRenderer::DiscardNone )
-        , layoutFlags( QwtPlotRenderer::DefaultLayout )
-    {
-    }
-
-    QwtPlotRenderer::DiscardFlags discardFlags;
-    QwtPlotRenderer::LayoutFlags layoutFlags;
+    DiscardFlags discardFlags = DiscardNone;
+    LayoutFlags layoutFlags = DefaultLayout;
 };
 
 /*!

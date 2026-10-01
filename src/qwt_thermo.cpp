@@ -73,45 +73,29 @@ static QVector< double > qwtTickList( const QwtScaleDiv& scaleDiv )
 class QwtThermo::PrivateData
 {
   public:
-    PrivateData()
-        : orientation( Qt::Vertical )
-        , scalePosition( QwtThermo::TrailingScale )
-        , spacing( 3 )
-        , borderWidth( 2 )
-        , pipeWidth( 10 )
-        , alarmLevel( 0.0 )
-        , alarmEnabled( false )
-        , autoFillPipe( true )
-        , originMode( QwtThermo::OriginMinimum )
-        , origin( 0.0 )
-        , colorMap( nullptr )
-        , value( 0.0 )
-    {
-        rangeFlags = QwtInterval::IncludeBorders;
-    }
-
     ~PrivateData()
     {
         delete colorMap;
     }
 
-    Qt::Orientation orientation;
-    QwtThermo::ScalePosition scalePosition;
+    Qt::Orientation orientation = Qt::Vertical;
+    ScalePosition scalePosition = TrailingScale;
 
-    int spacing;
-    int borderWidth;
-    int pipeWidth;
+    int spacing = 3;
+    int borderWidth = 2;
+    int pipeWidth = 10;
 
-    QwtInterval::BorderFlags rangeFlags;
-    double alarmLevel;
-    bool alarmEnabled;
-    bool autoFillPipe;
-    QwtThermo::OriginMode originMode;
-    double origin;
+    QwtInterval::BorderFlags rangeFlags = QwtInterval::IncludeBorders;
 
-    QwtColorMap* colorMap;
+    double alarmLevel = 0.0;
+    bool alarmEnabled = false;
+    bool autoFillPipe = true;
+    OriginMode originMode = OriginMinimum;
+    double origin = 0.0;
 
-    double value;
+    QwtColorMap* colorMap = nullptr;
+
+    double value = 0.0;
 };
 
 /*!

@@ -16,26 +16,19 @@
 class QwtPolarItem::PrivateData
 {
   public:
-    PrivateData()
-        : plot( nullptr )
-        , isVisible( true )
-        , renderThreadCount( 1 )
-        , z( 0.0 )
-        , legendIconSize( 8, 8 )
-    {
-    }
+    mutable QwtPolarPlot* plot = nullptr;
 
-    mutable QwtPolarPlot* plot;
+    bool isVisible = true;
 
-    bool isVisible;
-    QwtPolarItem::ItemAttributes attributes;
-    QwtPolarItem::RenderHints renderHints;
-    uint renderThreadCount;
+    ItemAttributes attributes;
+    RenderHints renderHints;
 
-    double z;
+    uint renderThreadCount = 1;
+
+    double z = 0.0;
 
     QwtText title;
-    QSize legendIconSize;
+    QSize legendIconSize = { 8, 8 };
 };
 
 /*!

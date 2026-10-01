@@ -20,7 +20,6 @@ class QwtPolarMarker::PrivateData
 {
   public:
     PrivateData()
-        : align( Qt::AlignCenter )
     {
         symbol = new QwtSymbol();
     }
@@ -31,7 +30,7 @@ class QwtPolarMarker::PrivateData
     }
 
     QwtText label;
-    Qt::Alignment align;
+    Qt::Alignment align = Qt::AlignCenter;
     QPen pen;
     const QwtSymbol* symbol;
 

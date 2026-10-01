@@ -133,15 +133,7 @@ class QwtPlotLegendItem::PrivateData
 {
   public:
     PrivateData()
-        : itemMargin( 4 )
-        , itemSpacing( 4 )
-        , borderRadius( 0.0 )
-        , borderPen( Qt::NoPen )
-        , backgroundBrush( Qt::NoBrush )
-        , backgroundMode( QwtPlotLegendItem::LegendBackground )
-        , canvasAlignment( Qt::AlignRight | Qt::AlignBottom )
     {
-        canvasOffset[ 0 ] = canvasOffset[1] = 10;
         layout = new QwtDynGridLayout();
         layout->setMaxColumns( 2 );
 
@@ -156,19 +148,19 @@ class QwtPlotLegendItem::PrivateData
 
     QFont font;
     QPen textPen;
-    int itemMargin;
-    int itemSpacing;
+    int itemMargin = 4;
+    int itemSpacing = 4;
 
-    double borderRadius;
-    QPen borderPen;
-    QBrush backgroundBrush;
-    QwtPlotLegendItem::BackgroundMode backgroundMode;
+    double borderRadius = 0.0;
+    QPen borderPen = Qt::NoPen;
+    QBrush backgroundBrush = Qt::NoBrush;
+    BackgroundMode backgroundMode = LegendBackground;
 
-    int canvasOffset[2];
-    Qt::Alignment canvasAlignment;
+    int canvasOffset[2] = { 10, 10 };
+    Qt::Alignment canvasAlignment = Qt::AlignRight | Qt::AlignBottom;
 
     QMap< const QwtPlotItem*, QList< LayoutItem* > > map;
-    QwtDynGridLayout* layout;
+    QwtDynGridLayout* layout = nullptr;
 };
 
 //! Constructor

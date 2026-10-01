@@ -22,30 +22,16 @@
 class QwtAbstractScaleDraw::PrivateData
 {
   public:
-    PrivateData():
-        spacing( 4.0 ),
-        penWidthF( 0.0 ),
-        minExtent( 0.0 )
-    {
-        components = QwtAbstractScaleDraw::Backbone
-            | QwtAbstractScaleDraw::Ticks
-            | QwtAbstractScaleDraw::Labels;
-
-        tickLength[QwtScaleDiv::MinorTick] = 4.0;
-        tickLength[QwtScaleDiv::MediumTick] = 6.0;
-        tickLength[QwtScaleDiv::MajorTick] = 8.0;
-    }
-
-    ScaleComponents components;
+    ScaleComponents components = Backbone | Ticks | Labels;;
 
     QwtScaleMap map;
     QwtScaleDiv scaleDiv;
 
-    double spacing;
-    double tickLength[QwtScaleDiv::NTickTypes];
-    qreal penWidthF;
+    double spacing = 4.0;
+    double tickLength[QwtScaleDiv::NTickTypes] = { 4.0, 6.0, 8.0 };
+    qreal penWidthF = 0.0;
 
-    double minExtent;
+    double minExtent = 0.0;
 
     QMap< double, QwtText > labelCache;
 };

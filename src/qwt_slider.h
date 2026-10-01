@@ -123,7 +123,6 @@ class QWT_EXPORT QwtSlider : public QwtAbstractSlider
     QwtScaleDraw* scaleDraw();
 
     void layoutSlider( bool );
-    void initSlider( Qt::Orientation );
 
     class PrivateData;
     PrivateData* m_data;

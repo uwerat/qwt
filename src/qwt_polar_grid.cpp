@@ -30,19 +30,13 @@ namespace
     class AxisData
     {
       public:
-        AxisData()
-            : isVisible( false )
-            , scaleDraw( nullptr )
-        {
-        }
-
         ~AxisData()
         {
             delete scaleDraw;
         }
 
-        bool isVisible;
-        mutable QwtAbstractScaleDraw* scaleDraw;
+        bool isVisible = false;
+        mutable QwtAbstractScaleDraw* scaleDraw = nullptr;
         QPen pen;
         QFont font;
     };
@@ -50,14 +44,8 @@ namespace
     class GridData
     {
       public:
-        GridData()
-            : isVisible( true )
-            , isMinorVisible( false )
-        {
-        }
-
-        bool isVisible;
-        bool isMinorVisible;
+        bool isVisible = true;
+        bool isMinorVisible = false;
         QwtScaleDiv scaleDiv;
 
         QPen majorPen;

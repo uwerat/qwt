@@ -17,14 +17,8 @@
 class QwtPolarMagnifier::PrivateData
 {
   public:
-    PrivateData()
-        : unzoomKey( Qt::Key_Home )
-        , unzoomKeyModifiers( Qt::NoModifier )
-    {
-    }
-
-    int unzoomKey;
-    int unzoomKeyModifiers;
+    int unzoomKey = Qt::Key_Home;
+    int unzoomKeyModifiers = Qt::NoModifier;
 };
 
 /*!

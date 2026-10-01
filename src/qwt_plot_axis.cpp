@@ -20,16 +20,7 @@ namespace
     {
       public:
         AxisData()
-            : isVisible( true )
-            , doAutoScale( true )
-            , minValue( 0.0 )
-            , maxValue( 1000.0 )
-            , stepSize( 0.0 )
-            , maxMajor( 8 )
-            , maxMinor( 5 )
-            , isValid( false )
-            , scaleEngine( new QwtLinearScaleEngine() )
-            , scaleWidget( nullptr )
+            : scaleEngine( new QwtLinearScaleEngine() )
         {
         }
 
@@ -59,21 +50,21 @@ namespace
             scaleWidget->setTitle( text );
         }
 
-        bool isVisible;
-        bool doAutoScale;
+        bool isVisible = true;
+        bool doAutoScale = true;
 
-        double minValue;
-        double maxValue;
-        double stepSize;
+        double minValue = 0.0;
+        double maxValue = 1000.0;
+        double stepSize = 0.0;
 
-        int maxMajor;
-        int maxMinor;
+        int maxMajor = 8;
+        int maxMinor = 5;
 
-        bool isValid;
+        bool isValid = false;
 
         QwtScaleDiv scaleDiv;
-        QwtScaleEngine* scaleEngine;
-        QwtScaleWidget* scaleWidget;
+        QwtScaleEngine* scaleEngine = nullptr;
+        QwtScaleWidget* scaleWidget = nullptr;
     };
 }
 

@@ -15,8 +15,6 @@ class QwtDateScaleDraw::PrivateData
   public:
     explicit PrivateData( Qt::TimeSpec spec )
         : timeSpec( spec )
-        , utcOffset( 0 )
-        , week0Type( QwtDate::FirstThursday )
     {
         dateFormats[ QwtDate::Millisecond ] = "hh:mm:ss:zzz\nddd dd MMM yyyy";
         dateFormats[ QwtDate::Second ] = "hh:mm:ss\nddd dd MMM yyyy";
@@ -29,8 +27,10 @@ class QwtDateScaleDraw::PrivateData
     }
 
     Qt::TimeSpec timeSpec;
-    int utcOffset;
-    QwtDate::Week0Type week0Type;
+
+    int utcOffset = 0;
+    QwtDate::Week0Type week0Type = QwtDate::FirstThursday;
+
     QString dateFormats[ QwtDate::Year + 1 ];
 };
 

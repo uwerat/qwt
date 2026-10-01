@@ -19,10 +19,7 @@
 class QwtAbstractScale::PrivateData
 {
   public:
-    PrivateData():
-        maxMajor( 5 ),
-        maxMinor( 3 ),
-        stepSize( 0.0 )
+    PrivateData()
     {
         scaleEngine = new QwtLinearScaleEngine();
         scaleDraw = new QwtScaleDraw();
@@ -37,9 +34,9 @@ class QwtAbstractScale::PrivateData
     QwtScaleEngine* scaleEngine;
     QwtAbstractScaleDraw* scaleDraw;
 
-    int maxMajor;
-    int maxMinor;
-    double stepSize;
+    int maxMajor = 5;
+    int maxMinor = 3;
+    double stepSize = 0.0;
 };
 
 /*!

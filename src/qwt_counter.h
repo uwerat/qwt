@@ -150,7 +150,6 @@ class QWT_EXPORT QwtCounter : public QWidget
 
   private:
     void incrementValue( int numSteps );
-    void initCounter();
     void updateButtons();
     void showNumber( double );
 

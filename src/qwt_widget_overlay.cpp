@@ -93,13 +93,6 @@ static QRegion qwtAlphaMask( const QImage& image, const QRegion& region )
 class QwtWidgetOverlay::PrivateData
 {
   public:
-    PrivateData()
-        : maskMode( QwtWidgetOverlay::MaskHint )
-        , renderMode( QwtWidgetOverlay::AutoRenderMode )
-        , rgbaBuffer( nullptr )
-    {
-    }
-
     ~PrivateData()
     {
         resetRgbaBuffer();
@@ -114,9 +107,9 @@ class QwtWidgetOverlay::PrivateData
         }
     }
 
-    MaskMode maskMode;
-    RenderMode renderMode;
-    uchar* rgbaBuffer;
+    MaskMode maskMode = MaskHint;
+    RenderMode renderMode = AutoRenderMode;
+    uchar* rgbaBuffer = nullptr;
 };
 
 /*!
