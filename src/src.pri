@@ -213,15 +213,7 @@ contains(QWT_CONFIG, QwtPlot) {
 
     contains(QWT_CONFIG, QwtOpenGL) {
 
-        lessThan(QT_MAJOR_VERSION, 6) {
-
-            HEADERS += \
-                qwt_plot_glcanvas.h
-
-            SOURCES += \
-                qwt_plot_glcanvas.cpp
-        }
-        else {
+        greaterThan(QT_MAJOR_VERSION, 5) {
             QT += openglwidgets
         }
 

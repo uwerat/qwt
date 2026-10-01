@@ -160,7 +160,7 @@ void Plot::setSettings( const Settings& s )
         }
 
         plotCanvas->setPaintAttribute(
-            QwtPlotAbstractGLCanvas::ImmediatePaint, s.canvas.immediatePaint );
+            QwtPlotOpenGLCanvas::ImmediatePaint, s.canvas.immediatePaint );
     }
     else
 #endif
