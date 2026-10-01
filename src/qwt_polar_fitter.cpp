@@ -13,12 +13,7 @@
 class QwtPolarFitter::PrivateData
 {
   public:
-    PrivateData()
-        : stepCount( 5 )
-    {
-    }
-
-    int stepCount;
+    int stepCount = 5;
 };
 
 /*!

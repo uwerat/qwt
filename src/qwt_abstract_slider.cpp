@@ -43,38 +43,23 @@ static double qwtAlignToScaleDiv(
 class QwtAbstractSlider::PrivateData
 {
   public:
-    PrivateData()
-        : isScrolling( false )
-        , isTracking( true )
-        , pendingValueChanged( false )
-        , readOnly( false )
-        , totalSteps( 100 )
-        , singleSteps( 1 )
-        , pageSteps( 10 )
-        , stepAlignment( true )
-        , isValid( false )
-        , value( 0.0 )
-        , wrapping( false )
-        , invertedControls( false )
-    {
-    }
+    bool isScrolling = false;
+    bool isTracking = true;
+    bool pendingValueChanged = false;
 
-    bool isScrolling;
-    bool isTracking;
-    bool pendingValueChanged;
+    bool readOnly = false;
 
-    bool readOnly;
+    bool isValid = false;
+    bool wrapping = false;
+    bool invertedControls = false;
 
-    uint totalSteps;
-    uint singleSteps;
-    uint pageSteps;
-    bool stepAlignment;
+    bool stepAlignment = true;
 
-    bool isValid;
-    double value;
+    uint totalSteps = 100;
+    uint singleSteps = 1;
+    uint pageSteps = 10;
 
-    bool wrapping;
-    bool invertedControls;
+    double value = 0.0;
 };
 
 /*!

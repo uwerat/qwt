@@ -719,16 +719,13 @@ class QwtDateScaleEngine::PrivateData
   public:
     explicit PrivateData( Qt::TimeSpec spec )
         : timeSpec( spec )
-        , utcOffset( 0 )
-        , week0Type( QwtDate::FirstThursday )
-        , maxWeeks( 4 )
     {
     }
 
     Qt::TimeSpec timeSpec;
-    int utcOffset;
-    QwtDate::Week0Type week0Type;
-    int maxWeeks;
+    int utcOffset = 0;
+    QwtDate::Week0Type week0Type = QwtDate::FirstThursday;
+    int maxWeeks = 4;
 };
 
 

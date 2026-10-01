@@ -49,16 +49,8 @@ class QwtPlotSpectrogram::PrivateData
 {
   public:
     PrivateData()
-        : data( nullptr )
-        , colorTableSize( 0 )
     {
         colorMap = new QwtLinearColorMap();
-        displayMode = ImageMode;
-
-        conrecFlags = QwtRasterData::IgnoreAllVerticesOnLevel;
-#if 0
-        conrecFlags |= QwtRasterData::IgnoreOutOfRange;
-#endif
     }
 
     ~PrivateData()
@@ -82,15 +74,15 @@ class QwtPlotSpectrogram::PrivateData
         }
     }
 
-    QwtRasterData* data;
+    QwtRasterData* data = nullptr;
     QwtColorMap* colorMap;
-    DisplayModes displayMode;
+    DisplayModes displayMode = ImageMode;
 
     QList< double > contourLevels;
     QPen defaultContourPen;
-    QwtRasterData::ConrecFlags conrecFlags;
+    QwtRasterData::ConrecFlags conrecFlags = QwtRasterData::IgnoreAllVerticesOnLevel;
 
-    int colorTableSize;
+    int colorTableSize = 0;
     QVector< QRgb > colorTable;
 };
 

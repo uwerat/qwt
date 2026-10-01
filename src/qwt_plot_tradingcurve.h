@@ -140,9 +140,6 @@ class QWT_EXPORT QwtPlotTradingCurve
     QwtGraphic legendIcon( int index, const QSizeF& ) const override;
 
   protected:
-
-    void init();
-
     virtual void drawSymbols( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
         const QRectF& canvasRect, int from, int to ) const;

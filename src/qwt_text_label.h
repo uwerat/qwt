@@ -69,7 +69,6 @@ class QWT_EXPORT QwtTextLabel : public QFrame
     void drawContents( QPainter* );
 
   private:
-    void init();
     int defaultIndent() const;
 
     class PrivateData;

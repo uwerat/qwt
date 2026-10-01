@@ -42,24 +42,16 @@ static inline bool qwtHasBackingStore( const QwtPlotCanvas* canvas )
 class QwtPlotDirectPainter::PrivateData
 {
   public:
-    PrivateData()
-        : hasClipping( false )
-        , seriesItem( nullptr )
-        , from( 0 )
-        , to( 0 )
-    {
-    }
+    Attributes attributes;
 
-    QwtPlotDirectPainter::Attributes attributes;
-
-    bool hasClipping;
+    bool hasClipping = false;
     QRegion clipRegion;
 
     QPainter painter;
 
-    QwtPlotSeriesItem* seriesItem;
-    int from;
-    int to;
+    QwtPlotSeriesItem* seriesItem = nullptr;
+    int from = 0;
+    int to = 0;
 };
 
 //! Constructor

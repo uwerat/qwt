@@ -15,22 +15,17 @@
 class QwtDynGridLayout::PrivateData
 {
   public:
-    PrivateData()
-        : isDirty( true )
-    {
-    }
-
     void updateLayoutCache();
 
     mutable QList< QLayoutItem* > itemList;
 
-    uint maxColumns;
-    uint numRows;
-    uint numColumns;
+    uint maxColumns = 0;
+    uint numRows = 0;
+    uint numColumns = 0;
 
     Qt::Orientations expanding;
 
-    bool isDirty;
+    bool isDirty = true;
     QVector< QSize > itemSizeHints;
 };
 
@@ -58,7 +53,7 @@ void QwtDynGridLayout::PrivateData::updateLayoutCache()
 QwtDynGridLayout::QwtDynGridLayout( QWidget* parent, int margin, int spacing )
     : QLayout( parent )
 {
-    init();
+    m_data = new QwtDynGridLayout::PrivateData;
 
     setSpacing( spacing );
     setContentsMargins( margin, margin, margin, margin );
@@ -70,17 +65,8 @@ QwtDynGridLayout::QwtDynGridLayout( QWidget* parent, int margin, int spacing )
 
 QwtDynGridLayout::QwtDynGridLayout( int spacing )
 {
-    init();
-    setSpacing( spacing );
-}
-
-/*!
-   Initialize the layout with default values.
- */
-void QwtDynGridLayout::init()
-{
     m_data = new QwtDynGridLayout::PrivateData;
-    m_data->maxColumns = m_data->numRows = m_data->numColumns = 0;
+    setSpacing( spacing );
 }
 
 //! Destructor

@@ -60,18 +60,13 @@ static QWidget* qwtBackgroundWidget( QWidget* w )
 class QwtPolarCanvas::PrivateData
 {
   public:
-    PrivateData()
-        : backingStore( nullptr )
-    {
-    }
-
     ~PrivateData()
     {
         delete backingStore;
     }
 
     QwtPolarCanvas::PaintAttributes paintAttributes;
-    QPixmap* backingStore;
+    QPixmap* backingStore = nullptr;
 };
 
 //! Constructor

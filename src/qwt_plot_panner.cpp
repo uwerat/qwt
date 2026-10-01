@@ -99,8 +99,8 @@ class QwtPlotPanner::PrivateData
   public:
     PrivateData()
     {
-        for ( int axis = 0; axis < QwtAxis::AxisPositions; axis++ )
-            isAxisEnabled[axis] = true;
+        for ( auto& e : isAxisEnabled )
+            e = true;
     }
 
     bool isAxisEnabled[QwtAxis::AxisPositions];

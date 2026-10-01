@@ -35,18 +35,13 @@ namespace
     class ScaleData
     {
       public:
-        ScaleData()
-            : isValid( false )
-            , scaleEngine( nullptr )
-        {
-        }
-
         ~ScaleData()
         {
             delete scaleEngine;
         }
 
         bool doAutoScale;
+        bool isValid = false;
 
         double minValue;
         double maxValue;
@@ -55,30 +50,29 @@ namespace
         int maxMajor;
         int maxMinor;
 
-        bool isValid;
-
         QwtScaleDiv scaleDiv;
-        QwtScaleEngine* scaleEngine;
+        QwtScaleEngine* scaleEngine = nullptr;
     };
 }
 
 class QwtPolarPlot::PrivateData
 {
   public:
-    QBrush canvasBrush;
+    QBrush canvasBrush = Qt::white;
 
-    bool autoReplot;
+    bool autoReplot = false;
 
     QwtPointPolar zoomPos;
-    double zoomFactor;
+    double zoomFactor = 1.0;
 
     ScaleData scaleData[QwtPolar::ScaleCount];
     QPointer< QwtTextLabel > titleLabel;
     QPointer< QwtPolarCanvas > canvas;
     QPointer< QwtAbstractLegend > legend;
-    double azimuthOrigin;
 
-    QwtPolarLayout* layout;
+    double azimuthOrigin = 0.0;
+
+    QwtPolarLayout* layout = nullptr;
 };
 
 /*!
@@ -86,9 +80,8 @@ class QwtPolarPlot::PrivateData
    \param parent Parent widget
  */
 QwtPolarPlot::QwtPolarPlot( QWidget* parent )
-    : QFrame( parent )
+    : QwtPolarPlot( QwtText(), parent )
 {
-    initPlot( QwtText() );
 }
 
 /*!
@@ -99,7 +92,50 @@ QwtPolarPlot::QwtPolarPlot( QWidget* parent )
 QwtPolarPlot::QwtPolarPlot( const QwtText& title, QWidget* parent )
     : QFrame( parent )
 {
-    initPlot( title );
+    m_data = new PrivateData;
+    m_data->layout = new QwtPolarLayout;
+
+    QwtText text( title );
+    text.setRenderFlags( Qt::AlignCenter | Qt::TextWordWrap );
+
+    m_data->titleLabel = new QwtTextLabel( text, this );
+    m_data->titleLabel->setFont( QFont( fontInfo().family(), 14, QFont::Bold ) );
+    m_data->titleLabel->setVisible( !text.isEmpty() );
+
+    m_data->canvas = new QwtPolarCanvas( this );
+
+    for ( int scaleId = 0; scaleId < QwtPolar::ScaleCount; scaleId++ )
+    {
+        ScaleData& scaleData = m_data->scaleData[scaleId];
+
+        if ( scaleId == QwtPolar::Azimuth )
+        {
+            scaleData.minValue = 0.0;
+            scaleData.maxValue = 360.0;
+            scaleData.stepSize = 30.0;
+        }
+        else
+        {
+            scaleData.minValue = 0.0;
+            scaleData.maxValue = 1000.0;
+            scaleData.stepSize = 0.0;
+        }
+
+        scaleData.doAutoScale = true;
+
+        scaleData.maxMinor = 5;
+        scaleData.maxMajor = 8;
+
+        scaleData.isValid = false;
+
+        scaleData.scaleEngine = new QwtLinearScaleEngine;
+    }
+
+    setSizePolicy( QSizePolicy::MinimumExpanding,
+        QSizePolicy::MinimumExpanding );
+
+    for ( int scaleId = 0; scaleId < QwtPolar::ScaleCount; scaleId++ )
+        updateScale( scaleId );
 }
 
 //! Destructor
@@ -785,62 +821,6 @@ void QwtPolarPlot::resizeEvent( QResizeEvent* e )
 {
     QFrame::resizeEvent( e );
     updateLayout();
-}
-
-void QwtPolarPlot::initPlot( const QwtText& title )
-{
-    m_data = new PrivateData;
-    m_data->layout = new QwtPolarLayout;
-
-    QwtText text( title );
-    text.setRenderFlags( Qt::AlignCenter | Qt::TextWordWrap );
-
-    m_data->titleLabel = new QwtTextLabel( text, this );
-    m_data->titleLabel->setFont( QFont( fontInfo().family(), 14, QFont::Bold ) );
-    if ( !text.isEmpty() )
-        m_data->titleLabel->show();
-    else
-        m_data->titleLabel->hide();
-
-    m_data->canvas = new QwtPolarCanvas( this );
-
-    m_data->autoReplot = false;
-    m_data->canvasBrush = QBrush( Qt::white );
-
-    for ( int scaleId = 0; scaleId < QwtPolar::ScaleCount; scaleId++ )
-    {
-        ScaleData& scaleData = m_data->scaleData[scaleId];
-
-        if ( scaleId == QwtPolar::Azimuth )
-        {
-            scaleData.minValue = 0.0;
-            scaleData.maxValue = 360.0;
-            scaleData.stepSize = 30.0;
-        }
-        else
-        {
-            scaleData.minValue = 0.0;
-            scaleData.maxValue = 1000.0;
-            scaleData.stepSize = 0.0;
-        }
-
-        scaleData.doAutoScale = true;
-
-        scaleData.maxMinor = 5;
-        scaleData.maxMajor = 8;
-
-        scaleData.isValid = false;
-
-        scaleData.scaleEngine = new QwtLinearScaleEngine;
-    }
-    m_data->zoomFactor = 1.0;
-    m_data->azimuthOrigin = 0.0;
-
-    setSizePolicy( QSizePolicy::MinimumExpanding,
-        QSizePolicy::MinimumExpanding );
-
-    for ( int scaleId = 0; scaleId < QwtPolar::ScaleCount; scaleId++ )
-        updateScale( scaleId );
 }
 
 //! Replots the plot if QwtPlot::autoReplot() is \c true.

@@ -128,17 +128,11 @@ namespace
 class QwtLegend::PrivateData
 {
   public:
-    PrivateData()
-        : itemMode( QwtLegendData::ReadOnly )
-        , view( nullptr )
-    {
-    }
-
-    QwtLegendData::Mode itemMode;
+    QwtLegendData::Mode itemMode = QwtLegendData::ReadOnly;
     LegendMap itemMap;
 
     class LegendView;
-    LegendView* view;
+    LegendView* view = nullptr;
 };
 
 class QwtLegend::PrivateData::LegendView final : public QScrollArea

@@ -135,12 +135,9 @@ class QWT_EXPORT QwtPlotRasterItem : public QwtPlotItem
     explicit QwtPlotRasterItem( const QwtPlotRasterItem& );
     QwtPlotRasterItem& operator=( const QwtPlotRasterItem& );
 
-    void init();
-
     QImage compose( const QwtScaleMap&, const QwtScaleMap&,
         const QRectF& imageArea, const QRectF& paintRect,
         const QSize& imageSize, bool doCache) const;
-
 
     class PrivateData;
     PrivateData* m_data;

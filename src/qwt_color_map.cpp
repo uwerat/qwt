@@ -61,8 +61,7 @@ static inline QRgb qwtHsvToRgb( int h, int s, int v, int a )
 class QwtLinearColorMap::ColorStops
 {
   public:
-    ColorStops():
-        m_doAlpha( false )
+    ColorStops()
     {
         m_stops.reserve( 256 );
     }
@@ -127,8 +126,9 @@ class QwtLinearColorMap::ColorStops
     };
 
     inline int findUpper( double pos ) const;
+
     QVector< ColorStop > m_stops;
-    bool m_doAlpha;
+    bool m_doAlpha = false;
 };
 
 void QwtLinearColorMap::ColorStops::insert( double pos, const QColor& color )

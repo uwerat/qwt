@@ -70,39 +70,25 @@ static QwtScaleDraw::Alignment qwtScaleDrawAlignment(
 class QwtSlider::PrivateData
 {
   public:
-    PrivateData()
-        : repeatTimerId( 0 )
-        , updateInterval( 150 )
-        , stepsIncrement( 0 )
-        , pendingValueChange( false )
-        , borderWidth( 2 )
-        , spacing( 4 )
-        , scalePosition( QwtSlider::TrailingScale )
-        , hasTrough( true )
-        , hasGroove( false )
-        , mouseOffset( 0 )
-    {
-    }
-
-    int repeatTimerId;
-    bool timerTick;
-    int updateInterval;
-    int stepsIncrement;
-    bool pendingValueChange;
+    int repeatTimerId = 0;
+    bool timerTick = false;
+    int updateInterval = 150;
+    int stepsIncrement = 0;
+    bool pendingValueChange = false;
 
     QRect sliderRect;
 
     QSize handleSize;
-    int borderWidth;
-    int spacing;
+    int borderWidth = 2;
+    int spacing = 4;
 
     Qt::Orientation orientation;
-    QwtSlider::ScalePosition scalePosition;
+    ScalePosition scalePosition = TrailingScale;
 
-    bool hasTrough;
-    bool hasGroove;
+    bool hasTrough = true;
+    bool hasGroove = false;
 
-    int mouseOffset;
+    int mouseOffset = 0;
 
     mutable QSize sizeHintCache;
 };
@@ -117,9 +103,8 @@ class QwtSlider::PrivateData
    \sa setOrientation(), setScalePosition(), setBackgroundStyle()
  */
 QwtSlider::QwtSlider( QWidget* parent )
-    : QwtAbstractSlider( parent )
+    : QwtSlider( Qt::Vertical, parent )
 {
-    initSlider( Qt::Vertical );
 }
 
 /*!
@@ -136,27 +121,15 @@ QwtSlider::QwtSlider( QWidget* parent )
 QwtSlider::QwtSlider( Qt::Orientation orientation, QWidget* parent )
     : QwtAbstractSlider( parent )
 {
-    initSlider( orientation );
-}
+    m_data = new QwtSlider::PrivateData;
+    m_data->orientation = orientation;
 
-//! Destructor
-QwtSlider::~QwtSlider()
-{
-    delete m_data;
-}
-
-void QwtSlider::initSlider( Qt::Orientation orientation )
-{
     if ( orientation == Qt::Vertical )
         setSizePolicy( QSizePolicy::Fixed, QSizePolicy::Expanding );
     else
         setSizePolicy( QSizePolicy::Expanding, QSizePolicy::Fixed );
 
     setAttribute( Qt::WA_WState_OwnSizePolicy, false );
-
-    m_data = new QwtSlider::PrivateData;
-
-    m_data->orientation = orientation;
 
     scaleDraw()->setAlignment(
         qwtScaleDrawAlignment( orientation, m_data->scalePosition ) );
@@ -165,6 +138,13 @@ void QwtSlider::initSlider( Qt::Orientation orientation )
     setScale( 0.0, 100.0 );
     setValue( 0.0 );
 }
+
+//! Destructor
+QwtSlider::~QwtSlider()
+{
+    delete m_data;
+}
+
 
 /*!
    \brief Set the orientation.

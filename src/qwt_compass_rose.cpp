@@ -55,18 +55,10 @@ const QPalette& QwtCompassRose::palette() const
 class QwtSimpleCompassRose::PrivateData
 {
   public:
-    PrivateData()
-        : width( 0.2 )
-        , numThorns( 8 )
-        , numThornLevels( -1 )
-        , shrinkFactor( 0.9 )
-    {
-    }
-
-    double width;
-    int numThorns;
-    int numThornLevels;
-    double shrinkFactor;
+    double width = 0.2;
+    int numThorns = 8;
+    int numThornLevels = -1;
+    double shrinkFactor = 0.9;
 };
 
 /*!

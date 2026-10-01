@@ -135,7 +135,6 @@ class QWT_EXPORT QwtPlotHistogram
         int from, int to ) const;
 
   private:
-    void init();
     void flushPolygon( QPainter*, double baseLine, QPolygonF& ) const;
 
     class PrivateData;

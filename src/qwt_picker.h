@@ -328,8 +328,6 @@ class QWT_EXPORT QwtPicker : public QObject, public QwtEventPattern
     QRect trackerRect( const QSize& ) const;
 
   private:
-    void init( QWidget*, RubberBand rubberBand, DisplayMode trackerMode );
-
     void setMouseTracking( bool );
 
     class PrivateData;

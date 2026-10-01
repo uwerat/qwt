@@ -24,18 +24,10 @@ static inline bool qwtFuzzyGreaterOrEqual( double d1, double d2 )
 class QwtPlotGrid::PrivateData
 {
   public:
-    PrivateData()
-        : xEnabled( true )
-        , yEnabled( true )
-        , xMinEnabled( false )
-        , yMinEnabled( false )
-    {
-    }
-
-    bool xEnabled;
-    bool yEnabled;
-    bool xMinEnabled;
-    bool yMinEnabled;
+    bool xEnabled = true;
+    bool yEnabled = true;
+    bool xMinEnabled = false;
+    bool yMinEnabled = false;
 
     QwtScaleDiv xScaleDiv;
     QwtScaleDiv yScaleDiv;

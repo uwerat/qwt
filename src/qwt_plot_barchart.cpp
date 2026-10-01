@@ -19,20 +19,23 @@
 class QwtPlotBarChart::PrivateData
 {
   public:
-    PrivateData()
-        : symbol( nullptr )
-        , legendMode( QwtPlotBarChart::LegendChartTitle )
-    {
-    }
-
     ~PrivateData()
     {
         delete symbol;
     }
 
-    QwtColumnSymbol* symbol;
-    QwtPlotBarChart::LegendMode legendMode;
+    QwtColumnSymbol* symbol = nullptr;
+    QwtPlotBarChart::LegendMode legendMode = QwtPlotBarChart::LegendChartTitle;
 };
+
+/*!
+   Constructor
+   \param title Title of the curve
+ */
+QwtPlotBarChart::QwtPlotBarChart( const QString& title )
+    : QwtPlotBarChart( QwtText( title ) )
+{
+}
 
 /*!
    Constructor
@@ -41,29 +44,14 @@ class QwtPlotBarChart::PrivateData
 QwtPlotBarChart::QwtPlotBarChart( const QwtText& title )
     : QwtPlotAbstractBarChart( title )
 {
-    init();
-}
-
-/*!
-   Constructor
-   \param title Title of the curve
- */
-QwtPlotBarChart::QwtPlotBarChart( const QString& title )
-    : QwtPlotAbstractBarChart( QwtText( title ) )
-{
-    init();
+    m_data = new PrivateData;
+    setData( new QwtPointSeriesData() );
 }
 
 //! Destructor
 QwtPlotBarChart::~QwtPlotBarChart()
 {
     delete m_data;
-}
-
-void QwtPlotBarChart::init()
-{
-    m_data = new PrivateData;
-    setData( new QwtPointSeriesData() );
 }
 
 //! \return QwtPlotItem::Rtti_PlotBarChart

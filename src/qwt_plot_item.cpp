@@ -19,34 +19,23 @@
 class QwtPlotItem::PrivateData
 {
   public:
-    PrivateData()
-        : plot( nullptr )
-        , isVisible( true )
-        , renderThreadCount( 1 )
-        , z( 0.0 )
-        , xAxisId( QwtAxis::XBottom )
-        , yAxisId( QwtAxis::YLeft )
-        , legendIconSize( 8, 8 )
-    {
-    }
+    mutable QwtPlot* plot = nullptr;
 
-    mutable QwtPlot* plot;
+    bool isVisible = true;
 
-    bool isVisible;
-
-    QwtPlotItem::ItemAttributes attributes;
-    QwtPlotItem::ItemInterests interests;
+    ItemAttributes attributes;
+    ItemInterests interests;
 
     QwtPlotItem::RenderHints renderHints;
-    uint renderThreadCount;
+    uint renderThreadCount = 1;
 
-    double z;
+    double z = 0.0;
 
-    QwtAxisId xAxisId;
-    QwtAxisId yAxisId;
+    QwtAxisId xAxisId = QwtAxis::XBottom;
+    QwtAxisId yAxisId = QwtAxis::YLeft;
 
     QwtText title;
-    QSize legendIconSize;
+    QSize legendIconSize = { 8, 8 };
 };
 
 /*!

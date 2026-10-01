@@ -30,9 +30,8 @@ class QwtPlotGraphicItem::PrivateData
    \param title Title
  */
 QwtPlotGraphicItem::QwtPlotGraphicItem( const QString& title )
-    : QwtPlotItem( QwtText( title ) )
+    : QwtPlotGraphicItem( QwtText( title ) )
 {
-    init();
 }
 
 /*!
@@ -47,17 +46,6 @@ QwtPlotGraphicItem::QwtPlotGraphicItem( const QString& title )
 QwtPlotGraphicItem::QwtPlotGraphicItem( const QwtText& title )
     : QwtPlotItem( title )
 {
-    init();
-}
-
-//! Destructor
-QwtPlotGraphicItem::~QwtPlotGraphicItem()
-{
-    delete m_data;
-}
-
-void QwtPlotGraphicItem::init()
-{
     m_data = new PrivateData();
     m_data->boundingRect = QwtPlotItem::boundingRect();
 
@@ -65,6 +53,12 @@ void QwtPlotGraphicItem::init()
     setItemAttribute( QwtPlotItem::Legend, false );
 
     setZ( 8.0 );
+}
+
+//! Destructor
+QwtPlotGraphicItem::~QwtPlotGraphicItem()
+{
+    delete m_data;
 }
 
 //! \return QwtPlotItem::Rtti_PlotGraphic

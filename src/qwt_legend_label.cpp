@@ -37,20 +37,13 @@ static QSize buttonShift( const QwtLegendLabel* w )
 class QwtLegendLabel::PrivateData
 {
   public:
-    PrivateData()
-        : itemMode( QwtLegendData::ReadOnly )
-        , isDown( false )
-        , spacing( Margin )
-    {
-    }
-
-    QwtLegendData::Mode itemMode;
+    QwtLegendData::Mode itemMode = QwtLegendData::ReadOnly;
     QwtLegendData legendData;
-    bool isDown;
+    bool isDown = false;
 
     QPixmap icon;
 
-    int spacing;
+    int spacing = Margin;
 };
 
 /*!

@@ -14,12 +14,7 @@
 class QwtPlotSeriesItem::PrivateData
 {
   public:
-    PrivateData()
-        : orientation( Qt::Vertical )
-    {
-    }
-
-    Qt::Orientation orientation;
+    Qt::Orientation orientation = Qt::Vertical;
 };
 
 /*!
@@ -38,10 +33,8 @@ QwtPlotSeriesItem::QwtPlotSeriesItem( const QwtText& title )
    \param title Title of the curve
  */
 QwtPlotSeriesItem::QwtPlotSeriesItem( const QString& title )
-    : QwtPlotItem( QwtText( title ) )
+    : QwtPlotSeriesItem( QwtText( title ) )
 {
-    m_data = new PrivateData();
-    setItemInterest( QwtPlotItem::ScaleInterest, true );
 }
 
 //! Destructor

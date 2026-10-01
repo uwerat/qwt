@@ -154,27 +154,18 @@ namespace
 class QwtText::PrivateData
 {
   public:
-    PrivateData():
-        renderFlags( Qt::AlignCenter ),
-        borderRadius( 0 ),
-        borderPen( Qt::NoPen ),
-        backgroundBrush( Qt::NoBrush ),
-        textEngine( nullptr )
-    {
-    }
-
-    int renderFlags;
+    int renderFlags = Qt::AlignCenter;
     QString text;
     QFont font;
     QColor color;
-    double borderRadius;
-    QPen borderPen;
-    QBrush backgroundBrush;
+    double borderRadius = 0.0;
+    QPen borderPen = Qt::NoPen;
+    QBrush backgroundBrush = Qt::NoBrush;
 
     QwtText::PaintAttributes paintAttributes;
     QwtText::LayoutAttributes layoutAttributes;
 
-    const QwtTextEngine* textEngine;
+    const QwtTextEngine* textEngine = nullptr;
 };
 
 class QwtText::LayoutCache

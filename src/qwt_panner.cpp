@@ -35,21 +35,6 @@ static QVector< QwtPicker* > qwtActivePickers( QWidget* w )
 class QwtPanner::PrivateData
 {
   public:
-    PrivateData()
-        : button( Qt::LeftButton )
-        , buttonModifiers( Qt::NoModifier )
-        , abortKey( Qt::Key_Escape )
-        , abortKeyModifiers( Qt::NoModifier )
-#ifndef QT_NO_CURSOR
-        , cursor( nullptr )
-        , restoreCursor( nullptr )
-        , hasCursor( false )
-#endif
-        , isEnabled( false )
-        , orientations( Qt::Vertical | Qt::Horizontal )
-    {
-    }
-
     ~PrivateData()
     {
 #ifndef QT_NO_CURSOR
@@ -58,11 +43,11 @@ class QwtPanner::PrivateData
 #endif
     }
 
-    Qt::MouseButton button;
-    Qt::KeyboardModifiers buttonModifiers;
+    Qt::MouseButton button = Qt::LeftButton;
+    Qt::KeyboardModifiers buttonModifiers = Qt::NoModifier;
 
-    int abortKey;
-    Qt::KeyboardModifiers abortKeyModifiers;
+    int abortKey = Qt::Key_Escape;
+    Qt::KeyboardModifiers abortKeyModifiers = Qt::NoModifier;
 
     QPoint initialPos;
     QPoint pos;
@@ -71,12 +56,12 @@ class QwtPanner::PrivateData
     QBitmap contentsMask;
 
 #ifndef QT_NO_CURSOR
-    QCursor* cursor;
-    QCursor* restoreCursor;
-    bool hasCursor;
+    QCursor* cursor = nullptr;
+    QCursor* restoreCursor = nullptr;
+    bool hasCursor = false;
 #endif
-    bool isEnabled;
-    Qt::Orientations orientations;
+    bool isEnabled = false;
+    Qt::Orientations orientations = Qt::Vertical | Qt::Horizontal;
 };
 
 /*!

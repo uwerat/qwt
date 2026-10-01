@@ -12,6 +12,7 @@
 #include "qwt_column_symbol.h"
 #include "qwt_scale_map.h"
 #include "qwt_graphic.h"
+#include "qwt_text.h"
 
 #include <qstring.h>
 #include <qpainter.h>
@@ -37,24 +38,18 @@ static inline bool qwtIsCombinable( const QwtInterval& d1,
 class QwtPlotHistogram::PrivateData
 {
   public:
-    PrivateData()
-        : baseline( 0.0 )
-        , style( Columns )
-        , symbol( nullptr )
-    {
-    }
-
     ~PrivateData()
     {
         delete symbol;
     }
 
-    double baseline;
+    double baseline = 0.0;
 
     QPen pen;
     QBrush brush;
-    QwtPlotHistogram::HistogramStyle style;
-    const QwtColumnSymbol* symbol;
+
+    HistogramStyle style = Columns;
+    const QwtColumnSymbol* symbol = nullptr;
 };
 
 /*!
@@ -64,28 +59,6 @@ class QwtPlotHistogram::PrivateData
 QwtPlotHistogram::QwtPlotHistogram( const QwtText& title )
     : QwtPlotSeriesItem( title )
 {
-    init();
-}
-
-/*!
-   Constructor
-   \param title Title of the histogram.
- */
-QwtPlotHistogram::QwtPlotHistogram( const QString& title )
-    : QwtPlotSeriesItem( title )
-{
-    init();
-}
-
-//! Destructor
-QwtPlotHistogram::~QwtPlotHistogram()
-{
-    delete m_data;
-}
-
-//! Initialize data members
-void QwtPlotHistogram::init()
-{
     m_data = new PrivateData();
     setData( new QwtIntervalSeriesData() );
 
@@ -93,6 +66,21 @@ void QwtPlotHistogram::init()
     setItemAttribute( QwtPlotItem::Legend, true );
 
     setZ( 20.0 );
+}
+
+/*!
+   Constructor
+   \param title Title of the histogram.
+ */
+QwtPlotHistogram::QwtPlotHistogram( const QString& title )
+    : QwtPlotHistogram( QwtText( title ) )
+{
+}
+
+//! Destructor
+QwtPlotHistogram::~QwtPlotHistogram()
+{
+    delete m_data;
 }
 
 /*!

@@ -186,31 +186,21 @@ double QwtScaleArithmetic::divideInterval(
 class QwtScaleEngine::PrivateData
 {
   public:
-    PrivateData():
-        attributes( QwtScaleEngine::NoAttribute ),
-        lowerMargin( 0.0 ),
-        upperMargin( 0.0 ),
-        referenceValue( 0.0 ),
-        base( 10 ),
-        transform( nullptr )
-    {
-    }
-
     ~PrivateData()
     {
         delete transform;
     }
 
-    QwtScaleEngine::Attributes attributes;
+    Attributes attributes = NoAttribute;
 
-    double lowerMargin;
-    double upperMargin;
+    double lowerMargin = 0.0;
+    double upperMargin = 0.0;
 
-    double referenceValue;
+    double referenceValue = 0.0;
 
-    uint base;
+    uint base = 10;
 
-    QwtTransform* transform;
+    QwtTransform* transform = nullptr;
 };
 
 /*!

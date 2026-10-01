@@ -118,8 +118,6 @@ class QWT_EXPORT QwtPlotMultiBarChart
         double sampleWidth, const QwtSetSample& ) const;
 
   private:
-    void init();
-
     class PrivateData;
     PrivateData* m_data;
 };

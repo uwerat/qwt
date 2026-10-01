@@ -115,8 +115,6 @@ class QWT_EXPORT QwtPlotBarChart
     QwtGraphic legendIcon( int index, const QSizeF& ) const override;
 
   private:
-    void init();
-
     class PrivateData;
     PrivateData* m_data;
 };

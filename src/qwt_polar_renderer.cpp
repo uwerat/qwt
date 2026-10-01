@@ -47,12 +47,7 @@ static inline double qwtDistance(
 class QwtPolarRenderer::PrivateData
 {
   public:
-    PrivateData()
-        : plot( nullptr )
-    {
-    }
-
-    QwtPolarPlot* plot;
+    QwtPolarPlot* plot = nullptr;
 };
 
 /*!

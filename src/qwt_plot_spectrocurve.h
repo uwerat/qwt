@@ -65,8 +65,6 @@ class QWT_EXPORT QwtPlotSpectroCurve
         const QRectF& canvasRect, int from, int to ) const;
 
   private:
-    void init();
-
     class PrivateData;
     PrivateData* m_data;
 };

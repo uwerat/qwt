@@ -14,12 +14,7 @@
 class QwtNullPaintDevice::PrivateData
 {
   public:
-    PrivateData():
-        mode( QwtNullPaintDevice::NormalMode )
-    {
-    }
-
-    QwtNullPaintDevice::Mode mode;
+    Mode mode = NormalMode;
 };
 
 class QwtNullPaintDevice::PaintEngine final : public QPaintEngine

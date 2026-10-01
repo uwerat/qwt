@@ -534,12 +534,7 @@ static inline QPolygonF qwtToPointsFilteredF(
 class QwtPointMapper::PrivateData
 {
   public:
-    PrivateData()
-        : boundingRect( qwtInvalidRect )
-    {
-    }
-
-    QRectF boundingRect;
+    QRectF boundingRect = qwtInvalidRect;
     QwtPointMapper::TransformationFlags flags;
 };
 
