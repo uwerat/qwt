@@ -24,7 +24,7 @@ class QPainterPath;
 
    Canvas is the widget where all plot items are displayed
 
-   \sa QwtPlot::setCanvas(), QwtPlotGLCanvas, QwtPlotOpenGLCanvas
+   \sa QwtPlot::setCanvas(), QwtPlotOpenGLCanvas
  */
 class QWT_EXPORT QwtPlotCanvas : public QFrame, public QwtPlotAbstractCanvas
 {

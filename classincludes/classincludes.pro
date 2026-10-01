@@ -178,12 +178,6 @@ contains(QWT_CONFIG, QwtOpenGL) {
 
     CLASSHEADERS += \
         QwtPlotOpenGLCanvas
-
-    lessThan(QT_MAJOR_VERSION, 6) {
-
-        CLASSHEADERS += \
-            QwtPlotGLCanvas
-    }
 }
 
 contains(QWT_CONFIG, QwtWidgets) {
