@@ -48,7 +48,7 @@ class QwtPolarRenderer::PrivateData
 {
   public:
     PrivateData()
-        : plot( NULL )
+        : plot( nullptr )
     {
     }
 
@@ -111,7 +111,7 @@ void QwtPolarRenderer::renderDocument( QwtPolarPlot* plot,
     const QString& fileName, const QString& format,
     const QSizeF& sizeMM, int resolution )
 {
-    if ( plot == NULL || sizeMM.isEmpty() || resolution <= 0 )
+    if ( plot == nullptr || sizeMM.isEmpty() || resolution <= 0 )
         return;
 
     QString title = plot->title().text();
@@ -267,7 +267,7 @@ void QwtPolarRenderer::renderTo(
 void QwtPolarRenderer::render( QwtPolarPlot* plot,
     QPainter* painter, const QRectF& plotRect ) const
 {
-    if ( plot == NULL || painter == NULL || !painter->isActive() ||
+    if ( plot == nullptr || painter == nullptr || !painter->isActive() ||
         !plotRect.isValid() || plot->size().isNull() )
     {
         return;
@@ -319,7 +319,7 @@ void QwtPolarRenderer::render( QwtPolarPlot* plot,
 
     layout->invalidate();
 
-    m_data->plot = NULL;
+    m_data->plot = nullptr;
 }
 
 /*!
@@ -371,7 +371,7 @@ void QwtPolarRenderer::renderLegend( const QwtPolarPlot* plot,
 bool QwtPolarRenderer::exportTo( QwtPolarPlot* plot,
     const QString& documentName, const QSizeF& sizeMM, int resolution )
 {
-    if ( plot == NULL )
+    if ( plot == nullptr )
         return false;
 
     QString fileName = documentName;
@@ -410,8 +410,8 @@ bool QwtPolarRenderer::exportTo( QwtPolarPlot* plot,
     }
 
     fileName = QFileDialog::getSaveFileName(
-        NULL, tr( "Export File Name" ), fileName,
-        filter.join( ";;" ), NULL, QFileDialog::DontConfirmOverwrite );
+        nullptr, tr( "Export File Name" ), fileName,
+        filter.join( ";;" ), nullptr, QFileDialog::DontConfirmOverwrite );
 #endif
     if ( fileName.isEmpty() )
         return false;

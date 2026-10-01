@@ -280,7 +280,7 @@ void QwtPlotLegendItem::setMargin( int margin )
 int QwtPlotLegendItem::margin() const
 {
     int left;
-    m_data->layout->getContentsMargins( &left, NULL, NULL, NULL );
+    m_data->layout->getContentsMargins( &left, nullptr, nullptr, nullptr );
 
     return left;
 }
@@ -697,7 +697,7 @@ QRect QwtPlotLegendItem::geometry( const QRectF& canvasRect ) const
 void QwtPlotLegendItem::updateLegend( const QwtPlotItem* plotItem,
     const QList< QwtLegendData >& data )
 {
-    if ( plotItem == NULL )
+    if ( plotItem == nullptr )
         return;
 
     QList< LayoutItem* > layoutItems;

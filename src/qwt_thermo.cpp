@@ -84,7 +84,7 @@ class QwtThermo::PrivateData
         , autoFillPipe( true )
         , originMode( QwtThermo::OriginMinimum )
         , origin( 0.0 )
-        , colorMap( NULL )
+        , colorMap( nullptr )
         , value( 0.0 )
     {
         rangeFlags = QwtInterval::IncludeBorders;
@@ -255,7 +255,7 @@ void QwtThermo::paintEvent( QPaintEvent* event )
     qDrawShadePanel( &painter,
         tRect.adjusted( -bw, -bw, bw, bw ),
         palette(), true, bw,
-        m_data->autoFillPipe ? &brush : NULL );
+        m_data->autoFillPipe ? &brush : nullptr );
 
     drawLiquid( &painter, tRect );
 }
@@ -554,7 +554,7 @@ void QwtThermo::drawLiquid(
 
     QRect liquidRect = fillRect( pipeRect );
 
-    if ( m_data->colorMap != NULL )
+    if ( m_data->colorMap != nullptr )
     {
         const QwtInterval interval = scaleDiv().interval().normalized();
 

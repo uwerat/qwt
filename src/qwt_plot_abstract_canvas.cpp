@@ -237,7 +237,7 @@ static inline void qwtDrawStyledBackground(
 
 static QWidget* qwtBackgroundWidget( QWidget* w )
 {
-    if ( w->parentWidget() == NULL )
+    if ( w->parentWidget() == nullptr )
         return w;
 
     if ( w->autoFillBackground() )

@@ -134,7 +134,7 @@ class QwtCompass::PrivateData
 {
   public:
     PrivateData():
-        rose( NULL )
+        rose( nullptr )
     {
     }
 

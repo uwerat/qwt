@@ -30,7 +30,7 @@ static inline void qwtDrawStyledBackground(
 
 static QWidget* qwtBackgroundWidget( QWidget* w )
 {
-    if ( w->parentWidget() == NULL )
+    if ( w->parentWidget() == nullptr )
         return w;
 
     if ( w->autoFillBackground() )
@@ -61,7 +61,7 @@ class QwtPolarCanvas::PrivateData
 {
   public:
     PrivateData()
-        : backingStore( NULL )
+        : backingStore( nullptr )
     {
     }
 
@@ -132,7 +132,7 @@ void QwtPolarCanvas::setPaintAttribute( PaintAttribute attribute, bool on )
         {
             if ( on )
             {
-                if ( m_data->backingStore == NULL )
+                if ( m_data->backingStore == nullptr )
                     m_data->backingStore = new QPixmap();
 
                 if ( isVisible() )
@@ -144,7 +144,7 @@ void QwtPolarCanvas::setPaintAttribute( PaintAttribute attribute, bool on )
             else
             {
                 delete m_data->backingStore;
-                m_data->backingStore = NULL;
+                m_data->backingStore = nullptr;
             }
             break;
         }
@@ -186,7 +186,7 @@ void QwtPolarCanvas::paintEvent( QPaintEvent* event )
     painter.setClipRegion( event->region() );
 
     if ( ( m_data->paintAttributes & BackingStore )
-        && m_data->backingStore != NULL )
+        && m_data->backingStore != nullptr )
     {
         QPixmap& bs = *m_data->backingStore;
         if ( bs.size() != size() )

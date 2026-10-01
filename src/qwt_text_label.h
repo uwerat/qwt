@@ -32,8 +32,8 @@ class QWT_EXPORT QwtTextLabel : public QFrame
     Q_PROPERTY( QString plainText READ plainText WRITE setPlainText )
 
   public:
-    explicit QwtTextLabel( QWidget* parent = NULL );
-    explicit QwtTextLabel( const QwtText&, QWidget* parent = NULL );
+    explicit QwtTextLabel( QWidget* parent = nullptr );
+    explicit QwtTextLabel( const QwtText&, QWidget* parent = nullptr );
 
     ~QwtTextLabel() override;
 

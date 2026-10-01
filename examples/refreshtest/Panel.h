@@ -17,7 +17,7 @@ class Panel : public QTabWidget
     Q_OBJECT
 
   public:
-    Panel( QWidget* = NULL );
+    Panel( QWidget* = nullptr );
 
     Settings settings() const;
     void setSettings( const Settings& );

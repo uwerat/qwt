@@ -37,7 +37,7 @@ class QWT_EXPORT QwtPolarRenderer : public QObject
     Q_OBJECT
 
   public:
-    explicit QwtPolarRenderer( QObject* parent = NULL );
+    explicit QwtPolarRenderer( QObject* parent = nullptr );
     ~QwtPolarRenderer() override;
 
     void renderDocument( QwtPolarPlot*, const QString& format,

@@ -79,7 +79,7 @@ class QWT_EXPORT QwtCounter : public QWidget
         ButtonCnt
     };
 
-    explicit QwtCounter( QWidget* parent = NULL );
+    explicit QwtCounter( QWidget* parent = nullptr );
     ~QwtCounter() override;
 
     void setValid( bool );

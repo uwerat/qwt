@@ -28,9 +28,9 @@ class QwtScaleWidget::PrivateData
 {
   public:
     PrivateData()
-        : scaleDraw( NULL )
+        : scaleDraw( nullptr )
     {
-        colorBar.colorMap = NULL;
+        colorBar.colorMap = nullptr;
     }
 
     ~PrivateData()
@@ -208,7 +208,7 @@ void QwtScaleWidget::setTitle( const QwtText& title )
  */
 void QwtScaleWidget::setAlignment( QwtScaleDraw::Alignment alignment )
 {
-    if ( m_data->scaleDraw == NULL )
+    if ( m_data->scaleDraw == nullptr )
         return;
 
     m_data->scaleDraw->setAlignment( alignment );
@@ -325,7 +325,7 @@ void QwtScaleWidget::setLabelRotation( double rotation )
  */
 void QwtScaleWidget::setScaleDraw( QwtScaleDraw* scaleDraw )
 {
-    if ( ( scaleDraw == NULL ) || ( scaleDraw == m_data->scaleDraw ) )
+    if ( ( scaleDraw == nullptr ) || ( scaleDraw == m_data->scaleDraw ) )
         return;
 
     const QwtScaleDraw* sd = m_data->scaleDraw;
@@ -334,7 +334,7 @@ void QwtScaleWidget::setScaleDraw( QwtScaleDraw* scaleDraw )
         scaleDraw->setAlignment( sd->alignment() );
         scaleDraw->setScaleDiv( sd->scaleDiv() );
 
-        QwtTransform* transform = NULL;
+        QwtTransform* transform = nullptr;
         if ( sd->scaleMap().transformation() )
             transform = sd->scaleMap().transformation()->copy();
 
@@ -602,7 +602,7 @@ void QwtScaleWidget::layoutScale( bool update_geometry )
 
         if ( QWidget* w = parentWidget() )
         {
-            if ( !w->isVisible() && w->layout() == NULL )
+            if ( !w->isVisible() && w->layout() == nullptr )
             {
                 if ( w->testAttribute( Qt::WA_WState_Polished ) )
                     QApplication::postEvent( w, new QEvent( QEvent::LayoutRequest ) );

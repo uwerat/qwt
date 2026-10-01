@@ -16,7 +16,7 @@ class PlotBox : public QWidget
     Q_OBJECT
 
   public:
-    PlotBox( QWidget* parent = NULL );
+    PlotBox( QWidget* parent = nullptr );
 
   private Q_SLOTS:
     void enableZoomMode( bool on );

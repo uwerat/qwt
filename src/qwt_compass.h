@@ -63,7 +63,7 @@ class QWT_EXPORT QwtCompass : public QwtDial
     Q_OBJECT
 
   public:
-    explicit QwtCompass( QWidget* parent = NULL );
+    explicit QwtCompass( QWidget* parent = nullptr );
     ~QwtCompass() override;
 
     void setRose( QwtCompassRose* rose );

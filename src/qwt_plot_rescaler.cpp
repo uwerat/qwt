@@ -44,7 +44,7 @@ class QwtPlotRescaler::PrivateData
     QwtPlotRescaler::AxisData* axisData( QwtAxisId axisId )
     {
         if ( !QwtAxis::isValid( axisId ) )
-            return NULL;
+            return nullptr;
 
         return &( m_axisDataMap[ axisId.pos ][ axisId.id ] );
     }

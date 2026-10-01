@@ -35,7 +35,7 @@ namespace
     class Plot : public QwtPlot
     {
       public:
-        Plot( QWidget* parent = NULL )
+        Plot( QWidget* parent = nullptr )
             : QwtPlot( parent )
         {
             QwtPlotCanvas* canvas = new QwtPlotCanvas();
@@ -127,7 +127,7 @@ QwtPlot* PlotMatrix::plotAt( int row, int column )
     if ( index < m_data->plotWidgets.size() )
         return m_data->plotWidgets[index];
 
-    return NULL;
+    return nullptr;
 }
 
 const QwtPlot* PlotMatrix::plotAt( int row, int column ) const
@@ -136,7 +136,7 @@ const QwtPlot* PlotMatrix::plotAt( int row, int column ) const
     if ( index < m_data->plotWidgets.size() )
         return m_data->plotWidgets[index];
 
-    return NULL;
+    return nullptr;
 }
 
 void PlotMatrix::setAxisVisible( int axis, bool tf )
@@ -185,7 +185,7 @@ void PlotMatrix::scaleDivChanged()
 
     m_data->inScaleSync = true;
 
-    QwtPlot* plt = NULL;
+    QwtPlot* plt = nullptr;
     int axisId = -1;
     int rowOrColumn = -1;
 

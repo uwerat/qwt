@@ -16,7 +16,7 @@ namespace
     class MainWindow : public QMainWindow
     {
       public:
-        MainWindow( QWidget* parent = NULL )
+        MainWindow( QWidget* parent = nullptr )
             : QMainWindow( parent )
         {
             Plot* plot = new Plot();

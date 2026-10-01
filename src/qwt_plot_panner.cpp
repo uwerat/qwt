@@ -203,7 +203,7 @@ void QwtPlotPanner::moveCanvas( int dx, int dy )
         return;
 
     QwtPlot* plot = this->plot();
-    if ( plot == NULL )
+    if ( plot == nullptr )
         return;
 
     const bool doAutoReplot = plot->autoReplot();

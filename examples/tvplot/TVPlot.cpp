@@ -142,7 +142,7 @@ void TVPlot::setMode( int mode )
         if ( mode < 3 )
         {
             histogram->setStyle( static_cast< QwtPlotHistogram::HistogramStyle >( mode ) );
-            histogram->setSymbol( NULL );
+            histogram->setSymbol( nullptr );
 
             QPen pen( Qt::black, 0 );
             if ( mode == QwtPlotHistogram::Lines )

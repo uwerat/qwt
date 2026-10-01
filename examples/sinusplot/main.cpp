@@ -78,7 +78,7 @@ namespace
     class Plot : public QwtPlot
     {
       public:
-        Plot( QWidget* parent = NULL );
+        Plot( QWidget* parent = nullptr );
 
       protected:
         void resizeEvent( QResizeEvent* ) override;

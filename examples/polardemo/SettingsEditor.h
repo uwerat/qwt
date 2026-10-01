@@ -15,7 +15,7 @@ class SettingsEditor : public QFrame
     Q_OBJECT
 
   public:
-    SettingsEditor( QWidget* parent = NULL );
+    SettingsEditor( QWidget* parent = nullptr );
 
     void showSettings( const PlotSettings& );
     PlotSettings settings() const;

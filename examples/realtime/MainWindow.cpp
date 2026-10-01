@@ -42,7 +42,7 @@ class Counter : public QWidget
 {
   public:
     Counter( const QString& prefix, const QString& suffix,
-            int min, int max, int step, QWidget* parent = NULL )
+            int min, int max, int step, QWidget* parent = nullptr )
         : QWidget( parent )
     {
         QHBoxLayout* layout = new QHBoxLayout( this );

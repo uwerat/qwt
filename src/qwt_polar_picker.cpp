@@ -24,7 +24,7 @@ class QwtPolarPicker::PrivateData
 
 QwtPolarPicker::QwtPolarPicker( QwtPolarCanvas* canvas )
     : QwtPicker( canvas )
-    , m_data( NULL )
+    , m_data( nullptr )
 {
 }
 
@@ -43,7 +43,7 @@ QwtPolarPicker::QwtPolarPicker( QwtPolarCanvas* canvas )
 QwtPolarPicker::QwtPolarPicker(
         RubberBand rubberBand, DisplayMode trackerMode, QwtPolarCanvas* canvas )
     : QwtPicker( rubberBand, trackerMode, canvas )
-    , m_data( NULL )
+    , m_data( nullptr )
 {
 }
 
@@ -71,7 +71,7 @@ QwtPolarPlot* QwtPolarPicker::plot()
     if ( w )
         return w->plot();
 
-    return NULL;
+    return nullptr;
 }
 
 //! \return Plot widget, containing the observed plot canvas
@@ -81,7 +81,7 @@ const QwtPolarPlot* QwtPolarPicker::plot() const
     if ( w )
         return w->plot();
 
-    return NULL;
+    return nullptr;
 }
 
 /*!
@@ -208,7 +208,7 @@ bool QwtPolarPicker::end( bool ok )
 QwtPointPolar QwtPolarPicker::invTransform( const QPoint& pos ) const
 {
     QwtPointPolar polarPos;
-    if ( canvas() == NULL )
+    if ( canvas() == nullptr )
         return QwtPointPolar();
 
     return canvas()->invTransform( pos );

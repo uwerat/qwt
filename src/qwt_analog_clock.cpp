@@ -101,7 +101,7 @@ QwtAnalogClock::QwtAnalogClock( QWidget* parent )
             QwtDialSimpleNeedle::Arrow, true, handColor, knobColor );
         hand->setWidth( width );
 
-        m_hand[i] = NULL;
+        m_hand[i] = nullptr;
         setHand( static_cast< Hand >( i ), hand );
     }
 }
@@ -146,7 +146,7 @@ void QwtAnalogClock::setHand( Hand hand, QwtDialNeedle* needle )
 QwtDialNeedle* QwtAnalogClock::hand( Hand hd )
 {
     if ( hd < 0 || hd >= NHands )
-        return NULL;
+        return nullptr;
 
     return m_hand[hd];
 }

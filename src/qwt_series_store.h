@@ -132,7 +132,7 @@ class QwtSeriesStore : public virtual QwtAbstractSeriesStore
 
 template< typename T >
 QwtSeriesStore< T >::QwtSeriesStore()
-    : m_series( NULL )
+    : m_series( nullptr )
 {
 }
 
@@ -174,7 +174,7 @@ void QwtSeriesStore< T >::setData( QwtSeriesData< T >* series )
 template< typename T >
 size_t QwtSeriesStore< T >::dataSize() const
 {
-    if ( m_series == NULL )
+    if ( m_series == nullptr )
         return 0;
 
     return m_series->size();
@@ -183,7 +183,7 @@ size_t QwtSeriesStore< T >::dataSize() const
 template< typename T >
 QRectF QwtSeriesStore< T >::dataRect() const
 {
-    if ( m_series == NULL )
+    if ( m_series == nullptr )
         return QRectF( 1.0, 1.0, -2.0, -2.0 ); // invalid
 
     return m_series->boundingRect();

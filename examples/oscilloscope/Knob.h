@@ -19,7 +19,7 @@ class Knob : public QWidget
 
   public:
     Knob( const QString& title,
-        double min, double max, QWidget* parent = NULL );
+        double min, double max, QWidget* parent = nullptr );
 
     QSize sizeHint() const override;
 

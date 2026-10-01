@@ -33,7 +33,7 @@ class QWT_EXPORT QwtLegend : public QwtAbstractLegend
     Q_OBJECT
 
   public:
-    explicit QwtLegend( QWidget* parent = NULL );
+    explicit QwtLegend( QWidget* parent = nullptr );
     ~QwtLegend() override;
 
     void setMaxColumns( uint numColums );

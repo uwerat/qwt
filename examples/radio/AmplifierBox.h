@@ -20,7 +20,7 @@ class AmplifierBox : public QFrame
     Q_OBJECT
 
   public:
-    AmplifierBox( QWidget* = NULL );
+    AmplifierBox( QWidget* = nullptr );
 
   public Q_SLOTS:
     void setMaster( double v );

@@ -18,7 +18,7 @@ class Plot : public QwtPlot
     Q_OBJECT
 
   public:
-    Plot( QWidget* = NULL );
+    Plot( QWidget* = nullptr );
     ~Plot() override;
 
     void start();

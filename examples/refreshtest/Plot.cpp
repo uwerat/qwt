@@ -123,7 +123,7 @@ void Plot::setSettings( const Settings& s )
                 buffer->setFunction( noise );
                 break;
             default:
-                buffer->setFunction( NULL );
+                buffer->setFunction( nullptr );
         }
 
         buffer->fill( m_interval, s.curve.numPoints );
@@ -148,7 +148,7 @@ void Plot::setSettings( const Settings& s )
     if ( s.canvas.openGL )
     {
         QwtPlotOpenGLCanvas* plotCanvas = qobject_cast< QwtPlotOpenGLCanvas* >( canvas() );
-        if ( plotCanvas == NULL )
+        if ( plotCanvas == nullptr )
         {
             plotCanvas = new QwtPlotOpenGLCanvas();
             plotCanvas->setPalette( QColor( "NavajoWhite" ) );
@@ -166,7 +166,7 @@ void Plot::setSettings( const Settings& s )
 #endif
     {
         QwtPlotCanvas* plotCanvas = qobject_cast< QwtPlotCanvas* >( canvas() );
-        if ( plotCanvas == NULL )
+        if ( plotCanvas == nullptr )
         {
             plotCanvas = new QwtPlotCanvas();
             plotCanvas->setFrameStyle( QFrame::Box | QFrame::Plain );

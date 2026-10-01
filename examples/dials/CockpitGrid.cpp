@@ -34,7 +34,7 @@ namespace
     class Clock : public QwtAnalogClock
     {
       public:
-        Clock( QWidget* parent = NULL )
+        Clock( QWidget* parent = nullptr )
             : QwtAnalogClock( parent )
         {
 #if 0
@@ -71,7 +71,7 @@ namespace
     class Speedo : public SpeedoMeter
     {
       public:
-        Speedo( QWidget* parent = NULL )
+        Speedo( QWidget* parent = nullptr )
             : SpeedoMeter( parent )
         {
             setScaleStepSize( 20.0 );
@@ -126,7 +126,7 @@ namespace
     class AttitudeInstrument : public AttitudeIndicator
     {
       public:
-        AttitudeInstrument( QWidget* parent = NULL )
+        AttitudeInstrument( QWidget* parent = nullptr )
             : AttitudeIndicator( parent )
         {
             scaleDraw()->setPenWidthF( 3 );
@@ -207,7 +207,7 @@ CockpitGrid::CockpitGrid( QWidget* parent )
 
 QwtDial* CockpitGrid::createDial( int pos )
 {
-    QwtDial* dial = NULL;
+    QwtDial* dial = nullptr;
 
     switch( pos )
     {

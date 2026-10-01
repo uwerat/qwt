@@ -12,7 +12,7 @@ class SamplingThread : public QwtSamplingThread
     Q_OBJECT
 
   public:
-    SamplingThread( QObject* parent = NULL );
+    SamplingThread( QObject* parent = nullptr );
 
     double frequency() const;
     double amplitude() const;

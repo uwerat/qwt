@@ -11,7 +11,7 @@
 class SpeedoMeter : public QwtDial
 {
   public:
-    SpeedoMeter( QWidget* parent = NULL );
+    SpeedoMeter( QWidget* parent = nullptr );
 
     void setLabel( const QString& );
     QString label() const;

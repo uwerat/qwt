@@ -16,7 +16,7 @@ namespace
     class MainWindow : public QMainWindow
     {
       public:
-        MainWindow( QWidget* = NULL );
+        MainWindow( QWidget* = nullptr );
     };
 }
 

@@ -16,7 +16,7 @@ namespace
     class ToolButton : public QToolButton
     {
       public:
-        ToolButton( const QString& text, QWidget* parent = NULL )
+        ToolButton( const QString& text, QWidget* parent = nullptr )
             : QToolButton( parent )
         {
             setText( text );
@@ -27,7 +27,7 @@ namespace
     class MainWindow : public QMainWindow
     {
       public:
-        MainWindow( QWidget* = NULL );
+        MainWindow( QWidget* = nullptr );
     };
 }
 

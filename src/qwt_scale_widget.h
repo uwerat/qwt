@@ -48,8 +48,8 @@ class QWT_EXPORT QwtScaleWidget : public QWidget
 
     Q_DECLARE_FLAGS( LayoutFlags, LayoutFlag )
 
-    explicit QwtScaleWidget( QWidget* parent = NULL );
-    explicit QwtScaleWidget( QwtScaleDraw::Alignment, QWidget* parent = NULL );
+    explicit QwtScaleWidget( QWidget* parent = nullptr );
+    explicit QwtScaleWidget( QwtScaleDraw::Alignment, QWidget* parent = nullptr );
 
     ~QwtScaleWidget() override;
 

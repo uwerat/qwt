@@ -270,7 +270,7 @@ class QWT_EXPORT QwtPlotCurve
     void setSamples( const QVector< QPointF >& );
     void setSamples( QwtSeriesData< QPointF >* );
 
-    virtual int closestPoint( const QPointF& pos, double* dist = NULL ) const;
+    virtual int closestPoint( const QPointF& pos, double* dist = nullptr ) const;
     virtual int adjacentPoint( Qt::Orientation orientation, qreal value ) const;
 
     qreal interpolatedValueAt( Qt::Orientation, double ) const;

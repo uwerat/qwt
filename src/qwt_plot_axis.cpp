@@ -29,7 +29,7 @@ namespace
             , maxMinor( 5 )
             , isValid( false )
             , scaleEngine( new QwtLinearScaleEngine() )
-            , scaleWidget( NULL )
+            , scaleWidget( nullptr )
         {
         }
 
@@ -169,7 +169,7 @@ void QwtPlot::initAxesData()
 void QwtPlot::deleteAxesData()
 {
     delete m_scaleData;
-    m_scaleData = NULL;
+    m_scaleData = nullptr;
 }
 
 void QwtPlot::setAxesCount( int axisPos, int count )
@@ -216,7 +216,7 @@ bool QwtPlot::isAxisValid( QwtAxisId axisId ) const
 }
 
 /*!
-   \return Scale widget of the specified axis, or NULL if axisId is invalid.
+   \return Scale widget of the specified axis, or nullptr if axisId is invalid.
    \param axisId Axis
  */
 const QwtScaleWidget* QwtPlot::axisWidget( QwtAxisId axisId ) const
@@ -224,11 +224,11 @@ const QwtScaleWidget* QwtPlot::axisWidget( QwtAxisId axisId ) const
     if ( isAxisValid( axisId ) )
         return m_scaleData->axisData( axisId ).scaleWidget;
 
-    return NULL;
+    return nullptr;
 }
 
 /*!
-   \return Scale widget of the specified axis, or NULL if axisId is invalid.
+   \return Scale widget of the specified axis, or nullptr if axisId is invalid.
    \param axisId Axis
  */
 QwtScaleWidget* QwtPlot::axisWidget( QwtAxisId axisId )
@@ -236,7 +236,7 @@ QwtScaleWidget* QwtPlot::axisWidget( QwtAxisId axisId )
     if ( isAxisValid( axisId ) )
         return m_scaleData->axisData( axisId ).scaleWidget;
 
-    return NULL;
+    return nullptr;
 }
 
 /*!
@@ -249,7 +249,7 @@ QwtScaleWidget* QwtPlot::axisWidget( QwtAxisId axisId )
  */
 void QwtPlot::setAxisScaleEngine( QwtAxisId axisId, QwtScaleEngine* scaleEngine )
 {
-    if ( isAxisValid( axisId ) && scaleEngine != NULL )
+    if ( isAxisValid( axisId ) && scaleEngine != nullptr )
     {
         AxisData& d = m_scaleData->axisData( axisId );
 
@@ -273,7 +273,7 @@ QwtScaleEngine* QwtPlot::axisScaleEngine( QwtAxisId axisId )
     if ( isAxisValid( axisId ) )
         return m_scaleData->axisData( axisId ).scaleEngine;
     else
-        return NULL;
+        return nullptr;
 }
 
 /*!
@@ -285,7 +285,7 @@ const QwtScaleEngine* QwtPlot::axisScaleEngine( QwtAxisId axisId ) const
     if ( isAxisValid( axisId ) )
         return m_scaleData->axisData( axisId ).scaleEngine;
     else
-        return NULL;
+        return nullptr;
 }
 /*!
    \return \c True, if autoscaling is enabled
@@ -374,12 +374,12 @@ const QwtScaleDiv& QwtPlot::axisScaleDiv( QwtAxisId axisId ) const
    \brief Return the scale draw of a specified axis
 
    \param axisId Axis
-   \return Specified scaleDraw for axis, or NULL if axis is invalid.
+   \return Specified scaleDraw for axis, or nullptr if axis is invalid.
  */
 const QwtScaleDraw* QwtPlot::axisScaleDraw( QwtAxisId axisId ) const
 {
     if ( !isAxisValid( axisId ) )
-        return NULL;
+        return nullptr;
 
     return axisWidget( axisId )->scaleDraw();
 }
@@ -388,12 +388,12 @@ const QwtScaleDraw* QwtPlot::axisScaleDraw( QwtAxisId axisId ) const
    \brief Return the scale draw of a specified axis
 
    \param axisId Axis
-   \return Specified scaleDraw for axis, or NULL if axis is invalid.
+   \return Specified scaleDraw for axis, or nullptr if axis is invalid.
  */
 QwtScaleDraw* QwtPlot::axisScaleDraw( QwtAxisId axisId )
 {
     if ( !isAxisValid( axisId ) )
-        return NULL;
+        return nullptr;
 
     return axisWidget( axisId )->scaleDraw();
 }

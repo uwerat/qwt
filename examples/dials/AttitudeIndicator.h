@@ -12,7 +12,7 @@ class AttitudeIndicator : public QwtDial
     Q_OBJECT
 
   public:
-    AttitudeIndicator( QWidget* parent = NULL );
+    AttitudeIndicator( QWidget* parent = nullptr );
 
     double angle() const { return value(); }
     double gradient() const { return m_gradient; }

@@ -20,7 +20,7 @@ class TunerBox : public QFrame
     Q_OBJECT
 
   public:
-    TunerBox( QWidget* = NULL );
+    TunerBox( QWidget* = nullptr );
 
   Q_SIGNALS:
     void fieldChanged( double f );

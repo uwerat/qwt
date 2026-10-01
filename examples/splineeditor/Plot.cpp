@@ -61,7 +61,7 @@ namespace
 
         SplineFitter( Mode mode )
             : QwtCurveFitter( QwtCurveFitter::Path )
-            , m_spline(NULL)
+            , m_spline(nullptr)
         {
             switch( mode )
             {
@@ -112,7 +112,7 @@ namespace
 
         void setClosing( bool on )
         {
-            if ( m_spline == NULL )
+            if ( m_spline == nullptr )
                 return;
 
             m_spline->setBoundaryType(
@@ -195,7 +195,7 @@ namespace
       private:
         void setBoundaryConditions( int condition, double value = 0.0 )
         {
-            if ( m_spline == NULL )
+            if ( m_spline == nullptr )
                 return;
 
             // always the same at both ends
@@ -554,7 +554,7 @@ void Plot::setOverlaying( bool on )
         if ( curve == m_curve )
             continue;
 
-        QwtSymbol* symbol = NULL;
+        QwtSymbol* symbol = nullptr;
 
         if ( !on )
         {

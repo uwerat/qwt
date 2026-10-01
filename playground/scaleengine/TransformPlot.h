@@ -14,7 +14,7 @@ class TransformPlot : public QwtPlot
     Q_OBJECT
 
   public:
-    TransformPlot( QWidget* parent = NULL );
+    TransformPlot( QWidget* parent = nullptr );
     void insertTransformation( const QString&,
         const QColor&, QwtTransform* );
 

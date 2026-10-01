@@ -41,8 +41,8 @@ class QwtPanner::PrivateData
         , abortKey( Qt::Key_Escape )
         , abortKeyModifiers( Qt::NoModifier )
 #ifndef QT_NO_CURSOR
-        , cursor( NULL )
-        , restoreCursor( NULL )
+        , cursor( nullptr )
+        , restoreCursor( nullptr )
         , hasCursor( false )
 #endif
         , isEnabled( false )
@@ -325,7 +325,7 @@ QPixmap QwtPanner::grab() const
  */
 bool QwtPanner::eventFilter( QObject* object, QEvent* event )
 {
-    if ( object == NULL || object != parentWidget() )
+    if ( object == nullptr || object != parentWidget() )
         return false;
 
     switch ( event->type() )
@@ -383,7 +383,7 @@ void QwtPanner::widgetMousePressEvent( QMouseEvent* mouseEvent )
     }
 
     QWidget* w = parentWidget();
-    if ( w == NULL )
+    if ( w == nullptr )
         return;
 
 #ifndef QT_NO_CURSOR
@@ -507,7 +507,7 @@ void QwtPanner::showCursor( bool on )
         return;
 
     QWidget* w = parentWidget();
-    if ( w == NULL || m_data->cursor == NULL )
+    if ( w == nullptr || m_data->cursor == nullptr )
         return;
 
     m_data->hasCursor = on;
@@ -527,7 +527,7 @@ void QwtPanner::showCursor( bool on )
         {
             w->setCursor( *m_data->restoreCursor );
             delete m_data->restoreCursor;
-            m_data->restoreCursor = NULL;
+            m_data->restoreCursor = nullptr;
         }
         else
             w->unsetCursor();

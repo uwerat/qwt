@@ -35,7 +35,7 @@ class Plot : public QwtPlot
         BottomToTop
     };
 
-    Plot( QWidget* = NULL );
+    Plot( QWidget* = nullptr );
 
   public Q_SLOTS:
     void setMode( int );

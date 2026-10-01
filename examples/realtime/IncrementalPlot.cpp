@@ -41,7 +41,7 @@ namespace
 
 IncrementalPlot::IncrementalPlot( QWidget* parent )
     : QwtPlot( parent )
-    , m_curve( NULL )
+    , m_curve( nullptr )
 {
     m_directPainter = new QwtPlotDirectPainter( this );
 
@@ -114,7 +114,7 @@ void IncrementalPlot::showSymbols( bool on )
     {
         m_curve->setPen( Qt::white );
         m_curve->setStyle( QwtPlotCurve::Dots );
-        m_curve->setSymbol( NULL );
+        m_curve->setSymbol( nullptr );
     }
 
     replot();

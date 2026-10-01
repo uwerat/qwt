@@ -275,7 +275,7 @@ bool QwtPlotRenderer::renderDocument( QwtPlot* plot,
     const QString& fileName, const QString& format,
     const QSizeF& sizeMM, int resolution )
 {
-    if ( plot == NULL || sizeMM.isEmpty() || resolution <= 0 )
+    if ( plot == nullptr || sizeMM.isEmpty() || resolution <= 0 )
         return false;
 
     QString title = plot->title().text();
@@ -1024,7 +1024,7 @@ bool QwtPlotRenderer::updateCanvasMargins( QwtPlot* plot,
 bool QwtPlotRenderer::exportTo( QwtPlot* plot, const QString& documentName,
     const QSizeF& sizeMM, int resolution )
 {
-    if ( plot == NULL )
+    if ( plot == nullptr )
         return false;
 
     QString fileName = documentName;
@@ -1060,8 +1060,8 @@ bool QwtPlotRenderer::exportTo( QwtPlot* plot, const QString& documentName,
     }
 
     fileName = QFileDialog::getSaveFileName(
-        NULL, tr( "Export File Name" ), fileName,
-        filter.join( ";;" ), NULL, QFileDialog::DontConfirmOverwrite );
+        nullptr, tr( "Export File Name" ), fileName,
+        filter.join( ";;" ), nullptr, QFileDialog::DontConfirmOverwrite );
 #endif
     if ( fileName.isEmpty() )
         return false;
@@ -1075,7 +1075,7 @@ bool QwtPlotRenderer::exportTo( QwtPlot* plot, const QString& documentName,
         text += fileName;
         text += ". The problem may be an unsupported file extension.";
 
-        QMessageBox::warning( NULL, "Export Failure",
+        QMessageBox::warning( nullptr, "Export Failure",
             text, QMessageBox::Ok, QMessageBox::NoButton );
     }
 #endif
