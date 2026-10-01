@@ -39,42 +39,13 @@
 #ifndef QWT_NO_SVG
 #ifdef QT_SVG_LIB
 #define QWT_FORMAT_SVG 1
-#endif
-#endif
-
-#ifndef QT_NO_PRINTER
-#define QWT_FORMAT_PDF 1
-#endif
-
-#ifndef QT_NO_PDF
-
-// QPdfWriter::setResolution() has been introduced with
-// Qt 5.3. Guess it is o.k. to stay with QPrinter for older
-// versions.
-
-#if QT_VERSION >= 0x050300
-
-#ifndef QWT_FORMAT_PDF
-#define QWT_FORMAT_PDF 1
-#endif
-
-#define QWT_PDF_WRITER 1
-
-#endif
-#endif
-
-#ifndef QT_NO_PRINTER
-// postscript support has been dropped in Qt5
-#if QT_VERSION < 0x050000
-#define QWT_FORMAT_POSTSCRIPT 1
-#endif
-#endif
-
-#if QWT_FORMAT_SVG
 #include <qsvggenerator.h>
 #endif
 
-#if QWT_PDF_WRITER
+#endif
+
+#ifndef QT_NO_PDF
+#define QWT_FORMAT_PDF 1
 #include <qpdfwriter.h>
 #endif
 
@@ -320,8 +291,6 @@ bool QwtPlotRenderer::renderDocument( QwtPlot* plot,
     if ( fmt == QLatin1String( "pdf" ) )
     {
 #if QWT_FORMAT_PDF
-
-#if QWT_PDF_WRITER
         QPdfWriter pdfWriter( fileName );
         pdfWriter.setPageSize( QPageSize( sizeMM, QPageSize::Millimeter ) );
         pdfWriter.setTitle( title );
@@ -329,37 +298,6 @@ bool QwtPlotRenderer::renderDocument( QwtPlot* plot,
         pdfWriter.setResolution( resolution );
 
         QPainter painter( &pdfWriter );
-        render( plot, &painter, documentRect );
-#else
-        QPrinter printer;
-        printer.setOutputFormat( QPrinter::PdfFormat );
-        printer.setColorMode( QPrinter::Color );
-        printer.setFullPage( true );
-        printer.setPaperSize( sizeMM, QPrinter::Millimeter );
-        printer.setDocName( title );
-        printer.setOutputFileName( fileName );
-        printer.setResolution( resolution );
-
-        QPainter painter( &printer );
-        render( plot, &painter, documentRect );
-#endif
-
-        return true;
-#endif
-    }
-    else if ( fmt == QLatin1String( "ps" ) )
-    {
-#if QWT_FORMAT_POSTSCRIPT
-        QPrinter printer;
-        printer.setOutputFormat( QPrinter::PostScriptFormat );
-        printer.setColorMode( QPrinter::Color );
-        printer.setFullPage( true );
-        printer.setPaperSize( sizeMM, QPrinter::Millimeter );
-        printer.setDocName( title );
-        printer.setOutputFileName( fileName );
-        printer.setResolution( resolution );
-
-        QPainter painter( &printer );
         render( plot, &painter, documentRect );
 
         return true;
@@ -1103,9 +1041,6 @@ bool QwtPlotRenderer::exportTo( QwtPlot* plot, const QString& documentName,
 #endif
 #if QWT_FORMAT_SVG
     filter += QString( "SVG " ) + tr( "Documents" ) + " (*.svg)";
-#endif
-#if QWT_FORMAT_POSTSCRIPT
-    filter += QString( "Postscript " ) + tr( "Documents" ) + " (*.ps)";
 #endif
 
     if ( imageFormats.size() > 0 )
