@@ -125,7 +125,7 @@ class QwtColumnSymbol::PrivateData
    \sa setStyle(), style(), Style
  */
 QwtColumnSymbol::QwtColumnSymbol( Style style )
-    : m_data( new PrivateData() )
+    : m_data( new PrivateData )
 {
     m_data->style = style;
 }
