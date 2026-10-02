@@ -20,7 +20,7 @@ static QPointF qwtIntersection(
     const QLineF line2( p21, p22 );
 
     QPointF pos;
-#if QT_VERSION >= 0x050e00
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     if ( line1.intersects( line2, &pos ) == QLineF::NoIntersection )
 #else
     if ( line1.intersect( line2, &pos ) == QLineF::NoIntersection )

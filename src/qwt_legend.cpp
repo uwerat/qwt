@@ -748,7 +748,7 @@ void QwtLegend::renderItem( QPainter* painter,
         titleRect.setX( iconRect.right() + 2 * label->spacing() );
 
         QFont labelFont = label->font();
-#if QT_VERSION >= 0x060000
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
         labelFont.setResolveMask( QFont::AllPropertiesResolved );
 #else
         labelFont.resolve( QFont::AllPropertiesResolved );

@@ -14,7 +14,7 @@
 #include "qwt_raster_data.h"
 #include <memory>
 
-#if QT_VERSION < 0x060000
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 template< typename T > class QVector;
 #endif
 

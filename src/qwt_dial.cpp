@@ -814,7 +814,7 @@ void QwtDial::changeEvent( QEvent* event )
  */
 void QwtDial::wheelEvent( QWheelEvent* event )
 {
-#if QT_VERSION < 0x050e00
+#if QT_VERSION < QT_VERSION_CHECK(5, 14, 0)
     const QPoint wheelPos = event->pos();
 #else
     const QPoint wheelPos = event->position().toPoint();

@@ -172,7 +172,7 @@ namespace
 
 static void qwtFillRegion( QPainter* painter, const QRegion& region )
 {
-#if QT_VERSION >= 0x050800
+#if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
     for ( QRegion::const_iterator it = region.cbegin();
         it != region.cend(); ++it )
     {

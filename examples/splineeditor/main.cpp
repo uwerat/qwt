@@ -57,7 +57,7 @@ namespace
                 parameterBox->addItem( "Chordal" );
                 parameterBox->addItem( "Manhattan" );
                 toolBar->addWidget( parameterBox );
-#if QT_VERSION >= 0x060000
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
                 connect( parameterBox, SIGNAL(textActivated(const QString&)),
                     plot, SLOT(setParametric(const QString&)) );
 #else
@@ -84,7 +84,7 @@ namespace
             boundaryBox->addItem( "Not a Knot" );
 
             toolBar->addWidget( boundaryBox );
-#if QT_VERSION >= 0x060000
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
             connect( boundaryBox, SIGNAL(textActivated(const QString&)),
                 plot, SLOT(setBoundaryCondition(const QString&)) );
 #else

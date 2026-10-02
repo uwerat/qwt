@@ -584,7 +584,7 @@ void QwtCounter::wheelEvent( QWheelEvent* event )
             increment = m_data->increment[2];
     }
 
-#if QT_VERSION < 0x050e00
+#if QT_VERSION < QT_VERSION_CHECK(5, 14, 0)
     const QPoint wheelPos = event->pos();
     const int wheelDelta = event->delta();
 #else

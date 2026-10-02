@@ -28,7 +28,7 @@
 #include <qpaintengine.h>
 #include <qapplication.h>
 
-#if QT_VERSION >= 0x060000
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
 #include <qscreen.h>
 #else
 #include <qdesktopwidget.h>
@@ -103,7 +103,7 @@ static inline QSize qwtScreenResolution()
         /*
             We might have screens with different resolutions. TODO ...
          */
-#if QT_VERSION >= 0x060000
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
         QScreen* screen = QGuiApplication::primaryScreen();
         if ( screen )
         {
@@ -1297,7 +1297,7 @@ void QwtPainter::drawBackgound( QPainter* painter,
 int QwtPainter::horizontalAdvance(
     const QFontMetrics& fontMetrics, const QString& text )
 {
-#if QT_VERSION >= 0x050b00
+#if QT_VERSION >= QT_VERSION_CHECK(5, 11, 0)
     return fontMetrics.horizontalAdvance( text );
 #else
     return fontMetrics.width( text );
@@ -1315,7 +1315,7 @@ int QwtPainter::horizontalAdvance(
 qreal QwtPainter::horizontalAdvance(
     const QFontMetricsF& fontMetrics, const QString& text )
 {
-#if QT_VERSION >= 0x050b00
+#if QT_VERSION >= QT_VERSION_CHECK(5, 11, 0)
     return fontMetrics.horizontalAdvance( text );
 #else
     return fontMetrics.width( text );
@@ -1332,7 +1332,7 @@ qreal QwtPainter::horizontalAdvance(
 int QwtPainter::horizontalAdvance(
     const QFontMetrics& fontMetrics, QChar ch )
 {
-#if QT_VERSION >= 0x050b00
+#if QT_VERSION >= QT_VERSION_CHECK(5, 11, 0)
     return fontMetrics.horizontalAdvance( ch );
 #else
     return fontMetrics.width( ch );
@@ -1349,7 +1349,7 @@ int QwtPainter::horizontalAdvance(
 qreal QwtPainter::horizontalAdvance(
     const QFontMetricsF& fontMetrics, QChar ch )
 {
-#if QT_VERSION >= 0x050b00
+#if QT_VERSION >= QT_VERSION_CHECK(5, 11, 0)
     return fontMetrics.horizontalAdvance( ch );
 #else
     return fontMetrics.width( ch );
@@ -1369,7 +1369,7 @@ QFont QwtPainter::scaledFont( const QFont& font, const QPaintDevice* paintDevice
 {
     if ( paintDevice == nullptr )
     {
-#if QT_VERSION < 0x060000
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
         paintDevice = QApplication::desktop();
 #else
         class PaintDevice : public QPaintDevice
@@ -1410,23 +1410,11 @@ qreal QwtPainter::devicePixelRatio( const QPaintDevice* paintDevice )
 {
     qreal pixelRatio = 0.0;
 
-#if QT_VERSION >= 0x050100
     if ( paintDevice )
-    {
-#if QT_VERSION >= 0x050600
         pixelRatio = paintDevice->devicePixelRatioF();
-#else
-        pixelRatio = paintDevice->devicePixelRatio();
-#endif
-    }
-#else
-    Q_UNUSED( paintDevice )
-#endif
 
-#if QT_VERSION >= 0x050000
     if ( pixelRatio == 0.0 && qApp )
         pixelRatio = qApp->devicePixelRatio();
-#endif
 
     if ( pixelRatio == 0.0 )
         pixelRatio = 1.0;
@@ -1442,16 +1430,10 @@ qreal QwtPainter::devicePixelRatio( const QPaintDevice* paintDevice )
  */
 QPixmap QwtPainter::backingStore( QWidget* widget, const QSize& size )
 {
-    QPixmap pm;
-
-#if QT_VERSION >= 0x050000
     const qreal pixelRatio = QwtPainter::devicePixelRatio( widget );
 
-    pm = QPixmap( size * pixelRatio );
-    pm.setDevicePixelRatio( pixelRatio );
-#else
-    pm = QPixmap( size );
-#endif
+    QPixmap pixmap( size * pixelRatio );
+    pixmap.setDevicePixelRatio( pixelRatio );
 
 #ifdef Q_WS_X11
     if ( widget && isX11GraphicsSystem() )
@@ -1459,9 +1441,7 @@ QPixmap QwtPainter::backingStore( QWidget* widget, const QSize& size )
         if ( pm.x11Info().screen() != widget->x11Info().screen() )
             pm.x11SetScreen( widget->x11Info().screen() );
     }
-#else
-    Q_UNUSED( widget )
 #endif
 
-    return pm;
+    return pixmap;
 }
