@@ -775,13 +775,6 @@ class QwtSymbol::PrivateData
     {
     }
 
-    ~PrivateData()
-    {
-#ifndef QWT_NO_SVG
-        delete svg.renderer;
-#endif
-    }
-
     Style style = NoSymbol;
 
     QSize size;
@@ -813,7 +806,7 @@ class QwtSymbol::PrivateData
 #ifndef QWT_NO_SVG
     struct
     {
-        QSvgRenderer* renderer = nullptr;
+        std::unique_ptr< QSvgRenderer > renderer;
     } svg;
 #endif
 
@@ -1039,7 +1032,7 @@ void QwtSymbol::setSvgDocument( const QByteArray& svgDocument )
 {
     m_data->style = QwtSymbol::SvgDocument;
     if ( m_data->svg.renderer == nullptr )
-        m_data->svg.renderer = new QSvgRenderer();
+        m_data->svg.renderer.reset( new QSvgRenderer() );
 
     m_data->svg.renderer->load( svgDocument );
 }
@@ -1614,7 +1607,7 @@ void QwtSymbol::renderSymbols( QPainter* painter,
         {
 #ifndef QWT_NO_SVG
             qwtDrawSvgSymbols( painter, points, numPoints,
-                m_data->svg.renderer, *this );
+                m_data->svg.renderer.get(), *this );
 #endif
             break;
         }

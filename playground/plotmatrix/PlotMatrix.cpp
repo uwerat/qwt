@@ -55,8 +55,7 @@ namespace
 class PlotMatrix::PrivateData
 {
   public:
-    PrivateData():
-        inScaleSync( false )
+    PrivateData()
     {
         isAxisEnabled[QwtAxis::XBottom] = true;
         isAxisEnabled[QwtAxis::XTop] = false;
@@ -66,13 +65,14 @@ class PlotMatrix::PrivateData
 
     bool isAxisEnabled[QwtAxis::AxisPositions];
     QVector< QwtPlot* > plotWidgets;
-    mutable bool inScaleSync;
+
+    mutable bool inScaleSync = false;
 };
 
 PlotMatrix::PlotMatrix( int numRows, int numColumns, QWidget* parent )
     : QFrame( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData();
     m_data->plotWidgets.resize( numRows * numColumns );
 
     QGridLayout* layout = new QGridLayout( this );
@@ -101,7 +101,6 @@ PlotMatrix::PlotMatrix( int numRows, int numColumns, QWidget* parent )
 
 PlotMatrix::~PlotMatrix()
 {
-    delete m_data;
 }
 
 int PlotMatrix::numRows() const

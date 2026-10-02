@@ -6,6 +6,7 @@
 #pragma once
 
 #include <QFrame>
+#include <memory>
 
 class QwtPlot;
 
@@ -40,5 +41,5 @@ class PlotMatrix : public QFrame
     void alignScaleBorder( int rowOrColumn, int axis );
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
