@@ -208,7 +208,7 @@ void Plot::populate()
         marker->setLinePen( colors[ i % numColors ], 0, Qt::DashLine );
         marker->setVisible( false );
 
-#if QT_VERSION >= 0x050e00
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
         QDateTime dt = QDate( 2010, 1, 1 ).startOfDay();
 #else
         QDateTime dt( QDate( 2010, 1, 1 ) );

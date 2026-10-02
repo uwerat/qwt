@@ -118,7 +118,7 @@ Panel::Panel( QWidget* parent )
     layout->addStretch( 10 );
 
     auto checkStateChanged =
-#if QT_VERSION >= 0x060700
+#if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
         SIGNAL(checkStateChanged(Qt::CheckState));
 #else
         SIGNAL(stateChanged(int));

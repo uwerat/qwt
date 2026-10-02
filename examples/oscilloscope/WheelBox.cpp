@@ -33,7 +33,7 @@ namespace
 
                 const QPoint pos = wheelRect().center();
 
-#if QT_VERSION >= 0x050c00
+#if QT_VERSION >= QT_VERSION_CHECK(5, 12, 0)
                 QWheelEvent wheelEvent(
                     pos, mapToGlobal( pos ),
                     we->pixelDelta(), we->angleDelta(),
