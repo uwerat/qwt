@@ -52,9 +52,8 @@ void QwtDynGridLayout::PrivateData::updateLayoutCache()
 
 QwtDynGridLayout::QwtDynGridLayout( QWidget* parent, int margin, int spacing )
     : QLayout( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new QwtDynGridLayout::PrivateData;
-
     setSpacing( spacing );
     setContentsMargins( margin, margin, margin, margin );
 }
@@ -64,8 +63,8 @@ QwtDynGridLayout::QwtDynGridLayout( QWidget* parent, int margin, int spacing )
  */
 
 QwtDynGridLayout::QwtDynGridLayout( int spacing )
+    : m_data( new PrivateData )
 {
-    m_data = new QwtDynGridLayout::PrivateData;
     setSpacing( spacing );
 }
 
@@ -74,7 +73,6 @@ QwtDynGridLayout::QwtDynGridLayout( int spacing )
 QwtDynGridLayout::~QwtDynGridLayout()
 {
     qDeleteAll( m_data->itemList );
-    delete m_data;
 }
 
 //! Invalidate all internal caches

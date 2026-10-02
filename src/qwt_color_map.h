@@ -12,6 +12,7 @@
 
 #include "qwt_global.h"
 #include <qcolor.h>
+#include <memory>
 
 class QwtInterval;
 
@@ -138,7 +139,7 @@ class QWT_EXPORT QwtLinearColorMap : public QwtColorMap
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 /*!
@@ -162,7 +163,7 @@ class QWT_EXPORT QwtAlphaColorMap : public QwtColorMap
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 /*!
@@ -197,7 +198,7 @@ class QWT_EXPORT QwtHueColorMap : public QwtColorMap
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 /*!
@@ -231,7 +232,7 @@ class QWT_EXPORT QwtSaturationValueColorMap : public QwtColorMap
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 /*!

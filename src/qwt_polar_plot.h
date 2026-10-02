@@ -15,7 +15,9 @@
 #include "qwt_interval.h"
 #include "qwt_scale_map.h"
 #include "qwt_point_polar.h"
+
 #include <qframe.h>
+#include <memory>
 
 class QwtRoundScaleDraw;
 class QwtScaleEngine;
@@ -211,7 +213,7 @@ class QWT_EXPORT QwtPolarPlot : public QFrame, public QwtPolarItemDict
     void attachItem( QwtPolarItem*, bool );
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

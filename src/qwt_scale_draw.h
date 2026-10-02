@@ -14,6 +14,7 @@
 #include "qwt_abstract_scale_draw.h"
 
 #include <qpoint.h>
+#include <memory>
 
 class QTransform;
 class QSizeF;
@@ -102,7 +103,7 @@ class QWT_EXPORT QwtScaleDraw : public QwtAbstractScaleDraw
     void updateMap();
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 /*!

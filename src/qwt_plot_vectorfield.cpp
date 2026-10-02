@@ -290,9 +290,8 @@ QwtPlotVectorField::QwtPlotVectorField( const QString& title )
  */
 QwtPlotVectorField::QwtPlotVectorField( const QwtText& title )
     : QwtPlotSeriesItem( title )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     setItemAttribute( QwtPlotItem::Legend );
     setItemAttribute( QwtPlotItem::AutoScale );
 
@@ -304,7 +303,6 @@ QwtPlotVectorField::QwtPlotVectorField( const QwtText& title )
 //! Destructor
 QwtPlotVectorField::~QwtPlotVectorField()
 {
-    delete m_data;
 }
 
 /*!

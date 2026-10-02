@@ -12,6 +12,7 @@
 
 #include "qwt_global.h"
 #include "qwt_raster_data.h"
+#include <memory>
 
 #if QT_VERSION < 0x060000
 template< typename T > class QVector;
@@ -78,7 +79,7 @@ class QWT_EXPORT QwtMatrixRasterData : public QwtRasterData
     void update();
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

@@ -521,8 +521,8 @@ class QwtPlotAbstractCanvas::PrivateData
    \param canvasWidget plot canvas widget
  */
 QwtPlotAbstractCanvas::QwtPlotAbstractCanvas( QWidget* canvasWidget )
+    : m_data( new PrivateData )
 {
-    m_data = new PrivateData;
     m_data->canvasWidget = canvasWidget;
 
 #ifndef QT_NO_CURSOR
@@ -534,7 +534,6 @@ QwtPlotAbstractCanvas::QwtPlotAbstractCanvas( QWidget* canvasWidget )
 //! Destructor
 QwtPlotAbstractCanvas::~QwtPlotAbstractCanvas()
 {
-    delete m_data;
 }
 
 //! Return parent plot widget

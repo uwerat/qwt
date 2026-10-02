@@ -12,6 +12,7 @@
 
 #include "qwt_global.h"
 #include <qobject.h>
+#include <memory>
 
 class QWidget;
 class QMouseEvent;
@@ -80,7 +81,7 @@ class QWT_EXPORT QwtMagnifier : public QObject
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

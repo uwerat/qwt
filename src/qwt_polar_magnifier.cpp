@@ -27,14 +27,13 @@ class QwtPolarMagnifier::PrivateData
  */
 QwtPolarMagnifier::QwtPolarMagnifier( QwtPolarCanvas* canvas )
     : QwtMagnifier( canvas )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData();
 }
 
 //! Destructor
 QwtPolarMagnifier::~QwtPolarMagnifier()
 {
-    delete m_data;
 }
 
 /*!

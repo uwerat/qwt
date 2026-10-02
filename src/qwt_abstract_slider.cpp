@@ -75,9 +75,8 @@ class QwtAbstractSlider::PrivateData
  */
 QwtAbstractSlider::QwtAbstractSlider( QWidget* parent )
     : QwtAbstractScale( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new QwtAbstractSlider::PrivateData;
-
     setScale( 0.0, 100.0 );
     setFocusPolicy( Qt::StrongFocus );
 }
@@ -85,7 +84,6 @@ QwtAbstractSlider::QwtAbstractSlider( QWidget* parent )
 //! Destructor
 QwtAbstractSlider::~QwtAbstractSlider()
 {
-    delete m_data;
 }
 
 /*!

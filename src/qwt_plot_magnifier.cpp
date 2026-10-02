@@ -29,14 +29,13 @@ class QwtPlotMagnifier::PrivateData
  */
 QwtPlotMagnifier::QwtPlotMagnifier( QWidget* canvas )
     : QwtMagnifier( canvas )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData();
 }
 
 //! Destructor
 QwtPlotMagnifier::~QwtPlotMagnifier()
 {
-    delete m_data;
 }
 
 /*!

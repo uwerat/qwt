@@ -13,6 +13,8 @@
 #include "qwt_point_polar.h"
 #include <qframe.h>
 
+#include <memory>
+
 class QPainter;
 class QwtPolarPlot;
 
@@ -70,7 +72,7 @@ class QWT_EXPORT QwtPolarCanvas : public QFrame
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 Q_DECLARE_OPERATORS_FOR_FLAGS( QwtPolarCanvas::PaintAttributes )

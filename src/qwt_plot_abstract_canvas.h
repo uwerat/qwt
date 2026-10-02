@@ -12,6 +12,7 @@
 
 #include "qwt_global.h"
 #include <qwidget.h>
+#include <memory>
 
 class QwtPlot;
 
@@ -76,7 +77,7 @@ class QWT_EXPORT QwtPlotAbstractCanvas
     Q_DISABLE_COPY(QwtPlotAbstractCanvas)
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

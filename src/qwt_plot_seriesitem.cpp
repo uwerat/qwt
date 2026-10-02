@@ -21,26 +21,25 @@ class QwtPlotSeriesItem::PrivateData
    Constructor
    \param title Title of the curve
  */
-QwtPlotSeriesItem::QwtPlotSeriesItem( const QwtText& title )
-    : QwtPlotItem( title )
+QwtPlotSeriesItem::QwtPlotSeriesItem( const QString& title )
+    : QwtPlotSeriesItem( QwtText( title ) )
 {
-    m_data = new PrivateData();
-    setItemInterest( QwtPlotItem::ScaleInterest, true );
 }
 
 /*!
    Constructor
    \param title Title of the curve
  */
-QwtPlotSeriesItem::QwtPlotSeriesItem( const QString& title )
-    : QwtPlotSeriesItem( QwtText( title ) )
+QwtPlotSeriesItem::QwtPlotSeriesItem( const QwtText& title )
+    : QwtPlotItem( title )
+    , m_data( new PrivateData )
 {
+    setItemInterest( QwtPlotItem::ScaleInterest, true );
 }
 
 //! Destructor
 QwtPlotSeriesItem::~QwtPlotSeriesItem()
 {
-    delete m_data;
 }
 
 /*!

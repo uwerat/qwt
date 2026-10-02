@@ -13,6 +13,8 @@
 #include "qwt_global.h"
 #include "qwt_plot_seriesitem.h"
 
+#include <memory>
+
 /*!
    \brief QwtPlotTradingCurve illustrates movements in the price of a
          financial instrument over time.
@@ -160,7 +162,7 @@ class QWT_EXPORT QwtPlotTradingCurve
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 Q_DECLARE_OPERATORS_FOR_FLAGS( QwtPlotTradingCurve::PaintAttributes )

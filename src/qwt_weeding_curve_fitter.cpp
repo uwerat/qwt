@@ -43,15 +43,14 @@ class QwtWeedingCurveFitter::Line
  */
 QwtWeedingCurveFitter::QwtWeedingCurveFitter( double tolerance )
     : QwtCurveFitter( QwtCurveFitter::Polygon )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
     setTolerance( tolerance );
 }
 
 //! Destructor
 QwtWeedingCurveFitter::~QwtWeedingCurveFitter()
 {
-    delete m_data;
 }
 
 /*!

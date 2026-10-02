@@ -91,8 +91,8 @@ QwtPolarPlot::QwtPolarPlot( QWidget* parent )
  */
 QwtPolarPlot::QwtPolarPlot( const QwtText& title, QWidget* parent )
     : QFrame( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
     m_data->layout = new QwtPolarLayout;
 
     QwtText text( title );
@@ -144,7 +144,6 @@ QwtPolarPlot::~QwtPolarPlot()
     detachItems( QwtPolarItem::Rtti_PolarItem, autoDelete() );
 
     delete m_data->layout;
-    delete m_data;
 }
 
 /*!

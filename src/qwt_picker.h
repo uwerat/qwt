@@ -14,6 +14,7 @@
 #include "qwt_event_pattern.h"
 
 #include <qobject.h>
+#include <memory>
 
 class QwtPickerMachine;
 class QwtWidgetOverlay;
@@ -331,7 +332,7 @@ class QWT_EXPORT QwtPicker : public QObject, public QwtEventPattern
     void setMouseTracking( bool );
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

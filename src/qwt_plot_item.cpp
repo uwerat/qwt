@@ -42,8 +42,8 @@ class QwtPlotItem::PrivateData
    Constructor
  */
 QwtPlotItem::QwtPlotItem()
+    : QwtPlotItem( QwtText() )
 {
-    m_data = new PrivateData;
 }
 
 /*!
@@ -51,9 +51,8 @@ QwtPlotItem::QwtPlotItem()
    \param title Title of the item
  */
 QwtPlotItem::QwtPlotItem( const QString& title )
+    : QwtPlotItem( QwtText( title ) )
 {
-    m_data = new PrivateData;
-    m_data->title = title;
 }
 
 /*!
@@ -61,8 +60,8 @@ QwtPlotItem::QwtPlotItem( const QString& title )
    \param title Title of the item
  */
 QwtPlotItem::QwtPlotItem( const QwtText& title )
+    : m_data( new PrivateData )
 {
-    m_data = new PrivateData;
     m_data->title = title;
 }
 
@@ -70,7 +69,6 @@ QwtPlotItem::QwtPlotItem( const QwtText& title )
 QwtPlotItem::~QwtPlotItem()
 {
     attach( nullptr );
-    delete m_data;
 }
 
 /*!

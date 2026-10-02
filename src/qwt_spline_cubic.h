@@ -45,10 +45,6 @@ class QWT_EXPORT QwtSplineCubic : public QwtSplineC2
     QVector< QwtSplinePolynomial > polynomials( const QPolygonF& ) const override;
     QVector< double > slopes( const QPolygonF& ) const override;
     QVector< double > curvatures( const QPolygonF& ) const override;
-
-  private:
-    class PrivateData;
-    PrivateData* m_data;
 };
 
 #endif

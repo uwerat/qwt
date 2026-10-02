@@ -99,9 +99,8 @@ class QwtPlotSpectrogram::PrivateData
  */
 QwtPlotSpectrogram::QwtPlotSpectrogram( const QString& title )
     : QwtPlotRasterItem( title )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData();
-
     setItemAttribute( QwtPlotItem::AutoScale, true );
     setItemAttribute( QwtPlotItem::Legend, false );
 
@@ -111,7 +110,6 @@ QwtPlotSpectrogram::QwtPlotSpectrogram( const QString& title )
 //! Destructor
 QwtPlotSpectrogram::~QwtPlotSpectrogram()
 {
-    delete m_data;
 }
 
 //! \return QwtPlotItem::Rtti_PlotSpectrogram

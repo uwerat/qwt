@@ -11,6 +11,7 @@
 #define QWT_VECTOR_FIELD_SYMBOL_H
 
 #include "qwt_global.h"
+#include <memory>
 
 class QPainter;
 class QPainterPath;
@@ -71,7 +72,7 @@ class QWT_EXPORT QwtVectorFieldArrow : public QwtVectorFieldSymbol
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 /*!
@@ -91,7 +92,7 @@ class QWT_EXPORT QwtVectorFieldThinArrow : public QwtVectorFieldSymbol
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

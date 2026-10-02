@@ -84,8 +84,8 @@ const QwtLegendData& QwtLegendLabel::data() const
  */
 QwtLegendLabel::QwtLegendLabel( QWidget* parent )
     : QwtTextLabel( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
     setMargin( Margin );
     setIndent( Margin );
 }
@@ -93,8 +93,6 @@ QwtLegendLabel::QwtLegendLabel( QWidget* parent )
 //! Destructor
 QwtLegendLabel::~QwtLegendLabel()
 {
-    delete m_data;
-    m_data = nullptr;
 }
 
 /*!

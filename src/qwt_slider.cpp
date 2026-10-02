@@ -120,8 +120,8 @@ QwtSlider::QwtSlider( QWidget* parent )
  */
 QwtSlider::QwtSlider( Qt::Orientation orientation, QWidget* parent )
     : QwtAbstractSlider( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new QwtSlider::PrivateData;
     m_data->orientation = orientation;
 
     if ( orientation == Qt::Vertical )
@@ -142,9 +142,7 @@ QwtSlider::QwtSlider( Qt::Orientation orientation, QWidget* parent )
 //! Destructor
 QwtSlider::~QwtSlider()
 {
-    delete m_data;
 }
-
 
 /*!
    \brief Set the orientation.

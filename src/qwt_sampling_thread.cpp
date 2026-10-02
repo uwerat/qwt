@@ -20,14 +20,13 @@ class QwtSamplingThread::PrivateData
 //! Constructor
 QwtSamplingThread::QwtSamplingThread( QObject* parent )
     : QThread( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
 }
 
 //! Destructor
 QwtSamplingThread::~QwtSamplingThread()
 {
-    delete m_data;
 }
 
 /*!

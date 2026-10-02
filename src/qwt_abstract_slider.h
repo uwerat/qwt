@@ -13,6 +13,8 @@
 #include "qwt_global.h"
 #include "qwt_abstract_scale.h"
 
+#include <memory>
+
 /*!
    \brief An abstract base class for slider widgets with a scale
 
@@ -161,7 +163,7 @@ class QWT_EXPORT QwtAbstractSlider : public QwtAbstractScale
     double boundedValue( double ) const;
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

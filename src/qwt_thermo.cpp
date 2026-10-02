@@ -104,9 +104,8 @@ class QwtThermo::PrivateData
  */
 QwtThermo::QwtThermo( QWidget* parent )
     : QwtAbstractScale( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     QSizePolicy policy( QSizePolicy::MinimumExpanding, QSizePolicy::Fixed );
     if ( m_data->orientation == Qt::Vertical )
         policy.transpose();
@@ -120,7 +119,6 @@ QwtThermo::QwtThermo( QWidget* parent )
 //! Destructor
 QwtThermo::~QwtThermo()
 {
-    delete m_data;
 }
 
 /*!

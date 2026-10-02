@@ -118,9 +118,8 @@ class QwtWidgetOverlay::PrivateData
  */
 QwtWidgetOverlay::QwtWidgetOverlay( QWidget* widget )
     : QWidget( widget )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     setAttribute( Qt::WA_TransparentForMouseEvents );
     setAttribute( Qt::WA_NoSystemBackground );
     setFocusPolicy( Qt::NoFocus );
@@ -135,7 +134,6 @@ QwtWidgetOverlay::QwtWidgetOverlay( QWidget* widget )
 //! Destructor
 QwtWidgetOverlay::~QwtWidgetOverlay()
 {
-    delete m_data;
 }
 
 /*!

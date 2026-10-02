@@ -14,6 +14,8 @@
 #include "qwt_dial.h"
 #include "qwt_round_scale_draw.h"
 
+#include <memory>
+
 class QwtCompassRose;
 class QString;
 template< class Key, class T > class QMap;
@@ -44,7 +46,7 @@ class QWT_EXPORT QwtCompassScaleDraw : public QwtRoundScaleDraw
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 /*!
@@ -81,7 +83,7 @@ class QWT_EXPORT QwtCompass : public QwtDial
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

@@ -57,14 +57,13 @@ class QwtPlotDirectPainter::PrivateData
 //! Constructor
 QwtPlotDirectPainter::QwtPlotDirectPainter( QObject* parent )
     : QObject( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
 }
 
 //! Destructor
 QwtPlotDirectPainter::~QwtPlotDirectPainter()
 {
-    delete m_data;
 }
 
 /*!

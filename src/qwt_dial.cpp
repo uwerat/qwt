@@ -111,9 +111,8 @@ class QwtDial::PrivateData
  */
 QwtDial::QwtDial( QWidget* parent )
     : QwtAbstractSlider( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     setFocusPolicy( Qt::TabFocus );
 
     QPalette p = palette();
@@ -146,7 +145,6 @@ QwtDial::QwtDial( QWidget* parent )
 //!  Destructor
 QwtDial::~QwtDial()
 {
-    delete m_data;
 }
 
 /*!

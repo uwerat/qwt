@@ -14,6 +14,7 @@
 #include "qwt_plot_item.h"
 
 #include <qnamespace.h>
+#include <memory>
 
 class QwtInterval;
 class QPen;
@@ -60,7 +61,7 @@ class QWT_EXPORT QwtPlotZoneItem :
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

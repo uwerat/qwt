@@ -13,6 +13,8 @@
 #include "qwt_global.h"
 #include "qwt_plot_picker.h"
 
+#include <memory>
+
 class QSizeF;
 template< typename T > class QStack;
 
@@ -136,7 +138,7 @@ class QWT_EXPORT QwtPlotZoomer : public QwtPlotPicker
     void init( bool doReplot );
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

@@ -14,6 +14,7 @@
 #include "qwt_plot_item.h"
 
 #include <qstring.h>
+#include <memory>
 
 class QPainterPath;
 class QPolygonF;
@@ -110,7 +111,7 @@ class QWT_EXPORT QwtPlotShapeItem : public QwtPlotItem
     void init();
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

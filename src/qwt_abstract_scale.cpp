@@ -53,15 +53,14 @@ class QwtAbstractScale::PrivateData
 
 QwtAbstractScale::QwtAbstractScale( QWidget* parent )
     : QWidget( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
     rescale( 0.0, 100.0, m_data->stepSize );
 }
 
 //! Destructor
 QwtAbstractScale::~QwtAbstractScale()
 {
-    delete m_data;
 }
 
 /*!

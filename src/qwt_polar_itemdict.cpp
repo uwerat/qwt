@@ -69,8 +69,8 @@ class QwtPolarItemDict::PrivateData
    \sa setAutoDelete, attachItem
  */
 QwtPolarItemDict::QwtPolarItemDict()
+    : m_data( new PrivateData )
 {
-    m_data = new QwtPolarItemDict::PrivateData;
     m_data->autoDelete = true;
 }
 
@@ -83,7 +83,6 @@ QwtPolarItemDict::QwtPolarItemDict()
 QwtPolarItemDict::~QwtPolarItemDict()
 {
     detachItems( QwtPolarItem::Rtti_PolarItem, m_data->autoDelete );
-    delete m_data;
 }
 
 /*!

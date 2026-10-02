@@ -47,9 +47,8 @@ class QwtPlotZoneItem::PrivateData
  */
 QwtPlotZoneItem::QwtPlotZoneItem()
     : QwtPlotItem( QwtText( "Zone" ) )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     setItemAttribute( QwtPlotItem::AutoScale, false );
     setItemAttribute( QwtPlotItem::Legend, false );
 
@@ -59,7 +58,6 @@ QwtPlotZoneItem::QwtPlotZoneItem()
 //! Destructor
 QwtPlotZoneItem::~QwtPlotZoneItem()
 {
-    delete m_data;
 }
 
 //! \return QwtPlotItem::Rtti_PlotZone

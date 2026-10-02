@@ -67,10 +67,9 @@ class QwtSimpleCompassRose::PrivateData
    \param numThorns Number of thorns
    \param numThornLevels Number of thorn levels
  */
-QwtSimpleCompassRose::QwtSimpleCompassRose(
-    int numThorns, int numThornLevels )
+QwtSimpleCompassRose::QwtSimpleCompassRose( int numThorns, int numThornLevels )
+    : m_data( new PrivateData() )
 {
-    m_data = new PrivateData();
     m_data->numThorns = numThorns;
     m_data->numThornLevels = numThornLevels;
 
@@ -87,7 +86,6 @@ QwtSimpleCompassRose::QwtSimpleCompassRose(
 //! Destructor
 QwtSimpleCompassRose::~QwtSimpleCompassRose()
 {
-    delete m_data;
 }
 
 /*!

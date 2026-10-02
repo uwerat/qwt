@@ -16,6 +16,8 @@
 #include <qframe.h>
 #include <qpalette.h>
 
+#include <memory>
+
 class QwtDialNeedle;
 class QwtRoundScaleDraw;
 class QwtAbstractScaleDraw;
@@ -163,7 +165,7 @@ class QWT_EXPORT QwtDial : public QwtAbstractSlider
     void drawNeedle( QPainter* ) const;
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

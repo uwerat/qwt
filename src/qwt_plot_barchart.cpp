@@ -43,15 +43,14 @@ QwtPlotBarChart::QwtPlotBarChart( const QString& title )
  */
 QwtPlotBarChart::QwtPlotBarChart( const QwtText& title )
     : QwtPlotAbstractBarChart( title )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
     setData( new QwtPointSeriesData() );
 }
 
 //! Destructor
 QwtPlotBarChart::~QwtPlotBarChart()
 {
-    delete m_data;
 }
 
 //! \return QwtPlotItem::Rtti_PlotBarChart

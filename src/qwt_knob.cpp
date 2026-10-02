@@ -87,9 +87,8 @@ class QwtKnob::PrivateData
  */
 QwtKnob::QwtKnob( QWidget* parent )
     : QwtAbstractSlider( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     setScaleDraw( new QwtRoundScaleDraw() );
 
     setTotalAngle( 270.0 );
@@ -104,7 +103,6 @@ QwtKnob::QwtKnob( QWidget* parent )
 //! Destructor
 QwtKnob::~QwtKnob()
 {
-    delete m_data;
 }
 
 /*!

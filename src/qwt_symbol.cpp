@@ -770,12 +770,8 @@ static inline void qwtDrawHexagonSymbols( QPainter* painter,
 class QwtSymbol::PrivateData
 {
   public:
-    PrivateData( QwtSymbol::Style st, const QBrush& br,
-            const QPen& pn, const QSize& sz )
-        : style( st )
-        , size( sz )
-        , brush( br )
-        , pen( pn )
+    PrivateData( Style style )
+        : style( style )
     {
     }
 
@@ -786,43 +782,44 @@ class QwtSymbol::PrivateData
 #endif
     }
 
-    Style style;
+    Style style = NoSymbol;
+
     QSize size;
-    QBrush brush;
-    QPen pen;
+    QBrush brush = Qt::gray;
+    QPen pen = QPen( Qt::black, 0 );
 
     bool isPinPointEnabled = false;
     QPointF pinPoint;
 
-    struct Path
+    struct
     {
         QPainterPath path;
         QwtGraphic graphic;
 
     } path;
 
-    struct Pixmap
+    struct
     {
         QPixmap pixmap;
 
     } pixmap;
 
-    struct Graphic
+    struct
     {
         QwtGraphic graphic;
 
     } graphic;
 
 #ifndef QWT_NO_SVG
-    struct SVG
+    struct
     {
         QSvgRenderer* renderer = nullptr;
     } svg;
 #endif
 
-    struct PaintCache
+    struct
     {
-        QwtSymbol::CachePolicy policy = AutoCache;
+        CachePolicy policy = AutoCache;
         QPixmap pixmap;
 
     } cache;
@@ -836,9 +833,8 @@ class QwtSymbol::PrivateData
    black outline with zero width, no size and style 'NoSymbol'.
  */
 QwtSymbol::QwtSymbol( Style style )
+    : m_data( new PrivateData( style ) )
 {
-    m_data = new PrivateData( style, QBrush( Qt::gray ),
-        QPen( Qt::black, 0 ), QSize() );
 }
 
 /*!
@@ -850,10 +846,13 @@ QwtSymbol::QwtSymbol( Style style )
 
    \sa setStyle(), setBrush(), setPen(), setSize()
  */
-QwtSymbol::QwtSymbol( QwtSymbol::Style style, const QBrush& brush,
-    const QPen& pen, const QSize& size )
+QwtSymbol::QwtSymbol( QwtSymbol::Style style,
+        const QBrush& brush, const QPen& pen, const QSize& size )
+    : QwtSymbol( style )
 {
-    m_data = new PrivateData( style, brush, pen, size );
+    m_data->brush = brush;
+    m_data->pen = pen;
+    m_data->size = size;
 }
 
 /*!
@@ -870,17 +869,17 @@ QwtSymbol::QwtSymbol( QwtSymbol::Style style, const QBrush& brush,
    \sa setPath(), setBrush(), setPen(), setSize()
  */
 
-QwtSymbol::QwtSymbol( const QPainterPath& path,
-    const QBrush& brush, const QPen& pen )
+QwtSymbol::QwtSymbol( const QPainterPath& path, const QBrush& brush, const QPen& pen )
+    : QwtSymbol( QwtSymbol::Path )
 {
-    m_data = new PrivateData( QwtSymbol::Path, brush, pen, QSize() );
-    setPath( path );
+    m_data->brush = brush;
+    m_data->pen = pen;
+    m_data->path.path = path;
 }
 
 //! Destructor
 QwtSymbol::~QwtSymbol()
 {
-    delete m_data;
 }
 
 /*!

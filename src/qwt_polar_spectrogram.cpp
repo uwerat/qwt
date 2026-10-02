@@ -53,9 +53,8 @@ class QwtPolarSpectrogram::PrivateData
 //!  Constructor
 QwtPolarSpectrogram::QwtPolarSpectrogram()
     : QwtPolarItem( QwtText( "Spectrogram" ) )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     setItemAttribute( QwtPolarItem::AutoScale );
     setItemAttribute( QwtPolarItem::Legend, false );
 
@@ -65,7 +64,6 @@ QwtPolarSpectrogram::QwtPolarSpectrogram()
 //! Destructor
 QwtPolarSpectrogram::~QwtPolarSpectrogram()
 {
-    delete m_data;
 }
 
 //! \return QwtPolarItem::Rtti_PolarSpectrogram

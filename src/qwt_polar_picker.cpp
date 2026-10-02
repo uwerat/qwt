@@ -13,10 +13,6 @@
 #include "qwt_picker_machine.h"
 #include "qwt_point_polar.h"
 
-class QwtPolarPicker::PrivateData
-{
-};
-
 /*!
    \brief Create a polar plot picker
    \param canvas Plot canvas to observe, also the parent object
@@ -24,7 +20,6 @@ class QwtPolarPicker::PrivateData
 
 QwtPolarPicker::QwtPolarPicker( QwtPolarCanvas* canvas )
     : QwtPicker( canvas )
-    , m_data( nullptr )
 {
 }
 
@@ -43,7 +38,6 @@ QwtPolarPicker::QwtPolarPicker( QwtPolarCanvas* canvas )
 QwtPolarPicker::QwtPolarPicker(
         RubberBand rubberBand, DisplayMode trackerMode, QwtPolarCanvas* canvas )
     : QwtPicker( rubberBand, trackerMode, canvas )
-    , m_data( nullptr )
 {
 }
 

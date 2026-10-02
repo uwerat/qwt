@@ -14,6 +14,7 @@
 #include "qwt_abstract_scale_draw.h"
 
 #include <qpoint.h>
+#include <memory>
 
 /*!
    \brief A class for drawing round scales
@@ -52,7 +53,7 @@ class QWT_EXPORT QwtRoundScaleDraw : public QwtAbstractScaleDraw
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 //! Move the center of the scale draw, leaving the radius unchanged

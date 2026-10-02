@@ -354,17 +354,16 @@ inline QwtNullPaintDevice* QwtNullPaintDevice::PaintEngine::nullDevice()
 }
 
 //! Constructor
-QwtNullPaintDevice::QwtNullPaintDevice():
-    m_engine( nullptr )
+QwtNullPaintDevice::QwtNullPaintDevice()
+    : m_engine( nullptr )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
 }
 
 //! Destructor
 QwtNullPaintDevice::~QwtNullPaintDevice()
 {
     delete m_engine;
-    delete m_data;
 }
 
 /*!

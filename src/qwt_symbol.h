@@ -15,6 +15,7 @@
 #include <qpolygon.h>
 #include <qpen.h>
 #include <qbrush.h>
+#include <memory>
 
 class QPainter;
 class QSize;
@@ -226,7 +227,7 @@ class QWT_EXPORT QwtSymbol
     Q_DISABLE_COPY(QwtSymbol)
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 /*!

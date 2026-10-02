@@ -15,6 +15,7 @@
 #include "qwt_plot_dict.h"
 
 #include <qframe.h>
+#include <memory>
 
 class QwtPlotLayout;
 class QwtAbstractLegend;
@@ -302,7 +303,7 @@ class QWT_EXPORT QwtPlot : public QFrame, public QwtPlotDict
     ScaleData* m_scaleData;
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

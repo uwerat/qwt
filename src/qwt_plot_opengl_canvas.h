@@ -15,6 +15,7 @@
 
 #include <qopenglwidget.h>
 #include <qframe.h>
+#include <memory>
 
 class QwtPlot;
 
@@ -120,7 +121,7 @@ class QWT_EXPORT QwtPlotOpenGLCanvas : public QOpenGLWidget, public QwtPlotAbstr
     void clearBackingStore();
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 Q_DECLARE_OPERATORS_FOR_FLAGS( QwtPlotOpenGLCanvas::PaintAttributes )

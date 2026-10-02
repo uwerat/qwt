@@ -540,14 +540,13 @@ class QwtPointMapper::PrivateData
 
 //! Constructor
 QwtPointMapper::QwtPointMapper()
+    : m_data( new PrivateData )
 {
-    m_data = new PrivateData();
 }
 
 //! Destructor
 QwtPointMapper::~QwtPointMapper()
 {
-    delete m_data;
 }
 
 /*!

@@ -13,6 +13,8 @@
 #include "qwt_global.h"
 #include "qwt_plot_item.h"
 
+#include <memory>
+
 class QFont;
 
 /*!
@@ -129,7 +131,7 @@ class QWT_EXPORT QwtPlotLegendItem : public QwtPlotItem
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

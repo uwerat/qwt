@@ -117,14 +117,13 @@ class QwtPlotRenderer::PrivateData
  */
 QwtPlotRenderer::QwtPlotRenderer( QObject* parent )
     : QObject( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
 }
 
 //! Destructor
 QwtPlotRenderer::~QwtPlotRenderer()
 {
-    delete m_data;
 }
 
 /*!

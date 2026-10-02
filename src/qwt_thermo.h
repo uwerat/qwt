@@ -14,6 +14,8 @@
 #include "qwt_abstract_scale.h"
 #include "qwt_interval.h"
 
+#include <memory>
+
 class QwtScaleDraw;
 class QwtColorMap;
 
@@ -172,7 +174,7 @@ class QWT_EXPORT QwtThermo : public QwtAbstractScale
     void layoutThermo( bool );
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

@@ -530,14 +530,13 @@ QPolygonF QwtSpline::polygon( const QPolygonF& points, double tolerance ) const
    \sa setParametrization(), setBoundaryType()
  */
 QwtSpline::QwtSpline()
+    : m_data( new PrivateData )
 {
-    m_data = new PrivateData;
 }
 
 //! Destructor
 QwtSpline::~QwtSpline()
 {
-    delete m_data;
 }
 
 /*!

@@ -14,6 +14,8 @@
 #include "qwt_date.h"
 #include "qwt_scale_engine.h"
 
+#include <memory>
+
 /*!
    \brief A scale engine for date/time values
 
@@ -80,7 +82,7 @@ class QWT_EXPORT QwtDateScaleEngine : public QwtLinearScaleEngine
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

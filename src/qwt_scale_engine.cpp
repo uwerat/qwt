@@ -210,8 +210,8 @@ class QwtScaleEngine::PrivateData
    \sa setBase()
  */
 QwtScaleEngine::QwtScaleEngine( uint base )
+    : m_data( new PrivateData )
 {
-    m_data = new PrivateData;
     setBase( base );
 }
 
@@ -219,7 +219,6 @@ QwtScaleEngine::QwtScaleEngine( uint base )
 //! Destructor
 QwtScaleEngine::~QwtScaleEngine ()
 {
-    delete m_data;
 }
 
 /*!

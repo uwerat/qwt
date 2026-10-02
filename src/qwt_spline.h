@@ -13,6 +13,8 @@
 #include "qwt_global.h"
 #include "qwt_spline.h"
 
+#include <memory>
+
 class QwtSplineParametrization;
 class QwtSplinePolynomial;
 class QPainterPath;
@@ -181,7 +183,7 @@ class QWT_EXPORT QwtSpline
     Q_DISABLE_COPY(QwtSpline)
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 /*!

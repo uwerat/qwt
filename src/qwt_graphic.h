@@ -14,6 +14,7 @@
 #include "qwt_null_paintdevice.h"
 
 #include <qmetatype.h>
+#include <memory>
 
 class QwtPainterCommand;
 class QPixmap;
@@ -194,7 +195,7 @@ class QWT_EXPORT QwtGraphic : public QwtNullPaintDevice
     class PathInfo;
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 Q_DECLARE_OPERATORS_FOR_FLAGS( QwtGraphic::RenderHints )

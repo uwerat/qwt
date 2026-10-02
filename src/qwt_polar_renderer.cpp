@@ -56,14 +56,13 @@ class QwtPolarRenderer::PrivateData
  */
 QwtPolarRenderer::QwtPolarRenderer( QObject* parent )
     : QObject( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
 }
 
 //! Destructor
 QwtPolarRenderer::~QwtPolarRenderer()
 {
-    delete m_data;
 }
 
 /*!

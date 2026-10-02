@@ -11,7 +11,9 @@
 #define QWT_SAMPLING_THREAD_H
 
 #include "qwt_global.h"
+
 #include <qthread.h>
+#include <memory>
 
 /*!
    \brief A thread collecting samples at regular intervals.
@@ -56,7 +58,7 @@ class QWT_EXPORT QwtSamplingThread : public QThread
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

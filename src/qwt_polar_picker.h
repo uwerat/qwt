@@ -90,9 +90,6 @@ class QWT_EXPORT QwtPolarPicker : public QwtPicker
 
   private:
     QPainterPath pickArea() const override;
-
-    class PrivateData;
-    PrivateData* m_data;
 };
 
 #endif

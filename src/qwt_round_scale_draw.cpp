@@ -34,9 +34,8 @@ class QwtRoundScaleDraw::PrivateData
    The angle range is set to [-135, 135].
  */
 QwtRoundScaleDraw::QwtRoundScaleDraw()
+    : m_data( new PrivateData )
 {
-    m_data = new QwtRoundScaleDraw::PrivateData;
-
     setRadius( 50 );
     scaleMap().setPaintInterval( m_data->startAngle, m_data->endAngle );
 }
@@ -44,7 +43,6 @@ QwtRoundScaleDraw::QwtRoundScaleDraw()
 //! Destructor
 QwtRoundScaleDraw::~QwtRoundScaleDraw()
 {
-    delete m_data;
 }
 
 /*!

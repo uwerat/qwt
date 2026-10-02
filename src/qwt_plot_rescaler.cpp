@@ -57,8 +57,8 @@ class QwtPlotRescaler::PrivateData
 QwtPlotRescaler::QwtPlotRescaler( QWidget* canvas,
         QwtAxisId referenceAxis, RescalePolicy policy )
     : QObject( canvas )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
     m_data->referenceAxis = referenceAxis;
     m_data->rescalePolicy = policy;
 
@@ -68,7 +68,6 @@ QwtPlotRescaler::QwtPlotRescaler( QWidget* canvas,
 //! Destructor
 QwtPlotRescaler::~QwtPlotRescaler()
 {
-    delete m_data;
 }
 
 /*!

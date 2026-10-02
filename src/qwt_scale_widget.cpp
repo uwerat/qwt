@@ -77,9 +77,8 @@ QwtScaleWidget::QwtScaleWidget( QWidget* parent )
  */
 QwtScaleWidget::QwtScaleWidget( QwtScaleDraw::Alignment align, QWidget* parent )
     : QWidget( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     if ( align == QwtScaleDraw::RightScale )
         m_data->layoutFlags |= TitleInverted;
 
@@ -107,7 +106,6 @@ QwtScaleWidget::QwtScaleWidget( QwtScaleDraw::Alignment align, QWidget* parent )
 //! Destructor
 QwtScaleWidget::~QwtScaleWidget()
 {
-    delete m_data;
 }
 
 /*!

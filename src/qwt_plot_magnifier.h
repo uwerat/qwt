@@ -14,6 +14,8 @@
 #include "qwt_axis_id.h"
 #include "qwt_magnifier.h"
 
+#include <memory>
+
 class QwtPlot;
 
 /*!
@@ -49,7 +51,7 @@ class QWT_EXPORT QwtPlotMagnifier : public QwtMagnifier
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

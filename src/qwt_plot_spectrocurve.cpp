@@ -50,9 +50,8 @@ QwtPlotSpectroCurve::QwtPlotSpectroCurve( const QString& title )
  */
 QwtPlotSpectroCurve::QwtPlotSpectroCurve( const QwtText& title )
     : QwtPlotSeriesItem( title )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     setItemAttribute( QwtPlotItem::Legend );
     setItemAttribute( QwtPlotItem::AutoScale );
 
@@ -64,7 +63,6 @@ QwtPlotSpectroCurve::QwtPlotSpectroCurve( const QwtText& title )
 //! Destructor
 QwtPlotSpectroCurve::~QwtPlotSpectroCurve()
 {
-    delete m_data;
 }
 
 //! \return QwtPlotItem::Rtti_PlotSpectroCurve

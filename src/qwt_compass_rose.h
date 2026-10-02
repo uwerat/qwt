@@ -12,6 +12,7 @@
 
 #include "qwt_global.h"
 #include <qpalette.h>
+#include <memory>
 
 class QPainter;
 
@@ -77,7 +78,7 @@ class QWT_EXPORT QwtSimpleCompassRose : public QwtCompassRose
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

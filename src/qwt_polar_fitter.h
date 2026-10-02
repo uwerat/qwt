@@ -12,6 +12,8 @@
 #include "qwt_global.h"
 #include "qwt_curve_fitter.h"
 
+#include <memory>
+
 /*!
    \brief A simple curve fitter for polar points
 
@@ -35,7 +37,7 @@ class QWT_EXPORT QwtPolarFitter : public QwtCurveFitter
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

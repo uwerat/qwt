@@ -184,11 +184,8 @@ class QwtText::LayoutCache
    Constructor
  */
 QwtText::QwtText()
+    : QwtText( QString(), PlainText )
 {
-    m_data = new PrivateData;
-    m_data->textEngine = textEngine( m_data->text, PlainText );
-
-    m_layoutCache = new LayoutCache;
 }
 
 /*!
@@ -198,8 +195,8 @@ QwtText::QwtText()
    \param textFormat Text format
  */
 QwtText::QwtText( const QString& text, QwtText::TextFormat textFormat )
+    : m_data( new PrivateData )
 {
-    m_data = new PrivateData;
     m_data->text = text;
     m_data->textEngine = textEngine( text, textFormat );
 
@@ -208,10 +205,8 @@ QwtText::QwtText( const QString& text, QwtText::TextFormat textFormat )
 
 //! Copy constructor
 QwtText::QwtText( const QwtText& other )
+    : m_data( new PrivateData( *other.m_data ) )
 {
-    m_data = new PrivateData;
-    *m_data = *other.m_data;
-
     m_layoutCache = new LayoutCache;
     *m_layoutCache = *other.m_layoutCache;
 }
@@ -219,7 +214,6 @@ QwtText::QwtText( const QwtText& other )
 //! Destructor
 QwtText::~QwtText()
 {
-    delete m_data;
     delete m_layoutCache;
 }
 
@@ -228,6 +222,7 @@ QwtText& QwtText::operator=( const QwtText& other )
 {
     *m_data = *other.m_data;
     *m_layoutCache = *other.m_layoutCache;
+
     return *this;
 }
 

@@ -14,6 +14,7 @@
 #include "qwt_text.h"
 
 #include <qframe.h>
+#include <memory>
 
 class QString;
 class QPaintEvent;
@@ -72,7 +73,7 @@ class QWT_EXPORT QwtTextLabel : public QFrame
     int defaultIndent() const;
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

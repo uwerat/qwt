@@ -166,9 +166,8 @@ class QwtPlotLegendItem::PrivateData
 //! Constructor
 QwtPlotLegendItem::QwtPlotLegendItem()
     : QwtPlotItem( QwtText( "Legend" ) )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     setItemInterest( QwtPlotItem::LegendInterest, true );
     setZ( 100.0 );
 }
@@ -177,7 +176,6 @@ QwtPlotLegendItem::QwtPlotLegendItem()
 QwtPlotLegendItem::~QwtPlotLegendItem()
 {
     clearLegend();
-    delete m_data;
 }
 
 //! \return QwtPlotItem::Rtti_PlotLegend

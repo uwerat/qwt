@@ -14,6 +14,8 @@
 #include "qwt_plot_item.h"
 #include "qwt_scale_draw.h"
 
+#include <memory>
+
 class QPalette;
 
 /*!
@@ -88,7 +90,7 @@ class QWT_EXPORT QwtPlotScaleItem : public QwtPlotItem
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

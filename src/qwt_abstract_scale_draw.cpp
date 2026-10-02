@@ -44,14 +44,13 @@ class QwtAbstractScaleDraw::PrivateData
    set to 4, the tick lengths are set to 4,6 and 8 pixels
  */
 QwtAbstractScaleDraw::QwtAbstractScaleDraw()
+    : m_data( new PrivateData )
 {
-    m_data = new QwtAbstractScaleDraw::PrivateData;
 }
 
 //! Destructor
 QwtAbstractScaleDraw::~QwtAbstractScaleDraw()
 {
-    delete m_data;
 }
 
 /*!

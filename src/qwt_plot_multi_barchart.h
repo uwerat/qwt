@@ -13,6 +13,8 @@
 #include "qwt_global.h"
 #include "qwt_plot_abstract_barchart.h"
 
+#include <memory>
+
 class QwtColumnRect;
 class QwtColumnSymbol;
 template< typename T > class QwtSeriesData;
@@ -119,7 +121,7 @@ class QWT_EXPORT QwtPlotMultiBarChart
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif
