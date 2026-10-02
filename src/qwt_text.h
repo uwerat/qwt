@@ -207,9 +207,6 @@ class QWT_EXPORT QwtText
   private:
     class PrivateData;
     std::unique_ptr< PrivateData > m_data;
-
-    class LayoutCache;
-    LayoutCache* m_layoutCache;
 };
 
 Q_DECLARE_OPERATORS_FOR_FLAGS( QwtText::PaintAttributes )
