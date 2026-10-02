@@ -117,34 +117,38 @@ Panel::Panel( QWidget* parent )
     layout->addWidget( curveBox );
     layout->addStretch( 10 );
 
-    auto checkStateChanged =
-#if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
-        SIGNAL(checkStateChanged(Qt::CheckState));
-#else
-        SIGNAL(stateChanged(int));
-#endif
+    void (QSpinBox::*spinValueChanged)(int) = &QSpinBox::valueChanged;
+    void (QComboBox::*comboValueChanged)(int) = &QComboBox::currentIndexChanged;
 
-    connect( m_legend.checkBox,
-        checkStateChanged, SIGNAL(edited()) );
-    connect( m_legend.positionBox,
-        SIGNAL(currentIndexChanged(int)), SIGNAL(edited()) );
+    connect( m_legend.checkBox, &QCheckBox::clicked,
+        this, &Panel::edited );
 
-    connect( m_legendItem.checkBox,
-        checkStateChanged, SIGNAL(edited()) );
-    connect( m_legendItem.numColumnsBox,
-        SIGNAL(valueChanged(int)), SIGNAL(edited()) );
-    connect( m_legendItem.hAlignmentBox,
-        SIGNAL(currentIndexChanged(int)), SIGNAL(edited()) );
-    connect( m_legendItem.vAlignmentBox,
-        SIGNAL(currentIndexChanged(int)), SIGNAL(edited()) );
-    connect( m_legendItem.backgroundBox,
-        SIGNAL(currentIndexChanged(int)), SIGNAL(edited()) );
-    connect( m_curve.numCurves,
-        SIGNAL(valueChanged(int)), SIGNAL(edited()) );
-    connect( m_legendItem.sizeBox,
-        SIGNAL(valueChanged(int)), SIGNAL(edited()) );
-    connect( m_curve.title,
-        SIGNAL(textEdited(const QString&)), SIGNAL(edited()) );
+    connect( m_legend.positionBox, &QComboBox::currentTextChanged,
+        this, &Panel::edited );
+
+    connect( m_legendItem.checkBox, &QCheckBox::clicked,
+        this, &Panel::edited );
+
+    connect( m_legendItem.numColumnsBox, spinValueChanged,
+        this, &Panel::edited );
+
+    connect( m_legendItem.hAlignmentBox, comboValueChanged,
+        this, &Panel::edited );
+
+    connect( m_legendItem.vAlignmentBox, comboValueChanged,
+        this, &Panel::edited );
+
+    connect( m_legendItem.backgroundBox, comboValueChanged,
+        this, &Panel::edited );
+
+    connect( m_curve.numCurves, spinValueChanged,
+        this, &Panel::edited );
+
+    connect( m_legendItem.sizeBox, spinValueChanged,
+        this, &Panel::edited );
+
+    connect( m_curve.title, &QLineEdit::textEdited,
+        this, &Panel::edited );
 }
 
 void Panel::setSettings( const Settings& settings)

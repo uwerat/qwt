@@ -64,8 +64,8 @@ TransformPlot::TransformPlot( QWidget* parent )
     legend->setDefaultItemMode( QwtLegendData::Checkable );
     insertLegend( legend, QwtPlot::RightLegend );
 
-    connect( legend, SIGNAL(checked(const QVariant&,bool,int)),
-        this, SLOT(legendChecked(const QVariant&,bool)) );
+    connect( legend, &QwtLegend::checked,
+        this, &TransformPlot::legendChecked );
 }
 
 void TransformPlot::insertTransformation(

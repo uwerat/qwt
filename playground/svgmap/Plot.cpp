@@ -58,7 +58,7 @@ Plot::Plot( QWidget* parent )
 
 #ifndef QT_NO_FILEDIALOG
 
-void Plot::loadSVG()
+void Plot::openFileDialog()
 {
     QString dir;
     const QString fileName = QFileDialog::getOpenFileName( nullptr,

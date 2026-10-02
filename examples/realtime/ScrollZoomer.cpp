@@ -122,9 +122,9 @@ ScrollBar* ScrollZoomer::scrollBar( Qt::Orientation orientation )
     {
         sb = new ScrollBar( orientation, canvas() );
         sb->hide();
-        connect( sb,
-            SIGNAL(valueChanged(Qt::Orientation,double,double)),
-            SLOT(scrollBarMoved(Qt::Orientation,double,double)) );
+
+        connect( sb, &ScrollBar::valueChanged,
+            this, &ScrollZoomer::scrollBarMoved );
     }
     return sb;
 }

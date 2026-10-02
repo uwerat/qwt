@@ -49,8 +49,10 @@ namespace
 
             addToolBar( toolBar );
 
-            connect( modeBox, SIGNAL(activated(int)), plot, SLOT(setResampleMode(int)) );
-            connect( btnExport, SIGNAL(clicked()), plot, SLOT(exportPlot()) );
+            void (QComboBox::*comboValueChanged)(int) = &QComboBox::currentIndexChanged;
+
+            connect( modeBox, comboValueChanged, plot, &Plot::setResampleMode );
+            connect( btnExport, &QToolButton::clicked, plot, &Plot::exportPlot );
         }
     };
 }

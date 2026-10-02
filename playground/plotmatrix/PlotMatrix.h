@@ -12,8 +12,6 @@ class QwtPlot;
 
 class PlotMatrix : public QFrame
 {
-    Q_OBJECT
-
   public:
     PlotMatrix( int rows, int columns, QWidget* parent = nullptr );
     ~PlotMatrix() override;
@@ -33,10 +31,8 @@ class PlotMatrix : public QFrame
   protected:
     void updateLayout();
 
-  private Q_SLOTS:
-    void scaleDivChanged();
-
   private:
+    void syncScales();
     void alignAxes( int rowOrColumn, int axis );
     void alignScaleBorder( int rowOrColumn, int axis );
 

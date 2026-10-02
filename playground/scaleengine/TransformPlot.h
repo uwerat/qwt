@@ -23,8 +23,6 @@ class TransformPlot : public QwtPlot
   Q_SIGNALS:
     void selected( QwtTransform* );
 
-  private Q_SLOTS:
-    void legendChecked( const QVariant&, bool on );
-
   private:
+    void legendChecked( const QVariant&, bool on );
 };

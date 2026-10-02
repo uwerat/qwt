@@ -5,7 +5,6 @@
 
 #pragma once
 
-#include <QwtGlobal>
 #include <QMainWindow>
 
 class Plot;
@@ -14,16 +13,13 @@ class Settings;
 
 class MainWindow : public QMainWindow
 {
-    Q_OBJECT
-
   public:
     MainWindow( QWidget* parent = nullptr );
     bool eventFilter( QObject*, QEvent* ) override;
 
-  private Q_SLOTS:
+  private:
     void applySettings( const Settings& );
 
-  private:
     Plot* m_plot;
     QLabel* m_frameCount;
 };

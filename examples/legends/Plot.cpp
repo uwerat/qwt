@@ -156,11 +156,8 @@ void Plot::applySettings( const Settings& settings )
                 m_externalLegend = new QwtLegend();
                 m_externalLegend->setWindowTitle("Plot Legend");
 
-                connect(
-                    this,
-                    SIGNAL(legendDataChanged(const QVariant&,const QList<QwtLegendData>&)),
-                    m_externalLegend,
-                    SLOT(updateLegend(const QVariant&,const QList<QwtLegendData>&)) );
+                connect( this, &QwtPlot::legendDataChanged,
+                    m_externalLegend, &QwtLegend::updateLegend );
 
                 m_externalLegend->show();
 

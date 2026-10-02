@@ -26,12 +26,11 @@ class TunerBox : public QFrame
     void fieldChanged( double f );
 
   public Q_SLOTS:
-    void setFreq( double frq );
-
-  private Q_SLOTS:
-    void adjustFreq( double frq );
+    void setFrequency( double frq );
 
   private:
+    void adjustFrequency( double frq );
+
     QwtWheel* m_wheelFrequency;
     TuningThermo* m_thermoTune;
     QwtSlider* m_sliderFrequency;

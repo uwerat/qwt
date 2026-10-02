@@ -88,10 +88,12 @@ PlotMatrix::PlotMatrix( int numRows, int numColumns, QWidget* parent )
 
             for ( int axisPos = 0; axisPos < QwtAxis::AxisPositions; axisPos++ )
             {
-                connect( plot->axisWidget( axisPos ),
-                    SIGNAL(scaleDivChanged()), SLOT(scaleDivChanged()),
-                    Qt::QueuedConnection );
+                auto scaleWidget = plot->axisWidget( axisPos );
+
+                connect( scaleWidget, &QwtScaleWidget::scaleDivChanged,
+                    this, &PlotMatrix::syncScales, Qt::QueuedConnection );
             }
+
             m_data->plotWidgets[row * numColumns + col] = plot;
         }
     }
@@ -177,7 +179,7 @@ void PlotMatrix::setAxisScale( int axis, int rowOrColumn,
     }
 }
 
-void PlotMatrix::scaleDivChanged()
+void PlotMatrix::syncScales()
 {
     if ( m_data->inScaleSync )
         return;
@@ -421,5 +423,3 @@ void PlotMatrix::alignScaleBorder( int rowOrColumn, int axis )
         }
     }
 }
-
-#include "moc_PlotMatrix.cpp"

@@ -113,7 +113,7 @@ void RandomPlot::append( int timeout, int count )
     if ( !m_timer )
     {
         m_timer = new QTimer( this );
-        connect( m_timer, SIGNAL(timeout()), SLOT(appendPoint()) );
+        connect( m_timer, &QTimer::timeout, this, &RandomPlot::appendPoint );
     }
 
     m_timerCount = count;
