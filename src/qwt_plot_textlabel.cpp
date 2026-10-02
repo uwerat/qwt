@@ -76,9 +76,8 @@ class QwtPlotTextLabel::PrivateData
 
 QwtPlotTextLabel::QwtPlotTextLabel()
     : QwtPlotItem( QwtText( "Label" ) )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     setItemAttribute( QwtPlotItem::AutoScale, false );
     setItemAttribute( QwtPlotItem::Legend, false );
 
@@ -88,7 +87,6 @@ QwtPlotTextLabel::QwtPlotTextLabel()
 //! Destructor
 QwtPlotTextLabel::~QwtPlotTextLabel()
 {
-    delete m_data;
 }
 
 //! \return QwtPlotItem::Rtti_PlotTextLabel

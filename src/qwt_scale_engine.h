@@ -13,6 +13,8 @@
 #include "qwt_global.h"
 #include "qwt_scale_div.h"
 
+#include <memory>
+
 class QwtInterval;
 class QwtTransform;
 
@@ -138,7 +140,7 @@ class QWT_EXPORT QwtScaleEngine
     Q_DISABLE_COPY(QwtScaleEngine)
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 /*!

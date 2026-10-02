@@ -39,8 +39,8 @@ class QwtPolarItem::PrivateData
    \sa setTitle()
  */
 QwtPolarItem::QwtPolarItem( const QwtText& title )
+    : m_data( new PrivateData )
 {
-    m_data = new PrivateData;
     m_data->title = title;
 }
 
@@ -48,7 +48,6 @@ QwtPolarItem::QwtPolarItem( const QwtText& title )
 QwtPolarItem::~QwtPolarItem()
 {
     attach( nullptr );
-    delete m_data;
 }
 
 /*!

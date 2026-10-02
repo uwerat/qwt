@@ -38,9 +38,8 @@ class QwtPlotAbstractBarChart::PrivateData
  */
 QwtPlotAbstractBarChart::QwtPlotAbstractBarChart( const QwtText& title )
     : QwtPlotSeriesItem( title )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     setItemAttribute( QwtPlotItem::Legend, true );
     setItemAttribute( QwtPlotItem::AutoScale, true );
     setItemAttribute( QwtPlotItem::Margins, true );
@@ -50,7 +49,6 @@ QwtPlotAbstractBarChart::QwtPlotAbstractBarChart( const QwtText& title )
 //! Destructor
 QwtPlotAbstractBarChart::~QwtPlotAbstractBarChart()
 {
-    delete m_data;
 }
 
 /*!

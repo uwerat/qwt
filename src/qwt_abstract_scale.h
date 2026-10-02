@@ -11,7 +11,9 @@
 #define QWT_ABSTRACT_SCALE_H
 
 #include "qwt_global.h"
+
 #include <qwidget.h>
+#include <memory>
 
 class QwtScaleEngine;
 class QwtAbstractScaleDraw;
@@ -100,7 +102,7 @@ class QWT_EXPORT QwtAbstractScale : public QWidget
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

@@ -46,14 +46,13 @@ class QwtDateScaleDraw::PrivateData
    \sa setTimeSpec(), setWeek0Type()
  */
 QwtDateScaleDraw::QwtDateScaleDraw( Qt::TimeSpec timeSpec )
+    : m_data( new PrivateData( timeSpec ) )
 {
-    m_data = new PrivateData( timeSpec );
 }
 
 //! Destructor
 QwtDateScaleDraw::~QwtDateScaleDraw()
 {
-    delete m_data;
 }
 
 /*!

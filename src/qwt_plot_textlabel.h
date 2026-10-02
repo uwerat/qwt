@@ -13,7 +13,7 @@
 #include "qwt_global.h"
 #include "qwt_plot_item.h"
 
-class QwtText;
+#include <memory>
 
 /*!
    \brief A plot item, which displays a text label
@@ -68,7 +68,7 @@ class QWT_EXPORT QwtPlotTextLabel : public QwtPlotItem
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

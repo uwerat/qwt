@@ -65,15 +65,14 @@ class QwtMatrixRasterData::PrivateData
 
 //! Constructor
 QwtMatrixRasterData::QwtMatrixRasterData()
+    : m_data( new PrivateData() )
 {
-    m_data = new PrivateData();
     update();
 }
 
 //! Destructor
 QwtMatrixRasterData::~QwtMatrixRasterData()
 {
-    delete m_data;
 }
 
 /*!

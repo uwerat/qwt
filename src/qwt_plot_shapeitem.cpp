@@ -119,8 +119,8 @@ QwtPlotShapeItem::QwtPlotShapeItem( const QString& title )
  */
 QwtPlotShapeItem::QwtPlotShapeItem( const QwtText& title )
     : QwtPlotItem( title )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData();
     m_data->boundingRect = QwtPlotItem::boundingRect();
 
     setItemAttribute( QwtPlotItem::AutoScale, true );
@@ -132,7 +132,6 @@ QwtPlotShapeItem::QwtPlotShapeItem( const QwtText& title )
 //! Destructor
 QwtPlotShapeItem::~QwtPlotShapeItem()
 {
-    delete m_data;
 }
 
 //! \return QwtPlotItem::Rtti_PlotShape

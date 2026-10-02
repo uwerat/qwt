@@ -67,8 +67,8 @@ class QwtPlotDict::PrivateData
    \sa setAutoDelete(), QwtPlotItem::attach()
  */
 QwtPlotDict::QwtPlotDict()
+    : m_data( new PrivateData )
 {
-    m_data = new QwtPlotDict::PrivateData;
 }
 
 /*!
@@ -80,7 +80,6 @@ QwtPlotDict::QwtPlotDict()
 QwtPlotDict::~QwtPlotDict()
 {
     detachItems( QwtPlotItem::Rtti_PlotItem, m_data->autoDelete );
-    delete m_data;
 }
 
 /*!

@@ -105,31 +105,30 @@ class QwtPlotCurve::PrivateData
    Constructor
    \param title Title of the curve
  */
-QwtPlotCurve::QwtPlotCurve( const QwtText& title )
-    : QwtPlotSeriesItem( title )
+QwtPlotCurve::QwtPlotCurve( const QString& title )
+    : QwtPlotCurve( QwtText( title ) )
 {
-    setItemAttribute( QwtPlotItem::Legend );
-    setItemAttribute( QwtPlotItem::AutoScale );
-
-    m_data = new PrivateData;
-    setData( new QwtPointSeriesData() );
-
-    setZ( 20.0 );
 }
 
 /*!
    Constructor
    \param title Title of the curve
  */
-QwtPlotCurve::QwtPlotCurve( const QString& title )
-    : QwtPlotCurve( QwtText( title ) )
+QwtPlotCurve::QwtPlotCurve( const QwtText& title )
+    : QwtPlotSeriesItem( title )
+    , m_data( new PrivateData )
 {
+    setItemAttribute( QwtPlotItem::Legend );
+    setItemAttribute( QwtPlotItem::AutoScale );
+
+    setData( new QwtPointSeriesData() );
+
+    setZ( 20.0 );
 }
 
 //! Destructor
 QwtPlotCurve::~QwtPlotCurve()
 {
-    delete m_data;
 }
 
 //! \return QwtPlotItem::Rtti_PlotCurve

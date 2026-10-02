@@ -11,7 +11,9 @@
 
 #include "qwt_global.h"
 #include "qwt_polar_item.h"
+
 #include <qimage.h>
+#include <memory>
 
 class QwtRasterData;
 class QwtColorMap;
@@ -83,7 +85,7 @@ class QWT_EXPORT QwtPolarSpectrogram : public QwtPolarItem
         const QPointF& pole, TileInfo* ) const;
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 Q_DECLARE_OPERATORS_FOR_FLAGS( QwtPolarSpectrogram::PaintAttributes )

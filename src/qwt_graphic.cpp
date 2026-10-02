@@ -325,9 +325,9 @@ class QwtGraphic::PrivateData
    \sa isNull()
  */
 QwtGraphic::QwtGraphic()
+    : m_data( new PrivateData )
 {
     setMode( QwtNullPaintDevice::PathMode );
-    m_data = new PrivateData;
 }
 
 /*!
@@ -337,15 +337,14 @@ QwtGraphic::QwtGraphic()
    \sa operator=()
  */
 QwtGraphic::QwtGraphic( const QwtGraphic& other )
+    : m_data( new PrivateData( *other.m_data ) )
 {
     setMode( other.mode() );
-    m_data = new PrivateData( *other.m_data );
 }
 
 //! Destructor
 QwtGraphic::~QwtGraphic()
 {
-    delete m_data;
 }
 
 /*!

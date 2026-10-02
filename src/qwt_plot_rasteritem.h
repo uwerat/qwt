@@ -14,6 +14,7 @@
 #include "qwt_plot_item.h"
 
 #include <qstring.h>
+#include <memory>
 
 class QwtInterval;
 
@@ -140,7 +141,7 @@ class QWT_EXPORT QwtPlotRasterItem : public QwtPlotItem
         const QSize& imageSize, bool doCache) const;
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 Q_DECLARE_OPERATORS_FOR_FLAGS( QwtPlotRasterItem::PaintAttributes )

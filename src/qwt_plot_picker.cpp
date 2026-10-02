@@ -36,9 +36,8 @@ class QwtPlotPicker::PrivateData
 
 QwtPlotPicker::QwtPlotPicker( QWidget* canvas )
     : QwtPicker( canvas )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     if ( !canvas )
         return;
 
@@ -91,8 +90,8 @@ QwtPlotPicker::QwtPlotPicker( QWidget* canvas )
  */
 QwtPlotPicker::QwtPlotPicker( QwtAxisId xAxisId, QwtAxisId yAxisId, QWidget* canvas )
     : QwtPicker( canvas )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
     m_data->xAxisId = xAxisId;
     m_data->yAxisId = yAxisId;
 }
@@ -114,8 +113,8 @@ QwtPlotPicker::QwtPlotPicker( QwtAxisId xAxisId, QwtAxisId yAxisId, QWidget* can
 QwtPlotPicker::QwtPlotPicker( QwtAxisId xAxisId, QwtAxisId yAxisId,
         RubberBand rubberBand, DisplayMode trackerMode, QWidget* canvas )
     : QwtPicker( rubberBand, trackerMode, canvas )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
     m_data->xAxisId = xAxisId;
     m_data->yAxisId = yAxisId;
 }
@@ -123,7 +122,6 @@ QwtPlotPicker::QwtPlotPicker( QwtAxisId xAxisId, QwtAxisId yAxisId,
 //! Destructor
 QwtPlotPicker::~QwtPlotPicker()
 {
-    delete m_data;
 }
 
 //! \return Observed plot canvas

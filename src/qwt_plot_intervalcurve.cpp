@@ -499,11 +499,11 @@ class QwtPlotIntervalCurve::PrivateData
  */
 QwtPlotIntervalCurve::QwtPlotIntervalCurve( const QwtText& title )
     : QwtPlotSeriesItem( title )
+    , m_data( new PrivateData )
 {
     setItemAttribute( QwtPlotItem::Legend, true );
     setItemAttribute( QwtPlotItem::AutoScale, true );
 
-    m_data = new PrivateData;
     setData( new QwtIntervalSeriesData() );
 
     setZ( 19.0 );
@@ -521,7 +521,6 @@ QwtPlotIntervalCurve::QwtPlotIntervalCurve( const QString& title )
 //! Destructor
 QwtPlotIntervalCurve::~QwtPlotIntervalCurve()
 {
-    delete m_data;
 }
 
 //! \return QwtPlotItem::Rtti_PlotIntervalCurve

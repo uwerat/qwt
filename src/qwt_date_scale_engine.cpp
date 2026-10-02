@@ -743,14 +743,13 @@ class QwtDateScaleEngine::PrivateData
  */
 QwtDateScaleEngine::QwtDateScaleEngine( Qt::TimeSpec timeSpec )
     : QwtLinearScaleEngine( 10 )
+    , m_data( new PrivateData( timeSpec ) )
 {
-    m_data = new PrivateData( timeSpec );
 }
 
 //! Destructor
 QwtDateScaleEngine::~QwtDateScaleEngine()
 {
-    delete m_data;
 }
 
 /*!

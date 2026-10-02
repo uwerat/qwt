@@ -14,6 +14,8 @@
 #include "qwt_text_label.h"
 #include "qwt_legend_data.h"
 
+#include <memory>
+
 class QwtText;
 
 /*!
@@ -72,7 +74,7 @@ class QWT_EXPORT QwtLegendLabel : public QwtTextLabel
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

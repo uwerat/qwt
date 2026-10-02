@@ -58,8 +58,8 @@ class QwtPlotHistogram::PrivateData
  */
 QwtPlotHistogram::QwtPlotHistogram( const QwtText& title )
     : QwtPlotSeriesItem( title )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData();
     setData( new QwtIntervalSeriesData() );
 
     setItemAttribute( QwtPlotItem::AutoScale, true );
@@ -80,7 +80,6 @@ QwtPlotHistogram::QwtPlotHistogram( const QString& title )
 //! Destructor
 QwtPlotHistogram::~QwtPlotHistogram()
 {
-    delete m_data;
 }
 
 /*!

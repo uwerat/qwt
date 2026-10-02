@@ -11,7 +11,9 @@
 #define QWT_WIDGET_OVERLAY_H
 
 #include "qwt_global.h"
+
 #include <qwidget.h>
+#include <memory>
 
 class QPainter;
 class QRegion;
@@ -145,7 +147,7 @@ class QWT_EXPORT QwtWidgetOverlay : public QWidget
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

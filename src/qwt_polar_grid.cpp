@@ -71,9 +71,8 @@ class QwtPolarGrid::PrivateData
  */
 QwtPolarGrid::QwtPolarGrid()
     : QwtPolarItem( QwtText( "Grid" ) )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     for ( int axisId = 0; axisId < QwtPolar::AxesCount; axisId++ )
     {
         AxisData& axis = m_data->axisData[axisId];
@@ -144,7 +143,6 @@ QwtPolarGrid::QwtPolarGrid()
 //! Destructor
 QwtPolarGrid::~QwtPolarGrid()
 {
-    delete m_data;
 }
 
 //! \return QwtPlotItem::Rtti_PolarGrid

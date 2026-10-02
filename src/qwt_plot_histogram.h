@@ -13,6 +13,8 @@
 #include "qwt_global.h"
 #include "qwt_plot_seriesitem.h"
 
+#include <memory>
+
 class QwtColumnSymbol;
 class QwtColumnRect;
 class QColor;
@@ -138,7 +140,7 @@ class QWT_EXPORT QwtPlotHistogram
     void flushPolygon( QPainter*, double baseLine, QPolygonF& ) const;
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

@@ -14,6 +14,7 @@
 #include "qwt_plot_item.h"
 
 #include <qstring.h>
+#include <memory>
 
 /*!
    \brief A plot item, which displays
@@ -46,7 +47,7 @@ class QWT_EXPORT QwtPlotGraphicItem : public QwtPlotItem
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

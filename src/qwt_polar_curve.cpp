@@ -74,10 +74,8 @@ QwtPolarCurve::QwtPolarCurve( const QString& title )
  */
 QwtPolarCurve::QwtPolarCurve( const QwtText& title )
     : QwtPolarItem( title )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-    m_series = nullptr;
-
     setItemAttribute( QwtPolarItem::AutoScale );
     setItemAttribute( QwtPolarItem::Legend );
     setZ( 20.0 );
@@ -89,7 +87,6 @@ QwtPolarCurve::QwtPolarCurve( const QwtText& title )
 QwtPolarCurve::~QwtPolarCurve()
 {
     delete m_series;
-    delete m_data;
 }
 
 //! \return QwtPolarCurve::Rtti_PolarCurve

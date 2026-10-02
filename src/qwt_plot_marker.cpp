@@ -40,31 +40,27 @@ class QwtPlotMarker::PrivateData
 
 //! Sets alignment to Qt::AlignCenter, and style to QwtPlotMarker::NoLine
 QwtPlotMarker::QwtPlotMarker()
+    : QwtPlotMarker( QwtText() )
 {
-    m_data = new PrivateData;
-    setZ( 30.0 );
 }
 
 //! Sets alignment to Qt::AlignCenter, and style to QwtPlotMarker::NoLine
 QwtPlotMarker::QwtPlotMarker( const QString& title )
-    : QwtPlotItem( QwtText( title ) )
+    : QwtPlotMarker( QwtText( title ) )
 {
-    m_data = new PrivateData;
-    setZ( 30.0 );
 }
 
 //! Sets alignment to Qt::AlignCenter, and style to QwtPlotMarker::NoLine
 QwtPlotMarker::QwtPlotMarker( const QwtText& title )
     : QwtPlotItem( title )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
     setZ( 30.0 );
 }
 
 //! Destructor
 QwtPlotMarker::~QwtPlotMarker()
 {
-    delete m_data;
 }
 
 //! \return QwtPlotItem::Rtti_PlotMarker

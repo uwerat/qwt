@@ -72,8 +72,8 @@ QwtInterval QwtPlotScaleItem::PrivateData::scaleInterval( const QRectF& canvasRe
 QwtPlotScaleItem::QwtPlotScaleItem(
         QwtScaleDraw::Alignment alignment, const double pos )
     : QwtPlotItem( QwtText( "Scale" ) )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
     m_data->position = pos;
     m_data->scaleDraw->setAlignment( alignment );
 
@@ -84,7 +84,6 @@ QwtPlotScaleItem::QwtPlotScaleItem(
 //! Destructor
 QwtPlotScaleItem::~QwtPlotScaleItem()
 {
-    delete m_data;
 }
 
 //! \return QwtPlotItem::Rtti_PlotScale

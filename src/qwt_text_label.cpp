@@ -42,8 +42,8 @@ QwtTextLabel::QwtTextLabel( QWidget* parent )
  */
 QwtTextLabel::QwtTextLabel( const QwtText& text, QWidget* parent )
     : QFrame( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData();
     m_data->text = text;
 
     setSizePolicy( QSizePolicy::Preferred, QSizePolicy::Preferred );
@@ -52,7 +52,6 @@ QwtTextLabel::QwtTextLabel( const QwtText& text, QWidget* parent )
 //! Destructor
 QwtTextLabel::~QwtTextLabel()
 {
-    delete m_data;
 }
 
 /*!

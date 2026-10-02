@@ -14,6 +14,8 @@
 #include "qwt_polar_item.h"
 #include "qwt_polar_plot.h"
 
+#include <memory>
+
 class QPainter;
 class QPen;
 class QwtScaleMap;
@@ -174,7 +176,7 @@ class QWT_EXPORT QwtPolarGrid : public QwtPolarItem
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 Q_DECLARE_OPERATORS_FOR_FLAGS( QwtPolarGrid::DisplayFlags )

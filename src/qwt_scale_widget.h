@@ -18,6 +18,7 @@
 #include <qfont.h>
 #include <qcolor.h>
 #include <qstring.h>
+#include <memory>
 
 class QPainter;
 class QwtTransform;
@@ -128,7 +129,7 @@ class QWT_EXPORT QwtScaleWidget : public QWidget
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 Q_DECLARE_OPERATORS_FOR_FLAGS( QwtScaleWidget::LayoutFlags )

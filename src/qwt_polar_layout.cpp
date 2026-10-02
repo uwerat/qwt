@@ -106,9 +106,8 @@ class QwtPolarLayout::PrivateData
  */
 
 QwtPolarLayout::QwtPolarLayout()
+    : m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     setLegendPosition( QwtPolarPlot::BottomLegend );
     invalidate();
 }
@@ -116,7 +115,6 @@ QwtPolarLayout::QwtPolarLayout()
 //! Destructor
 QwtPolarLayout::~QwtPolarLayout()
 {
-    delete m_data;
 }
 
 /*!

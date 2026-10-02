@@ -12,6 +12,7 @@
 
 #include "qwt_global.h"
 #include <qwidget.h>
+#include <memory>
 
 /*!
    \brief The Counter Widget
@@ -154,7 +155,7 @@ class QWT_EXPORT QwtCounter : public QWidget
     void showNumber( double );
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

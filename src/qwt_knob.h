@@ -12,6 +12,7 @@
 
 #include "qwt_global.h"
 #include "qwt_abstract_slider.h"
+#include <memory>
 
 class QwtRoundScaleDraw;
 
@@ -172,7 +173,7 @@ class QWT_EXPORT QwtKnob : public QwtAbstractSlider
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

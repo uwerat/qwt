@@ -15,6 +15,7 @@
 #include "qwt_legend_data.h"
 
 #include <qvariant.h>
+#include <memory>
 
 class QScrollBar;
 
@@ -113,7 +114,7 @@ class QWT_EXPORT QwtLegend : public QwtAbstractLegend
     void updateTabOrder();
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

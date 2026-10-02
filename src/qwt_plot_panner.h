@@ -14,6 +14,8 @@
 #include "qwt_panner.h"
 #include "qwt_axis_id.h"
 
+#include <memory>
+
 class QwtPlot;
 
 /*!
@@ -55,7 +57,7 @@ class QWT_EXPORT QwtPlotPanner : public QwtPanner
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

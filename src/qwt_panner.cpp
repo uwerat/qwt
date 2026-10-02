@@ -71,9 +71,8 @@ class QwtPanner::PrivateData
  */
 QwtPanner::QwtPanner( QWidget* parent )
     : QWidget( parent )
+    , m_data( new PrivateData() )
 {
-    m_data = new PrivateData();
-
     setAttribute( Qt::WA_TransparentForMouseEvents );
     setAttribute( Qt::WA_NoSystemBackground );
     setFocusPolicy( Qt::NoFocus );
@@ -85,7 +84,6 @@ QwtPanner::QwtPanner( QWidget* parent )
 //! Destructor
 QwtPanner::~QwtPanner()
 {
-    delete m_data;
 }
 
 /*!

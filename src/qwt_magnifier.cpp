@@ -46,9 +46,8 @@ class QwtMagnifier::PrivateData
  */
 QwtMagnifier::QwtMagnifier( QWidget* parent )
     : QObject( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData();
-
     if ( parent )
     {
         if ( parent->focusPolicy() == Qt::NoFocus )
@@ -61,7 +60,6 @@ QwtMagnifier::QwtMagnifier( QWidget* parent )
 //! Destructor
 QwtMagnifier::~QwtMagnifier()
 {
-    delete m_data;
 }
 
 /*!

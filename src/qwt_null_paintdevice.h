@@ -15,6 +15,8 @@
 #include <qpaintdevice.h>
 #include <qpaintengine.h>
 
+#include <memory>
+
 /*!
    \brief A null paint device doing nothing
 
@@ -121,7 +123,7 @@ class QWT_EXPORT QwtNullPaintDevice : public QPaintDevice
     PaintEngine* m_engine;
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

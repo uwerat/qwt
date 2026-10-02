@@ -14,6 +14,8 @@
 #include "qwt_raster_data.h"
 #include "qwt_plot_rasteritem.h"
 
+#include <memory>
+
 class QwtColorMap;
 template< typename T > class QList;
 
@@ -109,7 +111,7 @@ class QWT_EXPORT QwtPlotSpectrogram : public QwtPlotRasterItem
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 Q_DECLARE_OPERATORS_FOR_FLAGS( QwtPlotSpectrogram::DisplayModes )

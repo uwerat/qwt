@@ -51,9 +51,8 @@ class QwtCounter::PrivateData
  */
 QwtCounter::QwtCounter( QWidget* parent )
     : QWidget( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     QHBoxLayout* layout = new QHBoxLayout( this );
     layout->setSpacing( 0 );
     layout->setContentsMargins( QMargins() );
@@ -105,7 +104,6 @@ QwtCounter::QwtCounter( QWidget* parent )
 //! Destructor
 QwtCounter::~QwtCounter()
 {
-    delete m_data;
 }
 
 /*!

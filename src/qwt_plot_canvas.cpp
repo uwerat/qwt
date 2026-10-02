@@ -36,9 +36,8 @@ class QwtPlotCanvas::PrivateData
 QwtPlotCanvas::QwtPlotCanvas( QwtPlot* plot )
     : QFrame( plot )
     , QwtPlotAbstractCanvas( this )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     setPaintAttribute( QwtPlotCanvas::BackingStore, true );
     setPaintAttribute( QwtPlotCanvas::Opaque, true );
     setPaintAttribute( QwtPlotCanvas::HackStyledBackground, true );
@@ -51,7 +50,6 @@ QwtPlotCanvas::QwtPlotCanvas( QwtPlot* plot )
 //! Destructor
 QwtPlotCanvas::~QwtPlotCanvas()
 {
-    delete m_data;
 }
 
 /*!

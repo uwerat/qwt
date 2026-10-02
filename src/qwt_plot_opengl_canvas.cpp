@@ -65,9 +65,8 @@ QwtPlotOpenGLCanvas::QwtPlotOpenGLCanvas( QwtPlot* plot )
 QwtPlotOpenGLCanvas::QwtPlotOpenGLCanvas( int numSamples, QwtPlot* plot )
     : QOpenGLWidget( plot )
     , QwtPlotAbstractCanvas( this )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     qwtUpdateContentsRect( frameWidth(), this );
 
     if ( numSamples < -1 )
@@ -89,7 +88,6 @@ QwtPlotOpenGLCanvas::QwtPlotOpenGLCanvas( int numSamples, QwtPlot* plot )
 //! Destructor
 QwtPlotOpenGLCanvas::~QwtPlotOpenGLCanvas()
 {
-    delete m_data;
 }
 
 /*!

@@ -15,6 +15,7 @@
 
 #include <qobject.h>
 #include <qsize.h>
+#include <memory>
 
 class QwtPlot;
 class QwtScaleMap;
@@ -158,7 +159,7 @@ class QWT_EXPORT QwtPlotRenderer : public QObject
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 Q_DECLARE_OPERATORS_FOR_FLAGS( QwtPlotRenderer::DiscardFlags )

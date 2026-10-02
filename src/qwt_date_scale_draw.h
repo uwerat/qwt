@@ -14,6 +14,8 @@
 #include "qwt_scale_draw.h"
 #include "qwt_date.h"
 
+#include <memory>
+
 /*!
    \brief A class for drawing datetime scales
 
@@ -80,7 +82,7 @@ class QWT_EXPORT QwtDateScaleDraw : public QwtScaleDraw
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

@@ -12,6 +12,7 @@
 
 #include "qwt_global.h"
 #include <qobject.h>
+#include <memory>
 
 class QRegion;
 class QwtPlotSeriesItem;
@@ -91,7 +92,7 @@ class QWT_EXPORT QwtPlotDirectPainter : public QObject
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 Q_DECLARE_OPERATORS_FOR_FLAGS( QwtPlotDirectPainter::Attributes )

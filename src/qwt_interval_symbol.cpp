@@ -39,22 +39,20 @@ class QwtIntervalSymbol::PrivateData
    \sa setStyle(), style(), Style
  */
 QwtIntervalSymbol::QwtIntervalSymbol( Style style )
+    : m_data( new PrivateData() )
 {
-    m_data = new PrivateData();
     m_data->style = style;
 }
 
 //! Copy constructor
 QwtIntervalSymbol::QwtIntervalSymbol( const QwtIntervalSymbol& other )
+    : m_data( new PrivateData( *other.m_data ) )
 {
-    m_data = new PrivateData();
-    *m_data = *other.m_data;
 }
 
 //! Destructor
 QwtIntervalSymbol::~QwtIntervalSymbol()
 {
-    delete m_data;
 }
 
 //! \brief Assignment operator

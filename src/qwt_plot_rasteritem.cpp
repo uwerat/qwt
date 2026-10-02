@@ -432,9 +432,8 @@ QwtPlotRasterItem::QwtPlotRasterItem( const QString& title )
 //! Constructor
 QwtPlotRasterItem::QwtPlotRasterItem( const QwtText& title )
     : QwtPlotItem( title )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData();
-
     setItemAttribute( QwtPlotItem::AutoScale, true );
     setItemAttribute( QwtPlotItem::Legend, false );
 
@@ -444,7 +443,6 @@ QwtPlotRasterItem::QwtPlotRasterItem( const QwtText& title )
 //! Destructor
 QwtPlotRasterItem::~QwtPlotRasterItem()
 {
-    delete m_data;
 }
 
 /*!

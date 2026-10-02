@@ -13,6 +13,8 @@
 #include "qwt_polar_item.h"
 #include "qwt_point_polar.h"
 
+#include <memory>
+
 class QRect;
 class QwtText;
 class QwtSymbol;
@@ -62,7 +64,7 @@ class QWT_EXPORT QwtPolarMarker : public QwtPolarItem
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

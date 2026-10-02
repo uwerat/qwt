@@ -72,9 +72,8 @@ class QwtPolarCanvas::PrivateData
 //! Constructor
 QwtPolarCanvas::QwtPolarCanvas( QwtPolarPlot* plot )
     : QFrame( plot )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
 #ifndef QT_NO_CURSOR
     setCursor( Qt::CrossCursor );
 #endif
@@ -86,7 +85,6 @@ QwtPolarCanvas::QwtPolarCanvas( QwtPolarPlot* plot )
 //! Destructor
 QwtPolarCanvas::~QwtPolarCanvas()
 {
-    delete m_data;
 }
 
 //! \return Parent plot widget

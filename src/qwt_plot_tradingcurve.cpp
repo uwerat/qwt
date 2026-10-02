@@ -59,9 +59,8 @@ QwtPlotTradingCurve::QwtPlotTradingCurve( const QString& title )
  */
 QwtPlotTradingCurve::QwtPlotTradingCurve( const QwtText& title )
     : QwtPlotSeriesItem( title )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     setItemAttribute( QwtPlotItem::Legend, true );
     setItemAttribute( QwtPlotItem::AutoScale, true );
 
@@ -72,7 +71,6 @@ QwtPlotTradingCurve::QwtPlotTradingCurve( const QwtText& title )
 //! Destructor
 QwtPlotTradingCurve::~QwtPlotTradingCurve()
 {
-    delete m_data;
 }
 
 //! \return QwtPlotItem::Rtti_PlotTradingCurve

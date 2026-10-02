@@ -14,6 +14,7 @@
 #include "qwt_plot_seriesitem.h"
 
 #include <qstring.h>
+#include <memory>
 
 class QwtScaleMap;
 class QwtSymbol;
@@ -342,7 +343,7 @@ class QWT_EXPORT QwtPlotCurve
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 //! boundingRect().left()

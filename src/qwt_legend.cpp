@@ -251,12 +251,11 @@ class QwtLegend::PrivateData::LegendView final : public QScrollArea
  */
 QwtLegend::QwtLegend( QWidget* parent )
     : QwtAbstractLegend( parent )
+    , m_data( new PrivateData )
 {
     setFrameStyle( NoFrame );
 
-    m_data = new QwtLegend::PrivateData;
-
-    m_data->view = new QwtLegend::PrivateData::LegendView( this );
+    m_data->view = new PrivateData::LegendView( this );
     m_data->view->setObjectName( "QwtLegendView" );
     m_data->view->setFrameStyle( NoFrame );
 
@@ -274,7 +273,6 @@ QwtLegend::QwtLegend( QWidget* parent )
 //! Destructor
 QwtLegend::~QwtLegend()
 {
-    delete m_data;
 }
 
 /*!

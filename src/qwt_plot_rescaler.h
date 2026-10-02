@@ -14,6 +14,7 @@
 #include "qwt_plot.h"
 
 #include <qobject.h>
+#include <memory>
 
 class QwtPlot;
 class QwtInterval;
@@ -137,8 +138,9 @@ class QWT_EXPORT QwtPlotRescaler : public QObject
     double pixelDist( QwtAxisId, const QSize& ) const;
 
     class AxisData;
+
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

@@ -12,6 +12,7 @@
 
 #include "qwt_global.h"
 #include <qlayout.h>
+#include <memory>
 
 template< typename T > class QList;
 
@@ -77,7 +78,7 @@ class QWT_EXPORT QwtDynGridLayout : public QLayout
     int maxRowWidth( int numColumns ) const;
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

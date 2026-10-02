@@ -44,27 +44,26 @@ class QwtPlotMultiBarChart::PrivateData
    Constructor
    \param title Title of the chart
  */
-QwtPlotMultiBarChart::QwtPlotMultiBarChart( const QwtText& title )
-    : QwtPlotAbstractBarChart( title )
+QwtPlotMultiBarChart::QwtPlotMultiBarChart( const QString& title )
+    : QwtPlotMultiBarChart( QwtText( title ) )
 {
-    m_data = new PrivateData;
-    setData( new QwtSetSeriesData() );
 }
 
 /*!
    Constructor
    \param title Title of the chart
  */
-QwtPlotMultiBarChart::QwtPlotMultiBarChart( const QString& title )
-    : QwtPlotMultiBarChart( QwtText( title ) )
+QwtPlotMultiBarChart::QwtPlotMultiBarChart( const QwtText& title )
+    : QwtPlotAbstractBarChart( title )
+    , m_data( new PrivateData )
 {
+    setData( new QwtSetSeriesData() );
 }
 
 //! Destructor
 QwtPlotMultiBarChart::~QwtPlotMultiBarChart()
 {
     resetSymbolMap();
-    delete m_data;
 }
 
 //! \return QwtPlotItem::Rtti_PlotBarChart

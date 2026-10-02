@@ -11,6 +11,7 @@
 #define QWT_WEEDING_CURVE_FITTER_H
 
 #include "qwt_curve_fitter.h"
+#include <memory>
 
 /*!
    \brief A curve fitter implementing Douglas and Peucker algorithm
@@ -56,7 +57,7 @@ class QWT_EXPORT QwtWeedingCurveFitter : public QwtCurveFitter
     class Line;
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

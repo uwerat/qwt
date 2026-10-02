@@ -14,6 +14,8 @@
 #include "qwt_picker.h"
 #include "qwt_axis_id.h"
 
+#include <memory>
+
 class QwtPlot;
 class QPointF;
 class QRectF;
@@ -116,7 +118,7 @@ class QWT_EXPORT QwtPlotPicker : public QwtPicker
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

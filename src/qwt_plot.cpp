@@ -126,9 +126,8 @@ QwtPlot::QwtPlot( QWidget* parent )
  */
 QwtPlot::QwtPlot( const QwtText& title, QWidget* parent )
     : QFrame( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     m_data->layout = new QwtPlotLayout;
     m_data->autoReplot = false;
 
@@ -200,7 +199,6 @@ QwtPlot::~QwtPlot()
 
     delete m_data->layout;
     deleteAxesData();
-    delete m_data;
 }
 
 

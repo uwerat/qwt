@@ -283,15 +283,14 @@ class QwtScaleDraw::PrivateData
    The orientation is QwtAbstractScaleDraw::Bottom.
  */
 QwtScaleDraw::QwtScaleDraw()
+    : m_data( new PrivateData )
 {
-    m_data = new QwtScaleDraw::PrivateData;
     setLength( 100 );
 }
 
 //! Destructor
 QwtScaleDraw::~QwtScaleDraw()
 {
-    delete m_data;
 }
 
 /*!

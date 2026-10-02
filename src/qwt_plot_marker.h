@@ -13,6 +13,8 @@
 #include "qwt_global.h"
 #include "qwt_plot_item.h"
 
+#include <memory>
+
 class QString;
 class QRectF;
 class QwtText;
@@ -125,7 +127,7 @@ class QWT_EXPORT QwtPlotMarker : public QwtPlotItem
   private:
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

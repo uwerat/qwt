@@ -166,9 +166,8 @@ QwtPicker::QwtPicker( QWidget* parent )
 QwtPicker::QwtPicker( RubberBand rubberBand,
         DisplayMode trackerMode, QWidget* parent )
     : QObject( parent )
+    , m_data( new PrivateData() )
 {
-    m_data = new PrivateData;
-
     m_data->rubberBand = rubberBand;
 
     if ( parent )
@@ -194,8 +193,6 @@ QwtPicker::~QwtPicker()
     delete m_data->stateMachine;
     delete m_data->rubberBandOverlay;
     delete m_data->trackerOverlay;
-
-    delete m_data;
 }
 
 

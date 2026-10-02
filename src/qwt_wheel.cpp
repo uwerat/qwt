@@ -62,11 +62,10 @@ class QwtWheel::PrivateData
 };
 
 //! Constructor
-QwtWheel::QwtWheel( QWidget* parent ):
-    QWidget( parent )
+QwtWheel::QwtWheel( QWidget* parent )
+    : QWidget( parent )
+    , m_data( new PrivateData )
 {
-    m_data = new PrivateData;
-
     setFocusPolicy( Qt::StrongFocus );
     setSizePolicy( QSizePolicy::Preferred, QSizePolicy::Fixed );
     setAttribute( Qt::WA_WState_OwnSizePolicy, false );
@@ -75,7 +74,6 @@ QwtWheel::QwtWheel( QWidget* parent ):
 //! Destructor
 QwtWheel::~QwtWheel()
 {
-    delete m_data;
 }
 
 /*!

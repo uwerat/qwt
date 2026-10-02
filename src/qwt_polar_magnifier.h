@@ -12,6 +12,8 @@
 #include "qwt_global.h"
 #include "qwt_magnifier.h"
 
+#include <memory>
+
 class QwtPolarPlot;
 class QwtPolarCanvas;
 
@@ -53,7 +55,7 @@ class QWT_EXPORT QwtPolarMagnifier : public QwtMagnifier
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif

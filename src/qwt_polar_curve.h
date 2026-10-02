@@ -14,6 +14,8 @@
 #include "qwt_point_polar.h"
 #include "qwt_series_data.h"
 
+#include <memory>
+
 class QPainter;
 class QwtSymbol;
 class QwtCurveFitter;
@@ -128,10 +130,10 @@ class QWT_EXPORT QwtPolarCurve : public QwtPolarItem
         const QPointF& pole, int from, int to ) const;
 
   private:
-    QwtSeriesData< QwtPointPolar >* m_series;
+    QwtSeriesData< QwtPointPolar >* m_series = nullptr;
 
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 //! \return the the curve data

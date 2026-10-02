@@ -15,6 +15,7 @@
 #include "qwt_series_store.h"
 
 #include <qstring.h>
+#include <memory>
 
 class QwtScaleDiv;
 
@@ -60,7 +61,7 @@ class QWT_EXPORT QwtPlotSeriesItem : public QwtPlotItem,
 
   private:
     class PrivateData;
-    PrivateData* m_data;
+    std::unique_ptr< PrivateData > m_data;
 };
 
 #endif
