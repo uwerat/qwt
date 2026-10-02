@@ -166,18 +166,14 @@ class QwtText::PrivateData
     QwtText::LayoutAttributes layoutAttributes;
 
     const QwtTextEngine* textEngine = nullptr;
-};
 
-class QwtText::LayoutCache
-{
-  public:
-    void invalidate()
+    struct
     {
-        textSize = QSizeF();
-    }
+        void invalidate() { textSize = QSizeF(); }
 
-    QFont font;
-    QSizeF textSize;
+        QFont usedFont;
+        QSizeF textSize;
+    } cache;
 };
 
 /*!
@@ -199,30 +195,23 @@ QwtText::QwtText( const QString& text, QwtText::TextFormat textFormat )
 {
     m_data->text = text;
     m_data->textEngine = textEngine( text, textFormat );
-
-    m_layoutCache = new LayoutCache;
 }
 
 //! Copy constructor
 QwtText::QwtText( const QwtText& other )
     : m_data( new PrivateData( *other.m_data ) )
 {
-    m_layoutCache = new LayoutCache;
-    *m_layoutCache = *other.m_layoutCache;
 }
 
 //! Destructor
 QwtText::~QwtText()
 {
-    delete m_layoutCache;
 }
 
 //! Assignment operator
 QwtText& QwtText::operator=( const QwtText& other )
 {
     *m_data = *other.m_data;
-    *m_layoutCache = *other.m_layoutCache;
-
     return *this;
 }
 
@@ -259,7 +248,7 @@ void QwtText::setText( const QString& text,
 {
     m_data->text = text;
     m_data->textEngine = textEngine( text, textFormat );
-    m_layoutCache->invalidate();
+    m_data->cache.invalidate();
 }
 
 /*!
@@ -286,7 +275,7 @@ void QwtText::setRenderFlags( int renderFlags )
     if ( renderFlags != m_data->renderFlags )
     {
         m_data->renderFlags = renderFlags;
-        m_layoutCache->invalidate();
+        m_data->cache.invalidate();
     }
 }
 
@@ -565,15 +554,16 @@ QSizeF QwtText::textSize( const QFont& defaultFont ) const
 
     const QFont font = QwtPainter::scaledFont( usedFont( defaultFont ) );
 
-    if ( !m_layoutCache->textSize.isValid()
-        || m_layoutCache->font != font )
+    auto& cache = m_data->cache;
+
+    if ( !cache.textSize.isValid() || cache.usedFont != font )
     {
-        m_layoutCache->textSize = m_data->textEngine->textSize(
+        cache.textSize = m_data->textEngine->textSize(
             font, m_data->renderFlags, m_data->text );
-        m_layoutCache->font = font;
+        cache.usedFont = font;
     }
 
-    QSizeF sz = m_layoutCache->textSize;
+    QSizeF sz = cache.textSize;
 
     if ( m_data->layoutAttributes & MinimumLayout )
     {
