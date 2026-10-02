@@ -34,10 +34,8 @@ class Legend : public QwtAbstractLegend
     void updateLegend( const QVariant&,
         const QList< QwtLegendData >& ) override;
 
-  private Q_SLOTS:
-    void handleClick( const QModelIndex& );
-
   private:
+    void handleClick( const QModelIndex& );
     void updateItem( QStandardItem*, const QwtLegendData& );
 
     LegendTreeView* m_treeView;

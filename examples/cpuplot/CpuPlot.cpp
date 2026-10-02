@@ -168,8 +168,8 @@ CpuPlot::CpuPlot( QWidget* parent )
 
     ( void )startTimer( 1000 ); // 1 second
 
-    connect( legend, SIGNAL(checked(const QVariant&,bool,int)),
-        SLOT(legendChecked(const QVariant&,bool)) );
+    connect( legend, &QwtLegend::checked,
+        this, &CpuPlot::legendChecked );
 }
 
 void CpuPlot::timerEvent( QTimerEvent* )
@@ -233,5 +233,3 @@ void CpuPlot::showCurve( QwtPlotItem* item, bool on )
 
     replot();
 }
-
-#include "moc_CpuPlot.cpp"

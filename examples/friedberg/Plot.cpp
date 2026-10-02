@@ -256,8 +256,6 @@ void Plot::setUseLines()
 
     m_intervalCurve->setPaintAttribute( QwtPlotIntervalCurve::TubeAsLines, useLines );
     replot();
-
-    qDebug() << useLines;
 }
 
 void Plot::exportPlot()

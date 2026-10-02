@@ -41,15 +41,15 @@ class ScrollBar : public QScrollBar
     int mapToTick( double ) const;
     double mapFromTick( int ) const;
 
-  private Q_SLOTS:
-    void catchValueChanged( int value );
-    void catchSliderMoved( int value );
-
   private:
     void init();
 
+    void catchValueChanged( int value );
+    void catchSliderMoved( int value );
+
     bool m_inverted;
-    double m_minBase;
-    double m_maxBase;
-    int m_baseTicks;
+
+    double m_minBase = 0.0;
+    double m_maxBase = 1.0;
+    int m_baseTicks = 1000000;
 };

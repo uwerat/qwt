@@ -123,14 +123,8 @@ Plot::Plot( QWidget* parent )
 
     setAxisTitle( QwtAxis::YLeft, QString( "Price [EUR]" ) );
 
-#if 0
-    QwtLegend* legend = new QwtLegend;
-    legend->setDefaultItemMode( QwtLegendData::Checkable );
-    insertLegend( legend, QwtPlot::RightLegend );
-#else
     Legend* legend = new Legend;
     insertLegend( legend, QwtPlot::RightLegend );
-#endif
 
     populate();
 
@@ -148,8 +142,7 @@ Plot::Plot( QWidget* parent )
     QwtPlotPanner* panner = new QwtPlotPanner( canvas() );
     panner->setMouseButton( Qt::MiddleButton );
 
-    connect( legend, SIGNAL(checked(QwtPlotItem*,bool,int)),
-        SLOT(showItem(QwtPlotItem*,bool)) );
+    connect( legend, &Legend::checked, this, &Plot::showItem );
 }
 
 void Plot::populate()

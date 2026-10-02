@@ -100,11 +100,11 @@ WheelBox::WheelBox( const QString& title,
     vLayout->addLayout( hLayout, 10 );
     vLayout->addWidget( m_label, 0, Qt::AlignTop | Qt::AlignHCenter );
 
-    connect( m_wheel, SIGNAL(valueChanged(double)),
-        m_number, SLOT(display(double)) );
+    connect( m_wheel, &QwtWheel::valueChanged,
+        m_number, [ this ]( double value ) { m_number->display( value ); } );
 
-    connect( m_wheel, SIGNAL(valueChanged(double)),
-        this, SIGNAL(valueChanged(double)) );
+    connect( m_wheel, &QwtWheel::valueChanged,
+        this, &WheelBox::valueChanged );
 }
 
 void WheelBox::setTheme( const QColor& color )

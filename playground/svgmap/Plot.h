@@ -20,7 +20,7 @@ class Plot : public QwtPlot
   public Q_SLOTS:
 
 #ifndef QT_NO_FILEDIALOG
-    void loadSVG();
+    void openFileDialog();
 #endif
 
     void loadSVG( const QString& );

@@ -35,10 +35,10 @@ namespace
             layout->addWidget( tunerBox );
             layout->addWidget( amplifierBox );
 
-            connect( tunerBox, SIGNAL(fieldChanged(double)),
-                amplifierBox, SLOT(setMaster(double)) );
+            connect( tunerBox, &TunerBox::fieldChanged,
+                amplifierBox, &AmplifierBox::setMaster );
 
-            tunerBox->setFreq( 90.0 );
+            tunerBox->setFrequency( 90.0 );
 
             setPalette( QPalette( QColor( 192, 192, 192 ) ) );
         }

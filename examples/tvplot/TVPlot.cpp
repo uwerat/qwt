@@ -74,8 +74,7 @@ TVPlot::TVPlot( QWidget* parent )
 
     populate();
 
-    connect( legend, SIGNAL(checked(const QVariant&,bool,int)),
-        SLOT(showItem(const QVariant&,bool)) );
+    connect( legend, &QwtLegend::checked, this, &TVPlot::showItem );
 
     replot(); // creating the legend items
 

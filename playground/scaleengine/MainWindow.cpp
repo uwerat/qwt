@@ -125,8 +125,8 @@ MainWindow::MainWindow( QWidget* parent ):
 
     setCentralWidget( splitter );
 
-    connect( m_transformPlot, SIGNAL(selected(QwtTransform*)),
-        m_plot, SLOT(setTransformation(QwtTransform*)) );
+    connect( m_transformPlot, &TransformPlot::selected,
+        m_plot, &Plot::setTransformation );
 }
 
 #include "moc_MainWindow.cpp"

@@ -209,8 +209,8 @@ Legend::Legend( QWidget* parent )
     layout->setContentsMargins( 0, 0, 0, 0 );
     layout->addWidget( m_treeView );
 
-    connect( m_treeView, SIGNAL(clicked(const QModelIndex&)),
-        this, SLOT(handleClick(const QModelIndex&)) );
+    connect( m_treeView, &QTreeView::clicked,
+        this, &Legend::handleClick );
 }
 
 Legend::~Legend()

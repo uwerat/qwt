@@ -20,7 +20,5 @@ class TVPlot : public QwtPlot
 
   private:
     void populate();
-
-  private Q_SLOTS:
     void showItem( const QVariant&, bool on );
 };

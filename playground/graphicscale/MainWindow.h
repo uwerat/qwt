@@ -12,16 +12,12 @@ class QPainterPath;
 
 class MainWindow : public QMainWindow
 {
-    Q_OBJECT
-
   public:
     MainWindow();
     ~MainWindow() override;
 
-  private Q_SLOTS:
-    void loadSVG();
-
   private:
+    void openFileDialog();
     void loadSVG( const QString& );
     void loadPath( const QPainterPath& );
 

@@ -14,7 +14,6 @@ class QwtPlotCurve;
 
 class CpuPlot : public QwtPlot
 {
-    Q_OBJECT
   public:
     enum CpuData
     {
@@ -35,11 +34,9 @@ class CpuPlot : public QwtPlot
   protected:
     void timerEvent( QTimerEvent* ) override;
 
-  private Q_SLOTS:
-    void legendChecked( const QVariant&, bool on );
-
   private:
     void showCurve( QwtPlotItem*, bool on );
+    void legendChecked( const QVariant&, bool on );
 
     struct
     {

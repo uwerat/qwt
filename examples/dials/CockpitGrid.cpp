@@ -63,7 +63,8 @@ namespace
             }
 
             QTimer* timer = new QTimer( this );
-            timer->connect( timer, SIGNAL(timeout()), this, SLOT(setCurrentTime()) );
+            connect( timer, &QTimer::timeout,
+                this, &QwtAnalogClock::setCurrentTime );
             timer->start( 1000 );
         }
     };

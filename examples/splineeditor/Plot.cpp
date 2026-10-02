@@ -260,8 +260,8 @@ Plot::Plot( bool parametric, QWidget* parent )
     legend->setDefaultItemMode( QwtLegendData::Checkable );
     insertLegend( legend, QwtPlot::RightLegend );
 
-    connect( legend, SIGNAL(checked(const QVariant&,bool,int)),
-        SLOT(legendChecked(const QVariant&,bool)) );
+    connect( legend, &QwtLegend::checked,
+        this, &Plot::legendChecked );
 
     // Avoid jumping when label with 3 digits
     // appear/disappear when scrolling vertically
@@ -385,8 +385,8 @@ Plot::Plot( bool parametric, QWidget* parent )
     // ------------------------------------
 
     ScalePicker* scalePicker = new ScalePicker( this );
-    connect( scalePicker, SIGNAL(clicked(int,double)),
-        this, SLOT(updateMarker(int,double)) );
+    connect( scalePicker, &ScalePicker::clicked,
+        this, &Plot::updateMarker );
 
     // ------------------------------------
     // The canvas picker handles all mouse and key
@@ -412,8 +412,8 @@ Plot::Plot( bool parametric, QWidget* parent )
     plotLayout()->setAlignCanvasToScale( QwtAxis::YLeft, true );
     plotLayout()->setCanvasMargin( m_wheel->width() + 4, QwtAxis::YRight );
 
-    connect( m_wheel, SIGNAL(valueChanged(double)),
-        SLOT(scrollLeftAxis(double)) );
+    connect( m_wheel, &QwtWheel::valueChanged,
+        this, &Plot::scrollLeftAxis );
 
     // we need the resize events, to lay out the wheel
     canvas()->installEventFilter( this );
