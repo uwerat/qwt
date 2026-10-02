@@ -29,9 +29,6 @@ class QwtInterval;
 class QwtText;
 template< typename T > class QList;
 
-// 6.1 compatibility definitions
-#define QWT_AXIS_COMPAT 1
-
 /*!
    \brief A 2-D plotting widget
 
@@ -234,28 +231,6 @@ class QWT_EXPORT QwtPlot : public QFrame, public QwtPlotDict
 
     virtual QVariant itemToInfo( QwtPlotItem* ) const;
     virtual QwtPlotItem* infoToItem( const QVariant& ) const;
-
-#if QWT_AXIS_COMPAT
-    enum Axis
-    {
-        yLeft   = QwtAxis::YLeft,
-        yRight  = QwtAxis::YRight,
-        xBottom = QwtAxis::XBottom,
-        xTop    = QwtAxis::XTop,
-
-        axisCnt = QwtAxis::AxisPositions
-    };
-
-    void enableAxis( int axisId, bool on = true )
-    {
-        setAxisVisible( axisId, on );
-    }
-
-    bool axisEnabled( int axisId ) const
-    {
-        return isAxisVisible( axisId );
-    }
-#endif
 
   Q_SIGNALS:
     /*!
