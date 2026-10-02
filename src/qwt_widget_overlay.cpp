@@ -34,7 +34,7 @@ static QRegion qwtAlphaMask( const QImage& image, const QRegion& region )
     QRegion mask;
     QRect rect;
 
-#if QT_VERSION >= 0x050800
+#if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
     for ( QRegion::const_iterator it = region.cbegin();
         it != region.cend(); ++it )
     {
@@ -283,7 +283,7 @@ void QwtWidgetOverlay::paintEvent( QPaintEvent* event )
         }
         else
         {
-#if QT_VERSION >= 0x050800
+#if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
             for ( QRegion::const_iterator it = clipRegion.cbegin();
                 it != clipRegion.cend(); ++it )
             {

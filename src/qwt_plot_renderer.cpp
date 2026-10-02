@@ -95,7 +95,7 @@ static QPainterPath qwtCanvasClip(
 static inline QFont qwtResolvedFont( const QWidget* widget )
 {
     QFont font = widget->font();
-#if QT_VERSION >= 0x060000
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
     font.setResolveMask( QFont::AllPropertiesResolved );
 #else
     font.resolve( QFont::AllPropertiesResolved );
