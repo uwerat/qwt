@@ -49,9 +49,6 @@ class QWT_EXPORT QwtThermo : public QwtAbstractScale
 {
     Q_OBJECT
 
-    Q_ENUMS( ScalePosition )
-    Q_ENUMS( OriginMode )
-
     Q_PROPERTY( Qt::Orientation orientation
         READ orientation WRITE setOrientation )
     Q_PROPERTY( ScalePosition scalePosition
@@ -84,6 +81,8 @@ class QWT_EXPORT QwtThermo : public QwtAbstractScale
         TrailingScale
     };
 
+    Q_ENUM( ScalePosition )
+
     /*!
        Origin mode. This property specifies where the beginning of the liquid
        is placed.
@@ -101,6 +100,8 @@ class QWT_EXPORT QwtThermo : public QwtAbstractScale
         //! The origin is specified using the origin() property
         OriginCustom
     };
+
+    Q_ENUM( OriginMode )
 
     explicit QwtThermo( QWidget* parent = nullptr );
     ~QwtThermo() override;

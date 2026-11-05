@@ -100,7 +100,7 @@ class QwtSlider::PrivateData
 
    \param parent Parent widget
 
-   \sa setOrientation(), setScalePosition(), setBackgroundStyle()
+   \sa setOrientation(), setScalePosition()
  */
 QwtSlider::QwtSlider( QWidget* parent )
     : QwtSlider( Qt::Vertical, parent )
