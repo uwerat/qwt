@@ -28,11 +28,6 @@
    classifies intervals and aligns the boundaries and tick positions
    according to this classification.
 
-   QwtDateScaleEngine supports representations depending
-   on Qt::TimeSpec specifications. The valid range for scales
-   is limited by the range of QDateTime, that differs
-   between Qt4 and Qt5.
-
    Datetime values are expected as the number of milliseconds since
    1970-01-01T00:00:00 Universal Coordinated Time - also known
    as "The Epoch", that can be converted to QDateTime using
@@ -44,14 +39,13 @@
 class QWT_EXPORT QwtDateScaleEngine : public QwtLinearScaleEngine
 {
   public:
-    explicit QwtDateScaleEngine( Qt::TimeSpec = Qt::LocalTime );
+    QwtDateScaleEngine();
+    explicit QwtDateScaleEngine( const QTimeZone& );
+
     ~QwtDateScaleEngine() override;
 
-    void setTimeSpec( Qt::TimeSpec );
-    Qt::TimeSpec timeSpec() const;
-
-    void setUtcOffset( int seconds );
-    int utcOffset() const;
+    void setTimeZone( const QTimeZone& );
+    QTimeZone timeZone() const;
 
     void setWeek0Type( QwtDate::Week0Type );
     QwtDate::Week0Type week0Type() const;

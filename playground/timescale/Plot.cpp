@@ -14,6 +14,8 @@
 #include <QwtPlotGrid>
 #include <QwtPlotLayout>
 
+#include <QTimeZone>
+
 Plot::Plot( QWidget* parent )
     : QwtPlot( parent )
 {
@@ -23,9 +25,11 @@ Plot::Plot( QWidget* parent )
 
     plotLayout()->setAlignCanvasToScales( true );
 
-    initAxis( QwtAxis::YLeft, "Local Time", Qt::LocalTime );
+    initAxis( QwtAxis::YLeft,
+        "Local Time", QTimeZone::systemTimeZone() );
+
     initAxis( QwtAxis::YRight,
-        "Coordinated Universal Time ( UTC )", Qt::UTC );
+        "Coordinated Universal Time ( UTC )", QTimeZone::utc() );
 
     QwtPlotPanner* panner = new QwtPlotPanner( canvas() );
     QwtPlotMagnifier* magnifier = new QwtPlotMagnifier( canvas() );
@@ -51,25 +55,12 @@ Plot::Plot( QWidget* parent )
 }
 
 void Plot::initAxis( int axis,
-    const QString& title, Qt::TimeSpec timeSpec )
+    const QString& title, const QTimeZone& timeZone )
 {
     setAxisTitle( axis, title );
 
-    QwtDateScaleDraw* scaleDraw = new QwtDateScaleDraw( timeSpec );
-    QwtDateScaleEngine* scaleEngine = new QwtDateScaleEngine( timeSpec );
-
-#if 0
-    if ( timeSpec == Qt::LocalTime )
-    {
-        scaleDraw->setTimeSpec( Qt::OffsetFromUTC );
-        scaleDraw->setUtcOffset( 10 );
-
-        scaleEngine->setTimeSpec( Qt::OffsetFromUTC );
-        scaleEngine->setUtcOffset( 10 );
-    }
-#endif
-    setAxisScaleDraw( axis, scaleDraw );
-    setAxisScaleEngine( axis, scaleEngine );
+    setAxisScaleDraw( axis, new QwtDateScaleDraw( timeZone ) );
+    setAxisScaleEngine( axis, new QwtDateScaleEngine( timeZone ) );
 }
 
 void Plot::applySettings( const Settings& settings )

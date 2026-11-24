@@ -20,14 +20,16 @@
 #include <QwtText>
 
 #include <QPen>
+#include <QTimeZone>
 
 namespace
 {
     class Zoomer final : public QwtPlotZoomer
     {
       public:
-        Zoomer( QWidget* canvas )
+        Zoomer( QWidget* canvas, const QTimeZone& timeZone )
             : QwtPlotZoomer( canvas )
+            , m_timeZone( timeZone )
         {
             setRubberBandPen( QColor( Qt::darkGreen ) );
             setTrackerMode( QwtPlotPicker::AlwaysOn );
@@ -36,11 +38,10 @@ namespace
       protected:
         QwtText trackerTextF( const QPointF& pos ) const override
         {
-            const QDateTime dt = QwtDate::toDateTime( pos.x() );
+            const QDateTime dt = QwtDate::toDateTime( pos.x(), m_timeZone );
 
             QString s;
-            s += QwtDate::toString( QwtDate::toDateTime( pos.x() ),
-                "MMM dd hh:mm ", QwtDate::FirstThursday );
+            s += QwtDate::toString( dt, "MMM dd hh:mm ", QwtDate::FirstThursday );
 
             QwtText text( s );
             text.setColor( Qt::white );
@@ -53,13 +54,16 @@ namespace
 
             return text;
         }
+
+        private:
+            const QTimeZone m_timeZone;
     };
 
     class DateScaleDraw final : public QwtDateScaleDraw
     {
       public:
-        DateScaleDraw( Qt::TimeSpec timeSpec )
-            : QwtDateScaleDraw( timeSpec )
+        DateScaleDraw( const QTimeZone& timeZone )
+            : QwtDateScaleDraw( timeZone )
         {
             // as we have dates from 2010 only we use
             // format strings without the year
@@ -77,7 +81,8 @@ namespace
     class ZoneItem final : public QwtPlotZoneItem
     {
       public:
-        ZoneItem( const QString& title )
+        ZoneItem( const QString& title, const QTimeZone& timeZone )
+            : m_timeZone( timeZone )
         {
             setTitle( title );
             setZ( 11 ); // on top the the grid
@@ -98,12 +103,15 @@ namespace
 
         void setInterval( const QDate& date1, const QDate& date2 )
         {
-            const QDateTime dt1( date1, QTime(), Qt::UTC );
-            const QDateTime dt2( date2, QTime(), Qt::UTC );
+            const QDateTime dt1( date1, QTime(), m_timeZone );
+            const QDateTime dt2( date2, QTime(), m_timeZone );
 
             QwtPlotZoneItem::setInterval( QwtDate::toDouble( dt1 ),
                 QwtDate::toDouble( dt2 ) );
         }
+
+      private:
+            const QTimeZone m_timeZone;
     };
 }
 
@@ -112,8 +120,10 @@ Plot::Plot( QWidget* parent )
 {
     setTitle( "Trading Chart" );
 
-    QwtDateScaleDraw* scaleDraw = new DateScaleDraw( Qt::UTC );
-    QwtDateScaleEngine* scaleEngine = new QwtDateScaleEngine( Qt::UTC );
+    const auto timeZone = QTimeZone::utc();
+
+    QwtDateScaleDraw* scaleDraw = new DateScaleDraw( timeZone );
+    QwtDateScaleEngine* scaleEngine = new QwtDateScaleEngine( timeZone );
 
     setAxisTitle( QwtAxis::XBottom, QString( "2010" ) );
     setAxisScaleDraw( QwtAxis::XBottom, scaleDraw );
@@ -126,14 +136,14 @@ Plot::Plot( QWidget* parent )
     Legend* legend = new Legend;
     insertLegend( legend, QwtPlot::RightLegend );
 
-    populate();
+    populate( timeZone );
 
     // LeftButton for the zooming
     // MidButton for the panning
     // RightButton: zoom out by 1
     // Ctrl+RighButton: zoom out to full size
 
-    Zoomer* zoomer = new Zoomer( canvas() );
+    Zoomer* zoomer = new Zoomer( canvas(), timeZone );
     zoomer->setMousePattern( QwtEventPattern::MouseSelect2,
         Qt::RightButton, Qt::ControlModifier );
     zoomer->setMousePattern( QwtEventPattern::MouseSelect3,
@@ -145,7 +155,7 @@ Plot::Plot( QWidget* parent )
     connect( legend, &Legend::checked, this, &Plot::showItem );
 }
 
-void Plot::populate()
+void Plot::populate( const QTimeZone& timeZone )
 {
     GridItem* gridItem = new GridItem();
 #if 0
@@ -217,18 +227,17 @@ void Plot::populate()
 
     // to show how QwtPlotZoneItem works
 
-    ZoneItem* zone1 = new ZoneItem( "Zone 1");
+    ZoneItem* zone1 = new ZoneItem( "Zone 1", timeZone );
     zone1->setColor( Qt::darkBlue );
     zone1->setInterval( QDate( 2010, 3, 10 ), QDate( 2010, 3, 27 ) );
     zone1->setVisible( false );
     zone1->attach( this );
 
-    ZoneItem* zone2 = new ZoneItem( "Zone 2");
+    ZoneItem* zone2 = new ZoneItem( "Zone 2", timeZone );
     zone2->setColor( Qt::darkMagenta );
     zone2->setInterval( QDate( 2010, 8, 1 ), QDate( 2010, 8, 24 ) );
     zone2->setVisible( false );
     zone2->attach( this );
-
 }
 
 void Plot::setMode( int style )

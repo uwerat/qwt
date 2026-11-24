@@ -18,6 +18,8 @@
 static const qint64 minJulianDayD = Q_INT64_C( -784350574879 );
 static const qint64 maxJulianDayD = Q_INT64_C( 784354017364 );
 
+enum { JulianDayForEpoch = 2440588 };
+
 static QString qwtExpandedFormat( const QString& format,
     const QDateTime& dateTime, QwtDate::Week0Type week0Type )
 {
@@ -214,33 +216,10 @@ static inline QDate qwtToDate( int year, int month = 1, int day = 1 )
    \return Datetime value
 
    \sa toDouble(), QDateTime::setMSecsSinceEpoch()
-   \note The return datetime for Qt::OffsetFromUTC will be Qt::UTC
  */
-QDateTime QwtDate::toDateTime( double value, Qt::TimeSpec timeSpec )
+QDateTime QwtDate::toDateTime( double value, const QTimeZone& timeZone )
 {
-    const int msecsPerDay = 86400000;
-
-    const double days = static_cast< qint64 >( std::floor( value / msecsPerDay ) );
-
-    const double jd = QwtDate::JulianDayForEpoch + days;
-    if ( ( jd > maxJulianDayD ) || ( jd < minJulianDayD ) )
-    {
-        qWarning() << "QwtDate::toDateTime: overflow";
-        return QDateTime();
-    }
-
-    const QDate d = QDate::fromJulianDay( static_cast< qint64 >( jd ) );
-
-    const int msecs = static_cast< int >( value - days * msecsPerDay );
-
-    static const QTime timeNull( 0, 0, 0, 0 );
-
-    QDateTime dt( d, timeNull.addMSecs( msecs ), Qt::UTC );
-
-    if ( timeSpec == Qt::LocalTime )
-        dt = qwtToTimeSpec( dt, timeSpec );
-
-    return dt;
+    return QDateTime::fromMSecsSinceEpoch( qRound64( value ), timeZone );
 }
 
 /*!
@@ -250,22 +229,13 @@ QDateTime QwtDate::toDateTime( double value, Qt::TimeSpec timeSpec )
    \return Number of milliseconds since 1970-01-01T00:00:00 UTC has passed.
 
    \sa toDateTime(), QDateTime::toMSecsSinceEpoch()
-   \warning For values very far below or above 1970-01-01 UTC rounding errors
-           will happen due to the limited significance of a double.
+   \warning QDateTime uses 64 bits, while a double has only 53 significant.
+            This leads to rounding errors for values outside
+            [-283458-03-21 15:00:59.008, 287396-10-12 08:59:00.992 UTC]
  */
 double QwtDate::toDouble( const QDateTime& dateTime )
 {
-    const int msecsPerDay = 86400000;
-
-    const QDateTime dt = qwtToTimeSpec( dateTime, Qt::UTC );
-
-    const double days = dt.date().toJulianDay() - QwtDate::JulianDayForEpoch;
-
-    const QTime time = dt.time();
-    const double secs = 3600.0 * time.hour() +
-        60.0 * time.minute() + time.second();
-
-    return days * msecsPerDay + time.msec() + 1000.0 * secs;
+    return static_cast< double >( dateTime.toMSecsSinceEpoch() );
 }
 
 /*!
@@ -446,10 +416,7 @@ QDateTime QwtDate::floor( const QDateTime& dateTime,
    Minimum for the supported date range
 
    The range of valid dates depends on how QDate stores the
-   Julian day internally.
-
-   - For Qt4 it is "Tue Jan 2 -4713"
-   - For Qt5 it is "Thu Jan 1 -2147483648"
+   Julian day internally ( "Thu Jan 1 -2147483648" )
 
    \return minimum of the date range
    \sa maxDate()
@@ -467,14 +434,10 @@ QDate QwtDate::minDate()
    Maximum for the supported date range
 
    The range of valid dates depends on how QDate stores the
-   Julian day internally.
-
-   - For Qt4 it is "Tue Jun 3 5874898"
-   - For Qt5 it is "Tue Dec 31 2147483647"
+   Julian day internally ( "Tue Dec 31 2147483647" )
 
    \return maximum of the date range
    \sa minDate()
-   \note The maximum differs between Qt4 and Qt5
  */
 QDate QwtDate::maxDate()
 {
@@ -570,49 +533,6 @@ int QwtDate::weekNumber( const QDate& date, Week0Type type )
     }
 
     return weekNo;
-}
-
-/*!
-   Offset in seconds from Coordinated Universal Time
-
-   The offset depends on the time specification of dateTime:
-
-   - Qt::UTC
-     0, dateTime has no offset
-   - Qt::OffsetFromUTC
-     returns dateTime.offsetFromUtc()
-   - Qt::LocalTime:
-     number of seconds from the UTC
-
-   For Qt::LocalTime the offset depends on the timezone and
-   daylight savings.
-
-   \param dateTime Datetime value
-   \return Offset in seconds
- */
-int QwtDate::utcOffset( const QDateTime& dateTime )
-{
-    int seconds = 0;
-
-    switch( dateTime.timeSpec() )
-    {
-        case Qt::UTC:
-        {
-            break;
-        }
-        case Qt::OffsetFromUTC:
-        {
-            seconds = dateTime.offsetFromUtc();
-            break;
-        }
-        default:
-        {
-            const QDateTime dt1( dateTime.date(), dateTime.time(), Qt::UTC );
-            seconds = dateTime.secsTo( dt1 );
-        }
-    }
-
-    return seconds;
 }
 
 /*!

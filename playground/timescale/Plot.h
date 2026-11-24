@@ -8,6 +8,7 @@
 #include <QwtPlot>
 
 class Settings;
+class QTimeZone;
 
 class Plot : public QwtPlot
 {
@@ -20,6 +21,6 @@ class Plot : public QwtPlot
     void applySettings( const Settings& );
 
   private:
-    void initAxis( int axis, const QString& title, Qt::TimeSpec );
+    void initAxis( int axis, const QString& title, const QTimeZone& );
     void applyAxisSettings( int axis, const Settings& );
 };

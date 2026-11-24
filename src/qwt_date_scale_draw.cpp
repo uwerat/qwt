@@ -10,11 +10,13 @@
 #include "qwt_date_scale_draw.h"
 #include "qwt_text.h"
 
+#include <qtimezone.h>
+
 class QwtDateScaleDraw::PrivateData
 {
   public:
-    explicit PrivateData( Qt::TimeSpec spec )
-        : timeSpec( spec )
+    explicit PrivateData( const QTimeZone& timeZone )
+        : timeZone( timeZone )
     {
         dateFormats[ QwtDate::Millisecond ] = "hh:mm:ss:zzz\nddd dd MMM yyyy";
         dateFormats[ QwtDate::Second ] = "hh:mm:ss\nddd dd MMM yyyy";
@@ -26,13 +28,15 @@ class QwtDateScaleDraw::PrivateData
         dateFormats[ QwtDate::Year ] = "yyyy";
     }
 
-    Qt::TimeSpec timeSpec;
-
-    int utcOffset = 0;
+    QTimeZone timeZone;
     QwtDate::Week0Type week0Type = QwtDate::FirstThursday;
-
     QString dateFormats[ QwtDate::Year + 1 ];
 };
+
+QwtDateScaleDraw::QwtDateScaleDraw()
+    : QwtDateScaleDraw( QTimeZone::systemTimeZone() )
+{
+}
 
 /*!
    \brief Constructor
@@ -45,8 +49,8 @@ class QwtDateScaleDraw::PrivateData
 
    \sa setTimeSpec(), setWeek0Type()
  */
-QwtDateScaleDraw::QwtDateScaleDraw( Qt::TimeSpec timeSpec )
-    : m_data( new PrivateData( timeSpec ) )
+QwtDateScaleDraw::QwtDateScaleDraw( const QTimeZone& timeZone )
+    : m_data( new PrivateData( timeZone ) )
 {
 }
 
@@ -58,48 +62,21 @@ QwtDateScaleDraw::~QwtDateScaleDraw()
 /*!
    Set the time specification used for the tick labels
 
-   \param timeSpec Time specification
-   \sa timeSpec(), setUtcOffset(), toDateTime()
+   \param timeZone Time zone
+   \sa timeZone(), toDateTime()
  */
-void QwtDateScaleDraw::setTimeSpec( Qt::TimeSpec timeSpec )
+void QwtDateScaleDraw::setTimeZone( const QTimeZone& timeZone )
 {
-    m_data->timeSpec = timeSpec;
+    m_data->timeZone = timeZone;
 }
 
 /*!
-   \return Time specification used for the tick labels
-   \sa setTimeSpec(), utcOffset(), toDateTime()
+   \return Time zone used for the tick labels
+   \sa setTimeZone(), toDateTime()
  */
-Qt::TimeSpec QwtDateScaleDraw::timeSpec() const
+QTimeZone QwtDateScaleDraw::timeZone() const
 {
-    return m_data->timeSpec;
-}
-
-/*!
-   Set the offset in seconds from Coordinated Universal Time
-
-   \param seconds Offset in seconds
-
-   \note The offset has no effect beside for the time specification
-        Qt::OffsetFromUTC.
-
-   \sa QDate::utcOffset(), setTimeSpec(), toDateTime()
- */
-void QwtDateScaleDraw::setUtcOffset( int seconds )
-{
-    m_data->utcOffset = seconds;
-}
-
-/*!
-   \return Offset in seconds from Coordinated Universal Time
-   \note The offset has no effect beside for the time specification
-        Qt::OffsetFromUTC.
-
-   \sa QDate::setUtcOffset(), setTimeSpec(), toDateTime()
- */
-int QwtDateScaleDraw::utcOffset() const
-{
-    return m_data->utcOffset;
+    return m_data->timeZone;
 }
 
 /*!
@@ -267,12 +244,5 @@ QwtDate::IntervalType QwtDateScaleDraw::intervalType(
  */
 QDateTime QwtDateScaleDraw::toDateTime( double value ) const
 {
-    QDateTime dt = QwtDate::toDateTime( value, m_data->timeSpec );
-    if ( m_data->timeSpec == Qt::OffsetFromUTC )
-    {
-        dt = dt.addSecs( m_data->utcOffset );
-        dt.setOffsetFromUtc( m_data->utcOffset );
-    }
-
-    return dt;
+    return QwtDate::toDateTime( value, m_data->timeZone );
 }

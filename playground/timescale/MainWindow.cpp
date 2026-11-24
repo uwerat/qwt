@@ -11,6 +11,7 @@
 #include <QwtScaleWidget>
 
 #include <QLayout>
+#include <QTimeZone>
 
 MainWindow::MainWindow( QWidget* parent )
     : QMainWindow( parent )
@@ -55,11 +56,13 @@ void MainWindow::updatePlot()
 
 void MainWindow::updatePanel()
 {
+    const auto timeZone = QTimeZone::systemTimeZone();
+
     const QwtScaleDiv scaleDiv = m_plot->axisScaleDiv( QwtAxis::YLeft );
 
     Settings settings = m_panel->settings();
-    settings.startDateTime = QwtDate::toDateTime( scaleDiv.lowerBound(), Qt::LocalTime );
-    settings.endDateTime = QwtDate::toDateTime( scaleDiv.upperBound(), Qt::LocalTime );
+    settings.startDateTime = QwtDate::toDateTime( scaleDiv.lowerBound(), timeZone );
+    settings.endDateTime = QwtDate::toDateTime( scaleDiv.upperBound(), timeZone );
 
     m_panel->setSettings( settings );
 }

@@ -7,6 +7,8 @@
 
 #include <QwtPlot>
 
+class QTimeZone;
+
 class Plot : public QwtPlot
 {
     Q_OBJECT
@@ -22,5 +24,5 @@ class Plot : public QwtPlot
     void showItem( QwtPlotItem*, bool on );
 
   private:
-    void populate();
+    void populate( const QTimeZone& );
 };

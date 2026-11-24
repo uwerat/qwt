@@ -12,6 +12,7 @@
 #include "qwt_interval.h"
 
 #include <qdatetime.h>
+#include <qtimezone.h>
 
 #include <limits>
 
@@ -420,17 +421,19 @@ static QList< double > qwtDstTicks( const QDateTime& dateTime,
     if ( secondsMinor <= 0 )
         return QList< double >();
 
+    const auto timeZone = dateTime.timeZone();
+
+    const auto timeOffset = timeZone.daylightTimeOffset( dateTime );
+
     QDateTime minDate = dateTime.addSecs( -secondsMajor );
     minDate = QwtDate::floor( minDate, QwtDate::Hour );
 
-    const double utcOffset = QwtDate::utcOffset( dateTime );
-
-    // find the hours where daylight saving time happens
-
     double dstMin = QwtDate::toDouble( minDate );
-    while ( minDate < dateTime &&
-        QwtDate::utcOffset( minDate ) != utcOffset )
+    while ( minDate < dateTime )
     {
+        if ( timeZone.daylightTimeOffset( minDate ) != timeOffset )
+            break; // stop, when daylight saving time happens
+
         minDate = minDate.addSecs( 3600 );
         dstMin += 3600 * 1000.0;
     }
@@ -458,8 +461,10 @@ static QwtScaleDiv qwtDivideToSeconds(
             maxMinSteps, intervalType );
     }
 
+    const auto timeZone = minDate.timeZone();
+
     bool daylightSaving = false;
-    if ( minDate.timeSpec() == Qt::LocalTime )
+    if ( timeZone.hasDaylightTime() )
     {
         daylightSaving = intervalType > QwtDate::Hour;
         if ( intervalType == QwtDate::Hour )
@@ -476,8 +481,7 @@ static QwtScaleDiv qwtDivideToSeconds(
     // of a date and its UTC counterpart we can find out
     // the daylight saving hours
 
-    const double utcOffset = QwtDate::utcOffset( minDate );
-    double dstOff = 0;
+    int dstOffset = 0;
 
     QList< double > majorTicks;
     QList< double > mediumTicks;
@@ -493,18 +497,18 @@ static QwtScaleDiv qwtDivideToSeconds(
 
         if ( daylightSaving )
         {
-            const double offset = utcOffset - QwtDate::utcOffset( dt );
+            const int offset = timeZone.daylightTimeOffset( dt );
             majorValue += offset * 1000.0;
 
-            if ( offset > dstOff )
+            if ( offset != dstOffset )
             {
                 // we add some minor ticks for the DST hour,
                 // otherwise the ticks will be unaligned: 0, 2, 3, 5 ...
                 minorTicks += qwtDstTicks(
                     dt, secondsMajor, qRound( secondsMinor ) );
-            }
 
-            dstOff = offset;
+                dstOffset = offset;
+            }
         }
 
         if ( majorTicks.isEmpty() || majorTicks.last() != majorValue )
@@ -522,7 +526,7 @@ static QwtScaleDiv qwtDivideToSeconds(
                 double minorValue = QwtDate::toDouble( mt );
                 if ( daylightSaving )
                 {
-                    const double offset = utcOffset - QwtDate::utcOffset( mt );
+                    const int offset = timeZone.daylightTimeOffset( mt );
                     minorValue += offset * 1000.0;
                 }
 
@@ -656,10 +660,11 @@ static QwtScaleDiv qwtDivideToYears(
     if ( minStepSize > 0.0 )
         numMinorSteps = qwtFloor( stepSize / minStepSize );
 
-    bool dateBC = minDate.date().year() < -1;
+    bool dateBC = ( minDate.date().year() < -1 );
 
-    for ( QDateTime dt = minDate; dt <= maxDate;
-        dt = dt.addYears( stepSize ) )
+    const auto maxYear = QwtDate::maxDate().year();
+
+    for ( auto dt = minDate; dt <= maxDate; dt = dt.addYears( stepSize ) )
     {
         if ( dateBC && dt.date().year() > 1 )
         {
@@ -667,9 +672,6 @@ static QwtScaleDiv qwtDivideToYears(
             dt = dt.addYears( -1 );
             dateBC = false;
         }
-
-        if ( !dt.isValid() )
-            break;
 
         majorTicks += QwtDate::toDouble( dt );
 
@@ -697,10 +699,8 @@ static QwtScaleDiv qwtDivideToYears(
                 minorTicks += minorValue;
         }
 
-        if ( QwtDate::maxDate().addYears( -stepSize ) < dt.date() )
-        {
-            break;
-        }
+        if ( maxYear - stepSize < dt.date().year() )
+            break; // avoid overruns
     }
 
     QwtScaleDiv scaleDiv;
@@ -717,17 +717,21 @@ static QwtScaleDiv qwtDivideToYears(
 class QwtDateScaleEngine::PrivateData
 {
   public:
-    explicit PrivateData( Qt::TimeSpec spec )
-        : timeSpec( spec )
+    explicit PrivateData( const QTimeZone& timeZone )
+        : timeZone( timeZone )
     {
     }
 
-    Qt::TimeSpec timeSpec;
-    int utcOffset = 0;
+    QTimeZone timeZone;
     QwtDate::Week0Type week0Type = QwtDate::FirstThursday;
     int maxWeeks = 4;
 };
 
+
+QwtDateScaleEngine::QwtDateScaleEngine()
+    : QwtDateScaleEngine( QTimeZone::systemTimeZone() )
+{
+}
 
 /*!
    \brief Constructor
@@ -741,9 +745,9 @@ class QwtDateScaleEngine::PrivateData
 
    \sa setTimeSpec(), setMaxWeeks(), setWeek0Type()
  */
-QwtDateScaleEngine::QwtDateScaleEngine( Qt::TimeSpec timeSpec )
+QwtDateScaleEngine::QwtDateScaleEngine( const QTimeZone& timeZone )
     : QwtLinearScaleEngine( 10 )
-    , m_data( new PrivateData( timeSpec ) )
+    , m_data( new PrivateData( timeZone ) )
 {
 }
 
@@ -758,45 +762,18 @@ QwtDateScaleEngine::~QwtDateScaleEngine()
    \param timeSpec Time specification
    \sa timeSpec(), setUtcOffset(), toDateTime()
  */
-void QwtDateScaleEngine::setTimeSpec( Qt::TimeSpec timeSpec )
+void QwtDateScaleEngine::setTimeZone( const QTimeZone& timeZone )
 {
-    m_data->timeSpec = timeSpec;
+    m_data->timeZone = timeZone;
 }
 
 /*!
    \return Time specification used by the engine
    \sa setTimeSpec(), utcOffset(), toDateTime()
  */
-Qt::TimeSpec QwtDateScaleEngine::timeSpec() const
+QTimeZone QwtDateScaleEngine::timeZone() const
 {
-    return m_data->timeSpec;
-}
-
-/*!
-   Set the offset in seconds from Coordinated Universal Time
-
-   \param seconds Offset in seconds
-
-   \note The offset has no effect beside for the time specification
-        Qt::OffsetFromUTC.
-
-   \sa QDate::utcOffset(), setTimeSpec(), toDateTime()
- */
-void QwtDateScaleEngine::setUtcOffset( int seconds )
-{
-    m_data->utcOffset = seconds;
-}
-
-/*!
-   \return Offset in seconds from Coordinated Universal Time
-   \note The offset has no effect beside for the time specification
-        Qt::OffsetFromUTC.
-
-   \sa QDate::setUtcOffset(), setTimeSpec(), toDateTime()
- */
-int QwtDateScaleEngine::utcOffset() const
-{
-    return m_data->utcOffset;
+    return m_data->timeZone;
 }
 
 /*!
@@ -1109,11 +1086,6 @@ QDateTime QwtDateScaleEngine::alignDate(
 
     QDateTime dt = dateTime;
 
-    if ( dateTime.timeSpec() == Qt::OffsetFromUTC )
-    {
-        dt.setOffsetFromUtc( 0 );
-    }
-
     switch( intervalType )
     {
         case QwtDate::Millisecond:
@@ -1267,11 +1239,6 @@ QDateTime QwtDateScaleEngine::alignDate(
         }
     }
 
-    if ( dateTime.timeSpec() == Qt::OffsetFromUTC )
-    {
-        dt.setOffsetFromUtc( dateTime.offsetFromUtc() );
-    }
-
     return dt;
 }
 
@@ -1285,19 +1252,13 @@ QDateTime QwtDateScaleEngine::alignDate(
  */
 QDateTime QwtDateScaleEngine::toDateTime( double value ) const
 {
-    QDateTime dt = QwtDate::toDateTime( value, m_data->timeSpec );
+    QDateTime dt = QwtDate::toDateTime( value, m_data->timeZone );
     if ( !dt.isValid() )
     {
         const QDate date = ( value <= 0.0 )
             ? QwtDate::minDate() : QwtDate::maxDate();
 
-        dt = QDateTime( date, QTime( 0, 0 ), m_data->timeSpec );
-    }
-
-    if ( m_data->timeSpec == Qt::OffsetFromUTC )
-    {
-        dt = dt.addSecs( m_data->utcOffset );
-        dt.setOffsetFromUtc( m_data->utcOffset );
+        dt = QDateTime( date, QTime( 0, 0 ), m_data->timeZone );
     }
 
     return dt;
