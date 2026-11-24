@@ -12,6 +12,7 @@
 
 #include <qdebug.h>
 #include <qlocale.h>
+#include <qtimezone.h>
 
 #include <limits>
 
@@ -113,13 +114,12 @@ static inline void qwtFloorTime(
     QwtDate::IntervalType intervalType, QDateTime& dt )
 {
     // when dt is inside the special hour where DST is ending
-    // an hour is no unique. Therefore we have to
-    // use UTC time.
+    // an hour is not unique.
 
-    const Qt::TimeSpec timeSpec = dt.timeSpec();
+    const auto timeZone = dt.timeZone();
 
-    if ( timeSpec == Qt::LocalTime )
-        dt = dt.toTimeSpec( Qt::UTC );
+    if ( timeZone.hasDaylightTime() )
+        dt = dt.toTimeZone( QTimeZone::utc() );
 
     const QTime t = dt.time();
     switch( intervalType )
@@ -143,30 +143,8 @@ static inline void qwtFloorTime(
             break;
     }
 
-    if ( timeSpec == Qt::LocalTime )
-        dt = dt.toTimeSpec( Qt::LocalTime );
-}
-
-static inline QDateTime qwtToTimeSpec(
-    const QDateTime& dt, Qt::TimeSpec spec )
-{
-    if ( dt.timeSpec() == spec )
-        return dt;
-
-    const qint64 jd = dt.date().toJulianDay();
-    if ( jd < 0 || jd >= std::numeric_limits< int >::max() )
-    {
-        // the conversion between local time and UTC
-        // is internally limited. To avoid
-        // overflows we simply ignore the difference
-        // for those dates
-
-        QDateTime dt2 = dt;
-        dt2.setTimeSpec( spec );
-        return dt2;
-    }
-
-    return dt.toTimeSpec( spec );
+    if ( timeZone.hasDaylightTime() )
+        dt = dt.toTimeZone( timeZone );
 }
 
 #if 0
