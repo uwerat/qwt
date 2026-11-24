@@ -16,6 +16,8 @@
 
 #include <memory>
 
+class QTimeZone;
+
 /*!
    \brief A class for drawing datetime scales
 
@@ -54,17 +56,16 @@
 class QWT_EXPORT QwtDateScaleDraw : public QwtScaleDraw
 {
   public:
-    explicit QwtDateScaleDraw( Qt::TimeSpec = Qt::LocalTime );
+    explicit QwtDateScaleDraw();
+    explicit QwtDateScaleDraw( const QTimeZone& );
+
     ~QwtDateScaleDraw() override;
 
     void setDateFormat( QwtDate::IntervalType, const QString& );
     QString dateFormat( QwtDate::IntervalType ) const;
 
-    void setTimeSpec( Qt::TimeSpec );
-    Qt::TimeSpec timeSpec() const;
-
-    void setUtcOffset( int seconds );
-    int utcOffset() const;
+    void setTimeZone( const QTimeZone& );
+    QTimeZone timeZone() const;
 
     void setWeek0Type( QwtDate::Week0Type );
     QwtDate::Week0Type week0Type() const;
@@ -74,8 +75,8 @@ class QWT_EXPORT QwtDateScaleDraw : public QwtScaleDraw
     QDateTime toDateTime( double ) const;
 
   protected:
-    virtual QwtDate::IntervalType
-    intervalType( const QwtScaleDiv& ) const;
+    virtual QwtDate::IntervalType intervalType(
+        const QwtScaleDiv& ) const;
 
     virtual QString dateFormatOfDate( const QDateTime&,
         QwtDate::IntervalType ) const;

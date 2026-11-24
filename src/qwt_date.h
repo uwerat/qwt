@@ -16,32 +16,29 @@
 /*!
    \brief A collection of methods around date/time values
 
-   Qt offers convenient classes for dealing with date/time values,
-   but Qwt uses coordinate systems that are based on doubles.
    QwtDate offers methods to translate from QDateTime to double and v.v.
 
    A double is interpreted as the number of milliseconds since
    1970-01-01T00:00:00 Universal Coordinated Time - also known
-   as "The Epoch".
-
-   While the range of the Julian day in Qt4 is limited to [0, MAX_INT],
-   Qt5 stores it as qint64 offering a huge range of valid dates.
-   As the significance of a double is below this ( assuming a
-   fraction of 52 bits ) the translation is not
-   bijective with rounding errors for dates very far from Epoch.
-   For a resolution of 1 ms those start to happen for dates above the
-   year 144683.
+   as "The Epoch". This corresponds with the internal representation
+   of a QDateTime.
 
    An axis for a date/time interval is expected to be aligned
    and divided in time/date units like seconds, minutes, ...
    QwtDate offers several algorithms that are needed to
    calculate these axes.
 
-   \sa QwtDateScaleEngine, QwtDateScaleDraw, QDate, QTime
- */
-class QWT_EXPORT QwtDate
+   \sa QwtDateScaleEngine, QwtDateScaleDraw, QDate, QTime, QDateTime
+
+   \note The significance of a double ( 53 bits ) is below a
+         QInt64 ( used by QDateTime ). So the translation from QDateTime
+         to double will have rounding errors for dates very far from Epoch.
+         The interval for the years that can be stored in 64 bits is about
+         [ -292275056, +292278994 ], while for 53 bits it is
+         only [-283458, 287396].
+*/
+namespace QwtDate
 {
-  public:
     /*!
        How to identify the first week of year differs between
        countries.
@@ -99,29 +96,19 @@ class QWT_EXPORT QwtDate
         Year
     };
 
-    enum
-    {
-        //! The Julian day of "The Epoch"
-        JulianDayForEpoch = 2440588
-    };
+    QWT_EXPORT QDate minDate();
+    QWT_EXPORT QDate maxDate();
 
-    static QDate minDate();
-    static QDate maxDate();
+    QWT_EXPORT QDateTime toDateTime( double value, const QTimeZone& );
+    QWT_EXPORT double toDouble( const QDateTime& );
 
-    static QDateTime toDateTime( double value,
-        Qt::TimeSpec = Qt::UTC );
+    QWT_EXPORT QDateTime ceil( const QDateTime&, IntervalType );
+    QWT_EXPORT QDateTime floor( const QDateTime&, IntervalType );
 
-    static double toDouble( const QDateTime& );
+    QWT_EXPORT QDate dateOfWeek0( int year, Week0Type );
+    QWT_EXPORT int weekNumber( const QDate&, Week0Type );
 
-    static QDateTime ceil( const QDateTime&, IntervalType );
-    static QDateTime floor( const QDateTime&, IntervalType );
-
-    static QDate dateOfWeek0( int year, Week0Type );
-    static int weekNumber( const QDate&, Week0Type );
-
-    static int utcOffset( const QDateTime& );
-
-    static QString toString( const QDateTime&,
+    QWT_EXPORT QString toString( const QDateTime&,
         const QString& format, Week0Type );
 };
 
