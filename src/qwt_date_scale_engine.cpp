@@ -1245,22 +1245,12 @@ QDateTime QwtDateScaleEngine::alignDate(
 /*!
    Translate a double value into a QDateTime object.
 
-   For QDateTime result is bounded by QwtDate::minDate() and QwtDate::maxDate()
-
    \return QDateTime object initialized with timeSpec() and utcOffset().
    \sa timeSpec(), utcOffset(), QwtDate::toDateTime()
+   \note QDateTime will be invalid when value exceeds the range of an int64
  */
 QDateTime QwtDateScaleEngine::toDateTime( double value ) const
 {
-    QDateTime dt = QwtDate::toDateTime( value, m_data->timeZone );
-    if ( !dt.isValid() )
-    {
-        const QDate date = ( value <= 0.0 )
-            ? QwtDate::minDate() : QwtDate::maxDate();
-
-        dt = QDateTime( date, QTime( 0, 0 ), m_data->timeZone );
-    }
-
-    return dt;
+    return QwtDate::toDateTime( value, m_data->timeZone );
 }
 

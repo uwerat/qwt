@@ -16,8 +16,25 @@
 
 #include <limits>
 
-static const qint64 minJulianDayD = Q_INT64_C( -784350574879 );
-static const qint64 maxJulianDayD = Q_INT64_C( 784354017364 );
+static inline QDate qwtMinDate()
+{
+    static const qint64 minJulianDayD = Q_INT64_C( -784350574879 );
+    static QDate date;
+    if ( !date.isValid() )
+        date = QDate::fromJulianDay( minJulianDayD );
+
+    return date;
+}
+
+static inline QDate qwtMaxDate()
+{
+    static const qint64 maxJulianDayD = Q_INT64_C( 784354017364 );
+    static QDate date;
+    if ( !date.isValid() )
+        date = QDate::fromJulianDay( maxJulianDayD );
+
+    return date;
+}
 
 static QString qwtExpandedFormat( const QString& format,
     const QDateTime& dateTime, QwtDate::Week0Type week0Type )
@@ -229,7 +246,7 @@ QDateTime QwtDate::ceil( const QDateTime& dateTime, IntervalType intervalType )
     if ( !dateTime.isValid() )
         return dateTime;
 
-    if ( dateTime.date() >= QwtDate::maxDate() )
+    if ( dateTime.date() >= qwtMaxDate() )
         return dateTime;
 
     auto dt = dateTime;
@@ -332,46 +349,10 @@ QDateTime QwtDate::floor( const QDateTime& dateTime,
     if ( !dateTime.isValid() )
         return dateTime;
 
-    if ( dateTime.date() <= QwtDate::minDate() )
+    if ( dateTime.date() <= qwtMinDate() )
         return dateTime;
 
     return qwtFloorDateTime( dateTime, intervalType );
-}
-
-/*!
-   Minimum for the supported date range
-
-   The range of valid dates depends on how QDate stores the
-   Julian day internally ( "Thu Jan 1 -2147483648" )
-
-   \return minimum of the date range
-   \sa maxDate()
- */
-QDate QwtDate::minDate()
-{
-    static QDate date;
-    if ( !date.isValid() )
-        date = QDate::fromJulianDay( minJulianDayD );
-
-    return date;
-}
-
-/*!
-   Maximum for the supported date range
-
-   The range of valid dates depends on how QDate stores the
-   Julian day internally ( "Tue Dec 31 2147483647" )
-
-   \return maximum of the date range
-   \sa minDate()
- */
-QDate QwtDate::maxDate()
-{
-    static QDate date;
-    if ( !date.isValid() )
-        date = QDate::fromJulianDay( maxJulianDayD );
-
-    return date;
 }
 
 /*!

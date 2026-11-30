@@ -96,9 +96,6 @@ namespace QwtDate
         Year
     };
 
-    QWT_EXPORT QDate minDate();
-    QWT_EXPORT QDate maxDate();
-
     QWT_EXPORT QDateTime toDateTime( double value, const QTimeZone& );
     QWT_EXPORT double toDouble( const QDateTime& );
 
