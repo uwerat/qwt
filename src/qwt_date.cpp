@@ -16,26 +16,6 @@
 
 #include <limits>
 
-static inline QDate qwtMinDate()
-{
-    static const qint64 minJulianDayD = Q_INT64_C( -784350574879 );
-    static QDate date;
-    if ( !date.isValid() )
-        date = QDate::fromJulianDay( minJulianDayD );
-
-    return date;
-}
-
-static inline QDate qwtMaxDate()
-{
-    static const qint64 maxJulianDayD = Q_INT64_C( 784354017364 );
-    static QDate date;
-    if ( !date.isValid() )
-        date = QDate::fromJulianDay( maxJulianDayD );
-
-    return date;
-}
-
 static QString qwtExpandedFormat( const QString& format,
     const QDateTime& dateTime, QwtDate::Week0Type week0Type )
 {
@@ -246,9 +226,6 @@ QDateTime QwtDate::ceil( const QDateTime& dateTime, IntervalType intervalType )
     if ( !dateTime.isValid() )
         return dateTime;
 
-    if ( dateTime.date() >= qwtMaxDate() )
-        return dateTime;
-
     auto dt = dateTime;
 
     switch ( intervalType )
@@ -349,9 +326,6 @@ QDateTime QwtDate::floor( const QDateTime& dateTime,
     if ( !dateTime.isValid() )
         return dateTime;
 
-    if ( dateTime.date() <= qwtMinDate() )
-        return dateTime;
-
     return qwtFloorDateTime( dateTime, intervalType );
 }
 
@@ -412,6 +386,9 @@ QDate QwtDate::dateOfWeek0( int year, Week0Type type )
  */
 int QwtDate::weekNumber( const QDate& date, Week0Type type )
 {
+    if ( !date.isValid() )
+        return 0;
+
     int weekNo;
 
     if ( type == QwtDate::FirstDay )
