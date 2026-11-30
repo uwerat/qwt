@@ -19,8 +19,6 @@
 static const qint64 minJulianDayD = Q_INT64_C( -784350574879 );
 static const qint64 maxJulianDayD = Q_INT64_C( 784354017364 );
 
-enum { JulianDayForEpoch = 2440588 };
-
 static QString qwtExpandedFormat( const QString& format,
     const QDateTime& dateTime, QwtDate::Week0Type week0Type )
 {
@@ -110,79 +108,79 @@ static inline Qt::DayOfWeek qwtFirstDayOfWeek()
     return QLocale().firstDayOfWeek();
 }
 
-static inline void qwtFloorTime(
-    QwtDate::IntervalType intervalType, QDateTime& dt )
+static QDateTime qwtFloorDateTime( const QDateTime& dateTime, int intervalType )
 {
-    // when dt is inside the special hour where DST is ending
-    // an hour is not unique.
+    auto dt = dateTime;
 
-    const auto timeZone = dt.timeZone();
-
-    if ( timeZone.hasDaylightTime() )
-        dt = dt.toTimeZone( QTimeZone::utc() );
-
-    const QTime t = dt.time();
-    switch( intervalType )
+    if ( intervalType < QwtDate::Day )
     {
-        case QwtDate::Second:
+        /*
+            dateTime might be close to where DST turns on/off. Usually
+            time transitions always happen on a full hour but it is not
+            safe to rely on it. So we better substract instead of setting to 0. 
+         */
+
+        switch ( intervalType )
         {
-            dt.setTime( QTime( t.hour(), t.minute(), t.second() ) );
-            break;
+            case QwtDate::Millisecond:
+            {
+                break;
+            }
+            case QwtDate::Second:
+            {
+                dt = dt.addMSecs( -dt.time().msec() );
+                break;
+            }
+            case QwtDate::Minute:
+            {
+                dt = dt.addMSecs( -dt.time().msec() );
+                dt = dt.addSecs( -dt.time().second() );
+                break;
+            }
+            case QwtDate::Hour:
+            {
+                dt = dt.addMSecs( -dt.time().msec() );
+                dt = dt.addSecs( -( 60 * dt.time().minute() + dt.time().second() ) );
+                break;
+            }
         }
-        case QwtDate::Minute:
+    }
+    else
+    {
+        dt.setTime( QTime( 0, 0 ) );
+
+        const auto date = dt.date();
+
+        switch ( intervalType )
         {
-            dt.setTime( QTime( t.hour(), t.minute(), 0 ) );
-            break;
+            case QwtDate::Day:
+            {
+                break;
+            }
+            case QwtDate::Week:
+            {
+                int days = date.dayOfWeek() - qwtFirstDayOfWeek();
+                if ( days < 0 )
+                    days += 7;
+
+                dt = dt.addDays( -days );
+
+                break;
+            }
+            case QwtDate::Month:
+            {
+                dt.setDate( QDate( date.year(), date.month(), 1 ) );
+                break;
+            }
+            case QwtDate::Year:
+            {
+                dt.setDate( QDate( date.year(), 1, 1 ) );
+                break;
+            }
         }
-        case QwtDate::Hour:
-        {
-            dt.setTime( QTime( t.hour(), 0, 0 ) );
-            break;
-        }
-        default:
-            break;
     }
 
-    if ( timeZone.hasDaylightTime() )
-        dt = dt.toTimeZone( timeZone );
-}
-
-#if 0
-
-static inline double qwtToJulianDay( int year, int month, int day )
-{
-    // code from QDate but using doubles to avoid overflows
-    // for large values
-
-    const int m1 = ( month - 14 ) / 12;
-    const int m2 = ( 367 * ( month - 2 - 12 * m1 ) ) / 12;
-    const double y1 = std::floor( ( 4900.0 + year + m1 ) / 100 );
-
-    return std::floor( ( 1461.0 * ( year + 4800 + m1 ) ) / 4 ) + m2
-           - std::floor( ( 3 * y1 ) / 4 ) + day - 32075;
-}
-
-static inline qint64 qwtFloorDiv64( qint64 a, int b )
-{
-    if ( a < 0 )
-        a -= b - 1;
-
-    return a / b;
-}
-
-static inline qint64 qwtFloorDiv( int a, int b )
-{
-    if ( a < 0 )
-        a -= b - 1;
-
-    return a / b;
-}
-
-#endif
-
-static inline QDate qwtToDate( int year, int month = 1, int day = 1 )
-{
-    return QDate( year, month, day );
+    return dt;
 }
 
 /*!
@@ -228,10 +226,13 @@ double QwtDate::toDouble( const QDateTime& dateTime )
  */
 QDateTime QwtDate::ceil( const QDateTime& dateTime, IntervalType intervalType )
 {
+    if ( !dateTime.isValid() )
+        return dateTime;
+
     if ( dateTime.date() >= QwtDate::maxDate() )
         return dateTime;
 
-    QDateTime dt = dateTime;
+    auto dt = dateTime;
 
     switch ( intervalType )
     {
@@ -241,7 +242,7 @@ QDateTime QwtDate::ceil( const QDateTime& dateTime, IntervalType intervalType )
         }
         case QwtDate::Second:
         {
-            qwtFloorTime( QwtDate::Second, dt );
+            dt = qwtFloorDateTime( dt, intervalType );
             if ( dt < dateTime )
                 dt = dt.addSecs( 1 );
 
@@ -249,7 +250,7 @@ QDateTime QwtDate::ceil( const QDateTime& dateTime, IntervalType intervalType )
         }
         case QwtDate::Minute:
         {
-            qwtFloorTime( QwtDate::Minute, dt );
+            dt = qwtFloorDateTime( dt, intervalType );
             if ( dt < dateTime )
                 dt = dt.addSecs( 60 );
 
@@ -257,7 +258,7 @@ QDateTime QwtDate::ceil( const QDateTime& dateTime, IntervalType intervalType )
         }
         case QwtDate::Hour:
         {
-            qwtFloorTime( QwtDate::Hour, dt );
+            dt = qwtFloorDateTime( dt, intervalType );
             if ( dt < dateTime )
                 dt = dt.addSecs( 3600 );
 
@@ -265,7 +266,7 @@ QDateTime QwtDate::ceil( const QDateTime& dateTime, IntervalType intervalType )
         }
         case QwtDate::Day:
         {
-            dt.setTime( QTime( 0, 0 ) );
+            dt = qwtFloorDateTime( dt, intervalType );
             if ( dt < dateTime )
                 dt = dt.addDays( 1 );
 
@@ -287,10 +288,7 @@ QDateTime QwtDate::ceil( const QDateTime& dateTime, IntervalType intervalType )
         }
         case QwtDate::Month:
         {
-            dt.setTime( QTime( 0, 0 ) );
-            dt.setDate( qwtToDate( dateTime.date().year(),
-                dateTime.date().month() ) );
-
+            dt = qwtFloorDateTime( dt, intervalType );
             if ( dt < dateTime )
                 dt = dt.addMonths( 1 );
 
@@ -309,7 +307,7 @@ QDateTime QwtDate::ceil( const QDateTime& dateTime, IntervalType intervalType )
             if ( year == 0 )
                 year++; // there is no year 0
 
-            dt.setDate( qwtToDate( year ) );
+            dt.setDate( QDate( year, 1, 1 ) );
             break;
         }
     }
@@ -331,63 +329,13 @@ QDateTime QwtDate::ceil( const QDateTime& dateTime, IntervalType intervalType )
 QDateTime QwtDate::floor( const QDateTime& dateTime,
     IntervalType intervalType )
 {
+    if ( !dateTime.isValid() )
+        return dateTime;
+
     if ( dateTime.date() <= QwtDate::minDate() )
         return dateTime;
 
-    QDateTime dt = dateTime;
-
-    switch ( intervalType )
-    {
-        case QwtDate::Millisecond:
-        {
-            break;
-        }
-        case QwtDate::Second:
-        case QwtDate::Minute:
-        case QwtDate::Hour:
-        {
-            qwtFloorTime( intervalType, dt );
-            break;
-        }
-        case QwtDate::Day:
-        {
-            dt.setTime( QTime( 0, 0 ) );
-            break;
-        }
-        case QwtDate::Week:
-        {
-            dt.setTime( QTime( 0, 0 ) );
-
-            int days = dt.date().dayOfWeek() - qwtFirstDayOfWeek();
-            if ( days < 0 )
-                days += 7;
-
-            dt = dt.addDays( -days );
-
-            break;
-        }
-        case QwtDate::Month:
-        {
-            dt.setTime( QTime( 0, 0 ) );
-
-            const QDate date = qwtToDate( dt.date().year(),
-                dt.date().month() );
-            dt.setDate( date );
-
-            break;
-        }
-        case QwtDate::Year:
-        {
-            dt.setTime( QTime( 0, 0 ) );
-
-            const QDate date = qwtToDate( dt.date().year() );
-            dt.setDate( date );
-
-            break;
-        }
-    }
-
-    return dt;
+    return qwtFloorDateTime( dateTime, intervalType );
 }
 
 /*!
