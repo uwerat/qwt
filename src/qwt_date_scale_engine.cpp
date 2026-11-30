@@ -662,7 +662,7 @@ static QwtScaleDiv qwtDivideToYears(
 
     bool dateBC = ( minDate.date().year() < -1 );
 
-    const auto maxYear = QwtDate::maxDate().year();
+    const auto maxYear = double{ 292278994 }; // QDateTime::YearRange::Last
 
     for ( auto dt = minDate; dt <= maxDate; dt = dt.addYears( stepSize ) )
     {
