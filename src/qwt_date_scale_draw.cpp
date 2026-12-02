@@ -29,7 +29,7 @@ class QwtDateScaleDraw::PrivateData
     }
 
     QTimeZone timeZone;
-    QwtDate::Week0Type week0Type = QwtDate::FirstThursday;
+    QwtDate::WeekAlignment weekAlignment = QwtDate::ISO8601;
     QString dateFormats[ QwtDate::Year + 1 ];
 };
 
@@ -80,26 +80,26 @@ QTimeZone QwtDateScaleDraw::timeZone() const
 }
 
 /*!
-   Sets how to identify the first week of a year.
+   Sets how to align weeks
 
-   \param week0Type Mode how to identify the first week of a year
+   \param weekAlignment How to align weeks
 
-   \sa week0Type().
-   \note week0Type has no effect beside for intervals classified as
-        QwtDate::Week.
+   \sa weekAlignment().
+   \note The alignment has no effect beside for intervals
+         classified as QwtDate::Week.
  */
-void QwtDateScaleDraw::setWeek0Type( QwtDate::Week0Type week0Type )
+void QwtDateScaleDraw::setWeekAlignment( QwtDate::WeekAlignment weekAlignment )
 {
-    m_data->week0Type = week0Type;
+    m_data->weekAlignment = weekAlignment;
 }
 
 /*!
-   \return Setting how to identify the first week of a year.
-   \sa setWeek0Type()
+   \return Setting how to align weeks
+   \sa setWeekAlignment()
  */
-QwtDate::Week0Type QwtDateScaleDraw::week0Type() const
+QwtDate::WeekAlignment QwtDateScaleDraw::weekAlignment() const
 {
-    return m_data->week0Type;
+    return m_data->weekAlignment;
 }
 
 /*!
@@ -184,7 +184,7 @@ QwtText QwtDateScaleDraw::label( double value ) const
     const QString fmt = dateFormatOfDate(
         dt, intervalType( scaleDiv() ) );
 
-    return QwtDate::toString( dt, fmt, m_data->week0Type );
+    return QwtDate::toString( dt, fmt, m_data->weekAlignment );
 }
 
 /*!
@@ -210,7 +210,8 @@ QwtDate::IntervalType QwtDateScaleDraw::intervalType(
         for ( int j = QwtDate::Second; j <= intvType; j++ )
         {
             const QDateTime dt0 = QwtDate::floor( dt,
-                static_cast< QwtDate::IntervalType >( j ) );
+                static_cast< QwtDate::IntervalType >( j ),
+                m_data->weekAlignment );
 
             if ( dt0 != dt )
             {

@@ -47,8 +47,8 @@ class QWT_EXPORT QwtDateScaleEngine : public QwtLinearScaleEngine
     void setTimeZone( const QTimeZone& );
     QTimeZone timeZone() const;
 
-    void setWeek0Type( QwtDate::Week0Type );
-    QwtDate::Week0Type week0Type() const;
+    void setWeekAlignment( QwtDate::WeekAlignment );
+    QwtDate::WeekAlignment weekAlignment() const;
 
     void setMaxWeeks( int );
     int maxWeeks() const;
