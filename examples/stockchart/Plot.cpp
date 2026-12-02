@@ -41,7 +41,7 @@ namespace
             const QDateTime dt = QwtDate::toDateTime( pos.x(), m_timeZone );
 
             QString s;
-            s += QwtDate::toString( dt, "MMM dd hh:mm ", QwtDate::FirstThursday );
+            s += QwtDate::toString( dt, "MMM dd hh:mm ", QwtDate::ISO8601 );
 
             QwtText text( s );
             text.setColor( Qt::white );

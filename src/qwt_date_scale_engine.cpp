@@ -102,12 +102,12 @@ static double qwtIntervalWidth( const QDateTime& minDate,
     return 0.0;
 }
 
-static double qwtRoundedIntervalWidth(
-    const QDateTime& minDate, const QDateTime& maxDate,
-    QwtDate::IntervalType intervalType )
+static double qwtRoundedIntervalWidth( const QDateTime& minDate,
+    const QDateTime& maxDate, QwtDate::IntervalType intervalType,
+    QwtDate::WeekAlignment weekAlignment = QwtDate::ISO8601 )
 {
-    const QDateTime minD = QwtDate::floor( minDate, intervalType );
-    const QDateTime maxD = QwtDate::ceil( maxDate, intervalType );
+    const auto minD = QwtDate::floor( minDate, intervalType, weekAlignment );
+    const auto maxD = QwtDate::ceil( maxDate, intervalType, weekAlignment );
 
     return qwtIntervalWidth( minD, maxD, intervalType );
 }
@@ -723,7 +723,7 @@ class QwtDateScaleEngine::PrivateData
     }
 
     QTimeZone timeZone;
-    QwtDate::Week0Type week0Type = QwtDate::FirstThursday;
+    QwtDate::WeekAlignment weekAlignment = QwtDate::ISO8601;
     int maxWeeks = 4;
 };
 
@@ -779,24 +779,24 @@ QTimeZone QwtDateScaleEngine::timeZone() const
 /*!
    Sets how to identify the first week of a year.
 
-   \param week0Type Mode how to identify the first week of a year
+   \param weekAlignment Mode how how to align weeks
 
-   \sa week0Type(), setMaxWeeks()
-   \note week0Type has no effect beside for intervals classified as
+   \sa weekAlignment(), setMaxWeeks()
+   \note weekAlignment has no effect beside for intervals classified as
         QwtDate::Week.
  */
-void QwtDateScaleEngine::setWeek0Type( QwtDate::Week0Type week0Type )
+void QwtDateScaleEngine::setWeekAlignment( QwtDate::WeekAlignment weekAlignment )
 {
-    m_data->week0Type = week0Type;
+    m_data->weekAlignment = weekAlignment;
 }
 
 /*!
-   \return Setting how to identify the first week of a year.
+   \return Setting how to align weeks
    \sa setWeek0Type(), maxWeeks()
  */
-QwtDate::Week0Type QwtDateScaleEngine::week0Type() const
+QwtDate::WeekAlignment QwtDateScaleEngine::weekAlignment() const
 {
-    return m_data->week0Type;
+    return m_data->weekAlignment;
 }
 
 /*!
@@ -850,7 +850,8 @@ QwtDate::IntervalType QwtDateScaleEngine::intervalType(
         return QwtDate::Year;
 
     const int days = qwtRoundedIntervalWidth( minDate, maxDate, QwtDate::Day );
-    const int weeks = qwtRoundedIntervalWidth( minDate, maxDate, QwtDate::Week );
+    const int weeks = qwtRoundedIntervalWidth(
+        minDate, maxDate, QwtDate::Week, m_data->weekAlignment );
 
     if ( weeks > m_data->maxWeeks )
     {
@@ -1000,8 +1001,11 @@ QwtScaleDiv QwtDateScaleEngine::divideScale( double x1, double x2,
     }
     else
     {
-        const QDateTime minDate = QwtDate::floor( from, intvType );
-        const QDateTime maxDate = QwtDate::ceil( to, intvType );
+        const QDateTime minDate =
+            QwtDate::floor( from, intvType, m_data->weekAlignment );
+
+        const QDateTime maxDate =
+            QwtDate::ceil( to, intvType, m_data->weekAlignment );
 
         scaleDiv = buildScaleDiv( minDate, maxDate,
             maxMajorSteps, maxMinorSteps, intvType );
@@ -1170,23 +1174,26 @@ QDateTime QwtDateScaleEngine::alignDate(
         }
         case QwtDate::Week:
         {
-            const QDate date = QwtDate::dateOfWeek0(
-                dt.date().year(), m_data->week0Type );
+            const QDate day0 = QwtDate::dateOfFirstWeek(
+                dt.date().year(), m_data->weekAlignment );
 
-            int numWeeks = date.daysTo( dt.date() ) / 7;
+            /*
+                The days at the beginning of a year might belong to
+                a week of the previous/next year. So numDays might be negative.
+             */
+            const int numDays = day0.daysTo( dt.date() );
+
+            int numWeeks = qwtFloor( numDays / 7.0 );
             if ( up )
             {
-                if ( dt.time() > QTime( 0, 0 ) ||
-                    date.daysTo( dt.date() ) % 7 )
-                {
+                if ( ( numDays % 7 ) || ( dt.time() > QTime( 0, 0 ) ) )
                     numWeeks++;
-                }
             }
 
             const int d = qwtAlignValue( numWeeks, stepSize, up ) * 7;
 
             dt = QwtDate::floor( dt, QwtDate::Day );
-            dt.setDate( date );
+            dt.setDate( day0 );
             dt = dt.addDays( d );
 
             break;

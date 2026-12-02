@@ -40,27 +40,34 @@
 namespace QwtDate
 {
     /*!
-       How to identify the first week of year differs between
-       countries.
+       WeekAlignment specifies how to find:
+
+          - first day of a week
+          - first week of a year 
      */
-    enum Week0Type
+    enum WeekAlignment
     {
         /*!
-           According to ISO 8601 the first week of a year is defined
-           as "the week with the year's first Thursday in it".
+           The week always starts at Monday.
 
-           FirstThursday corresponds to the numbering that is
-           implemented in QDate::weekNumber().
+           Week 1 is starting with the Monday in the period 29 December to 4 January
+           ( = the first week with at least four days in the new year )
+
+           This corresponds to the numbering that is implemented in QDate::weekNumber().
+
+           \note QLocale::firstDayOfWeek() has no effect
          */
-        FirstThursday,
+        ISO8601,
 
         /*!
-            "The week with January 1.1 in it."
+           The week starts at QLocale::firstDayOfWeek()
 
-            In the U.S. this definition is more common than
-            FirstThursday.
+           Week 1 starts on the first occurrence of the first day of the week
+           F.e in the U.S the first week starts with the first Sunday in a year.
+
+           \note In the U.S. this definition is more common than ISO 8601
          */
-        FirstDay
+        LocaleAware
     };
 
     /*!
@@ -99,14 +106,17 @@ namespace QwtDate
     QWT_EXPORT QDateTime toDateTime( double value, const QTimeZone& );
     QWT_EXPORT double toDouble( const QDateTime& );
 
-    QWT_EXPORT QDateTime ceil( const QDateTime&, IntervalType );
-    QWT_EXPORT QDateTime floor( const QDateTime&, IntervalType );
+    QWT_EXPORT QDateTime ceil(
+        const QDateTime&, IntervalType, WeekAlignment = ISO8601 );
 
-    QWT_EXPORT QDate dateOfWeek0( int year, Week0Type );
-    QWT_EXPORT int weekNumber( const QDate&, Week0Type );
+    QWT_EXPORT QDateTime floor(
+        const QDateTime&, IntervalType, WeekAlignment = ISO8601 );
+
+    QWT_EXPORT QDate dateOfFirstWeek( int year, WeekAlignment );
+    QWT_EXPORT int weekNumber( const QDate&, WeekAlignment );
 
     QWT_EXPORT QString toString( const QDateTime&,
-        const QString& format, Week0Type );
+        const QString& format, WeekAlignment );
 };
 
 #endif

@@ -16,10 +16,29 @@
 
 #include <limits>
 
-static QString qwtExpandedFormat( const QString& format,
-    const QDateTime& dateTime, QwtDate::Week0Type week0Type )
+static inline Qt::DayOfWeek qwtFirstDayOfWeek(
+    QwtDate::WeekAlignment weekAlignment )
 {
-    const int week = QwtDate::weekNumber( dateTime.date(), week0Type );
+    return ( weekAlignment == QwtDate::ISO8601 )
+        ? Qt::Monday : QLocale().firstDayOfWeek();
+}
+
+static QDate qwtCeilDateToWeek(
+    const QDate& date, QwtDate::WeekAlignment weekAlignment )
+{
+    const auto firstDay = qwtFirstDayOfWeek( weekAlignment );
+
+    int offset = date.dayOfWeek() - firstDay;
+    if ( offset < 0 )
+        offset += 7;
+
+    return date.addDays( -offset );
+}
+
+static QString qwtExpandedFormat( const QString& format,
+    const QDateTime& dateTime, QwtDate::WeekAlignment weekAlignment )
+{
+    const int week = QwtDate::weekNumber( dateTime.date(), weekAlignment );
 
     QString weekNo;
     weekNo.setNum( week );
@@ -100,12 +119,8 @@ static QString qwtExpandedFormat( const QString& format,
     return fmt;
 }
 
-static inline Qt::DayOfWeek qwtFirstDayOfWeek()
-{
-    return QLocale().firstDayOfWeek();
-}
-
-static QDateTime qwtFloorDateTime( const QDateTime& dateTime, int intervalType )
+static QDateTime qwtFloorDateTime( const QDateTime& dateTime,
+    int intervalType, QwtDate::WeekAlignment weekAlignment = QwtDate::ISO8601 )
 {
     auto dt = dateTime;
 
@@ -119,10 +134,6 @@ static QDateTime qwtFloorDateTime( const QDateTime& dateTime, int intervalType )
 
         switch ( intervalType )
         {
-            case QwtDate::Millisecond:
-            {
-                break;
-            }
             case QwtDate::Second:
             {
                 dt = dt.addMSecs( -dt.time().msec() );
@@ -150,18 +161,9 @@ static QDateTime qwtFloorDateTime( const QDateTime& dateTime, int intervalType )
 
         switch ( intervalType )
         {
-            case QwtDate::Day:
-            {
-                break;
-            }
             case QwtDate::Week:
             {
-                int days = date.dayOfWeek() - qwtFirstDayOfWeek();
-                if ( days < 0 )
-                    days += 7;
-
-                dt = dt.addDays( -days );
-
+                dt.setDate( qwtCeilDateToWeek( date, weekAlignment ) );
                 break;
             }
             case QwtDate::Month:
@@ -218,10 +220,12 @@ double QwtDate::toDouble( const QDateTime& dateTime )
    \param intervalType Interval type, how to ceil.
                       F.e. when intervalType = QwtDate::Months, the result
                       will be ceiled to the next beginning of a month
+   \param weekAlignment How to align weeks
    \return Ceiled datetime
    \sa floor()
  */
-QDateTime QwtDate::ceil( const QDateTime& dateTime, IntervalType intervalType )
+QDateTime QwtDate::ceil( const QDateTime& dateTime,
+    IntervalType intervalType, WeekAlignment weekAlignment )
 {
     if ( !dateTime.isValid() )
         return dateTime;
@@ -268,15 +272,9 @@ QDateTime QwtDate::ceil( const QDateTime& dateTime, IntervalType intervalType )
         }
         case QwtDate::Week:
         {
-            dt.setTime( QTime( 0, 0 ) );
+            dt = qwtFloorDateTime( dt, intervalType, weekAlignment );
             if ( dt < dateTime )
-                dt = dt.addDays( 1 );
-
-            int days = qwtFirstDayOfWeek() - dt.date().dayOfWeek();
-            if ( days < 0 )
-                days += 7;
-
-            dt = dt.addDays( days );
+                dt = dt.addDays( 7 );
 
             break;
         }
@@ -317,103 +315,82 @@ QDateTime QwtDate::ceil( const QDateTime& dateTime, IntervalType intervalType )
                       F.e. when intervalType = QwtDate::Months,
                       the result will be ceiled to the next
                       beginning of a month
+   \param weekAlignment How to align weeks
    \return Floored datetime
    \sa floor()
  */
 QDateTime QwtDate::floor( const QDateTime& dateTime,
-    IntervalType intervalType )
+    IntervalType intervalType, WeekAlignment weekAlignment )
 {
     if ( !dateTime.isValid() )
         return dateTime;
 
-    return qwtFloorDateTime( dateTime, intervalType );
+    return qwtFloorDateTime( dateTime, intervalType, weekAlignment );
 }
 
 /*!
    \brief Date of the first day of the first week for a year
 
-   The first day of a week depends on the current locale
-   ( QLocale::firstDayOfWeek() ).
-
    \param year Year
-   \param type Option how to identify the first week
-   \return First day of week 0
+   \param weekAlignment How to align weeks
+   \return First day of the first week
 
    \sa QLocale::firstDayOfWeek(), weekNumber()
  */
-QDate QwtDate::dateOfWeek0( int year, Week0Type type )
+QDate QwtDate::dateOfFirstWeek( int year, WeekAlignment weekAlignment )
 {
-    const Qt::DayOfWeek firstDayOfWeek = qwtFirstDayOfWeek();
+    QDate jan1( year, 1, 1 );
 
-    QDate dt0( year, 1, 1 );
+    QDate date = qwtCeilDateToWeek( jan1, weekAlignment );
 
-    // floor to the first day of the week
-    int days = dt0.dayOfWeek() - firstDayOfWeek;
-    if ( days < 0 )
-        days += 7;
+    const auto minDays = ( weekAlignment == QwtDate::ISO8601 ) ? 4 : 1;
+    if ( date.daysTo( jan1 ) + 1 < minDays )
+        date = date.addDays( 7 );
 
-    dt0 = dt0.addDays( -days );
-
-    if ( type == QwtDate::FirstThursday )
-    {
-        // according to ISO 8601 the first week is defined
-        // by the first Thursday.
-
-        int d = Qt::Thursday - firstDayOfWeek;
-        if ( d < 0 )
-            d += 7;
-
-        if ( dt0.addDays( d ).year() < year )
-            dt0 = dt0.addDays( 7 );
-    }
-
-    return dt0;
+    return date;
 }
 
 /*!
    Find the week number of a date
 
-   - QwtDate::FirstThursday\n
-    Corresponding to ISO 8601 ( see QDate::weekNumber() ).
-
-   - QwtDate::FirstDay\n
-    Number of weeks that have begun since dateOfWeek0().
-
    \param date Date
-   \param type Option how to identify the first week
+   \param weekAlignment How to align weeks
 
    \return Week number, starting with 1
  */
-int QwtDate::weekNumber( const QDate& date, Week0Type type )
+int QwtDate::weekNumber( const QDate& date, WeekAlignment weekAlignment )
 {
     if ( !date.isValid() )
         return 0;
 
     int weekNo;
 
-    if ( type == QwtDate::FirstDay )
+    if ( weekAlignment == QwtDate::ISO8601 )
     {
-        QDate day0;
-
-        if ( date.month() == 12 && date.day() >= 24 )
-        {
-            // week 1 usually starts in the previous years.
-            // and we have to check if we are already there
-
-            day0 = dateOfWeek0( date.year() + 1, type );
-            if ( day0.daysTo( date ) < 0 )
-                day0 = dateOfWeek0( date.year(), type );
-        }
-        else
-        {
-            day0 = dateOfWeek0( date.year(), type );
-        }
-
-        weekNo = day0.daysTo( date ) / 7 + 1;
+        weekNo = date.weekNumber();
     }
     else
     {
-        weekNo = date.weekNumber();
+        const QDate weekStart = qwtCeilDateToWeek( date, weekAlignment );
+
+        const auto year = date.year();
+
+        QDate dt0 = dateOfFirstWeek( year, weekAlignment );
+        if ( weekStart < dt0 )
+        {
+            dt0 = dateOfFirstWeek( year - 1, weekAlignment );
+        }
+        else
+        {
+            if ( date.daysTo( QDate( year, 12, 31 ) ) < 7 )
+            {
+                QDate nextDateOfWeek0 = dateOfFirstWeek( year + 1, weekAlignment );
+                if ( weekStart >= nextDateOfWeek0 )
+                    dt0 = nextDateOfWeek0;
+            }
+        }
+
+        weekNo = dt0.daysTo(weekStart) / 7 + 1;
     }
 
     return weekNo;
@@ -436,18 +413,18 @@ int QwtDate::weekNumber( const QDate& date, Week0Type type )
 
    \param dateTime Datetime value
    \param format Format string
-   \param week0Type Specification of week 0
+   \param weekAlignment How to align weeks
 
    \return Datetime string
    \sa QDateTime::toString(), weekNumber(), QwtDateScaleDraw
  */
 QString QwtDate::toString( const QDateTime& dateTime,
-    const QString& format, Week0Type week0Type )
+    const QString& format, WeekAlignment weekAlignment )
 {
     QString fmt = format;
     if ( fmt.contains( 'w' ) )
     {
-        fmt = qwtExpandedFormat( fmt, dateTime, week0Type );
+        fmt = qwtExpandedFormat( fmt, dateTime, weekAlignment );
     }
 
     return QLocale().toString( dateTime, fmt );

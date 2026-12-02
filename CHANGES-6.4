@@ -15,3 +15,12 @@ Qwt 6.4.0
 
   Use QwtPlotOpenGLCanvas ( using QOpenGLWidget ) instead.
   The code of QwtPlotAbstractGLCanvas has been moved to QwtPlotOpenGLCanvas.
+
+- Qwt 6.1 compatibility API removed
+
+- QwtDate classes migrated to QTimeZone
+
+API of QwtDate has significantly changed. A lot of workarounds
+could be removed as QDateTime is using qint64 since Qt5.
+
+

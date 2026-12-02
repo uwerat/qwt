@@ -67,8 +67,8 @@ class QWT_EXPORT QwtDateScaleDraw : public QwtScaleDraw
     void setTimeZone( const QTimeZone& );
     QTimeZone timeZone() const;
 
-    void setWeek0Type( QwtDate::Week0Type );
-    QwtDate::Week0Type week0Type() const;
+    void setWeekAlignment( QwtDate::WeekAlignment );
+    QwtDate::WeekAlignment weekAlignment() const;
 
     QwtText label( double ) const override;
 
