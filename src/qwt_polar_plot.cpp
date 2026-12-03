@@ -237,13 +237,8 @@ void QwtPolarPlot::insertLegend( QwtAbstractLegend* legend,
 
         if ( m_data->legend )
         {
-            connect( this,
-                SIGNAL(legendDataChanged(
-                    const QVariant&,const QList<QwtLegendData>&)),
-                m_data->legend,
-                SLOT(updateLegend(
-                    const QVariant&,const QList<QwtLegendData>&))
-                );
+            connect( this, &QwtPolarPlot::legendDataChanged,
+                m_data->legend, &QwtAbstractLegend::updateLegend );
 
             if ( m_data->legend->parent() != this )
                 m_data->legend->setParent( this );

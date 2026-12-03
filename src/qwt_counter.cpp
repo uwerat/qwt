@@ -63,8 +63,8 @@ QwtCounter::QwtCounter( QWidget* parent )
         btn->setFocusPolicy( Qt::NoFocus );
         layout->addWidget( btn );
 
-        connect( btn, SIGNAL(released()), SLOT(btnReleased()) );
-        connect( btn, SIGNAL(clicked()), SLOT(btnClicked()) );
+        connect( btn, &QwtArrowButton::released, this, &QwtCounter::btnReleased );
+        connect( btn, &QwtArrowButton::clicked, this, &QwtCounter::btnClicked );
 
         m_data->buttonDown[i] = btn;
     }
@@ -74,7 +74,8 @@ QwtCounter::QwtCounter( QWidget* parent )
     m_data->valueEdit->setValidator( new QDoubleValidator( m_data->valueEdit ) );
     layout->addWidget( m_data->valueEdit );
 
-    connect( m_data->valueEdit, SIGNAL(editingFinished()), SLOT(textChanged()) );
+    connect( m_data->valueEdit, &QLineEdit::editingFinished,
+        this, &QwtCounter::textChanged );
 
     layout->setStretchFactor( m_data->valueEdit, 10 );
 
@@ -84,8 +85,8 @@ QwtCounter::QwtCounter( QWidget* parent )
         btn->setFocusPolicy( Qt::NoFocus );
         layout->addWidget( btn );
 
-        connect( btn, SIGNAL(released()), SLOT(btnReleased()) );
-        connect( btn, SIGNAL(clicked()), SLOT(btnClicked()) );
+        connect( btn, &QwtArrowButton::released, this, &QwtCounter::btnReleased );
+        connect( btn, &QwtArrowButton::clicked, this, &QwtCounter::btnClicked );
 
         m_data->buttonUp[i] = btn;
     }

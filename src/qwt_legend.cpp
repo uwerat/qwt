@@ -460,11 +460,11 @@ QWidget* QwtLegend::createWidget( const QwtLegendData& legendData ) const
 {
     Q_UNUSED( legendData );
 
-    QwtLegendLabel* label = new QwtLegendLabel();
+    auto label = new QwtLegendLabel();
     label->setItemMode( defaultItemMode() );
 
-    connect( label, SIGNAL(clicked()), SLOT(itemClicked()) );
-    connect( label, SIGNAL(checked(bool)), SLOT(itemChecked(bool)) );
+    connect( label, &QwtLegendLabel::clicked, this, &QwtLegend::itemClicked );
+    connect( label, &QwtLegendLabel::checked, this, &QwtLegend::itemChecked );
 
     return label;
 }

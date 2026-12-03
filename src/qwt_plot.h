@@ -259,12 +259,7 @@ class QWT_EXPORT QwtPlot : public QFrame, public QwtPlotDict
     void autoRefresh();
 
   protected:
-
     void resizeEvent( QResizeEvent* ) override;
-
-  private Q_SLOTS:
-    void updateLegendItems( const QVariant& itemInfo,
-        const QList< QwtLegendData >& legendData );
 
   private:
     friend class QwtPlotItem;
@@ -273,6 +268,9 @@ class QWT_EXPORT QwtPlot : public QFrame, public QwtPlotDict
     void initAxesData();
     void deleteAxesData();
     void updateScaleDiv();
+
+    void updateLegendItems( const QVariant& itemInfo,
+        const QList< QwtLegendData >& legendData );
 
     class ScaleData;
     ScaleData* m_scaleData;

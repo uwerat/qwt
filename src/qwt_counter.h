@@ -144,12 +144,11 @@ class QWT_EXPORT QwtCounter : public QWidget
     void wheelEvent( QWheelEvent* ) override;
     void keyPressEvent( QKeyEvent* ) override;
 
-  private Q_SLOTS:
+  private:
     void btnReleased();
     void btnClicked();
     void textChanged();
 
-  private:
     void incrementValue( int numSteps );
     void updateButtons();
     void showNumber( double );
