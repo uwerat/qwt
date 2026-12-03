@@ -16,8 +16,8 @@
 QwtPolarPanner::QwtPolarPanner( QwtPolarCanvas* canvas )
     : QwtPanner( canvas )
 {
-    connect( this, SIGNAL(panned(int,int)),
-        SLOT(movePlot(int,int)) );
+    connect( this, &QwtPolarPanner::panned,
+        this, &QwtPolarPanner::movePlot );
 }
 
 //! Destructor

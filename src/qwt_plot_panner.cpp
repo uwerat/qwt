@@ -114,8 +114,8 @@ QwtPlotPanner::QwtPlotPanner( QWidget* canvas )
     : QwtPanner( canvas )
     , m_data( new PrivateData )
 {
-    connect( this, SIGNAL(panned(int,int)),
-        SLOT(moveCanvas(int,int)) );
+    connect( this, &QwtPanner::panned,
+        this, &QwtPlotPanner::moveCanvas );
 }
 
 //! Destructor

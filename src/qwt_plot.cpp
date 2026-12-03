@@ -25,18 +25,6 @@
 #include <qapplication.h>
 #include <qcoreevent.h>
 
-static inline void qwtEnableLegendItems( QwtPlot* plot, bool on )
-{
-    // gcc seems to have problems with const char sig[] in combination with certain options
-    const char* sig = SIGNAL(legendDataChanged(QVariant,QList<QwtLegendData>));
-    const char* slot = SLOT(updateLegendItems(QVariant,QList<QwtLegendData>));
-
-    if ( on )
-        QObject::connect( plot, sig, plot, slot );
-    else
-        QObject::disconnect( plot, sig, plot, slot );
-}
-
 static void qwtSetTabOrder(
     QWidget* first, QWidget* second, bool withChildren )
 {
@@ -101,6 +89,17 @@ static QwtScaleMapTable qwtScaleMapTable( const QwtPlot* plot )
 class QwtPlot::PrivateData
 {
   public:
+    inline void enableLegendItems( QwtPlot* plot, bool on )
+    {
+        const auto changed = &QwtPlot::legendDataChanged;
+        const auto update = &QwtPlot::updateLegendItems;
+
+        if ( on )
+            QObject::connect( plot, changed, plot, update );
+        else
+            QObject::disconnect( plot, changed, plot, update );
+    }
+
     QPointer< QwtTextLabel > titleLabel;
     QPointer< QwtTextLabel > footerLabel;
     QPointer< QWidget > canvas;
@@ -188,7 +187,7 @@ QwtPlot::QwtPlot( const QwtText& title, QWidget* parent )
     for ( int i = 0; i < focusChain.size() - 1; i++ )
         qwtSetTabOrder( focusChain[i], focusChain[i + 1], false );
 
-    qwtEnableLegendItems( this, true );
+    m_data->enableLegendItems( this, true );
 }
 
 //! Destructor
@@ -950,17 +949,15 @@ void QwtPlot::insertLegend( QwtAbstractLegend* legend,
 
         if ( m_data->legend )
         {
-            connect(
-                this, SIGNAL(legendDataChanged(QVariant,QList<QwtLegendData>)),
-                m_data->legend, SLOT(updateLegend(QVariant,QList<QwtLegendData>))
-                );
+            connect( this, &QwtPlot::legendDataChanged,
+                m_data->legend, &QwtAbstractLegend::updateLegend );
 
             if ( m_data->legend->parent() != this )
                 m_data->legend->setParent( this );
 
-            qwtEnableLegendItems( this, false );
+            m_data->enableLegendItems( this, false );
             updateLegend();
-            qwtEnableLegendItems( this, true );
+            m_data->enableLegendItems( this, true );
 
             QwtLegend* lgd = qobject_cast< QwtLegend* >( legend );
             if ( lgd )
