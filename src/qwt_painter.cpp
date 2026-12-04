@@ -104,15 +104,13 @@ static inline QSize qwtScreenResolution()
             We might have screens with different resolutions. TODO ...
          */
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
-        QScreen* screen = QGuiApplication::primaryScreen();
-        if ( screen )
+        if ( const auto screen = QGuiApplication::primaryScreen() )
         {
             screenResolution.setWidth( screen->logicalDotsPerInchX() );
             screenResolution.setHeight( screen->logicalDotsPerInchY() );
         }
 #else
-        QDesktopWidget* desktop = QApplication::desktop();
-        if ( desktop )
+        if ( const auto desktop = QApplication::desktop() )
         {
             screenResolution.setWidth( desktop->logicalDpiX() );
             screenResolution.setHeight( desktop->logicalDpiY() );
@@ -130,7 +128,7 @@ static inline void qwtUnscaleFont( QPainter* painter )
 
     const QSize screenResolution = qwtScreenResolution();
 
-    const QPaintDevice* pd = painter->device();
+    const auto pd = painter->device();
     if ( pd->logicalDpiX() != screenResolution.width() ||
         pd->logicalDpiY() != screenResolution.height() )
     {
@@ -142,20 +140,21 @@ static inline void qwtUnscaleFont( QPainter* painter )
 }
 
 /*!
-   Check is the application is running with the X11 graphics system
+   Check if the application is running with the X11 graphics system
    that has some special capabilities that can be used for incremental
-   painting to a widget.
+   painting to a widget. Usually X11 is a hardware accelerated
+   backend that offers a similar performance as OpenGL.
+
+   The X11 paint engine had been removed with Qt 5.0, but
+   reintroduced with Qt 5.10. Then it was finally removed
+   with Qt 6.11. So for [5.10-6.10] it  might be available when
+   Qt has been built with -xcb-native-painting and the paint
+   engine has been enabled at runtime with "export QT_XCB_NATIVE_PAINTING=1".
 
    \return True, when the graphics system is X11
  */
 bool QwtPainter::isX11GraphicsSystem()
 {
-    /*
-        The X11 paint engine has been removed with Qt 5.0, but
-        reintroduced with Qt 5.10. It can be enabled with
-        "export QT_XCB_NATIVE_PAINTING=1".
-     */
-
     static int onX11 = -1;
     if ( onX11 < 0 )
     {
@@ -199,9 +198,6 @@ bool QwtPainter::isAligning( const QPainter* painter )
         {
             case QPaintEngine::Pdf:
             case QPaintEngine::SVG:
-#if 0
-            case QPaintEngine::MacPrinter:
-#endif
                 return false;
 
             default:
@@ -239,12 +235,8 @@ void QwtPainter::setRoundingAlignment( bool enable )
    \brief En/Disable line splitting for the raster paint engine
 
    In some Qt versions the raster paint engine paints polylines of many points
-   much faster when they are split in smaller chunks: f.e all supported Qt versions
-   >= Qt 5.0 when drawing an antialiased polyline with a pen width >=2.
-
-   Also the raster paint engine has a nasty bug in many versions ( Qt 4.8 - ... )
-   for short lines ( https://codereview.qt-project.org/#/c/99456 ), that is worked
-   around in this mode.
+   much faster when they are split in smaller chunks: f.e when drawing an
+   antialiased polyline with a pen width >=2.
 
    The default setting is true.
 
@@ -306,12 +298,6 @@ void QwtPainter::fillRect( QPainter* painter,
     QRectF clipRect;
     const bool deviceClipping = qwtIsClippingNeeded( painter, clipRect );
 
-    /*
-       Performance of Qt4 is horrible for a non trivial brush. Without
-       clipping expect minutes or hours for repainting large rectangles
-       (might result from zooming)
-     */
-
     if ( deviceClipping )
         clipRect &= painter->window();
     else
@@ -369,7 +355,6 @@ void QwtPainter::drawText( QPainter* painter, const QPointF& pos,
     if ( deviceClipping && !clipRect.contains( pos ) )
         return;
 
-
     painter->save();
     qwtUnscaleFont( painter );
     painter->drawText( pos, text );
@@ -417,7 +402,7 @@ void QwtPainter::drawSimpleRichText( QPainter* painter, const QRectF& rect,
     {
         const QSize res = qwtScreenResolution();
 
-        const QPaintDevice* pd = painter->device();
+        const auto pd = painter->device();
         if ( pd->logicalDpiX() != res.width() ||
             pd->logicalDpiY() != res.height() )
         {
@@ -433,7 +418,7 @@ void QwtPainter::drawSimpleRichText( QPainter* painter, const QRectF& rect,
     txt->setDefaultFont( painter->font() );
     txt->setPageSize( QSizeF( unscaledRect.width(), QWIDGETSIZE_MAX ) );
 
-    QAbstractTextDocumentLayout* layout = txt->documentLayout();
+    const auto layout = txt->documentLayout();
 
     const qreal height = layout->documentSize().height();
     qreal y = unscaledRect.y();
@@ -1216,10 +1201,6 @@ static inline void qwtFillRect( const QWidget* widget, QPainter* painter,
 /*!
    Fill a pixmap with the content of a widget
 
-   In Qt >= 5.0 QPixmap::fill() is a nop, in Qt 4.x it is buggy
-   for backgrounds with gradients. Thus fillPixmap() offers
-   an alternative implementation.
-
    \param widget Widget
    \param pixmap Pixmap to be filled
    \param offset Offset
@@ -1383,11 +1364,8 @@ QFont QwtPainter::scaledFont( const QFont& font, const QPaintDevice* paintDevice
             {
                 if ( metric == PdmDpiY )
                 {
-                    QScreen* screen = QGuiApplication::primaryScreen();
-                    if ( screen )
-                    {
+                    if ( const auto screen = QGuiApplication::primaryScreen() )
                         return screen->logicalDotsPerInchY();
-                    }
                 }
 
                 return QPaintDevice::metric( metric );
