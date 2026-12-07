@@ -156,7 +156,7 @@ void QwtRoundScaleDraw::drawLabel( QPainter* painter, double value ) const
         radius += tickLength( QwtScaleDiv::MajorTick );
 
     const QSizeF sz = label.textSize( painter->font() );
-    const double arc = qwtRadians( tval );
+    const double arc = qDegreesToRadians( tval );
 
     const double x = m_data->center.x() +
         ( radius + sz.width() / 2.0 ) * std::sin( arc );
@@ -191,7 +191,7 @@ void QwtRoundScaleDraw::drawTick( QPainter* painter, double value, double len ) 
     if ( ( tval < m_data->startAngle + 360.0 )
         && ( tval > m_data->startAngle - 360.0 ) )
     {
-        const double arc = qwtRadians( tval );
+        const double arc = qDegreesToRadians( tval );
 
         const double sinArc = std::sin( arc );
         const double cosArc = std::cos( arc );
@@ -264,7 +264,7 @@ double QwtRoundScaleDraw::extent( const QFont& font ) const
                 if ( label.isEmpty() )
                     continue;
 
-                const double arc = qwtRadians( tval );
+                const double arc = qDegreesToRadians( tval );
 
                 const QSizeF sz = label.textSize( font );
                 const double off = qMax( sz.width(), sz.height() );
