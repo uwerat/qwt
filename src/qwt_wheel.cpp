@@ -827,7 +827,7 @@ void QwtWheel::drawTicks( QPainter* painter, const QRectF& rect )
         for ( double tickValue = std::ceil( loValue / tickWidth ) * tickWidth;
             tickValue < hiValue; tickValue += tickWidth )
         {
-            const double angle = qwtRadians( tickValue - value() );
+            const double angle = qDegreesToRadians( tickValue - value() );
             const double s = qFastSin( angle * cnvFactor );
 
             const double off = radius * ( sinArc + s ) / sinArc;
@@ -868,7 +868,7 @@ void QwtWheel::drawTicks( QPainter* painter, const QRectF& rect )
         for ( double tickValue = std::ceil( loValue / tickWidth ) * tickWidth;
             tickValue < hiValue; tickValue += tickWidth )
         {
-            const double angle = qwtRadians( tickValue - value() );
+            const double angle = qDegreesToRadians( tickValue - value() );
             const double s = qFastSin( angle * cnvFactor );
 
             const double off = radius * ( sinArc + s ) / sinArc;

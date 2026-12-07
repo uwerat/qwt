@@ -467,7 +467,7 @@ int QwtScaleDraw::minLabelDist( const QFont& font ) const
             maxDist = dist;
     }
 
-    double angle = qwtRadians( labelRotation() );
+    double angle = qDegreesToRadians( labelRotation() );
     if ( vertical )
         angle += M_PI / 2;
 

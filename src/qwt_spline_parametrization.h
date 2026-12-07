@@ -11,9 +11,9 @@
 #define QWT_SPLINE_PARAMETRIZATION_H
 
 #include "qwt_global.h"
-#include "qwt_math.h"
 
 #include <qpoint.h>
+#include <qmath.h>
 
 /*!
    \brief Curve parametrization used for a spline interpolation

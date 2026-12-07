@@ -789,8 +789,8 @@ void QwtPolarGrid::drawCircles(
                     }
                     else
                     {
-                        const double from = qwtDegrees( intv.minValue() );
-                        const double to = qwtDegrees( intv.maxValue() );
+                        const double from = qRadiansToDegrees( intv.minValue() );
+                        const double to = qRadiansToDegrees( intv.maxValue() );
 
                         double span = to - from;
                         if ( span < 0.0 )
@@ -867,7 +867,7 @@ void QwtPolarGrid::updateScaleDraws(
             scaleDraw->setRadius( qRound( radius ) );
             scaleDraw->moveCenter( p );
 
-            double from = ::fmod( 90.0 - qwtDegrees( azimuthMap.p1() ), 360.0 );
+            double from = ::fmod( 90.0 - qRadiansToDegrees( azimuthMap.p1() ), 360.0 );
             if ( from < 0.0 )
                 from += 360.0;
 

@@ -562,7 +562,7 @@ void QwtKnob::drawMarker( QPainter* painter,
     if ( m_data->markerStyle == NoMarker || !isValid() )
         return;
 
-    const double radians = qwtRadians( angle );
+    const double radians = qDegreesToRadians( angle );
     const double sinA = -qFastSin( radians );
     const double cosA = qFastCos( radians );
 

@@ -183,7 +183,7 @@ void QwtSimpleCompassRose::drawRose(
         if ( 2.0 * M_PI / step > 32 )
             leafWidth = 16;
 
-        const double origin = qwtRadians( north );
+        const double origin = qDegreesToRadians( north );
         for ( double angle = origin;
             angle < 2.0 * M_PI + origin; angle += step )
         {
