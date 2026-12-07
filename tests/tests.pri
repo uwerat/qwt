@@ -38,7 +38,7 @@ else {
 }
 
 
-QMAKE_RPATHDIR *= $${QWT_ROOT}/lib
+QMAKE_RPATHDIR *= $${QWT_OUT_ROOT}/lib
 qwtAddLibrary($${QWT_OUT_ROOT}/lib, qwt)
 
 QT += printsupport
