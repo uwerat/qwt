@@ -10,13 +10,13 @@
 #include "qwt_polar.h"
 #include "qwt_painter.h"
 #include "qwt_scale_map.h"
-#include "qwt_math.h"
 #include "qwt_symbol.h"
 #include "qwt_legend.h"
 #include "qwt_curve_fitter.h"
 #include "qwt_clipper.h"
 
 #include <qpainter.h>
+#include <qmath.h>
 
 static inline bool qwtInsidePole( const QwtScaleMap& map, double radius )
 {

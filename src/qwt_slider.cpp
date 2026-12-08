@@ -11,7 +11,6 @@
 #include "qwt_painter.h"
 #include "qwt_scale_draw.h"
 #include "qwt_scale_map.h"
-#include "qwt_math.h"
 #include "qwt.h"
 
 #include <qevent.h>
@@ -20,6 +19,7 @@
 #include <qstyle.h>
 #include <qstyleoption.h>
 #include <qmargins.h>
+#include <qmath.h>
 
 static QSize qwtHandleSize( const QSize& size,
     Qt::Orientation orientation, bool hasTrough )
@@ -933,7 +933,7 @@ QSize QwtSlider::minimumSizeHint() const
         }
 
         scaleExtent += m_data->spacing;
-        scaleExtent += qwtCeil( scaleDraw()->extent( font() ) );
+        scaleExtent += qCeil( scaleDraw()->extent( font() ) );
     }
 
     sliderLength = qMax( sliderLength, 84 ); // from QSlider

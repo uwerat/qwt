@@ -10,13 +10,13 @@
 #include "qwt_text_label.h"
 #include "qwt_text.h"
 #include "qwt_painter.h"
-#include "qwt_math.h"
 
 #include <qstyle.h>
 #include <qstyleoption.h>
 #include <qpainter.h>
 #include <qevent.h>
 #include <qmargins.h>
+#include <qmath.h>
 
 class QwtTextLabel::PrivateData
 {
@@ -187,7 +187,7 @@ QSize QwtTextLabel::minimumSizeHint() const
 
     sz += QSizeF( mw, mh );
 
-    return QSize( qwtCeil( sz.width() ), qwtCeil( sz.height() ) );
+    return QSize( qCeil( sz.width() ), qCeil( sz.height() ) );
 }
 
 /*!
@@ -208,7 +208,7 @@ int QwtTextLabel::heightForWidth( int width ) const
     if ( renderFlags & Qt::AlignLeft || renderFlags & Qt::AlignRight )
         width -= indent;
 
-    int height = qwtCeil( m_data->text.heightForWidth( width, font() ) );
+    int height = qCeil( m_data->text.heightForWidth( width, font() ) );
     if ( ( renderFlags & Qt::AlignTop ) || ( renderFlags & Qt::AlignBottom ) )
         height += indent;
 

@@ -11,7 +11,6 @@
 #include "qwt_scale_draw.h"
 #include "qwt_scale_map.h"
 #include "qwt_color_map.h"
-#include "qwt_math.h"
 
 #include <qpainter.h>
 #include <qevent.h>
@@ -19,6 +18,7 @@
 #include <qstyle.h>
 #include <qstyleoption.h>
 #include <qmargins.h>
+#include <qmath.h>
 
 #include <algorithm>
 #include <functional>
@@ -841,7 +841,7 @@ QSize QwtThermo::minimumSizeHint() const
 
     if ( m_data->scalePosition != NoScale )
     {
-        const int sdExtent = qwtCeil( scaleDraw()->extent( font() ) );
+        const int sdExtent = qCeil( scaleDraw()->extent( font() ) );
         const int sdLength = scaleDraw()->minLength( font() );
 
         w = sdLength;

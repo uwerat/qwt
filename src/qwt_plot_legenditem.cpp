@@ -650,12 +650,12 @@ QRect QwtPlotLegendItem::geometry( const QRectF& canvasRect ) const
     else if ( m_data->canvasAlignment & Qt::AlignRight )
     {
         const int offset = offsetInCanvas( Qt::Horizontal );
-        rect.moveRight( qwtFloor( canvasRect.right() - offset ) );
+        rect.moveRight( qFloor( canvasRect.right() - offset ) );
     }
     else
     {
         const int offset = offsetInCanvas( Qt::Horizontal );
-        rect.moveLeft( qwtCeil( canvasRect.left() + offset ) );
+        rect.moveLeft( qCeil( canvasRect.left() + offset ) );
     }
 
     if ( m_data->canvasAlignment & Qt::AlignVCenter )
@@ -666,12 +666,12 @@ QRect QwtPlotLegendItem::geometry( const QRectF& canvasRect ) const
     else if ( m_data->canvasAlignment & Qt::AlignBottom )
     {
         const int offset = offsetInCanvas( Qt::Vertical );
-        rect.moveBottom( qwtFloor( canvasRect.bottom() - offset ) );
+        rect.moveBottom( qFloor( canvasRect.bottom() - offset ) );
     }
     else
     {
         const int offset = offsetInCanvas( Qt::Vertical );
-        rect.moveTop( qwtCeil( canvasRect.top() + offset ) );
+        rect.moveTop( qCeil( canvasRect.top() + offset ) );
     }
 
     return rect;
@@ -833,8 +833,8 @@ QSize QwtPlotLegendItem::minimumSize( const QwtLegendData& data ) const
     {
         const QSizeF sz = text.textSize( font() );
 
-        w += qwtCeil( sz.width() );
-        h = qMax( h, qwtCeil( sz.height() ) );
+        w += qCeil( sz.width() );
+        h = qMax( h, qCeil( sz.height() ) );
     }
 
     if ( graphic.width() > 0 && !text.isEmpty() )

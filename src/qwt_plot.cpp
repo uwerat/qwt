@@ -708,7 +708,7 @@ void QwtPlot::updateCanvasMargins()
     {
         if ( margins[axisPos] >= 0.0 )
         {
-            const int m = qwtCeil( margins[axisPos] );
+            const int m = qCeil( margins[axisPos] );
             plotLayout()->setCanvasMargin( m, axisPos);
             doUpdate = true;
         }

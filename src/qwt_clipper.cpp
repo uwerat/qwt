@@ -10,10 +10,10 @@
 #include "qwt_clipper.h"
 #include "qwt_point_polar.h"
 #include "qwt_interval.h"
-#include "qwt_math.h"
 
 #include <qpolygon.h>
 #include <qrect.h>
+#include <qmath.h>
 
 #include <algorithm>
 

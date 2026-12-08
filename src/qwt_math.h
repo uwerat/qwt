@@ -151,23 +151,4 @@ constexpr inline double qwtCubicPolynomial( double x,
     return ( ( ( a * x ) + b ) * x + c ) * x + d;
 }
 
-/*!
-    The same as qCeil
-    \return Ceiling of value.
- */
-inline int qwtCeil( qreal value )
-{
-    using std::ceil;
-    return int( ceil( value ) );
-}
-/*!
-    The same as qFloor
-    \return Floor of value.
- */
-inline int qwtFloor( qreal value )
-{
-    using std::floor;
-    return int( floor( value ) );
-}
-
 #endif

@@ -504,7 +504,7 @@ QRectF QwtGraphic::scaledBoundingRect( qreal sx, qreal sy ) const
 QSize QwtGraphic::sizeMetrics() const
 {
     const QSizeF sz = defaultSize();
-    return QSize( qwtCeil( sz.width() ), qwtCeil( sz.height() ) );
+    return QSize( qCeil( sz.width() ), qCeil( sz.height() ) );
 }
 
 /*!
@@ -790,8 +790,8 @@ QPixmap QwtGraphic::toPixmap( qreal devicePixelRatio ) const
     if ( devicePixelRatio <= 0.0 )
         devicePixelRatio = qwtDevicePixelRatio();
 
-    const int w = qwtCeil( sz.width() * devicePixelRatio );
-    const int h = qwtCeil( sz.height() * devicePixelRatio );
+    const int w = qCeil( sz.width() * devicePixelRatio );
+    const int h = qCeil( sz.height() * devicePixelRatio );
 
     QPixmap pixmap( w, h );
     pixmap.setDevicePixelRatio( devicePixelRatio );
@@ -828,8 +828,8 @@ QPixmap QwtGraphic::toPixmap( const QSize& size,
     if ( devicePixelRatio <= 0.0 )
         devicePixelRatio = qwtDevicePixelRatio();
 
-    const int w = qwtCeil( size.width() * devicePixelRatio );
-    const int h = qwtCeil( size.height() * devicePixelRatio );
+    const int w = qCeil( size.width() * devicePixelRatio );
+    const int h = qCeil( size.height() * devicePixelRatio );
 
     QPixmap pixmap( w, h );
     pixmap.setDevicePixelRatio( devicePixelRatio );
@@ -867,8 +867,8 @@ QImage QwtGraphic::toImage( const QSize& size,
     if ( devicePixelRatio <= 0.0 )
         devicePixelRatio = qwtDevicePixelRatio();
 
-    const int w = qwtCeil( size.width() * devicePixelRatio );
-    const int h = qwtCeil( size.height() * devicePixelRatio );
+    const int w = qCeil( size.width() * devicePixelRatio );
+    const int h = qCeil( size.height() * devicePixelRatio );
 
     QImage image( w, h, QImage::Format_ARGB32_Premultiplied );
     image.setDevicePixelRatio( devicePixelRatio );
@@ -912,8 +912,8 @@ QImage QwtGraphic::toImage( qreal devicePixelRatio ) const
     if ( devicePixelRatio <= 0.0 )
         devicePixelRatio = qwtDevicePixelRatio();
 
-    const int w = qwtCeil( sz.width() * devicePixelRatio );
-    const int h = qwtCeil( sz.height() * devicePixelRatio );
+    const int w = qCeil( sz.width() * devicePixelRatio );
+    const int h = qCeil( sz.height() * devicePixelRatio );
 
     QImage image( w, h, QImage::Format_ARGB32 );
     image.setDevicePixelRatio( devicePixelRatio );

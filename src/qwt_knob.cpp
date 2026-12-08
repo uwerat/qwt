@@ -29,7 +29,7 @@ static QSize qwtKnobSizeHint( const QwtKnob* knob, int min )
         knobWidth = qMax( 3 * knob->markerSize(), min );
 
     // Add the scale radial thickness to the knobWidth
-    const int extent = qwtCeil( knob->scaleDraw()->extent( knob->font() ) );
+    const int extent = qCeil( knob->scaleDraw()->extent( knob->font() ) );
     const int d = 2 * ( extent + 4 ) + knobWidth;
 
     const QMargins m = knob->contentsMargins();
@@ -227,7 +227,7 @@ void QwtKnob::setNumTurns( int numTurns )
  */
 int QwtKnob::numTurns() const
 {
-    return qwtCeil( m_data->totalAngle / 360.0 );
+    return qCeil( m_data->totalAngle / 360.0 );
 }
 
 /*!
@@ -276,7 +276,7 @@ QRect QwtKnob::knobRect() const
 {
     const QRect cr = contentsRect();
 
-    const int extent = qwtCeil( scaleDraw()->extent( font() ) );
+    const int extent = qCeil( scaleDraw()->extent( font() ) );
     const int d = extent + m_data->scaleDist;
 
     int w = m_data->knobWidth;
@@ -364,7 +364,7 @@ double QwtKnob::scrolledTo( const QPoint& pos ) const
 
         const double v = scaleMap().transform( value() );
 
-        int numTurns = qwtFloor( ( v - scaleMap().p1() ) / 360.0 );
+        int numTurns = qFloor( ( v - scaleMap().p1() ) / 360.0 );
 
         double valueAngle = qwtNormalizeDegrees( v );
         if ( qAbs( valueAngle - angle ) > 180.0 )

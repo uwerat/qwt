@@ -47,7 +47,7 @@ static void qwtUpdateLegendIconSize( QwtPlotCurve* curve )
         {
             // Avoid, that the line is completely covered by the symbol
 
-            int w = qwtCeil( 1.5 * sz.width() );
+            int w = qCeil( 1.5 * sz.width() );
             if ( w % 2 )
                 w++;
 

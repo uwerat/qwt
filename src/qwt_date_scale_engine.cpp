@@ -163,7 +163,7 @@ static int qwtStepSize( int intervalSize, int maxSteps, uint base )
 static int qwtDivideInterval( double intervalSize, int numSteps,
     const int limits[], size_t numLimits )
 {
-    const int v = qwtCeil( intervalSize / double( numSteps ) );
+    const int v = qCeil( intervalSize / double( numSteps ) );
 
     for ( uint i = 0; i < numLimits - 1; i++ )
     {
@@ -516,7 +516,7 @@ static QwtScaleDiv qwtDivideToSeconds(
 
         if ( secondsMinor > 0.0 )
         {
-            const int numMinorSteps = qwtFloor( secondsMajor / secondsMinor );
+            const int numMinorSteps = qFloor( secondsMajor / secondsMinor );
 
             for ( int i = 1; i < numMinorSteps; i++ )
             {
@@ -658,7 +658,7 @@ static QwtScaleDiv qwtDivideToYears(
 
     int numMinorSteps = 0;
     if ( minStepSize > 0.0 )
-        numMinorSteps = qwtFloor( stepSize / minStepSize );
+        numMinorSteps = qFloor( stepSize / minStepSize );
 
     bool dateBC = ( minDate.date().year() < -1 );
 
@@ -985,7 +985,7 @@ QwtScaleDiv QwtDateScaleEngine::divideScale( double x1, double x2,
         // ( even days might have 23/25 hours because of daylight saving )
         // the stepSize is used as a hint only
 
-        maxMajorSteps = qwtCeil( ( max - min ) / stepSize );
+        maxMajorSteps = qCeil( ( max - min ) / stepSize );
     }
 
     const QwtDate::IntervalType intvType =
@@ -1183,7 +1183,7 @@ QDateTime QwtDateScaleEngine::alignDate(
              */
             const int numDays = day0.daysTo( dt.date() );
 
-            int numWeeks = qwtFloor( numDays / 7.0 );
+            int numWeeks = qFloor( numDays / 7.0 );
             if ( up )
             {
                 if ( ( numDays % 7 ) || ( dt.time() > QTime( 0, 0 ) ) )
