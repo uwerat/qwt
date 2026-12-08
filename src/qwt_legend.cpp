@@ -10,7 +10,6 @@
 #include "qwt_legend.h"
 #include "qwt_legend_label.h"
 #include "qwt_dyngrid_layout.h"
-#include "qwt_math.h"
 #include "qwt_painter.h"
 #include "qwt_graphic.h"
 
@@ -19,6 +18,7 @@
 #include <qscrollarea.h>
 #include <qpainter.h>
 #include <qmargins.h>
+#include <qmath.h>
 
 namespace
 {
@@ -677,10 +677,10 @@ void QwtLegend::renderLegend( QPainter* painter,
     const QMargins m = contentsMargins();
 
     QRect layoutRect;
-    layoutRect.setLeft( qwtCeil( rect.left() ) + m.left() );
-    layoutRect.setTop( qwtCeil( rect.top() ) + m.top() );
-    layoutRect.setRight( qwtFloor( rect.right() ) - m.right() );
-    layoutRect.setBottom( qwtFloor( rect.bottom() ) - m.bottom() );
+    layoutRect.setLeft( qCeil( rect.left() ) + m.left() );
+    layoutRect.setTop( qCeil( rect.top() ) + m.top() );
+    layoutRect.setRight( qFloor( rect.right() ) - m.right() );
+    layoutRect.setBottom( qFloor( rect.bottom() ) - m.bottom() );
 
     uint numCols = legendLayout->columnsForWidth( layoutRect.width() );
     const QList< QRect > itemRects =

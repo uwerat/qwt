@@ -10,7 +10,6 @@
 #include "qwt_picker.h"
 #include "qwt_picker_machine.h"
 #include "qwt_painter.h"
-#include "qwt_math.h"
 #include "qwt_widget_overlay.h"
 #include "qwt_text.h"
 
@@ -801,8 +800,8 @@ QRect QwtPicker::trackerRect( const QFont& font ) const
 
     const QSizeF textSize = text.textSize( font );
 
-    const int w = qwtCeil( textSize.width() );
-    const int h = qwtCeil( textSize.height() );
+    const int w = qCeil( textSize.width() );
+    const int h = qCeil( textSize.height() );
 
     return trackerRect( QSize( w, h ) );
 }

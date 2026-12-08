@@ -16,7 +16,6 @@
 
 #include <qpainter.h>
 #include <qpaintengine.h>
-#include <qmath.h>
 
 static inline double qwtEffectivePenWidth( const QwtAbstractScaleDraw* scaleDraw )
 {
@@ -411,8 +410,8 @@ void QwtScaleDraw::getBorderDistHint(
     if ( e < 0.0 )
         e = 0.0;
 
-    start = qwtCeil( s );
-    end = qwtCeil( e );
+    start = qCeil( s );
+    end = qCeil( e );
 }
 
 /*!

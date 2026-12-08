@@ -17,7 +17,6 @@
 #include "qwt_scale_map.h"
 #include "qwt_text.h"
 #include "qwt_text_label.h"
-#include "qwt_math.h"
 
 #include <qpainter.h>
 #include <qpainterpath.h>
@@ -27,6 +26,7 @@
 #include <qimagewriter.h>
 #include <qvariant.h>
 #include <qmargins.h>
+#include <qmath.h>
 
 #ifndef QT_NO_FILEDIALOG
 #include <qfiledialog.h>
@@ -75,10 +75,10 @@ static QPainterPath qwtCanvasClip(
     // To avoid too much rounding errors better
     // calculate it in target device resolution
 
-    int x1 = qwtCeil( canvasRect.left() );
-    int x2 = qwtFloor( canvasRect.right() );
-    int y1 = qwtCeil( canvasRect.top() );
-    int y2 = qwtFloor( canvasRect.bottom() );
+    int x1 = qCeil( canvasRect.left() );
+    int x2 = qFloor( canvasRect.right() );
+    int y1 = qCeil( canvasRect.top() );
+    int y2 = qFloor( canvasRect.bottom() );
 
     const QRect r( x1, y1, x2 - x1 - 1, y2 - y1 - 1 );
 
@@ -994,7 +994,7 @@ bool QwtPlotRenderer::updateCanvasMargins( QwtPlot* plot,
     {
         if ( margins[axisId] >= 0.0 )
         {
-            const int m = qwtCeil( margins[axisId] );
+            const int m = qCeil( margins[axisId] );
             plot->plotLayout()->setCanvasMargin( m, axisId);
             marginsChanged = true;
         }

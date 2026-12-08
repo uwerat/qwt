@@ -11,7 +11,6 @@
 #include "qwt_painter.h"
 #include "qwt_color_map.h"
 #include "qwt_scale_map.h"
-#include "qwt_math.h"
 #include "qwt_scale_div.h"
 #include "qwt_text.h"
 #include "qwt_interval.h"
@@ -23,6 +22,7 @@
 #include <qstyleoption.h>
 #include <qapplication.h>
 #include <qmargins.h>
+#include <qmath.h>
 
 class QwtScaleWidget::PrivateData
 {
@@ -563,7 +563,7 @@ void QwtScaleWidget::layoutScale( bool update_geometry )
     m_data->scaleDraw->move( x, y );
     m_data->scaleDraw->setLength( length );
 
-    const int extent = qwtCeil( m_data->scaleDraw->extent( font() ) );
+    const int extent = qCeil( m_data->scaleDraw->extent( font() ) );
 
     m_data->titleOffset =
         m_data->margin + m_data->spacing + colorBarWidth + extent;
@@ -745,7 +745,7 @@ QSize QwtScaleWidget::minimumSizeHint() const
 
 int QwtScaleWidget::titleHeightForWidth( int width ) const
 {
-    return qwtCeil( m_data->title.heightForWidth( width, font() ) );
+    return qCeil( m_data->title.heightForWidth( width, font() ) );
 }
 
 /*!
@@ -759,7 +759,7 @@ int QwtScaleWidget::titleHeightForWidth( int width ) const
 
 int QwtScaleWidget::dimForLength( int length, const QFont& scaleFont ) const
 {
-    const int extent = qwtCeil( m_data->scaleDraw->extent( scaleFont ) );
+    const int extent = qCeil( m_data->scaleDraw->extent( scaleFont ) );
 
     int dim = m_data->margin + extent + 1;
 
