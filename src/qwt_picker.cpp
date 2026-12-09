@@ -12,6 +12,7 @@
 #include "qwt_painter.h"
 #include "qwt_widget_overlay.h"
 #include "qwt_text.h"
+#include "qwt_utils.h"
 
 #include <qevent.h>
 #include <qpainter.h>
@@ -1073,11 +1074,8 @@ void QwtPicker::widgetMouseDoubleClickEvent( QMouseEvent* mouseEvent )
  */
 void QwtPicker::widgetWheelEvent( QWheelEvent* wheelEvent )
 {
-#if QT_VERSION < QT_VERSION_CHECK(5, 14, 0)
-    const QPoint wheelPos = wheelEvent->pos();
-#else
-    const QPoint wheelPos = wheelEvent->position().toPoint();
-#endif
+    const QPoint wheelPos = qwtWheelPosition( wheelEvent );
+
     if ( pickArea().contains( wheelPos ) )
         m_data->trackerPosition = wheelPos;
     else

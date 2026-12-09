@@ -11,6 +11,7 @@
 #include "qwt_counter.h"
 #include "qwt_painter.h"
 #include "qwt_math_utils.h"
+#include "qwt_utils.h"
 
 #include <qlayout.h>
 #include <qlineedit.h>
@@ -586,16 +587,8 @@ void QwtCounter::wheelEvent( QWheelEvent* event )
             increment = m_data->increment[2];
     }
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 14, 0)
-    const QPoint wheelPos = event->pos();
-    const int wheelDelta = event->delta();
-#else
-    const QPoint wheelPos = event->position().toPoint();
-
-    const QPoint delta = event->angleDelta();
-    const int wheelDelta = ( qAbs( delta.x() ) > qAbs( delta.y() ) )
-        ? delta.x() : delta.y();
-#endif
+    const QPoint wheelPos = qwtWheelPosition( event );
+    const int wheelDelta = qwtWheelDelta( event );
 
     for ( int i = 0; i < m_data->numButtons; i++ )
     {

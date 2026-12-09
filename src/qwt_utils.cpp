@@ -9,6 +9,8 @@
 
 #include "qwt_utils.h"
 #include <qapplication.h>
+#include <qevent.h>
+#include <qfont.h>
 
 #define QWT_GLOBAL_STRUT
 
@@ -24,3 +26,37 @@ QSize qwtExpandedToGlobalStrut( const QSize& size )
     return size;
 #endif
 }
+
+QPoint qwtWheelPosition( const QWheelEvent* event )
+{       
+#if QT_VERSION < QT_VERSION_CHECK(5, 14, 0)
+    return event->pos();
+#else
+    return event->position().toPoint();
+#endif
+}
+
+int qwtWheelDelta( const QWheelEvent* event )
+{
+#if QT_VERSION < QT_VERSION_CHECK(5, 14, 0)
+    return event->delta();
+#else
+    const QPoint delta = event->angleDelta();
+    return ( qAbs( delta.x() ) > qAbs( delta.y() ) )
+        ? delta.x() : delta.y();
+#endif
+}
+
+QFont qwtResolvedFont( const QFont& font )
+{
+    auto resolvedFont = font;
+
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    resolvedFont.setResolveMask( QFont::AllPropertiesResolved );
+#else
+    resolvedFont.resolve( QFont::AllPropertiesResolved );
+#endif
+
+    return resolvedFont;
+}
+

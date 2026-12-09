@@ -12,6 +12,7 @@
 #include "qwt_dyngrid_layout.h"
 #include "qwt_painter.h"
 #include "qwt_graphic.h"
+#include "qwt_utils.h"
 
 #include <qapplication.h>
 #include <qscrollbar.h>
@@ -728,8 +729,7 @@ void QwtLegend::renderItem( QPainter* painter,
         }
     }
 
-    const QwtLegendLabel* label = qobject_cast< const QwtLegendLabel* >( widget );
-    if ( label )
+    if ( const auto label = qobject_cast< const QwtLegendLabel* >( widget ) )
     {
         // icon
 
@@ -747,14 +747,7 @@ void QwtLegend::renderItem( QPainter* painter,
         QRectF titleRect = rect;
         titleRect.setX( iconRect.right() + 2 * label->spacing() );
 
-        QFont labelFont = label->font();
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
-        labelFont.setResolveMask( QFont::AllPropertiesResolved );
-#else
-        labelFont.resolve( QFont::AllPropertiesResolved );
-#endif
-
-        painter->setFont( labelFont );
+        painter->setFont( qwtResolvedFont( label->font() ) );
         painter->setPen( label->palette().color( QPalette::Text ) );
 
         label->drawText( painter, titleRect );

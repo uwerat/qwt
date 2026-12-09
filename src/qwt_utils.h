@@ -13,7 +13,15 @@
 #include "qwt_global.h"
 
 class QSize;
+class QPoint;
+class QFont;
+class QWheelEvent;
 
 QSize qwtExpandedToGlobalStrut( const QSize& );
+
+QPoint qwtWheelPosition( const QWheelEvent* );
+int qwtWheelDelta( const QWheelEvent* );
+
+QFont qwtResolvedFont( const QFont& );
 
 #endif
