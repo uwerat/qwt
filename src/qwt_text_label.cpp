@@ -242,7 +242,7 @@ void QwtTextLabel::paintEvent( QPaintEvent* event )
 }
 
 //! Redraw the text and focus indicator
-void QwtTextLabel::drawContents( QPainter* painter )
+void QwtTextLabel::drawContents( QPainter* painter ) const
 {
     const QRect r = textRect();
     if ( r.isEmpty() )
@@ -264,7 +264,7 @@ void QwtTextLabel::drawContents( QPainter* painter )
 }
 
 //! Redraw the text
-void QwtTextLabel::drawText( QPainter* painter, const QRectF& textRect )
+void QwtTextLabel::drawText( QPainter* painter, const QRectF& textRect ) const
 {
     m_data->text.draw( painter, textRect );
 }
