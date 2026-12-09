@@ -815,11 +815,7 @@ void QwtDial::changeEvent( QEvent* event )
  */
 void QwtDial::wheelEvent( QWheelEvent* event )
 {
-#if QT_VERSION < QT_VERSION_CHECK(5, 14, 0)
-    const QPoint wheelPos = event->pos();
-#else
-    const QPoint wheelPos = event->position().toPoint();
-#endif
+    const QPoint wheelPos = qwtWheelPosition( event );
 
     const QRegion region( innerRect(), QRegion::Ellipse );
     if ( region.contains( wheelPos ) )

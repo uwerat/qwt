@@ -17,6 +17,7 @@
 #include "qwt_scale_map.h"
 #include "qwt_text.h"
 #include "qwt_text_label.h"
+#include "qwt_utils.h"
 
 #include <qpainter.h>
 #include <qpainterpath.h>
@@ -92,16 +93,9 @@ static QPainterPath qwtCanvasClip(
     return clipPath;
 }
 
-static inline QFont qwtResolvedFont( const QWidget* widget )
+static inline QFont qwtResolvedWidgetFont( const QWidget* widget )
 {
-    QFont font = widget->font();
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
-    font.setResolveMask( QFont::AllPropertiesResolved );
-#else
-    font.resolve( QFont::AllPropertiesResolved );
-#endif
-
-    return font;
+    return qwtResolvedFont( widget->font() );
 }
 
 class QwtPlotRenderer::PrivateData
@@ -622,7 +616,7 @@ void QwtPlotRenderer::render( QwtPlot* plot,
 void QwtPlotRenderer::renderTitle( const QwtPlot* plot,
     QPainter* painter, const QRectF& titleRect ) const
 {
-    painter->setFont( qwtResolvedFont( plot->titleLabel() ) );
+    painter->setFont( qwtResolvedWidgetFont( plot->titleLabel() ) );
 
     const QColor color = plot->titleLabel()->palette().color(
         QPalette::Active, QPalette::Text );
@@ -641,7 +635,7 @@ void QwtPlotRenderer::renderTitle( const QwtPlot* plot,
 void QwtPlotRenderer::renderFooter( const QwtPlot* plot,
     QPainter* painter, const QRectF& footerRect ) const
 {
-    painter->setFont( qwtResolvedFont( plot->footerLabel() ) );
+    painter->setFont( qwtResolvedWidgetFont( plot->footerLabel() ) );
 
     const QColor color = plot->footerLabel()->palette().color(
         QPalette::Active, QPalette::Text );
@@ -743,7 +737,7 @@ void QwtPlotRenderer::renderScale( const QwtPlot* plot, QPainter* painter,
 
     scaleWidget->drawTitle( painter, align, scaleRect );
 
-    painter->setFont( qwtResolvedFont( scaleWidget ) );
+    painter->setFont( qwtResolvedWidgetFont( scaleWidget ) );
 
     QwtScaleDraw* sd = const_cast< QwtScaleDraw* >( scaleWidget->scaleDraw() );
     const QPointF sdPos = sd->pos();

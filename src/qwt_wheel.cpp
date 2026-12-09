@@ -294,16 +294,8 @@ void QwtWheel::timerEvent( QTimerEvent* event )
  */
 void QwtWheel::wheelEvent( QWheelEvent* event )
 {
-#if QT_VERSION < QT_VERSION_CHECK(5, 14, 0)
-    const QPoint wheelPos = event->pos();
-    const int wheelDelta = event->delta();
-#else
-    const QPoint wheelPos = event->position().toPoint();
-
-    const QPoint delta = event->angleDelta();
-    const int wheelDelta = ( qAbs( delta.x() ) > qAbs( delta.y() ) )
-        ? delta.x() : delta.y();
-#endif
+    const QPoint wheelPos = qwtWheelPosition( event );
+    const int wheelDelta = qwtWheelDelta( event );
 
     if ( !wheelRect().contains( wheelPos ) )
     {
