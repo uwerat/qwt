@@ -63,11 +63,11 @@ class QWT_EXPORT QwtTextLabel : public QFrame
 
     QRect textRect() const;
 
-    virtual void drawText( QPainter*, const QRectF& );
+    virtual void drawText( QPainter*, const QRectF& ) const;
 
   protected:
     void paintEvent( QPaintEvent* ) override;
-    void drawContents( QPainter* );
+    void drawContents( QPainter* ) const;
 
   private:
     int defaultIndent() const;

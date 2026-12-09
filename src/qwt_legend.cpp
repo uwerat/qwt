@@ -757,7 +757,7 @@ void QwtLegend::renderItem( QPainter* painter,
         painter->setFont( labelFont );
         painter->setPen( label->palette().color( QPalette::Text ) );
 
-        const_cast< QwtLegendLabel* >( label )->drawText( painter, titleRect );
+        label->drawText( painter, titleRect );
     }
 }
 
