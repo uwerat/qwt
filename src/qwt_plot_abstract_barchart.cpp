@@ -9,7 +9,7 @@
 
 #include "qwt_plot_abstract_barchart.h"
 #include "qwt_scale_map.h"
-#include "qwt_math.h"
+#include "qwt_math_utils.h"
 
 static inline double qwtTransformWidth(
     const QwtScaleMap& map, double value, double width )

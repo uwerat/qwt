@@ -12,9 +12,10 @@
 #include "qwt_painter.h"
 #include "qwt_text.h"
 #include "qwt_graphic.h"
-#include "qwt_math.h"
+#include "qwt_math_utils.h"
 
 #include <qpainter.h>
+#include <qmath.h>
 
 static inline bool qwtIsSampleInside( const QwtOHLCSample& sample,
     double tMin, double tMax, double vMin, double vMax )

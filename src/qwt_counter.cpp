@@ -10,13 +10,14 @@
 #include "qwt_arrow_button.h"
 #include "qwt_counter.h"
 #include "qwt_painter.h"
-#include "qwt_math.h"
+#include "qwt_math_utils.h"
 
 #include <qlayout.h>
 #include <qlineedit.h>
 #include <qvalidator.h>
 #include <qevent.h>
 #include <qstyle.h>
+#include <qmath.h>
 
 class QwtCounter::PrivateData
 {

@@ -9,7 +9,13 @@
 
 
 HEADERS += \
-    qwt.h \
+    qwt_utils.h \
+    qwt_math_utils.h
+
+SOURCES += \
+    qwt_utils.cpp \
+
+HEADERS += \
     qwt_abstract_scale_draw.h \
     qwt_bezier.h \
     qwt_clipper.h \
@@ -55,7 +61,6 @@ HEADERS += \
     qwt_widget_overlay.h
 
 SOURCES += \
-    qwt.cpp \
     qwt_abstract_scale_draw.cpp \
     qwt_bezier.cpp \
     qwt_clipper.cpp \

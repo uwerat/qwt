@@ -8,11 +8,12 @@
  *****************************************************************************/
 
 #include "qwt_date_scale_engine.h"
-#include "qwt_math.h"
+#include "qwt_math_utils.h"
 #include "qwt_interval.h"
 
 #include <qdatetime.h>
 #include <qtimezone.h>
+#include <qmath.h>
 
 #include <limits>
 

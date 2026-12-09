@@ -11,7 +11,7 @@
 #include "qwt_painter.h"
 #include "qwt_scale_draw.h"
 #include "qwt_scale_map.h"
-#include "qwt.h"
+#include "qwt_utils.h"
 
 #include <qevent.h>
 #include <qdrawutil.h>

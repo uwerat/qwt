@@ -9,6 +9,7 @@
 
 #include "qwt_scale_engine.h"
 #include "qwt_math.h"
+#include "qwt_math_utils.h"
 #include "qwt_interval.h"
 #include "qwt_transform.h"
 

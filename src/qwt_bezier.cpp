@@ -8,7 +8,7 @@
  *****************************************************************************/
 
 #include "qwt_bezier.h"
-#include "qwt_math.h"
+#include "qwt_math_utils.h"
 
 #include <qpolygon.h>
 #include <qstack.h>

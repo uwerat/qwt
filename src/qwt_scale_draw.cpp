@@ -10,12 +10,13 @@
 #include "qwt_scale_draw.h"
 #include "qwt_scale_div.h"
 #include "qwt_scale_map.h"
-#include "qwt_math.h"
+#include "qwt_math_utils.h"
 #include "qwt_painter.h"
 #include "qwt_text.h"
 
 #include <qpainter.h>
 #include <qpaintengine.h>
+#include <qmath.h>
 
 static inline double qwtEffectivePenWidth( const QwtAbstractScaleDraw* scaleDraw )
 {

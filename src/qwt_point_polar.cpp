@@ -7,7 +7,7 @@
  *****************************************************************************/
 
 #include "qwt_point_polar.h"
-#include "qwt_math.h"
+#include "qwt_math_utils.h"
 
 static QwtPointPolar qwtPointToPolar( const QPointF& point )
 {

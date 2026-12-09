@@ -9,7 +9,7 @@
 
 #include "qwt_graphic.h"
 #include "qwt_painter_command.h"
-#include "qwt_math.h"
+#include "qwt_math_utils.h"
 
 #include <qvector.h>
 #include <qpainter.h>
@@ -17,6 +17,7 @@
 #include <qimage.h>
 #include <qpixmap.h>
 #include <qpainterpath.h>
+#include <qmath.h>
 
 #include <qguiapplication.h>
 

@@ -11,7 +11,7 @@
 #include "qwt_plot.h"
 #include "qwt_painter.h"
 #include "qwt_null_paintdevice.h"
-#include "qwt_math.h"
+#include "qwt_math_utils.h"
 
 #include <qpainter.h>
 #include <qpainterpath.h>
