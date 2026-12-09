@@ -7,20 +7,13 @@
  * modify it under the terms of the Qwt License, Version 1.0
  *****************************************************************************/
 
-#include "qwt.h"
-#include <qapplication.h>
+#ifndef QWT_H
+#define QWT_H
 
-#define QWT_GLOBAL_STRUT
+#include "qwt_global.h"
 
-#if QT_VERSION >= 0x060000 || !QT_DEPRECATED_SINCE(5, 15)
-    #undef QWT_GLOBAL_STRUT
+class QSize;
+
+QSize qwtExpandedToGlobalStrut( const QSize& );
+
 #endif
-
-QSize qwtExpandedToGlobalStrut( const QSize& size )
-{
-#ifdef QWT_GLOBAL_STRUT
-    return size.expandedTo( QApplication::globalStrut() );
-#else
-    return size;
-#endif
-}

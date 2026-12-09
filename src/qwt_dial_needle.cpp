@@ -8,7 +8,7 @@
  *****************************************************************************/
 
 #include "qwt_dial_needle.h"
-#include "qwt_math.h"
+#include "qwt_math_utils.h"
 
 #include <qapplication.h>
 #include <qpainter.h>

@@ -12,12 +12,13 @@
 #include "qwt_text.h"
 #include "qwt_graphic.h"
 #include "qwt_legend_data.h"
-#include "qwt_math.h"
+#include "qwt_math_utils.h"
 
 #include <qlayoutitem.h>
 #include <qpen.h>
 #include <qbrush.h>
 #include <qpainter.h>
+#include <qmath.h>
 
 namespace
 {

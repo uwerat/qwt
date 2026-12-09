@@ -12,9 +12,10 @@
 #include "qwt_scale_div.h"
 #include "qwt_scale_map.h"
 #include "qwt_text.h"
-#include "qwt_math.h"
+#include "qwt_math_utils.h"
 
 #include <qpainter.h>
+#include <qmath.h>
 
 class QwtRoundScaleDraw::PrivateData
 {

@@ -9,7 +9,7 @@
 
 #include "qwt_column_symbol.h"
 #include "qwt_painter.h"
-#include "qwt_math.h"
+#include "qwt_math_utils.h"
 
 #include <qpainter.h>
 #include <qpalette.h>

@@ -13,59 +13,6 @@
 #include "qwt_global.h"
 #include <qmath.h>
 
-/*
-    On systems, where qreal is a float you often run into
-    compiler issues with qMin/qMax.
- */
-
-//! \return Minimum of a and b.
-constexpr inline float qwtMinF( float a, float b )
-{
-    return ( a < b ) ? a : b;
-}
-
-//! \return Minimum of a and b.
-constexpr inline double qwtMinF( double a, double b )
-{
-    return ( a < b ) ? a : b;
-}
-
-//! \return Minimum of a and b.
-constexpr inline qreal qwtMinF( float a, double b )
-{
-    return ( a < b ) ? a : b;
-}
-
-//! \return Minimum of a and b.
-constexpr inline qreal qwtMinF( double a, float b )
-{
-    return ( a < b ) ? a : b;
-}
-
-//! \return Maximum of a and b.
-constexpr inline float qwtMaxF( float a, float b )
-{
-    return ( a < b ) ? b : a;
-}
-
-//! \return Maximum of a and b.
-constexpr inline double qwtMaxF( double a, double b )
-{
-    return ( a < b ) ? b : a;
-}
-
-//! \return Maximum of a and b.
-constexpr inline qreal qwtMaxF( float a, double b )
-{
-    return ( a < b ) ? b : a;
-}
-
-//! \return Maximum of a and b.
-constexpr inline qreal qwtMaxF( double a, float b )
-{
-    return ( a < b ) ? b : a;
-}
-
 QWT_EXPORT double qwtNormalizeRadians( double radians );
 QWT_EXPORT double qwtNormalizeDegrees( double degrees );
 QWT_EXPORT quint32 qwtRand();

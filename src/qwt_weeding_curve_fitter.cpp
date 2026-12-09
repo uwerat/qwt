@@ -8,12 +8,13 @@
  *****************************************************************************/
 
 #include "qwt_weeding_curve_fitter.h"
-#include "qwt_math.h"
+#include "qwt_math_utils.h"
 
 #include <qpainterpath.h>
 #include <qpolygon.h>
 #include <qstack.h>
 #include <qvector.h>
+#include <qmath.h>
 
 class QwtWeedingCurveFitter::PrivateData
 {

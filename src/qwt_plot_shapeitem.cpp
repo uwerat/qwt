@@ -14,7 +14,7 @@
 #include "qwt_painter.h"
 #include "qwt_weeding_curve_fitter.h"
 #include "qwt_clipper.h"
-#include "qwt_math.h"
+#include "qwt_math_utils.h"
 
 #include <qpainter.h>
 #include <qpainterpath.h>

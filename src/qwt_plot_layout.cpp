@@ -12,9 +12,10 @@
 #include "qwt_text_label.h"
 #include "qwt_scale_widget.h"
 #include "qwt_abstract_legend.h"
-#include "qwt_math.h"
+#include "qwt_math_utils.h"
 
 #include <qmargins.h>
+#include <qmath.h>
 
 namespace
 {

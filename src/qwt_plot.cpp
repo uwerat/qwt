@@ -18,12 +18,13 @@
 #include "qwt_legend.h"
 #include "qwt_legend_data.h"
 #include "qwt_plot_canvas.h"
-#include "qwt_math.h"
+#include "qwt_math_utils.h"
 
 #include <qpainter.h>
 #include <qpointer.h>
 #include <qapplication.h>
 #include <qcoreevent.h>
+#include <qmath.h>
 
 static void qwtSetTabOrder(
     QWidget* first, QWidget* second, bool withChildren )

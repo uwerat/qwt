@@ -10,7 +10,7 @@
 #include "qwt_text.h"
 #include "qwt_painter.h"
 #include "qwt_text_engine.h"
-#include "qwt_math.h"
+#include "qwt_math_utils.h"
 
 #include <qmap.h>
 #include <qfont.h>
