@@ -87,7 +87,7 @@ QwtLogTransform::~QwtLogTransform()
  */
 double QwtLogTransform::transform( double value ) const
 {
-    return std::log( value );
+    return std::log( qMax( LogMin, value ) );
 }
 
 /*!
