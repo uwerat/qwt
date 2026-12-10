@@ -12,6 +12,7 @@
 #include "qwt_interval.h"
 #include "qwt_scale_map.h"
 #include "qwt_color_map.h"
+#include "qwt_math_utils.h"
 
 #include <qimage.h>
 #include <qpen.h>
@@ -658,8 +659,8 @@ QSize QwtPlotSpectrogram::contourRasterSize(
     const QRectF pixelRect = pixelHint( area );
     if ( !pixelRect.isEmpty() )
     {
-        const QSize res( qCeil( rect.width() / pixelRect.width() ),
-            qCeil( rect.height() / pixelRect.height() ) );
+        const QSize res( qwtCeil( rect.width() / pixelRect.width() ),
+            qwtCeil( rect.height() / pixelRect.height() ) );
         raster = raster.boundedTo( res );
     }
 

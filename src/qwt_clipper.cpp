@@ -10,6 +10,7 @@
 #include "qwt_clipper.h"
 #include "qwt_point_polar.h"
 #include "qwt_interval.h"
+#include "qwt_math_utils.h"
 
 #include <qpolygon.h>
 #include <qrect.h>
@@ -369,10 +370,10 @@ QVector< QPointF > QwtCircleClipper::cuttingPoints(
 void QwtClipper::clipPolygon(
     const QRectF& clipRect, QPolygon& polygon, bool closePolygon )
 {
-    const int minX = qCeil( clipRect.left() );
-    const int maxX = qFloor( clipRect.right() );
-    const int minY = qCeil( clipRect.top() );
-    const int maxY = qFloor( clipRect.bottom() );
+    const int minX = qwtCeil( clipRect.left() );
+    const int maxX = qwtFloor( clipRect.right() );
+    const int minY = qwtCeil( clipRect.top() );
+    const int maxY = qwtFloor( clipRect.bottom() );
 
     const QRect r( minX, minY, maxX - minX, maxY - minY );
 

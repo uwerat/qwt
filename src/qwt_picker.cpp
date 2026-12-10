@@ -13,6 +13,7 @@
 #include "qwt_widget_overlay.h"
 #include "qwt_text.h"
 #include "qwt_utils.h"
+#include "qwt_math_utils.h"
 
 #include <qevent.h>
 #include <qpainter.h>
@@ -516,7 +517,7 @@ QRegion QwtPicker::rubberBandMask() const
     if ( m_data->stateMachine )
         selectionType = m_data->stateMachine->selectionType();
 
-    const int pw = qCeil( rubberBandPen().widthF()
+    const int pw = qwtCeil( rubberBandPen().widthF()
         * QwtPainter::devicePixelRatio( parentWidget() ) );
 
     switch ( selectionType )
@@ -801,8 +802,8 @@ QRect QwtPicker::trackerRect( const QFont& font ) const
 
     const QSizeF textSize = text.textSize( font );
 
-    const int w = qCeil( textSize.width() );
-    const int h = qCeil( textSize.height() );
+    const int w = qwtCeil( textSize.width() );
+    const int h = qwtCeil( textSize.height() );
 
     return trackerRect( QSize( w, h ) );
 }

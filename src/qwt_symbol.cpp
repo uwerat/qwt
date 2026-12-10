@@ -10,6 +10,7 @@
 #include "qwt_symbol.h"
 #include "qwt_painter.h"
 #include "qwt_graphic.h"
+#include "qwt_math_utils.h"
 
 #include <qpainter.h>
 #include <qpainterpath.h>
@@ -442,8 +443,8 @@ static inline void qwtDrawLineSymbols(
 
     if ( QwtPainter::roundingAlignment( painter ) )
     {
-        const int sw = qFloor( size.width() );
-        const int sh = qFloor( size.height() );
+        const int sw = qwtFloor( size.width() );
+        const int sh = qwtFloor( size.height() );
         const int sw2 = size.width() / 2;
         const int sh2 = size.height() / 2;
 
@@ -1733,10 +1734,10 @@ QRect QwtSymbol::boundingRect() const
     }
 
     QRect r;
-    r.setLeft( qFloor( rect.left() ) );
-    r.setTop( qFloor( rect.top() ) );
-    r.setRight( qCeil( rect.right() ) );
-    r.setBottom( qCeil( rect.bottom() ) );
+    r.setLeft( qwtFloor( rect.left() ) );
+    r.setTop( qwtFloor( rect.top() ) );
+    r.setRight( qwtCeil( rect.right() ) );
+    r.setBottom( qwtCeil( rect.bottom() ) );
 
     if ( m_data->style != QwtSymbol::Pixmap )
         r.adjust( -1, -1, 1, 1 ); // for antialiasing

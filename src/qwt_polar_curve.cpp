@@ -14,6 +14,7 @@
 #include "qwt_legend.h"
 #include "qwt_curve_fitter.h"
 #include "qwt_clipper.h"
+#include "qwt_math_utils.h"
 
 #include <qpainter.h>
 #include <qmath.h>
@@ -415,7 +416,7 @@ void QwtPolarCurve::drawLines( QPainter* painter,
 
     if ( !clipRect.isEmpty() )
     {
-        double off = qCeil( qMax( qreal( 1.0 ), painter->pen().widthF() ) );
+        double off = qwtCeil( qMax( qreal( 1.0 ), painter->pen().widthF() ) );
         clipRect = clipRect.toRect().adjusted( -off, -off, off, off );
         QwtClipper::clipPolygonF( clipRect, polyline );
     }

@@ -12,6 +12,7 @@
 #include "qwt_scale_draw.h"
 #include "qwt_scale_map.h"
 #include "qwt_utils.h"
+#include "qwt_math_utils.h"
 
 #include <qevent.h>
 #include <qdrawutil.h>
@@ -933,7 +934,7 @@ QSize QwtSlider::minimumSizeHint() const
         }
 
         scaleExtent += m_data->spacing;
-        scaleExtent += qCeil( scaleDraw()->extent( font() ) );
+        scaleExtent += qwtCeil( scaleDraw()->extent( font() ) );
     }
 
     sliderLength = qMax( sliderLength, 84 ); // from QSlider

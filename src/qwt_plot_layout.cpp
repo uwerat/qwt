@@ -38,7 +38,7 @@ namespace
 
             QSize legendHint( const QwtAbstractLegend* legend, const QRectF& rect ) const
             {
-                const int w = qMin( hint.width(), qFloor( rect.width() ) );
+                const int w = qMin( hint.width(), qwtFloor( rect.width() ) );
 
                 int h = legend->heightForWidth( w );
                 if ( h <= 0 )
@@ -354,7 +354,7 @@ namespace
                     {
                         m_tickOffset[axisPos] = scl->margin();
                         if ( scl->scaleDraw()->hasComponent( QwtAbstractScaleDraw::Ticks ) )
-                            m_tickOffset[axisPos] += qCeil( scl->scaleDraw()->maxTickLength() );
+                            m_tickOffset[axisPos] += qwtCeil( scl->scaleDraw()->maxTickLength() );
                     }
 
                     m_numVisibleScales[axisPos]++;
@@ -701,7 +701,7 @@ int LayoutEngine::heightForWidth(
         w -= axesWidth;
     }
 
-    int d = qCeil( labelData.text.heightForWidth( w ) );
+    int d = qwtCeil( labelData.text.heightForWidth( w ) );
     if ( !( options & QwtPlotLayout::IgnoreFrames ) )
         d += 2 * labelData.frameWidth;
 
@@ -828,7 +828,7 @@ LayoutEngine::Dimensions LayoutEngine::layoutDimensions( QwtPlotLayout::Options 
                     int d = scaleData.dimWithoutTitle;
                     if ( !scaleData.scaleWidget->title().isEmpty() )
                     {
-                        d += scaleData.scaleWidget->titleHeightForWidth( qFloor( length ) );
+                        d += scaleData.scaleWidget->titleHeightForWidth( qwtFloor( length ) );
                     }
 
 

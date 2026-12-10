@@ -15,6 +15,7 @@
 #include "qwt_text.h"
 #include "qwt_interval.h"
 #include "qwt_scale_engine.h"
+#include "qwt_math_utils.h"
 
 #include <qpainter.h>
 #include <qevent.h>
@@ -563,7 +564,7 @@ void QwtScaleWidget::layoutScale( bool update_geometry )
     m_data->scaleDraw->move( x, y );
     m_data->scaleDraw->setLength( length );
 
-    const int extent = qCeil( m_data->scaleDraw->extent( font() ) );
+    const int extent = qwtCeil( m_data->scaleDraw->extent( font() ) );
 
     m_data->titleOffset =
         m_data->margin + m_data->spacing + colorBarWidth + extent;
@@ -745,7 +746,7 @@ QSize QwtScaleWidget::minimumSizeHint() const
 
 int QwtScaleWidget::titleHeightForWidth( int width ) const
 {
-    return qCeil( m_data->title.heightForWidth( width, font() ) );
+    return qwtCeil( m_data->title.heightForWidth( width, font() ) );
 }
 
 /*!
@@ -759,7 +760,7 @@ int QwtScaleWidget::titleHeightForWidth( int width ) const
 
 int QwtScaleWidget::dimForLength( int length, const QFont& scaleFont ) const
 {
-    const int extent = qCeil( m_data->scaleDraw->extent( scaleFont ) );
+    const int extent = qwtCeil( m_data->scaleDraw->extent( scaleFont ) );
 
     int dim = m_data->margin + extent + 1;
 

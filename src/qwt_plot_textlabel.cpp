@@ -10,6 +10,7 @@
 #include "qwt_plot_textlabel.h"
 #include "qwt_painter.h"
 #include "qwt_text.h"
+#include "qwt_math_utils.h"
 
 #include <qpainter.h>
 #include <qpaintengine.h>
@@ -206,10 +207,10 @@ void QwtPlotTextLabel::draw( QPainter* painter,
             pw = qMax( m_data->text.borderPen().width(), 1 );
 
         QRect pixmapRect;
-        pixmapRect.setLeft( qFloor( rect.left() ) - pw );
-        pixmapRect.setTop( qFloor( rect.top() ) - pw );
-        pixmapRect.setRight( qCeil( rect.right() ) + pw );
-        pixmapRect.setBottom( qCeil( rect.bottom() ) + pw );
+        pixmapRect.setLeft( qwtFloor( rect.left() ) - pw );
+        pixmapRect.setTop( qwtFloor( rect.top() ) - pw );
+        pixmapRect.setRight( qwtCeil( rect.right() ) + pw );
+        pixmapRect.setBottom( qwtCeil( rect.bottom() ) + pw );
 
         const qreal pixelRatio = QwtPainter::devicePixelRatio( painter->device() );
         const QSize scaledSize = pixmapRect.size() * pixelRatio;
