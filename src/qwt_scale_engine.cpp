@@ -46,7 +46,7 @@ static double qwtStepSize( double intervalSize, int maxSteps, uint base )
     if ( minStep != 0.0 )
     {
         // # ticks per interval
-        const int numTicks = qCeil( qAbs( intervalSize / minStep ) ) - 1;
+        const int numTicks = qwtCeil( qAbs( intervalSize / minStep ) ) - 1;
 
         // Do the minor steps fit into the interval?
         if ( qwtFuzzyCompare( ( numTicks + 1 ) * qAbs( minStep ),
@@ -691,7 +691,7 @@ void QwtLinearScaleEngine::buildMinorTicks(
         return;
 
     // # ticks per interval
-    const int numTicks = qCeil( qAbs( stepSize / minStep ) ) - 1;
+    const int numTicks = qwtCeil( qAbs( stepSize / minStep ) ) - 1;
 
     int medIndex = -1;
     if ( numTicks % 2 )

@@ -411,8 +411,8 @@ void QwtScaleDraw::getBorderDistHint(
     if ( e < 0.0 )
         e = 0.0;
 
-    start = qCeil( s );
-    end = qCeil( e );
+    start = qwtCeil( s );
+    end = qwtCeil( e );
 }
 
 /*!
@@ -473,7 +473,7 @@ int QwtScaleDraw::minLabelDist( const QFont& font ) const
 
     const double sinA = qFastSin( angle ); // qreal -> double
     if ( qFuzzyCompare( sinA + 1.0, 1.0 ) )
-        return qCeil( maxDist );
+        return qwtCeil( maxDist );
 
     const int fmHeight = fm.ascent() - 2;
 
@@ -496,7 +496,7 @@ int QwtScaleDraw::minLabelDist( const QFont& font ) const
     if ( labelDist < fmHeight )
         labelDist = fmHeight;
 
-    return qCeil( labelDist );
+    return qwtCeil( labelDist );
 }
 
 /*!
@@ -570,7 +570,7 @@ int QwtScaleDraw::minLength( const QFont& font ) const
     if ( hasComponent( QwtAbstractScaleDraw::Ticks ) )
     {
         const double pw = qwtEffectivePenWidth( this );
-        lengthForTicks = qCeil( ( majorCount + minorCount ) * ( pw + 1.0 ) );
+        lengthForTicks = qwtCeil( ( majorCount + minorCount ) * ( pw + 1.0 ) );
     }
 
     return startDist + endDist + qMax( lengthForLabels, lengthForTicks );
@@ -992,7 +992,7 @@ int QwtScaleDraw::maxLabelWidth( const QFont& font ) const
         }
     }
 
-    return qCeil( maxWidth );
+    return qwtCeil( maxWidth );
 }
 
 /*!
@@ -1015,7 +1015,7 @@ int QwtScaleDraw::maxLabelHeight( const QFont& font ) const
         }
     }
 
-    return qCeil( maxHeight );
+    return qwtCeil( maxHeight );
 }
 
 void QwtScaleDraw::updateMap()

@@ -10,6 +10,8 @@
 #ifndef QWT_MATH_UTILS_H
 #define QWT_MATH_UTILS_H
 
+#include <cmath>
+
 /*
     On systems, where qreal is a float you often run into
     compiler issues with qMin/qMax because of accidentally
@@ -67,5 +69,51 @@ constexpr inline qreal qwtMaxF( double a, float b )
 {
     return ( a < b ) ? b : a;
 }
+
+/*
+    Since Qt 6.10 some additional checks/assertions have been
+    added to qFloor/qCeil when being built in debug mode.
+    As values might be from application code we don't want
+    these assertions.
+ */
+
+// #define QWT_MATH_VALUE_CHECKS
+
+#ifdef QWT_MATH_VALUE_CHECKS
+#include <qmath.h>
+#endif
+
+/*!
+    The same as qCeil without additional checks that happen
+    when Qt has been built in debug mode. 
+
+    \return Ceiling of value.
+ */
+inline int qwtCeil( qreal value )
+{
+#ifdef QWT_MATH_VALUE_CHECKS
+    return qCeil( value );
+#else
+    using std::ceil;
+    return int( ceil( value ) );
+#endif
+}
+/*!
+    The same as qFloor without additional checks that happen
+    when Qt has been built in debug mode
+
+    \return Floor of value.
+ */
+inline int qwtFloor( qreal value )
+{
+#ifdef QWT_MATH_VALUE_CHECKS
+    return qFloor( value );
+#else
+    using std::floor;
+    return int( floor( value ) );
+#endif
+}
+
+#undef QWT_MATH_VALUE_CHECKS
 
 #endif

@@ -14,6 +14,7 @@
 #include "qwt_painter.h"
 #include "qwt_graphic.h"
 #include "qwt_text.h"
+#include "qwt_math_utils.h"
 
 #include <qpainter.h>
 #include <qmath.h>
@@ -176,11 +177,11 @@ namespace
         if ( !m_vertical )
             r.setSize( QSizeF( r.height(), r.width() ) );
 
-        m_intvMin = qFloor( r.top() );
-        m_intvMax = qCeil( r.bottom() );
+        m_intvMin = qwtFloor( r.top() );
+        m_intvMax = qwtCeil( r.bottom() );
 
-        m_valueMin = qFloor( r.left() );
-        m_valueMax = qCeil( r.right() );
+        m_valueMin = qwtFloor( r.left() );
+        m_valueMax = qwtCeil( r.right() );
 
         const int steps = m_valueMax - m_valueMin + 1;
 
