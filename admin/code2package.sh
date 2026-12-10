@@ -1,8 +1,8 @@
 #! /bin/sh
 # 
-# Generates a Qwt package from the sourceforge repository
+# Generates a Qwt package from the remote git repository
 #
-# Usage: 2package.sh.sh [-b|--branch <branch>] [packagename] 
+# Usage: code2package.sh.sh [-b|--branch <branch>] [packagename] 
 # 
 
 ##########################
@@ -29,7 +29,7 @@ function downloadQwt() {
         fi
     fi
 
-    git clone -b $1 git://git.code.sf.net/p/qwt/git $2
+    git clone -b $1 https://github.com/uwerat/qwt.git $2
     if [ $? -ne 0 ]
     then
         echo "Can't access sourceforge repository"

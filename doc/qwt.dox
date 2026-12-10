@@ -51,7 +51,7 @@ to control or display values, arrays, or ranges of type double.
   - \ref controlscreenshots
 
   \section downloads Downloads
-  Stable releases or prereleases are available at the Qwt <a href="http://sourceforge.net/projects/qwt/files">project page</a>, or from the <a href="https://sourceforge.net/p/qwt/git">git repository</a>.
+  Stable releases or prereleases are available at the Qwt <a href="http://sourceforge.net/projects/qwt/files">project page</a>, or from the <a href="https://github.com/uwerat/qwt.git">git repository</a>.
 
   \section installonmainpage Installation
 
