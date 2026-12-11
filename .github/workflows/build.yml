@@ -17,11 +17,11 @@ on:
         default: '6.12.1'
         type: choice
         options:
+          - all
           - '5.6.3'
           - '5.15.9'
           - '6.8.3'
           - '6.12.1'
-          - all
 
       platform:
         description: Platform
@@ -29,10 +29,10 @@ on:
         default: windows-2022
         type: choice
         options:
+          - all
           - ubuntu-22.04
           - windows-2022
           - macos-13
-          - all
 
 permissions:
   contents: read
@@ -40,7 +40,6 @@ permissions:
 jobs:
   build:
     name: Qt ${{ matrix.qt }} / ${{ matrix.os }}
-
     runs-on: ${{ matrix.os }}
 
     strategy:
@@ -74,14 +73,6 @@ jobs:
         with:
           arch: x64
 
-      - name: Check Qt 6.12.1 packages
-        if: runner.os == 'Windows' && matrix.qt == '6.12.1'
-        continue-on-error: true
-        shell: pwsh
-        run: |
-          python -m pip install aqtinstall==3.3.0
-          python -m aqt list-qt windows desktop --arch 6.12.1
-
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
         with:
@@ -92,19 +83,6 @@ jobs:
           setup-python: false
           aqtsource: git+https://github.com/miurahr/aqtinstall.git@076e1659807d0b362a3ed684d54c2e9c775eb9c7
 
-      - name: Check build environment
-        shell: bash
-        run: |
-          python --version
-          qmake -v
-
-      - name: Check MSVC
-        if: runner.os == 'Windows'
-        shell: cmd
-        run: |
-          where cl
-          cl
-
       - name: Enable examples and tests
         shell: bash
         run: |
@@ -113,11 +91,12 @@ jobs:
       - name: Configure Qwt (Release)
         run: qmake qwt.pro CONFIG+=release CONFIG-=debug
 
-      - name: Build Qwt on Linux and macOS
+      - name: Build Qwt
+        shell: bash
         if: runner.os != 'Windows'
         run: make -j2
 
-      - name: Build Qwt on Windows
+      - name: Build Qwt
         if: runner.os == 'Windows'
         shell: cmd
         run: nmake /NOLOGO
