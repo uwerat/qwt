@@ -11,6 +11,17 @@ on:
 
   workflow_dispatch:
     inputs:
+      build_mode:
+        description: Build selection
+        required: true
+        default: single
+        type: choice
+        options:
+          - single
+          - all_qt_one_platform
+          - all_platforms_one_qt
+          - all
+
       qt_version:
         description: Qt version
         required: true
@@ -44,8 +55,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        qt: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('["{0}"]', inputs.qt_version) || '["5.6.3","5.15.9","6.8.3","6.12.1"]') }}
-        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('["{0}"]', inputs.platform) || '["ubuntu-22.04","windows-2022","macos-13"]') }}
+        qt: ${{ fromJSON(
+          github.event_name != 'workflow_dispatch' && '["5.6.3","5.15.9","6.8.3","6.12.1"]' ||
+          inputs.build_mode == 'single' && format('["{0}"]', inputs.qt_version) ||
+          inputs.build_mode == 'all_platforms_one_qt' && format('["{0}"]', inputs.qt_version) ||
+          '["5.6.3","5.15.9","6.8.3","6.12.1"]'
+          ) }}
+
+        os: ${{ fromJSON(
+          github.event_name != 'workflow_dispatch' && '["ubuntu-22.04","windows-2022","macos-13"]' ||
+          inputs.build_mode == 'single' && format('["{0}"]', inputs.platform) ||
+          inputs.build_mode == 'all_qt_one_platform' && format('["{0}"]', inputs.platform) ||
+          '["ubuntu-22.04","windows-2022","macos-13"]'
+          ) }}
 
     steps:
       - name: Checkout Qwt
