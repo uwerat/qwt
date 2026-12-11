@@ -74,6 +74,15 @@ jobs:
         with:
           arch: x64
 
+      # Diagnose available Qt 6.12.1 Windows architectures
+      - name: Check Qt 6.12.1 packages
+        if: runner.os == 'Windows' && matrix.qt == '6.12.1'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          python -m pip install aqtinstall==3.3.0
+          python -m aqt list-qt windows desktop --arch 6.12.1
+
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
         with:
@@ -88,6 +97,13 @@ jobs:
         run: |
           python --version
           qmake -v
+
+      - name: Check MSVC
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          where cl
+          cl
 
       - name: Enable examples and tests
         shell: bash
