@@ -45,12 +45,6 @@ jobs:
         with:
           arch: x64
 
-      - name: Check build environment
-        shell: bash
-        run: |
-          python --version
-          qmake -v || true
-
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
         with:
@@ -58,17 +52,21 @@ jobs:
           target: desktop
           install-deps: true
           cache: true
+          setup-python: false
 
-      - name: Show Qt version
-        run: qmake -v
+      - name: Check build environment
+        shell: bash
+        run: |
+          python --version
+          qmake -v
 
       - name: Enable examples and tests
         shell: bash
         run: |
           printf '\nQWT_CONFIG += QwtExamples QwtTests\n' >> qwtconfig.pri
 
-      - name: Configure Qwt
-        run: qmake qwt.pro
+      - name: Configure Qwt (Release)
+        run: qmake qwt.pro CONFIG+=release CONFIG-=debug
 
       - name: Build Qwt on Linux and macOS
         if: runner.os != 'Windows'
