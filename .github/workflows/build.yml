@@ -44,21 +44,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        qt:
-          - '5.6.3'
-          - '5.15.9'
-          - '6.8.3'
-          - '6.12.1'
-        os:
-          - ubuntu-22.04
-          - windows-2022
-          - macos-13
-
-    # Bei manuellem Start nur die ausgewählte Kombination bauen.
-    if: |
-      github.event_name != 'workflow_dispatch' ||
-      (matrix.qt == inputs.qt_version &&
-       matrix.os == inputs.platform)
+        qt: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('["{0}"]', inputs.qt_version) || '["5.6.3","5.15.9","6.8.3","6.12.1"]') }}
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('["{0}"]', inputs.platform) || '["ubuntu-22.04","windows-2022","macos-13"]') }}
 
     steps:
       - name: Checkout Qwt
