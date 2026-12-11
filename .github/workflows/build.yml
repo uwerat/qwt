@@ -1,0 +1,69 @@
+name: Qwt Multi-Platform Build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Qt ${{ matrix.qt }} / ${{ matrix.os }}
+
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        qt:
+          - '5.6.3'
+          - '5.15.9'
+          - '6.8.3'
+          - '6.12.1'
+        os:
+          - ubuntu-22.04
+          - macos-13
+          - windows-2022
+
+    steps:
+      - name: Checkout Qwt
+        uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ matrix.qt }}
+          target: desktop
+          install-deps: true
+          cache: true
+
+      - name: Show Qt version
+        run: |
+          qmake -v
+
+      - name: Enable examples and tests
+        shell: bash
+        run: |
+          printf '\nQWT_CONFIG += QwtExamples QwtTests\n' >> qwtconfig.pri
+
+      - name: Configure Qwt
+        run: |
+          qmake qwt.pro
+
+      - name: Setup MSVC
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Build Qwt on Linux and macOS
+        if: runner.os != 'Windows'
+        run: |
+          make -j2
+
+      - name: Build Qwt on Windows
+        if: runner.os == 'Windows'
+        run: |
+          nmake /NOLOGO
