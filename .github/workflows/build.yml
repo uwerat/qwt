@@ -2,9 +2,9 @@ name: Qwt Multi-Platform Build
 
 on:
   push:
-    branches: [master]
+    branches: [develop]
   pull_request:
-    branches: [master]
+    branches: [develop]
   workflow_dispatch:
 
 permissions:
