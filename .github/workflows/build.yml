@@ -33,6 +33,24 @@ jobs:
       - name: Checkout Qwt
         uses: actions/checkout@v4
 
+      - name: Setup Python
+        if: runner.os == 'Windows'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup MSVC
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Check build environment
+        shell: bash
+        run: |
+          python --version
+          qmake -v || true
+
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
         with:
@@ -42,8 +60,7 @@ jobs:
           cache: true
 
       - name: Show Qt version
-        run: |
-          qmake -v
+        run: qmake -v
 
       - name: Enable examples and tests
         shell: bash
@@ -51,19 +68,13 @@ jobs:
           printf '\nQWT_CONFIG += QwtExamples QwtTests\n' >> qwtconfig.pri
 
       - name: Configure Qwt
-        run: |
-          qmake qwt.pro
-
-      - name: Setup MSVC
-        if: runner.os == 'Windows'
-        uses: ilammy/msvc-dev-cmd@v1
+        run: qmake qwt.pro
 
       - name: Build Qwt on Linux and macOS
         if: runner.os != 'Windows'
-        run: |
-          make -j2
+        run: make -j2
 
       - name: Build Qwt on Windows
         if: runner.os == 'Windows'
-        run: |
-          nmake /NOLOGO
+        shell: cmd
+        run: nmake /NOLOGO
