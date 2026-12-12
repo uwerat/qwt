@@ -120,5 +120,6 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $JOBS = (Get-CimInstance Win32_Processor | Measure-Object -Property NumberOfLogicalProcessors -Sum).Sum
-          jom -j$JOBS
+          $JOBS = [Environment]::ProcessorCount
+          Write-Host "Building Qwt Release with $JOBS parallel jobs"
+          jom "-j$JOBS"
