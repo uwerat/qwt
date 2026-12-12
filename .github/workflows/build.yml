@@ -79,6 +79,11 @@ jobs:
         with:
           arch: x64
 
+      - name: Install JOM
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: choco install jom --no-progress -y
+
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
         with:
@@ -95,7 +100,7 @@ jobs:
           printf '\nQWT_CONFIG += QwtExamples QwtTests\n' >> qwtconfig.pri
 
       - name: Configure Qwt (Release)
-        run: qmake qwt.pro CONFIG+=release CONFIG-=debug
+        run: qmake qwt.pro "CONFIG-=debug_and_release debug" "CONFIG+=release"
 
       - name: Build Qwt (Linux)
         if: runner.os == 'Linux'
@@ -112,6 +117,9 @@ jobs:
           make -j"$JOBS"
 
       - name: Build Qwt (Windows)
+     - name: Build Qwt (Windows)
         if: runner.os == 'Windows'
-        shell: cmd
-        run: nmake /NOLOGO
+        shell: pwsh
+        run: |
+          $JOBS = (Get-CimInstance Win32_Processor | Measure-Object -Property NumberOfLogicalProcessors -Sum).Sum
+          jom -j$JOBS
