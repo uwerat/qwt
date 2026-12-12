@@ -14,25 +14,25 @@ on:
       qt_version:
         description: Qt version
         required: true
-        default: '6.12.1'
+        default: all
         type: choice
         options:
-          - all
           - '5.6.3'
           - '5.15.9'
           - '6.8.3'
           - '6.12.1'
+          - all
 
       platform:
         description: Platform
         required: true
-        default: windows-2022
+        default: all
         type: choice
         options:
-          - all
           - ubuntu-22.04
           - windows-2022
           - macos-13
+          - all
 
 permissions:
   contents: read
@@ -66,6 +66,12 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: '3.14'
+
+      - name: Setup Python
+        if: runner.os == 'Linux'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Setup MSVC
         if: runner.os == 'Windows'
