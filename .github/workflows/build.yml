@@ -100,7 +100,7 @@ jobs:
           printf '\nQWT_CONFIG += QwtExamples QwtTests\n' >> qwtconfig.pri
 
       - name: Configure Qwt (Release)
-        run: qmake qwt.pro "CONFIG-=debug_and_release debug" "CONFIG+=release"
+        run: qmake qwt.pro CONFIG+=release CONFIG-=debug CONFIG-=debug_and_release
 
       - name: Build Qwt (Linux)
         if: runner.os == 'Linux'
