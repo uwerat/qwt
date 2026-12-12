@@ -97,12 +97,21 @@ jobs:
       - name: Configure Qwt (Release)
         run: qmake qwt.pro CONFIG+=release CONFIG-=debug
 
-      - name: Build Qwt
+      - name: Build Qwt (Linux)
+        if: runner.os == 'Linux'
         shell: bash
-        if: runner.os != 'Windows'
-        run: make -j2
+        run: |
+          JOBS=$(nproc)
+          make -j"$JOBS"
 
-      - name: Build Qwt
+      - name: Build Qwt (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          JOBS=$(sysctl -n hw.ncpu)
+          make -j"$JOBS"
+
+      - name: Build Qwt (Windows)
         if: runner.os == 'Windows'
         shell: cmd
         run: nmake /NOLOGO
