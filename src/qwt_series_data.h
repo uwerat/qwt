@@ -13,6 +13,7 @@
 #include "qwt_global.h"
 #include "qwt_samples.h"
 #include "qwt_point_3d.h"
+#include "qwt_qt_compat.h"
 
 #include <qvector.h>
 #include <qrect.h>
@@ -55,23 +56,15 @@ class QwtSeriesData
     //! Destructor
     virtual ~QwtSeriesData();
 
-#ifndef QWT_PYTHON_WRAPPER
-
     //! \return Number of samples
-    virtual size_t size() const = 0;
+    virtual qwtsizetype size() const = 0;
 
     /*!
        Return a sample
        \param i Index
        \return Sample at position i
      */
-    virtual T sample( size_t i ) const = 0;
-
-#else
-    // Needed for generating the python bindings, but not for using them !
-    virtual size_t size() const { return 0; }
-    virtual T sample( size_t i ) const { return T(); }
-#endif
+    virtual T sample( qwtsizetype i ) const = 0;
 
     /*!
         Returns the first sample in the list.
@@ -171,7 +164,7 @@ class QwtArraySeriesData : public QwtSeriesData< T >
     const QVector< T > samples() const;
 
     //! \return Number of samples
-    size_t size() const override;
+    qwtsizetype size() const override;
 
     /*!
        \return Sample at a specific position
@@ -179,7 +172,7 @@ class QwtArraySeriesData : public QwtSeriesData< T >
        \param index Index
        \return Sample at position index
      */
-    T sample( size_t index ) const override;
+    T sample( qwtsizetype index ) const override;
 
   protected:
     //! Vector of samples
@@ -211,13 +204,13 @@ const QVector< T > QwtArraySeriesData< T >::samples() const
 }
 
 template< typename T >
-size_t QwtArraySeriesData< T >::size() const
+qwtsizetype QwtArraySeriesData< T >::size() const
 {
     return m_samples.size();
 }
 
 template< typename T >
-T QwtArraySeriesData< T >::sample( size_t i ) const
+T QwtArraySeriesData< T >::sample( qwtsizetype i ) const
 {
     return m_samples[ static_cast< int >( i ) ];
 }

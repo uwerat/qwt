@@ -12,6 +12,7 @@
 
 #include "qwt_global.h"
 #include "qwt_series_data.h"
+#include "qwt_qt_compat.h"
 
 /*!
    \brief Bridge between QwtSeriesStore and QwtPlotSeriesItem
@@ -28,7 +29,6 @@ class QwtAbstractSeriesStore
     virtual ~QwtAbstractSeriesStore() {}
 
   protected:
-#ifndef QWT_PYTHON_WRAPPER
     //! dataChanged() indicates, that the series has been changed.
     virtual void dataChanged() = 0;
 
@@ -42,14 +42,7 @@ class QwtAbstractSeriesStore
     virtual QRectF dataRect() const = 0;
 
     //! \return Number of samples
-    virtual size_t dataSize() const = 0;
-#else
-    // Needed for generating the python bindings, but not for using them !
-    virtual void dataChanged() {}
-    virtual void setRectOfInterest( const QRectF& ) {}
-    virtual QRectF dataRect() const { return QRectF( 0.0, 0.0, -1.0, -1.0 ); }
-    virtual size_t dataSize() const { return 0; }
-#endif
+    virtual qwtsizetype dataSize() const = 0;
 };
 
 /*!
@@ -100,7 +93,7 @@ class QwtSeriesStore : public virtual QwtAbstractSeriesStore
        \return Number of samples of the series
        \sa setData(), QwtSeriesData<T>::size()
      */
-    size_t dataSize() const override;
+    qwtsizetype dataSize() const override;
 
     /*!
        \return Bounding rectangle of the series
@@ -172,7 +165,7 @@ void QwtSeriesStore< T >::setData( QwtSeriesData< T >* series )
 }
 
 template< typename T >
-size_t QwtSeriesStore< T >::dataSize() const
+qwtsizetype QwtSeriesStore< T >::dataSize() const
 {
     if ( m_series == nullptr )
         return 0;

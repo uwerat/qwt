@@ -53,12 +53,12 @@ double CircularBuffer::referenceTime() const
     return m_referenceTime;
 }
 
-size_t CircularBuffer::size() const
+qwtsizetype CircularBuffer::size() const
 {
     return m_values.size();
 }
 
-QPointF CircularBuffer::sample( size_t i ) const
+QPointF CircularBuffer::sample( qwtsizetype i ) const
 {
     const int size = m_values.size();
 
