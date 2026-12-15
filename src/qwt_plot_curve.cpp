@@ -65,8 +65,8 @@ static qwtsizetype qwtVerifyRange(
     if ( size < 1 )
         return 0;
 
-    i1 = qBound( 0, i1, size - 1 );
-    i2 = qBound( 0, i2, size - 1 );
+    i1 = qBound<qwtsizetype>( 0, i1, size - 1 );
+    i2 = qBound<qwtsizetype>( 0, i2, size - 1 );
 
     if ( i1 > i2 )
         qSwap( i1, i2 );

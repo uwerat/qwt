@@ -22,11 +22,8 @@ CONFIG           -= depend_includepath
 
 lessThan(QT_MAJOR_VERSION, 6) {
 
-    lessThan(QT_MINOR_VERSION, 15) {
-        # too many warnings from old Qt headers
-        CONFIG += qtsystemincludes
-    }
-
+    # too many warnings from old Qt headers
+    CONFIG += qtsystemincludes
 }
 
 CONFIG += c++11
