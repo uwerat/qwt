@@ -10,6 +10,7 @@
 #ifndef QWT_MATH_UTILS_H
 #define QWT_MATH_UTILS_H
 
+#include "qwt_qt_compat.h"
 #include <cmath>
 
 /*
@@ -68,6 +69,30 @@ constexpr inline qreal qwtMaxF( float a, double b )
 constexpr inline qreal qwtMaxF( double a, float b )
 {
     return ( a < b ) ? b : a;
+}
+
+//! \return Maximum of a and b.
+constexpr inline qwtsizetype qwtMax( int a, qwtsizetype b )
+{
+    return qMax( static_cast< qwtsizetype >( a ), b );
+}
+
+//! \return Maximum of a and b.
+constexpr inline qwtsizetype qwtMax( qwtsizetype a, int b )
+{
+    return qMax( a, static_cast< qwtsizetype >( b ) );
+}
+
+//! \return Minimum of a and b.
+constexpr inline qwtsizetype qwtMin( int a, qwtsizetype b )
+{
+    return qMin( static_cast< qwtsizetype >( a ), b );
+}
+
+//! \return Minimum of a and b.
+constexpr inline qwtsizetype qwtMin( qwtsizetype a, int b )
+{
+    return qMin( a, static_cast< qwtsizetype >( b ) );
 }
 
 /*

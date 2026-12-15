@@ -226,11 +226,15 @@ void QwtPlotSpectroCurve::drawSeries( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
     const QRectF& canvasRect, int from, int to ) const
 {
-    if ( !painter || dataSize() <= 0 )
+    if ( painter == nullptr )
+        return;
+
+    const auto n = dataSize();
+    if ( n <= 0 )
         return;
 
     if ( to < 0 )
-        to = dataSize() - 1;
+        to = n - 1;
 
     if ( from < 0 )
         from = 0;

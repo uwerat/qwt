@@ -373,9 +373,11 @@ void QwtPlotCurve::drawSeries( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
     const QRectF& canvasRect, int from, int to ) const
 {
-    const size_t numSamples = dataSize();
+    if ( painter == nullptr )
+        return;
 
-    if ( !painter || numSamples <= 0 )
+    const auto numSamples = dataSize();
+    if ( numSamples <= 0 )
         return;
 
     if ( to < 0 )
@@ -385,12 +387,6 @@ void QwtPlotCurve::drawSeries( QPainter* painter,
     {
         painter->save();
         painter->setPen( m_data->pen );
-
-        /*
-           Qt 4.0.0 is slow when drawing lines, but it's even
-           slower when the painter has a brush. So we don't
-           set the brush before we really need it.
-         */
 
         drawCurve( painter, m_data->style, xMap, yMap, canvasRect, from, to );
         painter->restore();
@@ -1046,7 +1042,7 @@ int QwtPlotCurve::closestPoint( const QPointF& pos, double* dist ) const
     if ( ( plot == nullptr ) || !plot->isAxisValid( xAxis() ) || !plot->isAxisValid( yAxis() ) )
         return -1;
 
-    const size_t numSamples = dataSize();
+    const auto numSamples = dataSize();
     if ( numSamples <= 0 )
         return -1;
 

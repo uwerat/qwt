@@ -89,7 +89,7 @@ class QWT_EXPORT QwtPolarCurve : public QwtPolarItem
     void setData( QwtSeriesData< QwtPointPolar >* data );
     inline const QwtSeriesData< QwtPointPolar >* data() const;
 
-    size_t dataSize() const;
+    qwtsizetype dataSize() const;
     inline QwtPointPolar sample( int i ) const;
 
     void setPen( const QPen& );

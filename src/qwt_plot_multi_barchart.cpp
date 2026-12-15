@@ -289,9 +289,9 @@ QwtPlotMultiBarChart::ChartStyle QwtPlotMultiBarChart::style() const
  */
 QRectF QwtPlotMultiBarChart::boundingRect() const
 {
-    const size_t numSamples = dataSize();
+    const auto numSamples = dataSize();
 
-    if ( numSamples == 0 )
+    if ( numSamples <= 0 )
         return QwtPlotSeriesItem::boundingRect();
 
     const double baseLine = baseline();
@@ -319,7 +319,7 @@ QRectF QwtPlotMultiBarChart::boundingRect() const
 
         const QwtSeriesData< QwtSetSample >* series = data();
 
-        for ( size_t i = 0; i < numSamples; i++ )
+        for ( qwtsizetype i = 0; i < numSamples; i++ )
         {
             const QwtSetSample sample = series->sample( i );
             if ( i == 0 )

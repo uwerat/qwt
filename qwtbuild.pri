@@ -18,9 +18,8 @@ CONFIG           += silent
 CONFIG           -= depend_includepath
 
 # CONFIG += sanitize
-# CONFIG += pedantic
-
-# CONFIG += qtsystemincludes
+CONFIG += pedantic
+CONFIG += qtsystemincludes
 
 lessThan(QT_MAJOR_VERSION, 6) {
 
@@ -98,6 +97,7 @@ linux {
 
             # checks qwt code does not pass, but should be able to
             # QMAKE_CXXFLAGS   *= -Wconversion 
+            QMAKE_CXXFLAGS   *= -Wsign-conversion 
 
             # checks qwt code does not pass
 

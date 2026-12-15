@@ -172,8 +172,7 @@ QwtPlotBarChart::LegendMode QwtPlotBarChart::legendMode() const
  */
 QRectF QwtPlotBarChart::boundingRect() const
 {
-    const size_t numSamples = dataSize();
-    if ( numSamples == 0 )
+    if ( dataSize() <= 0 )
         return QwtPlotSeriesItem::boundingRect();
 
     QRectF rect = QwtPlotSeriesItem::boundingRect();
@@ -406,10 +405,10 @@ QList< QwtLegendData > QwtPlotBarChart::legendData() const
 
     if ( m_data->legendMode == LegendBarTitles )
     {
-        const size_t numSamples = dataSize();
+        const auto numSamples = dataSize();
         list.reserve( numSamples );
 
-        for ( size_t i = 0; i < numSamples; i++ )
+        for ( auto i = 0; i < numSamples; i++ )
         {
             QwtLegendData data;
 

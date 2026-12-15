@@ -12,8 +12,9 @@
 
 #include "qwt_global.h"
 #include "qwt_series_data.h"
+#include "qwt_math_utils.h"
 
-#include <cstring>
+#include <algorithm>
 
 /*!
    \brief Interface for iterating over two QVector<T> objects.
@@ -215,11 +216,16 @@ QwtPointArrayData< T >::QwtPointArrayData(
 template< typename T >
 QwtPointArrayData< T >::QwtPointArrayData( const T* x, const T* y, qwtsizetype size )
 {
-    m_x.resize( size );
-    std::memcpy( m_x.data(), x, size * sizeof( T ) );
+    const auto n = qwtMax( 0, size );
 
-    m_y.resize( size );
-    std::memcpy( m_y.data(), y, size * sizeof( T ) );
+    m_x.resize( n );
+    m_y.resize( n );
+
+    if ( n > 0 )
+    {
+        std::copy_n( x, n, m_x.data() );
+        std::copy_n( y, n, m_y.data() );
+    }
 }
 
 //! \return Size of the data set
@@ -278,8 +284,12 @@ QwtValuePointData< T >::QwtValuePointData( const QVector< T >& y )
 template< typename T >
 QwtValuePointData< T >::QwtValuePointData( const T* y, qwtsizetype size )
 {
-    m_y.resize( size );
-    std::memcpy( m_y.data(), y, size * sizeof( T ) );
+    const auto n = qwtMax( 0, size );
+
+    m_y.resize( n );
+
+    if ( n > 0 )
+        std::copy_n( y, n, m_y.data() );
 }
 
 //! \return Size of the data set
@@ -298,7 +308,7 @@ qwtsizetype QwtValuePointData< T >::size() const
 template< typename T >
 QPointF QwtValuePointData< T >::sample( qwtsizetype index ) const
 {
-    return QPointF( index, m_y[int( index )] );
+    return QPointF( index, m_y[ index ] );
 }
 
 //! \return Array of the y-values
@@ -326,7 +336,7 @@ template< typename T >
 QwtCPointerData< T >::QwtCPointerData( const T* x, const T* y, qwtsizetype size )
     : m_x( x )
     , m_y( y )
-    , m_size( size )
+    , m_size( qwtMax( 0, size ) )
 {
 }
 
@@ -346,7 +356,7 @@ qwtsizetype QwtCPointerData< T >::size() const
 template< typename T >
 QPointF QwtCPointerData< T >::sample( qwtsizetype index ) const
 {
-    return QPointF( m_x[int( index )], m_y[int( index )] );
+    return QPointF( m_x[ index ], m_y[ index ] );
 }
 
 //! \return Array of the x-values
@@ -379,7 +389,7 @@ const T* QwtCPointerData< T >::yData() const
 template< typename T >
 QwtCPointerValueData< T >::QwtCPointerValueData( const T* y, qwtsizetype size )
     : m_y( y )
-    , m_size( size )
+    , m_size( qwtMax( 0, size ) )
 {
 }
 
@@ -399,7 +409,7 @@ qwtsizetype QwtCPointerValueData< T >::size() const
 template< typename T >
 QPointF QwtCPointerValueData< T >::sample( qwtsizetype index ) const
 {
-    return QPointF( index, m_y[ int( index ) ] );
+    return QPointF( index, m_y[ index ] );
 }
 
 //! \return Array of the y-values
