@@ -12,6 +12,7 @@
 #include "qwt_pixel_matrix.h"
 #include "qwt_series_data.h"
 #include "qwt_math.h"
+#include "qwt_qt_compat.h"
 
 #include <qpolygon.h>
 #include <qimage.h>
@@ -44,7 +45,7 @@ static inline double qwtRoundValueF( double value )
 }
 
 static Qt::Orientation qwtProbeOrientation(
-    const QwtSeriesData< QPointF >* series, int from, int to )
+    const QwtSeriesData< QPointF >* series, qwtsizetype from, qwtsizetype to )
 {
     if ( to - from < 20 )
     {
@@ -62,7 +63,7 @@ static Qt::Orientation qwtProbeOrientation(
     const bool isIncreasing = xn > x0;
 
     double x1 = x0;
-    for ( int i = from + step; i < to; i += step )
+    for ( auto i = from + step; i < to; i += step )
     {
         const double x2 = series->sample( i ).x();
         if ( x2 != x1 )
@@ -185,7 +186,7 @@ namespace
 
 template< class Polygon, class Point, class PolygonQuadrupel >
 static Polygon qwtMapPointsQuad( const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QwtSeriesData< QPointF >* series, int from, int to )
+    const QwtSeriesData< QPointF >* series, qwtsizetype from, qwtsizetype to )
 {
     const QPointF sample0 = series->sample( from );
 
@@ -246,7 +247,7 @@ static Polygon qwtMapPointsQuad( const Polygon& polyline )
 
 template< class Polygon, class Point >
 static Polygon qwtMapPointsQuad( const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QwtSeriesData< QPointF >* series, int from, int to )
+    const QwtSeriesData< QPointF >* series, qwtsizetype from, qwtsizetype to )
 {
     Polygon polyline;
     if ( from > to )

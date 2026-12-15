@@ -96,7 +96,7 @@ QRectF qwtBoundingRectT( const QwtSeriesData< T >& series,
     if ( to < from )
         return boundingRect;
 
-    int i;
+    qwtsizetype i;
     for ( i = from; i <= to; i++ )
     {
         const QRectF rect = qwtBoundingRect( series.sample( i ) );
