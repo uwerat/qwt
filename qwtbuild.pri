@@ -48,6 +48,11 @@ sanitize {
 
 CONFIG           += release
 
+VER_MAJ           = $${QWT_VER_MAJ}
+VER_MIN           = $${QWT_VER_MIN}
+VER_PAT           = $${QWT_VER_PAT}
+VERSION           = $${QWT_VERSION}
+
 linux {
 
     pedantic {
