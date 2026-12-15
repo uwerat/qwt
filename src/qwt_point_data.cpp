@@ -124,7 +124,7 @@ QRectF QwtSyntheticPointData::boundingRect() const
  */
 QPointF QwtSyntheticPointData::sample( qwtsizetype index ) const
 {
-    if ( index >= m_size )
+    if ( index < 0 || index >= m_size )
         return QPointF( 0, 0 );
 
     const double xValue = x( index );
@@ -145,7 +145,7 @@ QPointF QwtSyntheticPointData::sample( qwtsizetype index ) const
 
    \sa interval(), rectOfInterest(), y()
  */
-double QwtSyntheticPointData::x( uint index ) const
+double QwtSyntheticPointData::x( qwtsizetype index ) const
 {
     const QwtInterval& interval = m_interval.isValid() ?
         m_interval : m_intervalOfInterest;

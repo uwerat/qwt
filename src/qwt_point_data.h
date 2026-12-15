@@ -177,7 +177,7 @@ class QWT_EXPORT QwtSyntheticPointData : public QwtSeriesData< QPointF >
        \return Corresponding y value
      */
     virtual double y( double x ) const = 0;
-    virtual double x( uint index ) const;
+    virtual double x( qwtsizetype index ) const;
 
     void setRectOfInterest( const QRectF& ) override;
     QRectF rectOfInterest() const;
@@ -244,7 +244,8 @@ qwtsizetype QwtPointArrayData< T >::size() const
 template< typename T >
 QPointF QwtPointArrayData< T >::sample( qwtsizetype index ) const
 {
-    return QPointF( m_x[int( index )], m_y[int( index )] );
+    return QPointF( m_x[ qwtToQtIndex( index ) ],
+        m_y[ qwtToQtIndex( index ) ] );
 }
 
 //! \return Array of the x-values
@@ -308,7 +309,7 @@ qwtsizetype QwtValuePointData< T >::size() const
 template< typename T >
 QPointF QwtValuePointData< T >::sample( qwtsizetype index ) const
 {
-    return QPointF( index, m_y[ index ] );
+    return QPointF( index, m_y[ qwtToQtIndex( index ) ] );
 }
 
 //! \return Array of the y-values
