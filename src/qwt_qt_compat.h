@@ -14,9 +14,14 @@
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
     using qwtsizetype = qsizetype;
+    constexpr qsizetype qwtToQtIndex( qwtsizetype index ) { return index; }
+
 #else
     #include <cstddef>
     using qwtsizetype = std::ptrdiff_t;
+
+    constexpr int qwtToQtIndex( qwtsizetype index )
+        { return static_cast< int >( index ); }
 #endif
 
 #endif

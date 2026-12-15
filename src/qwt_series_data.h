@@ -212,7 +212,7 @@ qwtsizetype QwtArraySeriesData< T >::size() const
 template< typename T >
 T QwtArraySeriesData< T >::sample( qwtsizetype i ) const
 {
-    return m_samples[ static_cast< int >( i ) ];
+    return m_samples[ qwtToQtIndex( i ) ];
 }
 
 //! Interface for iterating over an array of points
@@ -279,7 +279,7 @@ QWT_EXPORT QRectF qwtBoundingRect( const QwtSeriesData< QwtVectorFieldSample >&,
 
       QLineF curveLineAt( const QwtPlotCurve *curve, double x )
       {
-          int index = qwtUpperSampleIndex<QPointF>(
+          auto index = qwtUpperSampleIndex<QPointF>(
  * curve->data(), x, compareX() );
 
           if ( index == -1 &&
@@ -313,18 +313,18 @@ template< typename T, typename LessThan >
 inline qwtsizetype qwtUpperSampleIndex( const QwtSeriesData< T >& series,
     double value, LessThan lessThan  )
 {
-    const int indexMax = series.size() - 1;
+    const qwtsizetype indexMax = series.size() - 1;
 
     if ( indexMax < 0 || !lessThan( value, series.sample( indexMax ) ) )
         return -1;
 
-    int indexMin = 0;
-    int n = indexMax;
+    qwtsizetype indexMin = 0;
+    qwtsizetype n = indexMax;
 
     while ( n > 0 )
     {
-        const int half = n >> 1;
-        const int indexMid = indexMin + half;
+        const qwtsizetype half = n >> 1;
+        const qwtsizetype indexMid = indexMin + half;
 
         if ( lessThan( value, series.sample( indexMid ) ) )
         {
