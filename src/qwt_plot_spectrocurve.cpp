@@ -260,7 +260,7 @@ void QwtPlotSpectroCurve::drawSeries( QPainter* painter,
  */
 void QwtPlotSpectroCurve::drawDots( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     if ( !m_data->colorRange.isValid() )
         return;
@@ -273,7 +273,7 @@ void QwtPlotSpectroCurve::drawDots( QPainter* painter,
 
     const QwtSeriesData< QwtPoint3D >* series = data();
 
-    for ( int i = from; i <= to; i++ )
+    for ( auto i = from; i <= to; i++ )
     {
         const QwtPoint3D sample = series->sample( i );
 

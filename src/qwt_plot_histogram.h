@@ -126,15 +126,15 @@ class QWT_EXPORT QwtPlotHistogram
 
     void drawColumns( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        int from, int to ) const;
+        qwtsizetype from, qwtsizetype to ) const;
 
     void drawOutline( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        int from, int to ) const;
+        qwtsizetype from, qwtsizetype to ) const;
 
     void drawLines( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        int from, int to ) const;
+        qwtsizetype from, qwtsizetype to ) const;
 
   private:
     void flushPolygon( QPainter*, double baseLine, QPolygonF& ) const;

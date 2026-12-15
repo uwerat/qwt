@@ -20,7 +20,7 @@
  */
 QwtSyntheticPointData::QwtSyntheticPointData(
         qwtsizetype size, const QwtInterval& interval )
-    : m_size( size )
+    : m_size( qwtMax( 0, size ) )
     , m_interval( interval )
 {
 }

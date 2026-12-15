@@ -112,7 +112,8 @@ namespace
         LinesRenderer( Qt::Orientation,
             const QwtScaleMap&, const QwtScaleMap&, const QRectF& );
 
-        void addSamples( const QwtSeriesData< QwtIntervalSample >*, int from, int to );
+        void addSamples( const QwtSeriesData< QwtIntervalSample >*,
+            qwtsizetype from, qwtsizetype to );
 
         QVector< QLine > fillLines;
         QVector< QLine > borderLines;
@@ -197,7 +198,7 @@ namespace
     }
 
     void LinesRenderer::addSamples(
-        const QwtSeriesData< QwtIntervalSample >* samples, int from, int to )
+        const QwtSeriesData< QwtIntervalSample >* samples, qwtsizetype from, qwtsizetype to )
     {
         const double v1 = m_valueMap.invTransform( m_valueMin );
         const double v2 = m_valueMap.invTransform( m_valueMax );
@@ -206,7 +207,7 @@ namespace
 
         if ( from >= 0 )
         {
-            for ( int i = from; i <= to; i++ )
+            for ( auto i = from; i <= to; i++ )
             {
                 if ( addSample( samples->sample( i ) ) )
                     break;
