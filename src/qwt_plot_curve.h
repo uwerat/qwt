@@ -250,17 +250,17 @@ class QWT_EXPORT QwtPlotCurve
     void setLegendAttributes( LegendAttributes );
     LegendAttributes legendAttributes() const;
 
-    void setRawSamples( const double* xData, const double* yData, int size );
-    void setRawSamples( const float* xData, const float* yData, int size );
+    void setRawSamples( const double* xData, const double* yData, qwtsizetype size );
+    void setRawSamples( const float* xData, const float* yData, qwtsizetype size );
 
-    void setRawSamples( const double* yData, int size );
-    void setRawSamples( const float* yData, int size );
+    void setRawSamples( const double* yData, qwtsizetype size );
+    void setRawSamples( const float* yData, qwtsizetype size );
 
-    void setSamples( const double* xData, const double* yData, int size );
-    void setSamples( const float* xData, const float* yData, int size );
+    void setSamples( const double* xData, const double* yData, qwtsizetype size );
+    void setSamples( const float* xData, const float* yData, qwtsizetype size );
 
-    void setSamples( const double* yData, int size );
-    void setSamples( const float* yData, int size );
+    void setSamples( const double* yData, qwtsizetype size );
+    void setSamples( const float* yData, qwtsizetype size );
 
     void setSamples( const QVector< double >& yData );
     void setSamples( const QVector< float >& yData );

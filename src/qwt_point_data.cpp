@@ -8,6 +8,7 @@
  *****************************************************************************/
 
 #include "qwt_point_data.h"
+#include "qwt_math_utils.h"
 
 /*!
    Constructor
@@ -32,7 +33,7 @@ QwtSyntheticPointData::QwtSyntheticPointData(
  */
 void QwtSyntheticPointData::setSize( qwtsizetype size )
 {
-    m_size = size;
+    m_size = qwtMax( 0, size );
 }
 
 /*!

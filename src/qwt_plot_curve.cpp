@@ -1315,7 +1315,7 @@ void QwtPlotCurve::setSamples( const QVector< QPointF >& samples )
    \sa QwtCPointerData
  */
 void QwtPlotCurve::setRawSamples(
-    const double* xData, const double* yData, int size )
+    const double* xData, const double* yData, qwtsizetype size )
 {
     setData( new QwtCPointerData< double >( xData, yData, size ) );
 }
@@ -1335,7 +1335,7 @@ void QwtPlotCurve::setRawSamples(
    \sa QwtCPointerData
  */
 void QwtPlotCurve::setRawSamples(
-    const float* xData, const float* yData, int size )
+    const float* xData, const float* yData, qwtsizetype size )
 {
     setData( new QwtCPointerData< float >( xData, yData, size ) );
 }
@@ -1356,7 +1356,7 @@ void QwtPlotCurve::setRawSamples(
 
    \sa QwtCPointerData
  */
-void QwtPlotCurve::setRawSamples( const double* yData, int size )
+void QwtPlotCurve::setRawSamples( const double* yData, qwtsizetype size )
 {
     setData( new QwtCPointerValueData< double >( yData, size ) );
 }
@@ -1377,7 +1377,7 @@ void QwtPlotCurve::setRawSamples( const double* yData, int size )
 
    \sa QwtCPointerData
  */
-void QwtPlotCurve::setRawSamples( const float* yData, int size )
+void QwtPlotCurve::setRawSamples( const float* yData, qwtsizetype size )
 {
     setData( new QwtCPointerValueData< float >( yData, size ) );
 }
@@ -1394,7 +1394,7 @@ void QwtPlotCurve::setRawSamples( const float* yData, int size )
    \sa QwtPointArrayData
  */
 void QwtPlotCurve::setSamples(
-    const double* xData, const double* yData, int size )
+    const double* xData, const double* yData, qwtsizetype size )
 {
     setData( new QwtPointArrayData< double >( xData, yData, size ) );
 }
@@ -1411,7 +1411,7 @@ void QwtPlotCurve::setSamples(
    \sa QwtPointArrayData
  */
 void QwtPlotCurve::setSamples(
-    const float* xData, const float* yData, int size )
+    const float* xData, const float* yData, qwtsizetype size )
 {
     setData( new QwtPointArrayData< float >( xData, yData, size ) );
 }
@@ -1455,7 +1455,7 @@ void QwtPlotCurve::setSamples( const QVector< float >& xData,
 
    \sa QwtValuePointData
  */
-void QwtPlotCurve::setSamples( const double* yData, int size )
+void QwtPlotCurve::setSamples( const double* yData, qwtsizetype size )
 {
     setData( new QwtValuePointData< double >( yData, size ) );
 }
@@ -1471,7 +1471,7 @@ void QwtPlotCurve::setSamples( const double* yData, int size )
 
    \sa QwtValuePointData
  */
-void QwtPlotCurve::setSamples( const float* yData, int size )
+void QwtPlotCurve::setSamples( const float* yData, qwtsizetype size )
 {
     setData( new QwtValuePointData< float >( yData, size ) );
 }
