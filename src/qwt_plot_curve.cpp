@@ -1036,7 +1036,7 @@ double QwtPlotCurve::baseline() const
    \note closestPoint() implements a dumb algorithm, that iterates
         over all points
  */
-int QwtPlotCurve::closestPoint( const QPointF& pos, double* dist ) const
+qwtsizetype QwtPlotCurve::closestPoint( const QPointF& pos, double* dist ) const
 {
     const QwtPlot* plot = this->plot();
 
@@ -1052,7 +1052,7 @@ int QwtPlotCurve::closestPoint( const QPointF& pos, double* dist ) const
     const QwtScaleMap xMap = plot->canvasMap( xAxis() );
     const QwtScaleMap yMap = plot->canvasMap( yAxis() );
 
-    int index = -1;
+    qwtsizetype index = -1;
     double dmin = 1.0e10;
 
     for ( qwtsizetype i = 0; i < numSamples; i++ )
@@ -1090,7 +1090,8 @@ int QwtPlotCurve::closestPoint( const QPointF& pos, double* dist ) const
 
    \sa qwtUpperSampleIndex()
  */
-int QwtPlotCurve::adjacentPoint( Qt::Orientation orientation, qreal value ) const
+qwtsizetype QwtPlotCurve::adjacentPoint(
+    Qt::Orientation orientation, qreal value ) const
 {
     const QwtSeriesData< QPointF >* data = this->data();
     if ( data == nullptr )
