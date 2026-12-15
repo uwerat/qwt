@@ -300,7 +300,7 @@ QwtColumnRect QwtPlotBarChart::columnRect(
    \param yMap y map
    \param canvasRect Contents rect of the canvas
    \param boundingInterval Bounding interval of sample values
-   \param index Index of the sample
+   \param sampleIndex Index of the sample
    \param sample Value of the sample
 
    \sa drawSeries()
@@ -308,12 +308,12 @@ QwtColumnRect QwtPlotBarChart::columnRect(
 void QwtPlotBarChart::drawSample( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
     const QRectF& canvasRect, const QwtInterval& boundingInterval,
-    int index, const QPointF& sample ) const
+    qwtsizetype sampleIndex, const QPointF& sample ) const
 {
     const QwtColumnRect barRect = columnRect( xMap, yMap,
         canvasRect, boundingInterval, sample );
 
-    drawBar( painter, index, sample, barRect );
+    drawBar( painter, sampleIndex, sample, barRect );
 }
 
 /*!
@@ -325,11 +325,10 @@ void QwtPlotBarChart::drawSample( QPainter* painter,
    \param rect Bounding rectangle of the bar
  */
 void QwtPlotBarChart::drawBar( QPainter* painter,
-    int sampleIndex, const QPointF& sample,
+    qwtsizetype sampleIndex, const QPointF& sample,
     const QwtColumnRect& rect ) const
 {
-    const QwtColumnSymbol* specialSym =
-        specialSymbol( sampleIndex, sample );
+    const auto specialSym = specialSymbol( sampleIndex, sample );
 
     const QwtColumnSymbol* sym = specialSym;
     if ( sym == nullptr )
@@ -361,7 +360,7 @@ void QwtPlotBarChart::drawBar( QPainter* painter,
    \return nullptr, indicating to use the default symbol
  */
 QwtColumnSymbol* QwtPlotBarChart::specialSymbol(
-    int sampleIndex, const QPointF& sample ) const
+    qwtsizetype sampleIndex, const QPointF& sample ) const
 {
     Q_UNUSED( sampleIndex );
     Q_UNUSED( sample );
@@ -382,7 +381,7 @@ QwtColumnSymbol* QwtPlotBarChart::specialSymbol(
    \return An empty text
    \sa LegendBarTitles
  */
-QwtText QwtPlotBarChart::barTitle( int sampleIndex ) const
+QwtText QwtPlotBarChart::barTitle( qwtsizetype sampleIndex ) const
 {
     Q_UNUSED( sampleIndex );
     return QwtText();

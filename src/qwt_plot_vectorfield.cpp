@@ -52,7 +52,7 @@ static QwtInterval qwtMagnitudeRange(
     double min = s0.vx * s0.vx + s0.vy * s0.vy;
     double max = min;
 
-    for ( uint i = 1; i < series->size(); i++ )
+    for ( qwtsizetype i = 1; i < series->size(); i++ )
     {
         const QwtVectorFieldSample s = series->sample( i );
         const double l = s.vx * s.vx + s.vy * s.vy;

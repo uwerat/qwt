@@ -51,7 +51,7 @@ static inline int qwtInterpolated( int from, int to, double ratio )
     return qRound( from + ratio * ( to - from ) );
 }
 
-static int qwtStartIndex( int from, double min, double max,
+static qwtsizetype qwtStartIndex( qwtsizetype from, double min, double max,
     const QwtSeriesData< QwtIntervalSample >* samples )
 {
     /*
@@ -78,7 +78,7 @@ static int qwtStartIndex( int from, double min, double max,
         }
     };
 
-    int idx;
+    qwtsizetype idx;
 
     if ( samples->firstSample().value < samples->lastSample().value )
     {
