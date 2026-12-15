@@ -87,30 +87,38 @@ QRectF qwtBoundingRectT( const QwtSeriesData< T >& series,
 {
     QRectF boundingRect( 1.0, 1.0, -2.0, -2.0 ); // invalid;
 
+    const qwtsizetype numSamples = series.size();
+
     if ( from < 0 )
         from = 0;
 
-    if ( to < 0 )
-        to = series.size() - 1;
+    if ( to < 0 || to >= numSamples )
+        to = numSamples - 1;
 
     if ( to < from )
         return boundingRect;
 
-    qwtsizetype i;
-    for ( i = from; i <= to; i++ )
+    auto i = from;
+
+    while( true )
     {
-        const QRectF rect = qwtBoundingRect( series.sample( i ) );
+        const auto rect = qwtBoundingRect( series.sample( i ) );
         if ( rect.width() >= 0.0 && rect.height() >= 0.0 )
         {
             boundingRect = rect;
             i++;
             break;
         }
+
+        if ( i == to )
+            return boundingRect;
+
+        i++;
     }
 
-    for ( ; i <= to; i++ )
+    while(true)
     {
-        const QRectF rect = qwtBoundingRect( series.sample( i ) );
+        const auto rect = qwtBoundingRect( series.sample( i ) );
         if ( rect.width() >= 0.0 && rect.height() >= 0.0 )
         {
             boundingRect.setLeft( qMin( boundingRect.left(), rect.left() ) );
@@ -118,6 +126,11 @@ QRectF qwtBoundingRectT( const QwtSeriesData< T >& series,
             boundingRect.setTop( qMin( boundingRect.top(), rect.top() ) );
             boundingRect.setBottom( qMax( boundingRect.bottom(), rect.bottom() ) );
         }
+
+        if ( i == to )
+            break;
+
+        i++;
     }
 
     return boundingRect;
