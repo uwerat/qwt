@@ -110,7 +110,7 @@ QRectF qwtBoundingRectT( const QwtSeriesData< T >& series,
             break;
         }
 
-        if ( i == to )
+        if ( i >= to )
             return boundingRect;
 
         i++;
