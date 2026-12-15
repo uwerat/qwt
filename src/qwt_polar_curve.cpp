@@ -24,7 +24,7 @@ static inline bool qwtInsidePole( const QwtScaleMap& map, double radius )
     return map.isInverting() ? ( radius > map.s1() ) : ( radius < map.s1() );
 }
 
-static int qwtVerifyRange(
+static qwtsizetype qwtVerifyRange(
     qwtsizetype size, qwtsizetype& i1, qwtsizetype& i2 )
 {
     if ( size < 1 )

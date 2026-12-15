@@ -1154,7 +1154,7 @@ qreal QwtPlotCurve::interpolatedValueAt( Qt::Orientation orientation, double val
         if ( value < br.left() || value > br.right() )
             return qQNaN();
 
-        const int index = adjacentPoint( orientation, value );
+        const auto index = adjacentPoint( orientation, value );
 
         if ( index == -1 )
         {
@@ -1176,7 +1176,7 @@ qreal QwtPlotCurve::interpolatedValueAt( Qt::Orientation orientation, double val
         if ( value < br.top() || value > br.bottom() )
             return qQNaN();
 
-        const int index = adjacentPoint( orientation, value );
+        const auto index = adjacentPoint( orientation, value );
 
         if ( index == -1 )
         {
