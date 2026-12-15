@@ -416,7 +416,7 @@ void QwtPlotCurve::drawSeries( QPainter* painter,
  */
 void QwtPlotCurve::drawCurve( QPainter* painter, int style,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     switch ( style )
     {
@@ -463,7 +463,7 @@ void QwtPlotCurve::drawCurve( QPainter* painter, int style,
  */
 void QwtPlotCurve::drawLines( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     if ( from > to )
         return;
@@ -572,7 +572,7 @@ void QwtPlotCurve::drawLines( QPainter* painter,
  */
 void QwtPlotCurve::drawSticks( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     Q_UNUSED( canvasRect )
 
@@ -593,7 +593,7 @@ void QwtPlotCurve::drawSticks( QPainter* painter,
 
     const QwtSeriesData< QPointF >* series = data();
 
-    for ( int i = from; i <= to; i++ )
+    for ( auto i = from; i <= to; i++ )
     {
         const QPointF sample = series->sample( i );
         double xi = xMap.transform( sample.x() );
@@ -627,7 +627,7 @@ void QwtPlotCurve::drawSticks( QPainter* painter,
  */
 void QwtPlotCurve::drawDots( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     const QColor color = painter->pen().color();
 
@@ -676,7 +676,7 @@ void QwtPlotCurve::drawDots( QPainter* painter,
     {
         const QwtSeriesData< QPointF >* series = data();
 
-        for ( int i = from; i <= to; i++ )
+        for ( auto i = from; i <= to; i++ )
         {
             const QPointF sample = series->sample( i );
 
@@ -728,7 +728,7 @@ void QwtPlotCurve::drawDots( QPainter* painter,
  */
 void QwtPlotCurve::drawSteps( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     const bool doAlign = QwtPainter::roundingAlignment( painter );
 
@@ -741,7 +741,7 @@ void QwtPlotCurve::drawSteps( QPainter* painter,
 
     const QwtSeriesData< QPointF >* series = data();
 
-    int i, ip;
+    qwtsizetype i, ip;
     for ( i = from, ip = 0; i <= to; i++, ip += 2 )
     {
         const QPointF sample = series->sample( i );
@@ -966,7 +966,7 @@ void QwtPlotCurve::closePolyline( QPainter* painter,
  */
 void QwtPlotCurve::drawSymbols( QPainter* painter, const QwtSymbol& symbol,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     QwtPointMapper mapper;
     mapper.setFlag( QwtPointMapper::RoundPoints,
@@ -977,11 +977,11 @@ void QwtPlotCurve::drawSymbols( QPainter* painter, const QwtSymbol& symbol,
     const QRectF clipRect = qwtIntersectedClipRect( canvasRect, painter );
     mapper.setBoundingRect( clipRect );
 
-    const int chunkSize = 500;
+    const qwtsizetype chunkSize = 500;
 
-    for ( int i = from; i <= to; i += chunkSize )
+    for ( auto i = from; i <= to; i += chunkSize )
     {
-        const int n = qMin( chunkSize, to - i + 1 );
+        const auto n = qMin( chunkSize, to - i + 1 );
 
         const QPolygonF points = mapper.toPointsF( xMap, yMap,
             data(), i, i + n - 1 );
