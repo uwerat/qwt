@@ -56,7 +56,7 @@ class QWT_EXPORT QwtPlotSpectroCurve
     QwtInterval& colorRange() const;
 
     void drawSeries( QPainter*, const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const override;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const override;
 
     void setPenWidth( double );
     double penWidth() const;

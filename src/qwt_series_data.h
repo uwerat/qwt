@@ -233,26 +233,26 @@ typedef QwtArraySeriesData< QwtVectorFieldSample > QwtVectorFieldData;
 //!  Interface for iterating over an array of OHLC samples
 typedef QwtArraySeriesData< QwtOHLCSample > QwtTradingChartData;
 
-QWT_EXPORT QRectF qwtBoundingRect(
-    const QwtSeriesData< QPointF >&, int from = 0, int to = -1 );
+QWT_EXPORT QRectF qwtBoundingRect( const QwtSeriesData< QPointF >&,
+    qwtsizetype from = 0, qwtsizetype to = -1 );
 
-QWT_EXPORT QRectF qwtBoundingRect(
-    const QwtSeriesData< QwtPoint3D >&, int from = 0, int to = -1 );
+QWT_EXPORT QRectF qwtBoundingRect( const QwtSeriesData< QwtPoint3D >&,
+    qwtsizetype from = 0, qwtsizetype to = -1 );
 
-QWT_EXPORT QRectF qwtBoundingRect(
-    const QwtSeriesData< QwtPointPolar >&, int from = 0, int to = -1 );
+QWT_EXPORT QRectF qwtBoundingRect( const QwtSeriesData< QwtPointPolar >&,
+    qwtsizetype from = 0, qwtsizetype to = -1 );
 
-QWT_EXPORT QRectF qwtBoundingRect(
-    const QwtSeriesData< QwtIntervalSample >&, int from = 0, int to = -1 );
+QWT_EXPORT QRectF qwtBoundingRect( const QwtSeriesData< QwtIntervalSample >&,
+    qwtsizetype from = 0, qwtsizetype to = -1 );
 
-QWT_EXPORT QRectF qwtBoundingRect(
-    const QwtSeriesData< QwtSetSample >&, int from = 0, int to = -1 );
+QWT_EXPORT QRectF qwtBoundingRect( const QwtSeriesData< QwtSetSample >&,
+    qwtsizetype from = 0, qwtsizetype to = -1 );
 
-QWT_EXPORT QRectF qwtBoundingRect(
-    const QwtSeriesData< QwtOHLCSample >&, int from = 0, int to = -1 );
+QWT_EXPORT QRectF qwtBoundingRect( const QwtSeriesData< QwtOHLCSample >&,
+    qwtsizetype from = 0, qwtsizetype to = -1 );
 
-QWT_EXPORT QRectF qwtBoundingRect(
-    const QwtSeriesData< QwtVectorFieldSample >&, int from = 0, int to = -1 );
+QWT_EXPORT QRectF qwtBoundingRect( const QwtSeriesData< QwtVectorFieldSample >&,
+    qwtsizetype from = 0, qwtsizetype to = -1 );
 
 /*!
     Binary search for a sorted series of samples
@@ -310,7 +310,7 @@ QWT_EXPORT QRectF qwtBoundingRect(
         by the lessThan object
  */
 template< typename T, typename LessThan >
-inline int qwtUpperSampleIndex( const QwtSeriesData< T >& series,
+inline qwtsizetype qwtUpperSampleIndex( const QwtSeriesData< T >& series,
     double value, LessThan lessThan  )
 {
     const int indexMax = series.size() - 1;

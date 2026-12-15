@@ -18,8 +18,7 @@ CONFIG           += silent
 CONFIG           -= depend_includepath
 
 # CONFIG += sanitize
-CONFIG += pedantic
-CONFIG += qtsystemincludes
+# CONFIG += pedantic
 
 lessThan(QT_MAJOR_VERSION, 6) {
 
@@ -159,6 +158,7 @@ qtsystemincludes {
     # when being built with modern compilers
 
     QMAKE_CXXFLAGS += \
+        -isystem $$[QT_INSTALL_HEADERS] \
         -isystem $$[QT_INSTALL_HEADERS]/QtCore \
         -isystem $$[QT_INSTALL_HEADERS]/QtConcurrent \
         -isystem $$[QT_INSTALL_HEADERS]/QtGui \

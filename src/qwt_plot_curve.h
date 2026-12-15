@@ -305,7 +305,7 @@ class QWT_EXPORT QwtPlotCurve
 
     void drawSeries( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const override;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const override;
 
     QwtGraphic legendIcon( int index, const QSizeF& ) const override;
 

@@ -224,7 +224,7 @@ double QwtPlotSpectroCurve::penWidth() const
  */
 void QwtPlotSpectroCurve::drawSeries( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     if ( painter == nullptr )
         return;

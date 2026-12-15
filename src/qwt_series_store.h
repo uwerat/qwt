@@ -87,7 +87,7 @@ class QwtSeriesStore : public virtual QwtAbstractSeriesStore
         \param index Index
         \return Sample at position index
      */
-    T sample( int index ) const;
+    T sample( qwtsizetype index ) const;
 
     /*!
        \return Number of samples of the series
@@ -148,7 +148,7 @@ inline const QwtSeriesData< T >* QwtSeriesStore< T >::data() const
 }
 
 template< typename T >
-inline T QwtSeriesStore< T >::sample( int index ) const
+inline T QwtSeriesStore< T >::sample( qwtsizetype index ) const
 {
     return m_series ? m_series->sample( index ) : T();
 }

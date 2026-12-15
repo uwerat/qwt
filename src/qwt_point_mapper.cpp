@@ -284,8 +284,8 @@ class QwtDotsCommand
 {
   public:
     const QwtSeriesData< QPointF >* series;
-    int from;
-    int to;
+    qwtsizetype from;
+    qwtsizetype to;
     QRgb rgb;
 };
 

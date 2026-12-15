@@ -59,7 +59,8 @@ static void qwtUpdateLegendIconSize( QwtPlotCurve* curve )
     }
 }
 
-static int qwtVerifyRange( int size, int& i1, int& i2 )
+static qwtsizetype qwtVerifyRange(
+    qwtsizetype size, qwtsizetype& i1, qwtsizetype& i2 )
 {
     if ( size < 1 )
         return 0;
@@ -371,7 +372,7 @@ const QBrush& QwtPlotCurve::brush() const
  */
 void QwtPlotCurve::drawSeries( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     if ( painter == nullptr )
         return;
@@ -1054,7 +1055,7 @@ int QwtPlotCurve::closestPoint( const QPointF& pos, double* dist ) const
     int index = -1;
     double dmin = 1.0e10;
 
-    for ( uint i = 0; i < numSamples; i++ )
+    for ( qwtsizetype i = 0; i < numSamples; i++ )
     {
         const QPointF sample = series->sample( i );
 

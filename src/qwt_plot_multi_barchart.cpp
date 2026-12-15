@@ -361,7 +361,7 @@ QRectF QwtPlotMultiBarChart::boundingRect() const
  */
 void QwtPlotMultiBarChart::drawSeries( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     if ( to < 0 )
         to = dataSize() - 1;
