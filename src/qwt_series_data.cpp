@@ -116,7 +116,7 @@ QRectF qwtBoundingRectT( const QwtSeriesData< T >& series,
         i++;
     }
 
-    while(true)
+    while( true )
     {
         const auto rect = qwtBoundingRect( series.sample( i ) );
         if ( rect.width() >= 0.0 && rect.height() >= 0.0 )

@@ -444,7 +444,7 @@ static inline Polygon qwtToPolylineFiltered(
     points[0].ry() = round( yMap.transform( sample0.y() ) );
 
     int pos = 0;
-    for ( int i = from + 1; i <= to; i++ )
+    for ( auto i = from + 1; i <= to; i++ )
     {
         const QPointF sample = series->sample( i );
 
@@ -472,7 +472,7 @@ template< class Round >
 static inline QPolygonF qwtToPolylineFilteredF(
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
     const QwtSeriesData< QPointF >* series,
-    int from, int to, Round round )
+    qwtsizetype from, qwtsizetype to, Round round )
 {
     return qwtToPolylineFiltered< QPolygonF, QPointF >(
         xMap, yMap, series, from, to, round );
@@ -493,7 +493,7 @@ static inline Polygon qwtToPointsFiltered(
     QwtPixelMatrix pixelMatrix( boundingRect.toAlignedRect() );
 
     int numPoints = 0;
-    for ( int i = from; i <= to; i++ )
+    for ( auto i = from; i <= to; i++ )
     {
         const QPointF sample = series->sample( i );
 
@@ -913,7 +913,7 @@ QImage QwtPointMapper::toImage(
         {
             const QPoint pos = rect.topLeft();
 
-            const int index0 = from + i * numPoints;
+            const auto index0 = from + i * numPoints;
             if ( i == numThreads - 1 )
             {
                 command.from = index0;
