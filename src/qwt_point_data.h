@@ -15,6 +15,7 @@
 #include "qwt_math_utils.h"
 
 #include <algorithm>
+#include <limits>
 
 /*!
    \brief Interface for iterating over two QVector<T> objects.
@@ -211,12 +212,21 @@ QwtPointArrayData< T >::QwtPointArrayData(
    \param x Array of x values
    \param y Array of y values
    \param size Size of the x and y arrays
+
+   \warning With Qt5 size will be silently bounded to an integer
    \sa QwtPlotCurve::setData(), QwtPlotCurve::setSamples()
  */
 template< typename T >
 QwtPointArrayData< T >::QwtPointArrayData( const T* x, const T* y, qwtsizetype size )
 {
-    const auto n = qwtMax( 0, size );
+    size = qwtMax( 0, size );
+
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+    size = qwtMin( size, std::numeric_limits< int >::max() );
+#endif
+
+    using SizeType = decltype(m_x.size());
+    const auto n = static_cast< SizeType >( size );
 
     m_x.resize( n );
     m_y.resize( n );
@@ -327,8 +337,8 @@ const QVector< T >& QwtValuePointData< T >::yData() const
    \param size Size of the x and y arrays
 
    \warning The programmer must assure that the memory blocks referenced
-           by the pointers remain valid during the lifetime of the
-           QwtPlotCPointer object.
+            by the pointers remain valid during the lifetime of the
+            QwtPlotCPointer object.
 
    \sa QwtPlotCurve::setData(), QwtPlotCurve::setRawSamples()
  */
