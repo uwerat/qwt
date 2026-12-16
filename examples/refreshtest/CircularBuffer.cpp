@@ -60,9 +60,9 @@ qwtsizetype CircularBuffer::size() const
 
 QPointF CircularBuffer::sample( qwtsizetype i ) const
 {
-    const int size = m_values.size();
+    const auto size = m_values.size();
 
-    int index = m_startIndex + i;
+    auto index = m_startIndex + i;
     if ( index >= size )
         index -= size;
 
