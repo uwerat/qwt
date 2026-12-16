@@ -289,13 +289,22 @@ QwtValuePointData< T >::QwtValuePointData( const QVector< T >& y )
    Constructor
 
    \param y Array of y values
-   \param size Size of the x and y arrays
+   \param size Size of the y array
+
+   \warning With Qt5 size will be silently bounded to an integer
    \sa QwtPlotCurve::setData(), QwtPlotCurve::setSamples()
  */
 template< typename T >
 QwtValuePointData< T >::QwtValuePointData( const T* y, qwtsizetype size )
 {
-    const auto n = qwtMax( 0, size );
+    size = qwtMax( 0, size );
+
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+    size = qwtMin( size, std::numeric_limits< int >::max() );
+#endif
+
+    using SizeType = decltype(m_y.size());
+    const auto n = static_cast< SizeType >( size );
 
     m_y.resize( n );
 
