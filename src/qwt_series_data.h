@@ -212,7 +212,7 @@ qwtsizetype QwtArraySeriesData< T >::size() const
 template< typename T >
 T QwtArraySeriesData< T >::sample( qwtsizetype i ) const
 {
-    return m_samples[ qwtToQtIndex( i ) ];
+    return m_samples[ qwtQtIndexCast( i ) ];
 }
 
 //! Interface for iterating over an array of points

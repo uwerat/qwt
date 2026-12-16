@@ -14,13 +14,19 @@
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
     using qwtsizetype = qsizetype;
-    constexpr qsizetype qwtToQtIndex( qwtsizetype index ) { return index; }
+    constexpr qsizetype qwtQtIndexCast( qwtsizetype index ) { return index; }
 
 #else
     #include <cstddef>
     using qwtsizetype = std::ptrdiff_t;
 
-    constexpr int qwtToQtIndex( qwtsizetype index )
+    /*
+        Qt5 container use ints and can't make use of the range of a qwtsizetype
+        It is up to the application to avoid Qt containers, when having such huge
+        data. This cast does not solve anything it is  for suppressing
+        compiler warnings only.
+     */
+    constexpr int qwtQtIndexCast( qwtsizetype index )
         { return static_cast< int >( index ); }
 #endif
 

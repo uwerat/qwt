@@ -39,7 +39,7 @@ static inline QRectF qwtBoundingRect( const QwtSetSample& sample )
     double minY = sample.set[0];
     double maxY = sample.set[0];
 
-    for ( int i = 1; i < sample.set.size(); i++ )
+    for ( qwtsizetype i = 1; i < sample.set.size(); i++ )
     {
         if ( sample.set[i] < minY )
             minY = sample.set[i];

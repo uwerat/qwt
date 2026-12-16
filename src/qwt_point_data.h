@@ -254,8 +254,8 @@ qwtsizetype QwtPointArrayData< T >::size() const
 template< typename T >
 QPointF QwtPointArrayData< T >::sample( qwtsizetype index ) const
 {
-    return QPointF( m_x[ qwtToQtIndex( index ) ],
-        m_y[ qwtToQtIndex( index ) ] );
+    const auto idx = qwtQtIndexCast( index );
+    return QPointF( m_x[ idx ], m_y[ idx ] );
 }
 
 //! \return Array of the x-values
@@ -328,7 +328,8 @@ qwtsizetype QwtValuePointData< T >::size() const
 template< typename T >
 QPointF QwtValuePointData< T >::sample( qwtsizetype index ) const
 {
-    return QPointF( index, m_y[ qwtToQtIndex( index ) ] );
+    const auto idx = qwtQtIndexCast( index );
+    return QPointF( idx, m_y[ idx ] );
 }
 
 //! \return Array of the y-values

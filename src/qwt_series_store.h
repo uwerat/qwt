@@ -85,7 +85,10 @@ class QwtSeriesStore : public virtual QwtAbstractSeriesStore
 
     /*!
         \param index Index
-        \return Sample at position index
+        \return Sample at index
+
+        \note The index must be in the range [0, size()).
+              No range checking might be performed.
      */
     T sample( qwtsizetype index ) const;
 
