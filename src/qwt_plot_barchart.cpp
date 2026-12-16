@@ -87,7 +87,7 @@ void QwtPlotBarChart::setSamples(
     QVector< QPointF > points;
     points.reserve( samples.size() );
 
-    for ( int i = 0; i < samples.size(); i++ )
+    for ( qwtsizetype i = 0; i < samples.size(); i++ )
         points += QPointF( i, samples[ i ] );
 
     setData( new QwtPointSeriesData( points ) );
