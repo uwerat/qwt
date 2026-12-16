@@ -18,15 +18,8 @@
 
 // QWT_VERSION is (major << 16) + (minor << 8) + patch.
 
-#define QWT_VERSION       0x060800
-#define QWT_VERSION_STR   "6.8.0"
-
-#if defined( _MSC_VER ) /* MSVC Compiler */
-/* template-class specialization 'identifier' is already instantiated */
-#pragma warning(disable: 4660)
-/* inherits via dominance */
-#pragma warning(disable: 4250)
-#endif // _MSC_VER
+#define QWT_VERSION       0x060400
+#define QWT_VERSION_STR   "6.4.0"
 
 #ifdef QWT_DLL
 

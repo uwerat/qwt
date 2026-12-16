@@ -30,7 +30,6 @@ class QwtInterval;
 class QwtText;
 template< typename T > class QList;
 
-#define QWT_AXIS_COMPAT 0 // flag to disable compatibilities - will be removed later
 #define QWT_DUMMY_ID 0 // dummy id to help for migrating the code - will be removed later
 
 /*!
@@ -238,28 +237,6 @@ class QWT_EXPORT QwtPlot : public QFrame, public QwtPlotDict
 
     virtual QVariant itemToInfo( QwtPlotItem* ) const;
     virtual QwtPlotItem* infoToItem( const QVariant& ) const;
-
-#if QWT_AXIS_COMPAT
-    enum Axis
-    {
-        yLeft   = QwtAxis::YLeft,
-        yRight  = QwtAxis::YRight,
-        xBottom = QwtAxis::XBottom,
-        xTop    = QwtAxis::XTop,
-
-        axisCnt = QwtAxis::AxisCount
-    };
-
-    void enableAxis( int axisId, bool on = true )
-    {
-        setAxisVisible( axisId, on );
-    }
-
-    bool axisEnabled( int axisId ) const
-    {
-        return isAxisVisible( axisId );
-    }
-#endif
 
   Q_SIGNALS:
     /*!

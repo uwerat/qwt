@@ -20,15 +20,10 @@ CONFIG           -= depend_includepath
 # CONFIG += sanitize
 # CONFIG += pedantic
 
-# CONFIG += qtsystemincludes
-
 lessThan(QT_MAJOR_VERSION, 6) {
 
-    lessThan(QT_MINOR_VERSION, 15) {
-        # too many warnings from old Qt headers
-        CONFIG += qtsystemincludes
-    }
-
+    # too many warnings from old Qt headers
+    CONFIG += qtsystemincludes
 }
 
 CONFIG += c++11
@@ -51,20 +46,9 @@ sanitize {
 # release/debug mode
 ######################################################################
 
-win32 {
-    # On Windows you can't mix release and debug libraries.
-    # The designer is built in release mode. If you like to use it
-    # you need a release version. For your own application development you
-    # might need a debug version.
-    # Enable debug_and_release + build_all if you want to build both.
+CONFIG           += release
 
-    CONFIG           += debug_and_release
-    CONFIG           += build_all
-}
-else {
-
-    CONFIG           += release
-
+!win32 {
     VER_MAJ           = $${QWT_VER_MAJ}
     VER_MIN           = $${QWT_VER_MIN}
     VER_PAT           = $${QWT_VER_PAT}
@@ -116,6 +100,7 @@ linux {
 
             # checks qwt code does not pass, but should be able to
             # QMAKE_CXXFLAGS   *= -Wconversion 
+            QMAKE_CXXFLAGS   *= -Wsign-conversion 
 
             # checks qwt code does not pass
 
@@ -176,19 +161,22 @@ qtsystemincludes {
     # of compiler warnings in Qt headers of old Qt versions
     # when being built with modern compilers
 
-    QMAKE_CXXFLAGS += \
-        -isystem $$[QT_INSTALL_HEADERS]/QtCore \
-        -isystem $$[QT_INSTALL_HEADERS]/QtConcurrent \
-        -isystem $$[QT_INSTALL_HEADERS]/QtGui \
-        -isystem $$[QT_INSTALL_HEADERS]/QtWidgets \
-        -isystem $$[QT_INSTALL_HEADERS]/QtPrintSupport \
+    unix {
+        QMAKE_CXXFLAGS += \
+            -isystem $$[QT_INSTALL_HEADERS] \
+            -isystem $$[QT_INSTALL_HEADERS]/QtCore \
+            -isystem $$[QT_INSTALL_HEADERS]/QtConcurrent \
+            -isystem $$[QT_INSTALL_HEADERS]/QtGui \
+            -isystem $$[QT_INSTALL_HEADERS]/QtWidgets \
+            -isystem $$[QT_INSTALL_HEADERS]/QtPrintSupport \
 
-    contains(QWT_CONFIG, QwtSvg) {
-        QMAKE_CXXFLAGS += -isystem $$[QT_INSTALL_HEADERS]/QtSvg
-    }
+        contains(QWT_CONFIG, QwtSvg) {
+            QMAKE_CXXFLAGS += -isystem $$[QT_INSTALL_HEADERS]/QtSvg
+        }
 
-    contains(QWT_CONFIG, QwtOpenGL) {
-        QMAKE_CXXFLAGS += -isystem $$[QT_INSTALL_HEADERS]/QtOpenGL
+        contains(QWT_CONFIG, QwtOpenGL) {
+            QMAKE_CXXFLAGS += -isystem $$[QT_INSTALL_HEADERS]/QtOpenGL
+        }
     }
 }
 
