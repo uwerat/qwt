@@ -219,10 +219,10 @@ QwtPointArrayData< T >::QwtPointArrayData(
 template< typename T >
 QwtPointArrayData< T >::QwtPointArrayData( const T* x, const T* y, qwtsizetype size )
 {
-    size = qwtMax( 0, size );
+    size = qwtNormalizedIndex( size );
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    size = qwtMin( size, std::numeric_limits< int >::max() );
+    size = qMin<qwtsizetype>( size, std::numeric_limits< int >::max() );
 #endif
 
     using SizeType = decltype(m_x.size());
@@ -297,10 +297,10 @@ QwtValuePointData< T >::QwtValuePointData( const QVector< T >& y )
 template< typename T >
 QwtValuePointData< T >::QwtValuePointData( const T* y, qwtsizetype size )
 {
-    size = qwtMax( 0, size );
+    size = qwtNormalizedIndex( size );
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    size = qwtMin( size, std::numeric_limits< int >::max() );
+    size = qMin<qwtsizetype>( size, std::numeric_limits< int >::max() );
 #endif
 
     using SizeType = decltype(m_y.size());
@@ -356,7 +356,7 @@ template< typename T >
 QwtCPointerData< T >::QwtCPointerData( const T* x, const T* y, qwtsizetype size )
     : m_x( x )
     , m_y( y )
-    , m_size( qwtMax( 0, size ) )
+    , m_size( qwtNormalizedIndex( size ) )
 {
 }
 
@@ -409,7 +409,7 @@ const T* QwtCPointerData< T >::yData() const
 template< typename T >
 QwtCPointerValueData< T >::QwtCPointerValueData( const T* y, qwtsizetype size )
     : m_y( y )
-    , m_size( qwtMax( 0, size ) )
+    , m_size( qwtNormalizedIndex( size ) )
 {
 }
 

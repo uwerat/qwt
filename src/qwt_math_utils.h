@@ -71,28 +71,15 @@ constexpr inline qreal qwtMaxF( double a, float b )
     return ( a < b ) ? b : a;
 }
 
-//! \return Maximum of a and b.
-constexpr inline qwtsizetype qwtMax( int a, qwtsizetype b )
-{
-    return qMax( static_cast< qwtsizetype >( a ), b );
-}
+/*!
+    \brief Returns a non-negative index.
 
-//! \return Maximum of a and b.
-constexpr inline qwtsizetype qwtMax( qwtsizetype a, int b )
+    If \a index is negative, 0 is returned.
+    Otherwise, \a index is returned unchanged.
+*/
+constexpr inline qwtsizetype qwtNormalizedIndex( qwtsizetype index )
 {
-    return qMax( a, static_cast< qwtsizetype >( b ) );
-}
-
-//! \return Minimum of a and b.
-constexpr inline qwtsizetype qwtMin( int a, qwtsizetype b )
-{
-    return qMin( static_cast< qwtsizetype >( a ), b );
-}
-
-//! \return Minimum of a and b.
-constexpr inline qwtsizetype qwtMin( qwtsizetype a, int b )
-{
-    return qMin( a, static_cast< qwtsizetype >( b ) );
+    return ( index >= 0 ) ? index : 0;
 }
 
 /*

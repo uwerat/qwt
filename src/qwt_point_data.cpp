@@ -20,7 +20,7 @@
  */
 QwtSyntheticPointData::QwtSyntheticPointData(
         qwtsizetype size, const QwtInterval& interval )
-    : m_size( qwtMax( 0, size ) )
+    : m_size( qwtNormalizedIndex( size ) )
     , m_interval( interval )
 {
 }
@@ -33,7 +33,7 @@ QwtSyntheticPointData::QwtSyntheticPointData(
  */
 void QwtSyntheticPointData::setSize( qwtsizetype size )
 {
-    m_size = qwtMax( 0, size );
+    m_size = qwtNormalizedIndex( size );
 }
 
 /*!
