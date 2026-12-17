@@ -20,42 +20,146 @@
 
 /*!
    \brief Base class for plot items representing a series of samples
+
+   \tparam T Sample type
  */
 template< typename T >
 class QwtPlotSeriesItem : public QwtPlotItem
 {
   public:
+    /*!
+       Constructor
+
+       The item contains no series.
+     */
     QwtPlotSeriesItem();
+
+    /*!
+       Constructor
+
+       \param title Title of the plot item
+     */
     explicit QwtPlotSeriesItem( const QwtText& title );
 
+    //! Destructor
     ~QwtPlotSeriesItem() override;
 
-    void setOrientation( Qt::Orientation );
+    /*!
+       Set the orientation of the item.
+
+       The orientation() might be used in a specific way by a plot item.
+       For example, QwtPlotCurve uses it to identify how to display the curve
+       in QwtPlotCurve::Steps or QwtPlotCurve::Sticks style.
+
+       \param orientation Orientation
+       \sa orientation()
+     */
+    void setOrientation( Qt::Orientation orientation );
+
+    /*!
+       \return Orientation of the plot item
+       \sa setOrientation()
+     */
     Qt::Orientation orientation() const;
 
-    void draw( QPainter*, const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect ) const override;
+    /*!
+       \brief Draw the complete series
 
+       \param painter Painter
+       \param xMap Maps x-values into pixel coordinates.
+       \param yMap Maps y-values into pixel coordinates.
+       \param canvasRect Contents rectangle of the canvas
+     */
+    void draw( QPainter* painter, const QwtScaleMap& xMap,
+        const QwtScaleMap& yMap, const QRectF& canvasRect ) const override;
+
+    /*!
+       Draw a subset of the samples
+
+       \param painter Painter
+       \param xMap Maps x-values into pixel coordinates.
+       \param yMap Maps y-values into pixel coordinates.
+       \param canvasRect Contents rectangle of the canvas
+       \param from Index of the first sample to be painted
+       \param to Index of the last sample to be painted. If to < 0 the
+             series will be painted to its last sample.
+     */
     virtual void drawSeries( QPainter* painter,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
         const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const = 0;
 
+    /*!
+       \return Bounding rectangle of the series
+       \sa dataRect()
+     */
     QRectF boundingRect() const override;
 
-    void updateScaleDiv( const QwtScaleDiv&, const QwtScaleDiv& ) override;
+    /*!
+       Set the rectangle of interest for the series data from the scale
+       divisions.
 
+       \param xScaleDiv Scale division of the x axis
+       \param yScaleDiv Scale division of the y axis
+       \sa setRectOfInterest()
+     */
+    void updateScaleDiv( const QwtScaleDiv& xScaleDiv,
+        const QwtScaleDiv& yScaleDiv ) override;
+
+    /*!
+       Assign a series of samples
+
+       \param series Data
+       \warning The item takes ownership of the data object, deleting it
+                when it is no longer used.
+     */
     void setData( QwtSeriesData< T >* series );
+
+    //! \return The series data
     QwtSeriesData< T >* data();
+
+    //! \return The series data
     const QwtSeriesData< T >* data() const;
 
+    /*!
+       \param index Index
+       \return Sample at index
+
+       \note The index must be in the range [0, dataSize()).
+             No range checking might be performed.
+     */
     T sample( qwtsizetype index ) const;
+
+    /*!
+       \return Number of samples in the series
+       \sa setData(), QwtSeriesData<T>::size()
+     */
     virtual qwtsizetype dataSize() const;
+
+    /*!
+       \return Bounding rectangle of the series, or an invalid rectangle
+               when no series is stored
+       \sa QwtSeriesData<T>::boundingRect()
+     */
     virtual QRectF dataRect() const;
+
+    /*!
+       Set the rectangle of interest for the series
+
+       \param rect Rectangle of interest
+       \sa QwtSeriesData<T>::setRectOfInterest()
+     */
     virtual void setRectOfInterest( const QRectF& rect );
 
+    /*!
+       Replace a series without deleting the previous one
+
+       \param series New series
+       \return Previously assigned series
+     */
     QwtSeriesData< T >* swapData( QwtSeriesData< T >* series );
 
   protected:
+    //! Indicates that the series has changed
     virtual void dataChanged();
 
   private:
