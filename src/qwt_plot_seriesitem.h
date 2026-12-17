@@ -20,7 +20,7 @@
    \brief Template base class for plot items representing a series of samples
  */
 template< typename T >
-class QWT_EXPORT QwtPlotSeriesItem : public QwtAbstractSeriesItem
+class QwtPlotSeriesItem : public QwtAbstractSeriesItem
 {
   public:
     explicit QwtPlotSeriesItem( const QString& title = QString() );
