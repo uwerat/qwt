@@ -12,12 +12,12 @@
 
 #include "qwt_global.h"
 #include "qwt_qt_compat.h"
+#include "qwt_plot_seriesitem.h"
 
 #include <qobject.h>
 #include <memory>
 
 class QRegion;
-class QwtPlotAbstractSeriesItem;
 
 /*!
     \brief Painter object trying to paint incrementally
@@ -87,12 +87,45 @@ class QWT_EXPORT QwtPlotDirectPainter : public QObject
     void setClipRegion( const QRegion& );
     QRegion clipRegion() const;
 
-    void drawSeries( QwtPlotAbstractSeriesItem*, qwtsizetype from, qwtsizetype to );
+    /*!
+       \brief Draw a set of samples from a series item incrementally
+
+       When observing a measurement while it is running, new samples can be
+       displayed without triggering a complete redraw of the canvas.
+
+       \tparam T Sample type
+       \param seriesItem Item to be painted
+       \param from Index of the first sample to be painted
+       \param to Index of the last sample to be painted. If to < 0 the
+             series will be painted to its last sample.
+     */
+    template< typename T >
+    void drawSeries( QwtPlotSeriesItem< T >* seriesItem,
+        qwtsizetype from, qwtsizetype to )
+    {
+        drawSeriesImpl( seriesItem, from, to,
+            []( QwtPlotItem* item, QPainter* painter,
+                const QwtScaleMap& xMap, const QwtScaleMap& yMap,
+                const QRectF& canvasRect, qwtsizetype sampleFrom,
+                qwtsizetype sampleTo )
+            {
+                static_cast< QwtPlotSeriesItem< T >* >( item )->drawSeries(
+                    painter, xMap, yMap, canvasRect, sampleFrom, sampleTo );
+            } );
+    }
+
     void reset();
 
     bool eventFilter( QObject*, QEvent* ) override;
 
   private:
+    using DrawSeriesFunction = void (*)( QwtPlotItem*, QPainter*,
+        const QwtScaleMap&, const QwtScaleMap&, const QRectF&,
+        qwtsizetype, qwtsizetype );
+
+    void drawSeriesImpl( QwtPlotItem*, qwtsizetype from, qwtsizetype to,
+        DrawSeriesFunction );
+
     class PrivateData;
     std::unique_ptr< PrivateData > m_data;
 };

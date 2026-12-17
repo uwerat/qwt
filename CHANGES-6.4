@@ -40,11 +40,11 @@ Qwt 6.4.0
   Unfortunately this affects the API of several virtual methods and
   overloaded methods need to be adjusted.
 
-- QwtSeriesStore removed
+- QwtSeriesStore and QwtPlotAbstractSeriesItem removed
 
-  Series data storage is now part of the templated QwtPlotSeriesItem<T>.
-  QwtPlotAbstractSeriesItem remains as the non-templated base class for APIs
-  that handle series items independently of their sample type.
+  Series data storage, rendering and scale handling are now implemented by
+  the templated QwtPlotSeriesItem<T>. QwtPlotDirectPainter::drawSeries() is
+  now templated and takes a QwtPlotSeriesItem<T>.
 
 - QwtPlotAbstractBarChart replaced by QwtPlotBarChartLayout
 

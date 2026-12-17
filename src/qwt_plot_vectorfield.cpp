@@ -736,7 +736,7 @@ QRectF QwtPlotVectorField::boundingRect() const
      */
 #endif
 
-    return QwtPlotAbstractSeriesItem::boundingRect();
+    return QwtPlotSeriesItem< QwtVectorFieldSample >::boundingRect();
 }
 
 /*!
@@ -1014,5 +1014,5 @@ void QwtPlotVectorField::drawSymbol( QPainter* painter,
 void QwtPlotVectorField::dataChanged()
 {
     m_data->boundingMagnitudeRange.invalidate();
-    QwtPlotAbstractSeriesItem::dataChanged();
+    QwtPlotSeriesItem< QwtVectorFieldSample >::dataChanged();
 }

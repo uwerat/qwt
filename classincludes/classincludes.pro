@@ -91,7 +91,6 @@ contains(QWT_CONFIG, QwtPlot) {
 
     CLASSHEADERS += \
         QwtAbstractLegend \
-        QwtPlotAbstractSeriesItem \
         QwtCurveFitter \
         QwtEventPattern \
         QwtIntervalSample \

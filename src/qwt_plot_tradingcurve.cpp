@@ -347,7 +347,7 @@ double QwtPlotTradingCurve::maxSymbolWidth() const
  */
 QRectF QwtPlotTradingCurve::boundingRect() const
 {
-    QRectF rect = QwtPlotAbstractSeriesItem::boundingRect();
+    QRectF rect = QwtPlotSeriesItem< QwtOHLCSample >::boundingRect();
     if ( orientation() == Qt::Vertical )
         rect.setRect( rect.y(), rect.x(), rect.height(), rect.width() );
 

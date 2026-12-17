@@ -11,15 +11,19 @@
 #include "qwt_scale_map.h"
 #include "qwt_plot.h"
 #include "qwt_plot_canvas.h"
-#include "qwt_plot_abstract_seriesitem.h"
 
 #include <qpainter.h>
 #include <qevent.h>
 #include <qpixmap.h>
 
+using QwtDirectSeriesRenderer = void (*)( QwtPlotItem*, QPainter*,
+    const QwtScaleMap&, const QwtScaleMap&, const QRectF&,
+    qwtsizetype, qwtsizetype );
+
 static inline void qwtRenderItem(
     QPainter* painter, const QRect& canvasRect,
-    QwtPlotAbstractSeriesItem* seriesItem, qwtsizetype from, qwtsizetype to )
+    QwtPlotItem* seriesItem, qwtsizetype from, qwtsizetype to,
+    QwtDirectSeriesRenderer renderer )
 {
     // A minor performance improvement is possible
     // with caching the maps. TODO ...
@@ -30,7 +34,7 @@ static inline void qwtRenderItem(
 
     painter->setRenderHint( QPainter::Antialiasing,
         seriesItem->testRenderHint( QwtPlotItem::RenderAntialiased ) );
-    seriesItem->drawSeries( painter, xMap, yMap, canvasRect, from, to );
+    renderer( seriesItem, painter, xMap, yMap, canvasRect, from, to );
 }
 
 static inline bool qwtHasBackingStore( const QwtPlotCanvas* canvas )
@@ -49,7 +53,8 @@ class QwtPlotDirectPainter::PrivateData
 
     QPainter painter;
 
-    QwtPlotAbstractSeriesItem* seriesItem = nullptr;
+    QwtPlotItem* seriesItem = nullptr;
+    QwtDirectSeriesRenderer drawSeriesFunction = nullptr;
     qwtsizetype from = 0;
     qwtsizetype to = 0;
 };
@@ -144,24 +149,9 @@ QRegion QwtPlotDirectPainter::clipRegion() const
     return m_data->clipRegion;
 }
 
-/*!
-   \brief Draw a set of points of a seriesItem.
-
-   When observing an measurement while it is running, new points have to be
-   added to an existing seriesItem. drawSeries() can be used to display them avoiding
-   a complete redraw of the canvas.
-
-   Setting plot()->canvas()->setAttribute(Qt::WA_PaintOutsidePaintEvent, true);
-   will result in faster painting, if the paint engine of the canvas widget
-   supports this feature.
-
-   \param seriesItem Item to be painted
-   \param from Index of the first point to be painted
-   \param to Index of the last point to be painted. If to < 0 the
-         series will be painted to its last point.
- */
-void QwtPlotDirectPainter::drawSeries(
-    QwtPlotAbstractSeriesItem* seriesItem, qwtsizetype from, qwtsizetype to )
+void QwtPlotDirectPainter::drawSeriesImpl(
+    QwtPlotItem* seriesItem, qwtsizetype from, qwtsizetype to,
+    DrawSeriesFunction drawSeriesFunction )
 {
     if ( seriesItem == nullptr || seriesItem->plot() == nullptr )
         return;
@@ -178,7 +168,8 @@ void QwtPlotDirectPainter::drawSeries(
         if ( m_data->hasClipping )
             painter.setClipRegion( m_data->clipRegion );
 
-        qwtRenderItem( &painter, canvasRect, seriesItem, from, to );
+        qwtRenderItem( &painter, canvasRect, seriesItem, from, to,
+            drawSeriesFunction );
 
         painter.end();
 
@@ -216,7 +207,8 @@ void QwtPlotDirectPainter::drawSeries(
                 m_data->painter.setClipRect( canvasRect );
         }
 
-        qwtRenderItem( &m_data->painter, canvasRect, seriesItem, from, to );
+        qwtRenderItem( &m_data->painter, canvasRect,
+            seriesItem, from, to, drawSeriesFunction );
 
         if ( m_data->attributes & QwtPlotDirectPainter::AtomicPainter )
         {
@@ -233,6 +225,7 @@ void QwtPlotDirectPainter::drawSeries(
         reset();
 
         m_data->seriesItem = seriesItem;
+        m_data->drawSeriesFunction = drawSeriesFunction;
         m_data->from = from;
         m_data->to = to;
 
@@ -245,6 +238,7 @@ void QwtPlotDirectPainter::drawSeries(
         canvas->removeEventFilter( this );
 
         m_data->seriesItem = nullptr;
+        m_data->drawSeriesFunction = nullptr;
     }
 }
 
@@ -297,7 +291,8 @@ bool QwtPlotDirectPainter::eventFilter( QObject*, QEvent* event )
             if ( !doCopyCache )
             {
                 qwtRenderItem( &painter, canvas->contentsRect(),
-                    m_data->seriesItem, m_data->from, m_data->to );
+                    m_data->seriesItem, m_data->from, m_data->to,
+                    m_data->drawSeriesFunction );
             }
 
             return true; // don't call QwtPlotCanvas::paintEvent()

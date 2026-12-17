@@ -39,7 +39,7 @@ template< typename T > class QwtSeriesData;
    than one entry for the legend - one for each symbol.
 
    \sa QwtPlotBarChart, QwtPlotHistogram
-      QwtPlotAbstractSeriesItem::orientation(), QwtPlotBarChartLayout::baseline()
+      orientation(), QwtPlotBarChartLayout::baseline()
  */
 class QWT_EXPORT QwtPlotMultiBarChart
     : public QwtPlotSeriesItem< QwtSetSample >

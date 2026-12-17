@@ -183,9 +183,9 @@ QwtPlotBarChart::LegendMode QwtPlotBarChart::legendMode() const
 QRectF QwtPlotBarChart::boundingRect() const
 {
     if ( dataSize() <= 0 )
-        return QwtPlotAbstractSeriesItem::boundingRect();
+        return QwtPlotSeriesItem< QPointF >::boundingRect();
 
-    QRectF rect = QwtPlotAbstractSeriesItem::boundingRect();
+    QRectF rect = QwtPlotSeriesItem< QPointF >::boundingRect();
     if ( rect.height() >= 0 )
     {
         const double baseLine = baseline();
@@ -437,7 +437,7 @@ QList< QwtLegendData > QwtPlotBarChart::legendData() const
     }
     else
     {
-        return QwtPlotAbstractSeriesItem::legendData();
+        return QwtPlotSeriesItem< QPointF >::legendData();
     }
 
     return list;

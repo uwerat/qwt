@@ -179,7 +179,8 @@ int QwtPlotBarChartLayout::margin() const
 
    \param value Value for the baseline
 
-   \sa baseline(), QwtPlotAbstractSeriesItem::orientation()
+   \sa baseline(), QwtPlotBarChart::orientation(),
+       QwtPlotMultiBarChart::orientation()
  */
 void QwtPlotBarChartLayout::setBaseline( double value )
 {
@@ -192,7 +193,8 @@ void QwtPlotBarChartLayout::setBaseline( double value )
 
 /*!
    \return Value for the origin of the bar chart
-   \sa setBaseline(), QwtPlotAbstractSeriesItem::orientation()
+   \sa setBaseline(), QwtPlotBarChart::orientation(),
+       QwtPlotMultiBarChart::orientation()
  */
 double QwtPlotBarChartLayout::baseline() const
 {

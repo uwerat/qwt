@@ -38,7 +38,7 @@ template< typename T > class QwtSeriesData;
    to dates ) it is also possible to set x coordinates explicitly.
 
    \sa QwtPlotMultiBarChart, QwtPlotHistogram, QwtPlotCurve::Sticks,
-      QwtPlotAbstractSeriesItem::orientation(), QwtPlotBarChartLayout::baseline()
+      orientation(), QwtPlotBarChartLayout::baseline()
  */
 class QWT_EXPORT QwtPlotBarChart
     : public QwtPlotSeriesItem< QPointF >
