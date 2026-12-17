@@ -18,7 +18,7 @@ CONFIG           += silent
 CONFIG           -= depend_includepath
 
 # CONFIG += sanitize
-# CONFIG += pedantic
+CONFIG += pedantic
 
 lessThan(QT_MAJOR_VERSION, 6) {
 
