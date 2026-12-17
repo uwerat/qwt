@@ -14,8 +14,6 @@
 #include "qwt_abstract_seriesitem.h"
 #include "qwt_series_data.h"
 
-#include <qstring.h>
-
 /*!
    \brief Template base class for plot items representing a series of samples
  */
@@ -23,7 +21,7 @@ template< typename T >
 class QwtPlotSeriesItem : public QwtAbstractSeriesItem
 {
   public:
-    explicit QwtPlotSeriesItem( const QString& title = QString() );
+    QwtPlotSeriesItem();
     explicit QwtPlotSeriesItem( const QwtText& title );
 
     ~QwtPlotSeriesItem() override;
@@ -44,8 +42,8 @@ class QwtPlotSeriesItem : public QwtAbstractSeriesItem
 };
 
 template< typename T >
-QwtPlotSeriesItem< T >::QwtPlotSeriesItem( const QString& title )
-    : QwtPlotSeriesItem< T >( QwtText( title ) )
+QwtPlotSeriesItem< T >::QwtPlotSeriesItem()
+    : QwtAbstractSeriesItem()
 {
 }
 

@@ -14,7 +14,6 @@
 #include "qwt_plot_item.h"
 #include "qwt_qt_compat.h"
 
-#include <qstring.h>
 #include <memory>
 
 class QwtScaleDiv;
@@ -25,7 +24,7 @@ class QwtScaleDiv;
 class QWT_EXPORT QwtAbstractSeriesItem : public QwtPlotItem
 {
   public:
-    explicit QwtAbstractSeriesItem( const QString& title = QString() );
+    QwtAbstractSeriesItem();
     explicit QwtAbstractSeriesItem( const QwtText& title );
 
     ~QwtAbstractSeriesItem() override;

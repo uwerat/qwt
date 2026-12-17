@@ -19,12 +19,8 @@ class QwtAbstractSeriesItem::PrivateData
     Qt::Orientation orientation = Qt::Vertical;
 };
 
-/*!
-   Constructor
-   \param title Title of the curve
- */
-QwtAbstractSeriesItem::QwtAbstractSeriesItem( const QString& title )
-    : QwtAbstractSeriesItem( QwtText( title ) )
+QwtAbstractSeriesItem::QwtAbstractSeriesItem()
+    : QwtAbstractSeriesItem( QwtText() )
 {
 }
 
