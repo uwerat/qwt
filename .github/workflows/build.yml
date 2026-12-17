@@ -159,6 +159,13 @@ jobs:
         run: |
           printf '\nQWT_CONFIG += QwtExamples QwtTests\n' >> qwtconfig.pri
 
+      # Treat C4275 (non-exported base class in DLL-exported class) as an error
+      - name: Make MSVC C4275 fatal
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          printf '\nwin32-msvc* {\n    QMAKE_CXXFLAGS += /we4275\n}\n' >> qwtbuild.pri
+
       - name: Configure Qwt (Release)
         run: qmake qwt.pro
 
