@@ -11,7 +11,7 @@
 #include "qwt_scale_map.h"
 #include "qwt_plot.h"
 #include "qwt_plot_canvas.h"
-#include "qwt_abstract_seriesitem.h"
+#include "qwt_plot_abstract_seriesitem.h"
 
 #include <qpainter.h>
 #include <qevent.h>
@@ -19,7 +19,7 @@
 
 static inline void qwtRenderItem(
     QPainter* painter, const QRect& canvasRect,
-    QwtAbstractSeriesItem* seriesItem, qwtsizetype from, qwtsizetype to )
+    QwtPlotAbstractSeriesItem* seriesItem, qwtsizetype from, qwtsizetype to )
 {
     // A minor performance improvement is possible
     // with caching the maps. TODO ...
@@ -49,7 +49,7 @@ class QwtPlotDirectPainter::PrivateData
 
     QPainter painter;
 
-    QwtAbstractSeriesItem* seriesItem = nullptr;
+    QwtPlotAbstractSeriesItem* seriesItem = nullptr;
     qwtsizetype from = 0;
     qwtsizetype to = 0;
 };
@@ -161,7 +161,7 @@ QRegion QwtPlotDirectPainter::clipRegion() const
          series will be painted to its last point.
  */
 void QwtPlotDirectPainter::drawSeries(
-    QwtAbstractSeriesItem* seriesItem, qwtsizetype from, qwtsizetype to )
+    QwtPlotAbstractSeriesItem* seriesItem, qwtsizetype from, qwtsizetype to )
 {
     if ( seriesItem == nullptr || seriesItem->plot() == nullptr )
         return;

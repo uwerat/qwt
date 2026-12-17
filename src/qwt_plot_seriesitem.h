@@ -11,14 +11,14 @@
 #define QWT_PLOT_SERIES_ITEM_H
 
 #include "qwt_global.h"
-#include "qwt_abstract_seriesitem.h"
+#include "qwt_plot_abstract_seriesitem.h"
 #include "qwt_series_data.h"
 
 /*!
    \brief Template base class for plot items representing a series of samples
  */
 template< typename T >
-class QwtPlotSeriesItem : public QwtAbstractSeriesItem
+class QwtPlotSeriesItem : public QwtPlotAbstractSeriesItem
 {
   public:
     QwtPlotSeriesItem();
@@ -43,13 +43,13 @@ class QwtPlotSeriesItem : public QwtAbstractSeriesItem
 
 template< typename T >
 QwtPlotSeriesItem< T >::QwtPlotSeriesItem()
-    : QwtAbstractSeriesItem()
+    : QwtPlotAbstractSeriesItem()
 {
 }
 
 template< typename T >
 QwtPlotSeriesItem< T >::QwtPlotSeriesItem( const QwtText& title )
-    : QwtAbstractSeriesItem( title )
+    : QwtPlotAbstractSeriesItem( title )
 {
 }
 

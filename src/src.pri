@@ -143,7 +143,7 @@ contains(QWT_CONFIG, QwtPlot) {
         qwt_plot_spectrocurve.h \
         qwt_plot_scaleitem.h \
         qwt_plot_legenditem.h \
-        qwt_abstract_seriesitem.h \
+        qwt_plot_abstract_seriesitem.h \
         qwt_plot_seriesitem.h \
         qwt_plot_shapeitem.h \
         qwt_plot_vectorfield.h \
@@ -192,7 +192,7 @@ contains(QWT_CONFIG, QwtPlot) {
         qwt_plot_spectrocurve.cpp \
         qwt_plot_scaleitem.cpp \
         qwt_plot_legenditem.cpp \
-        qwt_abstract_seriesitem.cpp \
+        qwt_plot_abstract_seriesitem.cpp \
         qwt_plot_shapeitem.cpp \
         qwt_plot_vectorfield.cpp \
         qwt_plot_marker.cpp \

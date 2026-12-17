@@ -7,8 +7,8 @@
  * modify it under the terms of the Qwt License, Version 1.0
  *****************************************************************************/
 
-#ifndef QWT_ABSTRACT_SERIES_ITEM_H
-#define QWT_ABSTRACT_SERIES_ITEM_H
+#ifndef QWT_PLOT_ABSTRACT_SERIES_ITEM_H
+#define QWT_PLOT_ABSTRACT_SERIES_ITEM_H
 
 #include "qwt_global.h"
 #include "qwt_plot_item.h"
@@ -21,13 +21,13 @@ class QwtScaleDiv;
 /*!
    \brief Base class for plot items representing a series of samples
  */
-class QWT_EXPORT QwtAbstractSeriesItem : public QwtPlotItem
+class QWT_EXPORT QwtPlotAbstractSeriesItem : public QwtPlotItem
 {
   public:
-    QwtAbstractSeriesItem();
-    explicit QwtAbstractSeriesItem( const QwtText& title );
+    QwtPlotAbstractSeriesItem();
+    explicit QwtPlotAbstractSeriesItem( const QwtText& title );
 
-    ~QwtAbstractSeriesItem() override;
+    ~QwtPlotAbstractSeriesItem() override;
 
     void setOrientation( Qt::Orientation );
     Qt::Orientation orientation() const;

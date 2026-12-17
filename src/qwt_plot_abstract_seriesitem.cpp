@@ -7,20 +7,20 @@
  * modify it under the terms of the Qwt License, Version 1.0
  *****************************************************************************/
 
-#include "qwt_abstract_seriesitem.h"
+#include "qwt_plot_abstract_seriesitem.h"
 #include "qwt_scale_div.h"
 #include "qwt_text.h"
 
 #include <qrect.h>
 
-class QwtAbstractSeriesItem::PrivateData
+class QwtPlotAbstractSeriesItem::PrivateData
 {
   public:
     Qt::Orientation orientation = Qt::Vertical;
 };
 
-QwtAbstractSeriesItem::QwtAbstractSeriesItem()
-    : QwtAbstractSeriesItem( QwtText() )
+QwtPlotAbstractSeriesItem::QwtPlotAbstractSeriesItem()
+    : QwtPlotAbstractSeriesItem( QwtText() )
 {
 }
 
@@ -28,7 +28,7 @@ QwtAbstractSeriesItem::QwtAbstractSeriesItem()
    Constructor
    \param title Title of the curve
  */
-QwtAbstractSeriesItem::QwtAbstractSeriesItem( const QwtText& title )
+QwtPlotAbstractSeriesItem::QwtPlotAbstractSeriesItem( const QwtText& title )
     : QwtPlotItem( title )
     , m_data( new PrivateData )
 {
@@ -36,7 +36,7 @@ QwtAbstractSeriesItem::QwtAbstractSeriesItem( const QwtText& title )
 }
 
 //! Destructor
-QwtAbstractSeriesItem::~QwtAbstractSeriesItem()
+QwtPlotAbstractSeriesItem::~QwtPlotAbstractSeriesItem()
 {
 }
 
@@ -49,7 +49,7 @@ QwtAbstractSeriesItem::~QwtAbstractSeriesItem()
 
    \sa orientation()
  */
-void QwtAbstractSeriesItem::setOrientation( Qt::Orientation orientation )
+void QwtPlotAbstractSeriesItem::setOrientation( Qt::Orientation orientation )
 {
     if ( m_data->orientation != orientation )
     {
@@ -64,7 +64,7 @@ void QwtAbstractSeriesItem::setOrientation( Qt::Orientation orientation )
    \return Orientation of the plot item
    \sa setOrientation()
  */
-Qt::Orientation QwtAbstractSeriesItem::orientation() const
+Qt::Orientation QwtPlotAbstractSeriesItem::orientation() const
 {
     return m_data->orientation;
 }
@@ -77,19 +77,19 @@ Qt::Orientation QwtAbstractSeriesItem::orientation() const
    \param yMap Maps y-values into pixel coordinates.
    \param canvasRect Contents rectangle of the canvas
  */
-void QwtAbstractSeriesItem::draw( QPainter* painter,
+void QwtPlotAbstractSeriesItem::draw( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
     const QRectF& canvasRect ) const
 {
     drawSeries( painter, xMap, yMap, canvasRect, 0, -1 );
 }
 
-QRectF QwtAbstractSeriesItem::boundingRect() const
+QRectF QwtPlotAbstractSeriesItem::boundingRect() const
 {
     return dataRect();
 }
 
-void QwtAbstractSeriesItem::updateScaleDiv(
+void QwtPlotAbstractSeriesItem::updateScaleDiv(
     const QwtScaleDiv& xScaleDiv, const QwtScaleDiv& yScaleDiv )
 {
     const QRectF rect = QRectF(
@@ -99,7 +99,7 @@ void QwtAbstractSeriesItem::updateScaleDiv(
     setRectOfInterest( rect );
 }
 
-void QwtAbstractSeriesItem::dataChanged()
+void QwtPlotAbstractSeriesItem::dataChanged()
 {
     itemChanged();
 }

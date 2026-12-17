@@ -68,8 +68,8 @@ QwtInterval QwtSyntheticPointData::interval() const
 /*!
    Set a the "rectangle of interest"
 
-   QwtAbstractSeriesItem defines the current area of the plot canvas
-   as "rect of interest" ( QwtAbstractSeriesItem::updateScaleDiv() ).
+   QwtPlotAbstractSeriesItem defines the current area of the plot canvas
+   as "rect of interest" ( QwtPlotAbstractSeriesItem::updateScaleDiv() ).
 
    If interval().isValid() == false the x values are calculated
    in the interval rect.left() -> rect.right().
