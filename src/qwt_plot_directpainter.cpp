@@ -11,7 +11,7 @@
 #include "qwt_scale_map.h"
 #include "qwt_plot.h"
 #include "qwt_plot_canvas.h"
-#include "qwt_plot_seriesitem.h"
+#include "qwt_abstract_seriesitem.h"
 
 #include <qpainter.h>
 #include <qevent.h>

@@ -7,9 +7,11 @@
  * modify it under the terms of the Qwt License, Version 1.0
  *****************************************************************************/
 
-#include "qwt_plot_seriesitem.h"
+#include "qwt_abstract_seriesitem.h"
 #include "qwt_scale_div.h"
 #include "qwt_text.h"
+
+#include <qrect.h>
 
 class QwtAbstractSeriesItem::PrivateData
 {
