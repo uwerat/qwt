@@ -180,7 +180,13 @@ template< typename T >
 QwtSeriesData< T >* QwtPlotSeriesItem< T >::swapData( QwtSeriesData< T >* series )
 {
     QwtSeriesData< T >* swappedSeries = m_series;
-    m_series = series;
+
+    if ( m_series != series )
+    {
+        m_series = series;
+        dataChanged();
+    }
+
     return swappedSeries;
 }
 
