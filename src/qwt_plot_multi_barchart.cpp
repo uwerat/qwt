@@ -54,7 +54,9 @@ QwtPlotMultiBarChart::QwtPlotMultiBarChart( const QString& title )
    \param title Title of the chart
  */
 QwtPlotMultiBarChart::QwtPlotMultiBarChart( const QwtText& title )
-    : QwtPlotAbstractBarChart( title )
+    : QwtPlotSeriesItem< QwtSetSample >( title )
+    , QwtPlotBarChartLayout(
+        static_cast< QwtPlotItem& >( *this ) )
     , m_data( new PrivateData )
 {
     setData( new QwtSetSeriesData() );
@@ -64,6 +66,14 @@ QwtPlotMultiBarChart::QwtPlotMultiBarChart( const QwtText& title )
 QwtPlotMultiBarChart::~QwtPlotMultiBarChart()
 {
     resetSymbolMap();
+}
+
+void QwtPlotMultiBarChart::getCanvasMarginHint( const QwtScaleMap& xMap,
+    const QwtScaleMap& yMap, const QRectF& canvasRect,
+    double& left, double& top, double& right, double& bottom ) const
+{
+    QwtPlotBarChartLayout::getCanvasMarginHint( xMap, yMap, canvasRect,
+        orientation(), dataSize(), dataRect(), left, top, right, bottom );
 }
 
 //! \return QwtPlotItem::Rtti_PlotBarChart
@@ -292,7 +302,7 @@ QRectF QwtPlotMultiBarChart::boundingRect() const
     const auto numSamples = dataSize();
 
     if ( numSamples <= 0 )
-        return QwtPlotSeriesItem::boundingRect();
+        return QwtAbstractSeriesItem::boundingRect();
 
     const double baseLine = baseline();
 
@@ -300,7 +310,7 @@ QRectF QwtPlotMultiBarChart::boundingRect() const
 
     if ( m_data->style != QwtPlotMultiBarChart::Stacked )
     {
-        rect = QwtPlotSeriesItem::boundingRect();
+        rect = QwtAbstractSeriesItem::boundingRect();
 
         if ( rect.height() >= 0 )
         {
@@ -412,13 +422,15 @@ void QwtPlotMultiBarChart::drawSample( QPainter* painter,
 
     if ( orientation() == Qt::Horizontal )
     {
-        sampleW = sampleWidth( yMap, canvasRect.height(),
-            boundingInterval.width(), sample.value );
+        sampleW = QwtPlotBarChartLayout::sampleWidth( yMap,
+            canvasRect.height(), boundingInterval.width(),
+            sample.value, dataSize() );
     }
     else
     {
-        sampleW = sampleWidth( xMap, canvasRect.width(),
-            boundingInterval.width(), sample.value );
+        sampleW = QwtPlotBarChartLayout::sampleWidth( xMap,
+            canvasRect.width(), boundingInterval.width(),
+            sample.value, dataSize() );
     }
 
     if ( m_data->style == Stacked )

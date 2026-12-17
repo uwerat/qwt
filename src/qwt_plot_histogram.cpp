@@ -57,7 +57,7 @@ class QwtPlotHistogram::PrivateData
    \param title Title of the histogram.
  */
 QwtPlotHistogram::QwtPlotHistogram( const QwtText& title )
-    : QwtPlotSeriesItem( title )
+    : QwtPlotSeriesItem< QwtIntervalSample >( title )
     , m_data( new PrivateData )
 {
     setData( new QwtIntervalSeriesData() );

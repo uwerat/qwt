@@ -101,8 +101,8 @@ class QwtSeriesData
     /*!
        Set a the "rect of interest"
 
-       QwtPlotSeriesItem defines the current area of the plot canvas
-       as "rectangle of interest" ( QwtPlotSeriesItem::updateScaleDiv() ).
+       QwtAbstractSeriesItem defines the current area of the plot canvas
+       as "rectangle of interest" ( QwtAbstractSeriesItem::updateScaleDiv() ).
        It can be used to implement different levels of details.
 
        The default implementation does nothing.

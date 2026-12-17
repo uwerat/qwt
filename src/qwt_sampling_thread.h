@@ -20,12 +20,12 @@
 
    Continuous signals are converted into a discrete signal by
    collecting samples at regular intervals. A discrete signal
-   can be displayed by a QwtPlotSeriesItem on a QwtPlot widget.
+   can be displayed by a QwtAbstractSeriesItem on a QwtPlot widget.
 
    QwtSamplingThread starts a thread calling periodically sample(),
    to collect and store ( or emit ) a single sample.
 
-   \sa QwtPlotCurve, QwtPlotSeriesItem
+   \sa QwtPlotCurve, QwtPlotSeriesItem<T>
  */
 class QWT_EXPORT QwtSamplingThread : public QThread
 {

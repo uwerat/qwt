@@ -11,7 +11,8 @@
 #define QWT_PLOT_MULTI_BAR_CHART_H
 
 #include "qwt_global.h"
-#include "qwt_plot_abstract_barchart.h"
+#include "qwt_plot_barchart_layout.h"
+#include "qwt_plot_seriesitem.h"
 
 #include <memory>
 
@@ -38,11 +39,11 @@ template< typename T > class QwtSeriesData;
    than one entry for the legend - one for each symbol.
 
    \sa QwtPlotBarChart, QwtPlotHistogram
-      QwtPlotSeriesItem::orientation(), QwtPlotAbstractBarChart::baseline()
+      QwtAbstractSeriesItem::orientation(), QwtPlotBarChartLayout::baseline()
  */
 class QWT_EXPORT QwtPlotMultiBarChart
-    : public QwtPlotAbstractBarChart
-    , public QwtSeriesStore< QwtSetSample >
+    : public QwtPlotSeriesItem< QwtSetSample >
+    , public QwtPlotBarChartLayout
 {
   public:
     /*!
@@ -91,6 +92,9 @@ class QWT_EXPORT QwtPlotMultiBarChart
         const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const override;
 
     QRectF boundingRect() const override;
+    void getCanvasMarginHint( const QwtScaleMap& xMap, const QwtScaleMap& yMap,
+        const QRectF& canvasRect, double& left, double& top,
+        double& right, double& bottom ) const override;
 
     QList< QwtLegendData > legendData() const override;
     QwtGraphic legendIcon( int index, const QSizeF& ) const override;

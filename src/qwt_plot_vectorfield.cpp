@@ -289,7 +289,7 @@ QwtPlotVectorField::QwtPlotVectorField( const QString& title )
    \param title Title of the curve
  */
 QwtPlotVectorField::QwtPlotVectorField( const QwtText& title )
-    : QwtPlotSeriesItem( title )
+    : QwtPlotSeriesItem< QwtVectorFieldSample >( title )
     , m_data( new PrivateData )
 {
     setItemAttribute( QwtPlotItem::Legend );
@@ -736,7 +736,7 @@ QRectF QwtPlotVectorField::boundingRect() const
      */
 #endif
 
-    return QwtPlotSeriesItem::boundingRect();
+    return QwtAbstractSeriesItem::boundingRect();
 }
 
 /*!
@@ -1014,5 +1014,5 @@ void QwtPlotVectorField::drawSymbol( QPainter* painter,
 void QwtPlotVectorField::dataChanged()
 {
     m_data->boundingMagnitudeRange.invalidate();
-    QwtPlotSeriesItem::dataChanged();
+    QwtAbstractSeriesItem::dataChanged();
 }

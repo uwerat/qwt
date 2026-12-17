@@ -42,7 +42,9 @@ QwtPlotBarChart::QwtPlotBarChart( const QString& title )
    \param title Title of the curve
  */
 QwtPlotBarChart::QwtPlotBarChart( const QwtText& title )
-    : QwtPlotAbstractBarChart( title )
+    : QwtPlotSeriesItem< QPointF >( title )
+    , QwtPlotBarChartLayout(
+        static_cast< QwtPlotItem& >( *this ) )
     , m_data( new PrivateData )
 {
     setData( new QwtPointSeriesData() );
@@ -51,6 +53,14 @@ QwtPlotBarChart::QwtPlotBarChart( const QwtText& title )
 //! Destructor
 QwtPlotBarChart::~QwtPlotBarChart()
 {
+}
+
+void QwtPlotBarChart::getCanvasMarginHint( const QwtScaleMap& xMap,
+    const QwtScaleMap& yMap, const QRectF& canvasRect,
+    double& left, double& top, double& right, double& bottom ) const
+{
+    QwtPlotBarChartLayout::getCanvasMarginHint( xMap, yMap, canvasRect,
+        orientation(), dataSize(), dataRect(), left, top, right, bottom );
 }
 
 //! \return QwtPlotItem::Rtti_PlotBarChart
@@ -173,9 +183,9 @@ QwtPlotBarChart::LegendMode QwtPlotBarChart::legendMode() const
 QRectF QwtPlotBarChart::boundingRect() const
 {
     if ( dataSize() <= 0 )
-        return QwtPlotSeriesItem::boundingRect();
+        return QwtAbstractSeriesItem::boundingRect();
 
-    QRectF rect = QwtPlotSeriesItem::boundingRect();
+    QRectF rect = QwtAbstractSeriesItem::boundingRect();
     if ( rect.height() >= 0 )
     {
         const double baseLine = baseline();
@@ -254,8 +264,9 @@ QwtColumnRect QwtPlotBarChart::columnRect(
 
     if ( orientation() == Qt::Horizontal )
     {
-        const double barHeight = sampleWidth( yMap, canvasRect.height(),
-            boundingInterval.width(), sample.y() );
+        const double barHeight = QwtPlotBarChartLayout::sampleWidth(
+            yMap, canvasRect.height(), boundingInterval.width(),
+            sample.y(), dataSize() );
 
         const double x1 = xMap.transform( baseline() );
         const double x2 = xMap.transform( sample.y() );
@@ -272,8 +283,9 @@ QwtColumnRect QwtPlotBarChart::columnRect(
     }
     else
     {
-        const double barWidth = sampleWidth( xMap, canvasRect.width(),
-            boundingInterval.width(), sample.y() );
+        const double barWidth = QwtPlotBarChartLayout::sampleWidth(
+            xMap, canvasRect.width(), boundingInterval.width(),
+            sample.y(), dataSize() );
 
         const double x = xMap.transform( sample.x() );
         const double x1 = x - 0.5 * barWidth;
@@ -425,7 +437,7 @@ QList< QwtLegendData > QwtPlotBarChart::legendData() const
     }
     else
     {
-        return QwtPlotAbstractBarChart::legendData();
+        return QwtAbstractSeriesItem::legendData();
     }
 
     return list;

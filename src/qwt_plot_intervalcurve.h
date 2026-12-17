@@ -27,8 +27,7 @@ template< typename T > class QwtSeriesData;
    to display error bars or the area between 2 curves.
  */
 class QWT_EXPORT QwtPlotIntervalCurve
-    : public QwtPlotSeriesItem
-    , public QwtSeriesStore< QwtIntervalSample >
+    : public QwtPlotSeriesItem< QwtIntervalSample >
 {
   public:
     /*!

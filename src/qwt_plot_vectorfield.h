@@ -30,8 +30,7 @@ class QBrush;
     \sa QwtVectorFieldSymbol, QwtVectorFieldSample
  */
 class QWT_EXPORT QwtPlotVectorField
-    : public QwtPlotSeriesItem
-    , public QwtSeriesStore< QwtVectorFieldSample >
+    : public QwtPlotSeriesItem< QwtVectorFieldSample >
 {
   public:
     /*!

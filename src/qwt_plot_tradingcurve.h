@@ -37,14 +37,13 @@
    the symbol is fixed.
  */
 class QWT_EXPORT QwtPlotTradingCurve
-    : public QwtPlotSeriesItem
-    , public QwtSeriesStore< QwtOHLCSample >
+    : public QwtPlotSeriesItem< QwtOHLCSample >
 {
   public:
     /*!
         \brief Symbol styles.
 
-        The default setting is QwtPlotSeriesItem::CandleStick.
+        The default setting is QwtPlotTradingCurve::CandleStick.
         \sa setSymbolStyle(), symbolStyle()
      */
     enum SymbolStyle

@@ -502,7 +502,7 @@ class QwtPlotIntervalCurve::PrivateData
    \param title Title of the curve
  */
 QwtPlotIntervalCurve::QwtPlotIntervalCurve( const QwtText& title )
-    : QwtPlotSeriesItem( title )
+    : QwtPlotSeriesItem< QwtIntervalSample >( title )
     , m_data( new PrivateData )
 {
     setItemAttribute( QwtPlotItem::Legend, true );
@@ -715,7 +715,7 @@ const QBrush& QwtPlotIntervalCurve::brush() const
  */
 QRectF QwtPlotIntervalCurve::boundingRect() const
 {
-    QRectF rect = QwtPlotSeriesItem::boundingRect();
+    QRectF rect = QwtAbstractSeriesItem::boundingRect();
     if ( orientation() == Qt::Vertical )
         rect.setRect( rect.y(), rect.x(), rect.height(), rect.width() );
 

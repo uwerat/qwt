@@ -11,7 +11,8 @@
 #define QWT_PLOT_BAR_CHART_H
 
 #include "qwt_global.h"
-#include "qwt_plot_abstract_barchart.h"
+#include "qwt_plot_barchart_layout.h"
+#include "qwt_plot_seriesitem.h"
 #include <memory>
 
 class QwtColumnRect;
@@ -37,11 +38,11 @@ template< typename T > class QwtSeriesData;
    to dates ) it is also possible to set x coordinates explicitly.
 
    \sa QwtPlotMultiBarChart, QwtPlotHistogram, QwtPlotCurve::Sticks,
-      QwtPlotSeriesItem::orientation(), QwtPlotAbstractBarChart::baseline()
+      QwtAbstractSeriesItem::orientation(), QwtPlotBarChartLayout::baseline()
  */
 class QWT_EXPORT QwtPlotBarChart
-    : public QwtPlotAbstractBarChart
-    , public QwtSeriesStore< QPointF >
+    : public QwtPlotSeriesItem< QPointF >
+    , public QwtPlotBarChartLayout
 {
   public:
     /*!
@@ -91,6 +92,9 @@ class QWT_EXPORT QwtPlotBarChart
         const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const override;
 
     QRectF boundingRect() const override;
+    void getCanvasMarginHint( const QwtScaleMap& xMap, const QwtScaleMap& yMap,
+        const QRectF& canvasRect, double& left, double& top,
+        double& right, double& bottom ) const override;
 
     virtual QwtColumnSymbol* specialSymbol(
         qwtsizetype sampleIndex, const QPointF& ) const;

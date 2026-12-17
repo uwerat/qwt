@@ -49,7 +49,7 @@ QwtPlotSpectroCurve::QwtPlotSpectroCurve( const QString& title )
    \param title Title of the curve
  */
 QwtPlotSpectroCurve::QwtPlotSpectroCurve( const QwtText& title )
-    : QwtPlotSeriesItem( title )
+    : QwtPlotSeriesItem< QwtPoint3D >( title )
     , m_data( new PrivateData )
 {
     setItemAttribute( QwtPlotItem::Legend );

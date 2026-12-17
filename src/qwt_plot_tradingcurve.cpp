@@ -59,7 +59,7 @@ QwtPlotTradingCurve::QwtPlotTradingCurve( const QString& title )
    \param title Title of the curve
  */
 QwtPlotTradingCurve::QwtPlotTradingCurve( const QwtText& title )
-    : QwtPlotSeriesItem( title )
+    : QwtPlotSeriesItem< QwtOHLCSample >( title )
     , m_data( new PrivateData )
 {
     setItemAttribute( QwtPlotItem::Legend, true );
@@ -110,7 +110,7 @@ bool QwtPlotTradingCurve::testPaintAttribute(
    Initialize data with an array of samples.
    \param samples Vector of samples
 
-   \sa QwtPlotSeriesItem::setData()
+   \sa setData()
  */
 void QwtPlotTradingCurve::setSamples(
     const QVector< QwtOHLCSample >& samples )
@@ -347,7 +347,7 @@ double QwtPlotTradingCurve::maxSymbolWidth() const
  */
 QRectF QwtPlotTradingCurve::boundingRect() const
 {
-    QRectF rect = QwtPlotSeriesItem::boundingRect();
+    QRectF rect = QwtAbstractSeriesItem::boundingRect();
     if ( orientation() == Qt::Vertical )
         rect.setRect( rect.y(), rect.x(), rect.height(), rect.width() );
 

@@ -117,7 +117,7 @@ QwtPlotCurve::QwtPlotCurve( const QString& title )
    \param title Title of the curve
  */
 QwtPlotCurve::QwtPlotCurve( const QwtText& title )
-    : QwtPlotSeriesItem( title )
+    : QwtPlotSeriesItem< QPointF >( title )
     , m_data( new PrivateData )
 {
     setItemAttribute( QwtPlotItem::Legend );

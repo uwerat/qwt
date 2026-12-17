@@ -17,7 +17,7 @@
 #include <memory>
 
 class QRegion;
-class QwtPlotSeriesItem;
+class QwtAbstractSeriesItem;
 
 /*!
     \brief Painter object trying to paint incrementally
@@ -87,7 +87,7 @@ class QWT_EXPORT QwtPlotDirectPainter : public QObject
     void setClipRegion( const QRegion& );
     QRegion clipRegion() const;
 
-    void drawSeries( QwtPlotSeriesItem*, qwtsizetype from, qwtsizetype to );
+    void drawSeries( QwtAbstractSeriesItem*, qwtsizetype from, qwtsizetype to );
     void reset();
 
     bool eventFilter( QObject*, QEvent* ) override;
