@@ -165,6 +165,9 @@ jobs:
 
             # Treat C4275 (non-exported base class in DLL-exported class) as an error
             printf '\nwin32-msvc* {\n    QMAKE_CXXFLAGS += /we4275\n}\n' >> qwtbuild.pri
+
+            # Avoid compiling the Qwt sources a second time into the designer plugin
+            printf '\nQWT_CONFIG -= QwtDesignerSelfContained\n' >> qwtconfig.pri
           fi
 
       - name: Configure Qwt (Release)
