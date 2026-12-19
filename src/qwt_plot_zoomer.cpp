@@ -647,7 +647,7 @@ bool QwtPlotZoomer::end( bool ok )
     if ( !plot )
         return false;
 
-    const QPolygon& pa = selection();
+    const auto pa = selection();
     if ( pa.count() < 2 )
         return false;
 
