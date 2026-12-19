@@ -103,3 +103,5 @@ void QwtPlotSeriesItem::dataChanged()
 {
     itemChanged( UpdatePlot );
 }
+
+#include "moc_qwt_plot_seriesitem.cpp"

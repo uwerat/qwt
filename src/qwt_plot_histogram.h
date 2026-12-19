@@ -44,6 +44,13 @@ class QWT_EXPORT QwtPlotHistogram
     : public QwtPlotSeriesItem
     , public QwtSeriesStore< QwtIntervalSample >
 {
+    Q_OBJECT
+
+    Q_PROPERTY( QPen pen READ pen WRITE setPen )
+    Q_PROPERTY( QBrush brush READ brush WRITE setBrush )
+    Q_PROPERTY( double baseline READ baseline WRITE setBaseline )
+    Q_PROPERTY( HistogramStyle style READ style WRITE setStyle )
+
     using Inherited = QwtPlotSeriesItem;
 
   public:
@@ -82,6 +89,7 @@ class QWT_EXPORT QwtPlotHistogram
          */
         UserStyle = 100
     };
+    Q_ENUM( HistogramStyle )
 
     explicit QwtPlotHistogram( const QString& title = QString() );
     explicit QwtPlotHistogram( const QwtText& title );

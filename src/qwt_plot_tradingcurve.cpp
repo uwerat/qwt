@@ -657,3 +657,5 @@ double QwtPlotTradingCurve::scaledSymbolWidth(
 
     return width;
 }
+
+#include "moc_qwt_plot_tradingcurve.cpp"

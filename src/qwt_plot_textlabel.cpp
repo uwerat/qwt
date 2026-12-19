@@ -259,3 +259,5 @@ void QwtPlotTextLabel::invalidateCache()
 {
     m_data->pixmap = QPixmap();
 }
+
+#include "moc_qwt_plot_textlabel.cpp"

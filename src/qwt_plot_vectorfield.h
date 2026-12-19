@@ -33,6 +33,15 @@ class QWT_EXPORT QwtPlotVectorField
     : public QwtPlotSeriesItem
     , public QwtSeriesStore< QwtVectorFieldSample >
 {
+    Q_OBJECT
+
+    Q_PROPERTY( QSizeF rasterSize READ rasterSize WRITE setRasterSize )
+    Q_PROPERTY( IndicatorOrigin indicatorOrigin READ indicatorOrigin WRITE setIndicatorOrigin )
+    Q_PROPERTY( double minArrowLength READ minArrowLength WRITE setMinArrowLength )
+    Q_PROPERTY( double maxArrowLength READ maxArrowLength WRITE setMaxArrowLength )
+    Q_PROPERTY( double magnitudeScaleFactor READ magnitudeScaleFactor WRITE setMagnitudeScaleFactor )
+    Q_PROPERTY( MagnitudeModes magnitudeModes READ magnitudeModes WRITE setMagnitudeModes )
+
     using Inherited = QwtPlotSeriesItem;
 
   public:
@@ -51,6 +60,7 @@ class QWT_EXPORT QwtPlotVectorField
         //! The arrow is centered at the sample position
         OriginCenter
     };
+    Q_ENUM( IndicatorOrigin )
 
     /*!
         Attributes to modify the rendering
@@ -92,6 +102,7 @@ class QWT_EXPORT QwtPlotVectorField
     };
 
     Q_DECLARE_FLAGS( MagnitudeModes, MagnitudeMode )
+    Q_FLAG( MagnitudeModes )
 
     explicit QwtPlotVectorField( const QString& title = QString() );
     explicit QwtPlotVectorField( const QwtText& title );
@@ -103,6 +114,9 @@ class QWT_EXPORT QwtPlotVectorField
 
     void setMagnitudeMode( MagnitudeMode, bool on = true );
     bool testMagnitudeMode( MagnitudeMode ) const;
+
+    void setMagnitudeModes( MagnitudeModes );
+    MagnitudeModes magnitudeModes() const;
 
     void setSymbol( QwtVectorFieldSymbol* );
     const QwtVectorFieldSymbol* symbol() const;

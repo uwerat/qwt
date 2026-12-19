@@ -37,6 +37,13 @@ template< typename T > class QList;
 
 class QWT_EXPORT QwtPlotSpectrogram : public QwtPlotRasterItem
 {
+    Q_OBJECT
+
+    Q_PROPERTY( int colorTableSize READ colorTableSize WRITE setColorTableSize )
+    Q_PROPERTY( QPen defaultContourPen READ defaultContourPen WRITE setDefaultContourPen )
+    Q_PROPERTY( QList< double > contourLevels READ contourLevels WRITE setContourLevels )
+    Q_PROPERTY( DisplayModes displayModes READ displayModes WRITE setDisplayModes )
+
     using Inherited = QwtPlotRasterItem;
 
   public:
@@ -55,12 +62,16 @@ class QWT_EXPORT QwtPlotSpectrogram : public QwtPlotRasterItem
     };
 
     Q_DECLARE_FLAGS( DisplayModes, DisplayMode )
+    Q_FLAG( DisplayModes )
 
     explicit QwtPlotSpectrogram( const QString& title = QString() );
     ~QwtPlotSpectrogram() override;
 
     void setDisplayMode( DisplayMode, bool on = true );
     bool testDisplayMode( DisplayMode ) const;
+
+    void setDisplayModes( DisplayModes );
+    DisplayModes displayModes() const;
 
     void setData( QwtRasterData* data );
     const QwtRasterData* data() const;

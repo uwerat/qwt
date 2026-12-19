@@ -25,7 +25,9 @@ class QwtScaleDiv;
 class QWT_EXPORT QwtPlotSeriesItem : public QwtPlotItem,
     public virtual QwtAbstractSeriesStore
 {
-    using Inherited = QwtPlotItem;
+    Q_OBJECT
+
+    Q_PROPERTY( Qt::Orientation orientation READ orientation WRITE setOrientation )
 
   public:
     explicit QwtPlotSeriesItem( const QString& title = QString() );

@@ -312,3 +312,5 @@ QRectF QwtPlotZoneItem::boundingRect() const
 
     return br;
 }
+
+#include "moc_qwt_plot_zoneitem.cpp"

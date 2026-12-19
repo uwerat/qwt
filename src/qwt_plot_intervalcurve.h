@@ -30,6 +30,12 @@ class QWT_EXPORT QwtPlotIntervalCurve
     : public QwtPlotSeriesItem
     , public QwtSeriesStore< QwtIntervalSample >
 {
+    Q_OBJECT
+
+    Q_PROPERTY( QPen pen READ pen WRITE setPen )
+    Q_PROPERTY( QBrush brush READ brush WRITE setBrush )
+    Q_PROPERTY( CurveStyle style READ style WRITE setStyle )
+
     using Inherited = QwtPlotSeriesItem;
 
   public:
@@ -60,6 +66,7 @@ class QWT_EXPORT QwtPlotIntervalCurve
          */
         UserCurve = 100
     };
+    Q_ENUM( CurveStyle )
 
     /*!
         Attributes to modify the drawing algorithm.

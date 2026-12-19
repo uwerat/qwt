@@ -424,3 +424,5 @@ void QwtPlotGrid::updateScaleDiv( const QwtScaleDiv& xScaleDiv,
     setXDiv( xScaleDiv );
     setYDiv( yScaleDiv );
 }
+
+#include "moc_qwt_plot_grid.cpp"
