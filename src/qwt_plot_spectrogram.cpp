@@ -155,6 +155,25 @@ bool QwtPlotSpectrogram::testDisplayMode( DisplayMode mode ) const
 }
 
 /*!
+    Set the display modes
+ */
+void QwtPlotSpectrogram::setDisplayModes( DisplayModes modes )
+{
+    if ( modes != m_data->displayMode )
+    {
+        m_data->displayMode = modes;
+        legendChanged();
+        itemChanged();
+    }
+}
+
+//! \return Display modes
+QwtPlotSpectrogram::DisplayModes QwtPlotSpectrogram::displayModes() const
+{
+    return m_data->displayMode;
+}
+
+/*!
    Change the color map
 
    Often it is useful to display the mapping between intensities and
@@ -780,3 +799,5 @@ void QwtPlotSpectrogram::draw( QPainter* painter,
         }
     }
 }
+
+#include "moc_qwt_plot_spectrogram.cpp"

@@ -1505,3 +1505,5 @@ void QwtPlotCurve::setSamples( const QVector< float >& yData )
 {
     setData( new QwtValuePointData< float >( yData ) );
 }
+
+#include "moc_qwt_plot_curve.cpp"

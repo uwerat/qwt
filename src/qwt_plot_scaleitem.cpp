@@ -475,3 +475,5 @@ void QwtPlotScaleItem::updateScaleDiv( const QwtScaleDiv& xScaleDiv,
         }
     }
 }
+
+#include "moc_qwt_plot_scaleitem.cpp"

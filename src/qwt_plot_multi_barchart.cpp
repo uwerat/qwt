@@ -735,3 +735,5 @@ QwtGraphic QwtPlotMultiBarChart::legendIcon( int index,
     return icon;
 }
 
+
+#include "moc_qwt_plot_multi_barchart.cpp"

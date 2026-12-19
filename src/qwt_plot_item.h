@@ -13,7 +13,7 @@
 #include "qwt_global.h"
 #include "qwt_axis_id.h"
 
-#include <qmetatype.h>
+#include <qobject.h>
 #include <memory>
 
 class QwtScaleMap;
@@ -65,8 +65,14 @@ template< typename T > class QList;
    \sa The cpuplot example shows the implementation of additional plot items.
  */
 
-class QWT_EXPORT QwtPlotItem
+class QWT_EXPORT QwtPlotItem : public QObject
 {
+    Q_OBJECT
+
+    Q_PROPERTY( QwtText title READ title WRITE setTitle )
+    Q_PROPERTY( double z READ z WRITE setZ )
+    Q_PROPERTY( bool visible READ isVisible WRITE setVisible )
+
   public:
     /*!
         \brief Runtime type information

@@ -45,6 +45,10 @@ class QWT_EXPORT QwtPlotBarChart
     , public QwtSeriesStore< QPointF >
     , public QwtPlotBarChartLayout
 {
+    Q_OBJECT
+
+    Q_PROPERTY( LegendMode legendMode READ legendMode WRITE setLegendMode )
+
     using Inherited = QwtPlotSeriesItem;
 
   public:
@@ -72,6 +76,7 @@ class QWT_EXPORT QwtPlotBarChart
          */
         LegendBarTitles
     };
+    Q_ENUM( LegendMode )
 
     explicit QwtPlotBarChart( const QString& title = QString() );
     explicit QwtPlotBarChart( const QwtText& title );

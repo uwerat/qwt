@@ -46,6 +46,17 @@ class QwtSymbol;
 
 class QWT_EXPORT QwtPlotMarker : public QwtPlotItem
 {
+    Q_OBJECT
+
+    Q_PROPERTY( double xValue READ xValue WRITE setXValue )
+    Q_PROPERTY( double yValue READ yValue WRITE setYValue )
+    Q_PROPERTY( LineStyle lineStyle READ lineStyle WRITE setLineStyle )
+    Q_PROPERTY( QPen linePen READ linePen WRITE setLinePen )
+    Q_PROPERTY( QwtText label READ label WRITE setLabel )
+    Q_PROPERTY( Qt::Alignment labelAlignment READ labelAlignment WRITE setLabelAlignment )
+    Q_PROPERTY( Qt::Orientation labelOrientation READ labelOrientation WRITE setLabelOrientation )
+    Q_PROPERTY( int spacing READ spacing WRITE setSpacing )
+
     using Inherited = QwtPlotItem;
 
   public:
@@ -68,6 +79,7 @@ class QWT_EXPORT QwtPlotMarker : public QwtPlotItem
         //! A crosshair
         Cross
     };
+    Q_ENUM( LineStyle )
 
     explicit QwtPlotMarker();
     explicit QwtPlotMarker( const QString& title );

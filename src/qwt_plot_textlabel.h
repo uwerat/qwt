@@ -46,6 +46,11 @@
 
 class QWT_EXPORT QwtPlotTextLabel : public QwtPlotItem
 {
+    Q_OBJECT
+
+    Q_PROPERTY( QwtText text READ text WRITE setText )
+    Q_PROPERTY( int margin READ margin WRITE setMargin )
+
     using Inherited = QwtPlotItem;
 
   public:

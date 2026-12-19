@@ -33,6 +33,15 @@ class QwtScaleDiv;
 
 class QWT_EXPORT QwtPlotGrid : public QwtPlotItem
 {
+    Q_OBJECT
+
+    Q_PROPERTY( bool xEnabled READ xEnabled WRITE enableX )
+    Q_PROPERTY( bool yEnabled READ yEnabled WRITE enableY )
+    Q_PROPERTY( bool xMinEnabled READ xMinEnabled WRITE enableXMin )
+    Q_PROPERTY( bool yMinEnabled READ yMinEnabled WRITE enableYMin )
+    Q_PROPERTY( QPen majorPen READ majorPen WRITE setMajorPen )
+    Q_PROPERTY( QPen minorPen READ minorPen WRITE setMinorPen )
+
     using Inherited = QwtPlotItem;
 
   public:

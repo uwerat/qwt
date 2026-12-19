@@ -27,6 +27,8 @@ class QByteArray;
 
 class QWT_EXPORT QwtPlotSvgItem : public QwtPlotGraphicItem
 {
+    Q_OBJECT
+
     using Inherited = QwtPlotGraphicItem;
 
   public:

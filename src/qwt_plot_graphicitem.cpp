@@ -127,3 +127,5 @@ void QwtPlotGraphicItem::draw( QPainter* painter,
 
     m_data->graphic.render( painter, r );
 }
+
+#include "moc_qwt_plot_graphicitem.cpp"

@@ -602,6 +602,24 @@ bool QwtPlotVectorField::testMagnitudeMode( MagnitudeMode mode ) const
 }
 
 /*!
+   Set the magnitude modes
+ */
+void QwtPlotVectorField::setMagnitudeModes( MagnitudeModes modes )
+{
+    if ( modes != m_data->magnitudeModes )
+    {
+        m_data->magnitudeModes = modes;
+        itemChanged();
+    }
+}
+
+//! \return Magnitude modes
+QwtPlotVectorField::MagnitudeModes QwtPlotVectorField::magnitudeModes() const
+{
+    return m_data->magnitudeModes;
+}
+
+/*!
    Sets the min/max magnitudes to be used for color map lookups.
 
    If invalid (min=max=0 or negative values), the range is determined from
@@ -1016,3 +1034,5 @@ void QwtPlotVectorField::dataChanged()
     m_data->boundingMagnitudeRange.invalidate();
     Inherited::dataChanged();
 }
+
+#include "moc_qwt_plot_vectorfield.cpp"

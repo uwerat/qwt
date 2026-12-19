@@ -42,6 +42,21 @@ class QFont;
 
 class QWT_EXPORT QwtPlotLegendItem : public QwtPlotItem
 {
+    Q_OBJECT
+
+    Q_PROPERTY( uint maxColumns READ maxColumns WRITE setMaxColumns )
+    Q_PROPERTY( int margin READ margin WRITE setMargin )
+    Q_PROPERTY( int spacing READ spacing WRITE setSpacing )
+    Q_PROPERTY( int itemMargin READ itemMargin WRITE setItemMargin )
+    Q_PROPERTY( int itemSpacing READ itemSpacing WRITE setItemSpacing )
+    Q_PROPERTY( QFont font READ font WRITE setFont )
+    Q_PROPERTY( double borderRadius READ borderRadius WRITE setBorderRadius )
+    Q_PROPERTY( QPen borderPen READ borderPen WRITE setBorderPen )
+    Q_PROPERTY( QBrush backgroundBrush READ backgroundBrush WRITE setBackgroundBrush )
+    Q_PROPERTY( BackgroundMode backgroundMode READ backgroundMode WRITE setBackgroundMode )
+    Q_PROPERTY( Qt::Alignment alignmentInCanvas READ alignmentInCanvas WRITE setAlignmentInCanvas )
+    Q_PROPERTY( QPen textPen READ textPen WRITE setTextPen )
+
     using Inherited = QwtPlotItem;
 
   public:
@@ -63,6 +78,7 @@ class QWT_EXPORT QwtPlotLegendItem : public QwtPlotItem
         //! Each item has a background
         ItemBackground
     };
+    Q_ENUM( BackgroundMode )
 
     explicit QwtPlotLegendItem();
     ~QwtPlotLegendItem() override;

@@ -312,3 +312,5 @@ void QwtPlotSpectroCurve::drawDots( QPainter* painter,
 
     m_data->colorTable.clear();
 }
+
+#include "moc_qwt_plot_spectrocurve.cpp"

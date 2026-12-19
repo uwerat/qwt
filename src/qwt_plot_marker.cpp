@@ -627,3 +627,5 @@ QwtGraphic QwtPlotMarker::legendIcon( int index, const QSizeF& size ) const
     return icon;
 }
 
+
+#include "moc_qwt_plot_marker.cpp"

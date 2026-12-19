@@ -712,3 +712,5 @@ QRectF QwtPlotItem::paintRect( const QwtScaleMap& xMap,
 
     return rect;
 }
+
+#include "moc_qwt_plot_item.cpp"

@@ -29,6 +29,10 @@
 
 class QWT_EXPORT QwtPlotGraphicItem : public QwtPlotItem
 {
+    Q_OBJECT
+
+    Q_PROPERTY( QwtGraphic graphic READ graphic )
+
     using Inherited = QwtPlotItem;
 
   public:

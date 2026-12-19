@@ -478,3 +478,5 @@ QwtGraphic QwtPlotBarChart::legendIcon(
 
     return icon;
 }
+
+#include "moc_qwt_plot_barchart.cpp"
