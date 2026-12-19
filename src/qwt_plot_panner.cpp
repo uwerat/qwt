@@ -253,7 +253,7 @@ QBitmap QwtPlotPanner::contentsMask() const
     if ( canvas() )
         return qwtBorderMask( canvas(), size() );
 
-    return QwtPanner::contentsMask();
+    return Inherited::contentsMask();
 }
 
 /*!
@@ -275,7 +275,7 @@ QPixmap QwtPlotPanner::grab() const
         return pm;
     }
 
-    return QwtPanner::grab();
+    return Inherited::grab();
 }
 
 #include "moc_qwt_plot_panner.cpp"

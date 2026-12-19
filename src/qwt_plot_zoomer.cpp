@@ -448,7 +448,7 @@ void QwtPlotZoomer::rescale()
 
 void QwtPlotZoomer::axesChanged()
 {
-    QwtPlotPicker::axesChanged();
+    Inherited::axesChanged();
     setZoomBase( scaleRect() );
 }
 
@@ -471,7 +471,7 @@ void QwtPlotZoomer::widgetMouseReleaseEvent( QMouseEvent* me )
     else if ( mouseMatch( MouseSelect6, me ) )
         zoom( +1 );
     else
-        QwtPlotPicker::widgetMouseReleaseEvent( me );
+        Inherited::widgetMouseReleaseEvent( me );
 }
 
 /*!
@@ -497,7 +497,7 @@ void QwtPlotZoomer::widgetKeyPressEvent( QKeyEvent* ke )
             zoom( 0 );
     }
 
-    QwtPlotPicker::widgetKeyPressEvent( ke );
+    Inherited::widgetKeyPressEvent( ke );
 }
 
 /*!
@@ -618,7 +618,7 @@ void QwtPlotZoomer::begin()
         }
     }
 
-    QwtPlotPicker::begin();
+    Inherited::begin();
 }
 
 /*!
@@ -633,7 +633,7 @@ void QwtPlotZoomer::begin()
  */
 bool QwtPlotZoomer::end( bool ok )
 {
-    ok = QwtPlotPicker::end( ok );
+    ok = Inherited::end( ok );
     if ( !ok )
         return false;
 

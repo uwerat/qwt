@@ -252,7 +252,7 @@ void QwtPlot::setCanvas( QWidget* canvas )
  */
 bool QwtPlot::event( QEvent* event )
 {
-    bool ok = QFrame::event( event );
+    bool ok = Inherited::event( event );
     switch ( event->type() )
     {
         case QEvent::LayoutRequest:
@@ -298,7 +298,7 @@ bool QwtPlot::eventFilter( QObject* object, QEvent* event )
         }
     }
 
-    return QFrame::eventFilter( object, event );
+    return Inherited::eventFilter( object, event );
 }
 
 //! Replots the plot if autoReplot() is \c true.
@@ -546,7 +546,7 @@ QSize QwtPlot::minimumSizeHint() const
  */
 void QwtPlot::resizeEvent( QResizeEvent* e )
 {
-    QFrame::resizeEvent( e );
+    Inherited::resizeEvent( e );
     updateLayout();
 }
 
