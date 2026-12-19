@@ -102,7 +102,6 @@ contains(QWT_CONFIG, QwtPlot) {
         QwtMatrixRasterData \
         QwtOHLCSample \
         QwtPlot \
-        QwtPlotAbstractBarChart \
         QwtPlotAbstractCanvas \
         QwtPlotBarChart \
         QwtPlotCanvas \
