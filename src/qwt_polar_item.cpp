@@ -471,3 +471,5 @@ int QwtPolarItem::marginHint() const
 {
     return 0;
 }
+
+#include "moc_qwt_polar_item.cpp"

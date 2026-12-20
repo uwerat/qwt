@@ -106,10 +106,15 @@ int QwtPolarCurve::rtti() const
  */
 void QwtPolarCurve::setLegendAttribute( LegendAttribute attribute, bool on )
 {
+    const auto attributes = m_data->legendAttributes;
+
     if ( on )
         m_data->legendAttributes |= attribute;
     else
         m_data->legendAttributes &= ~attribute;
+
+    if ( m_data->legendAttributes != attributes )
+        legendChanged();
 }
 
 /*!
@@ -123,6 +128,30 @@ void QwtPolarCurve::setLegendAttribute( LegendAttribute attribute, bool on )
 bool QwtPolarCurve::testLegendAttribute( LegendAttribute attribute ) const
 {
     return ( m_data->legendAttributes & attribute );
+}
+
+/*!
+   Specify the attributes how to draw the legend identifier
+
+   \param attributes Attributes
+   \sa setLegendAttribute(), legendAttributes()
+ */
+void QwtPolarCurve::setLegendAttributes( LegendAttributes attributes )
+{
+    if ( attributes != m_data->legendAttributes )
+    {
+        m_data->legendAttributes = attributes;
+        legendChanged();
+    }
+}
+
+/*!
+   \return Attributes how to draw the legend identifier
+   \sa setLegendAttributes(), testLegendAttribute()
+ */
+QwtPolarCurve::LegendAttributes QwtPolarCurve::legendAttributes() const
+{
+    return m_data->legendAttributes;
 }
 
 /*!
@@ -575,3 +604,5 @@ QwtInterval QwtPolarCurve::boundingInterval( int scaleId ) const
 
     return QwtInterval();
 }
+
+#include "moc_qwt_polar_curve.cpp"

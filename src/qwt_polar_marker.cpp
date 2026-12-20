@@ -229,3 +229,5 @@ QwtInterval QwtPolarMarker::boundingInterval( int scaleId ) const
 
     return QwtInterval( v, v );
 }
+
+#include "moc_qwt_polar_marker.cpp"

@@ -15,6 +15,7 @@
 #include "qwt_graphic.h"
 #include "qwt_interval.h"
 
+#include <qobject.h>
 #include <memory>
 
 class QString;
@@ -36,8 +37,16 @@ class QwtScaleDiv;
    but deriving from QwtPolarItem makes it easy to implement additional
    types of items.
  */
-class QWT_EXPORT QwtPolarItem
+class QWT_EXPORT QwtPolarItem : public QObject
 {
+    Q_OBJECT
+
+    Q_PROPERTY( QwtText title READ title WRITE setTitle )
+    Q_PROPERTY( double z READ z WRITE setZ )
+    Q_PROPERTY( bool visible READ isVisible WRITE setVisible )
+    Q_PROPERTY( uint renderThreadCount READ renderThreadCount WRITE setRenderThreadCount )
+    Q_PROPERTY( QSize legendIconSize READ legendIconSize WRITE setLegendIconSize )
+
   public:
     /*!
         \brief Runtime type information

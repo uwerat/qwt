@@ -45,3 +45,14 @@ Qwt 6.4.0
   Shared bar-chart layout functionality is now provided by a mixin used
   only by QwtPlotBarChart and QwtPlotMultiBarChart. QwtPlotBarChartLayout
   is not intended to be used directly.
+
+- QwtPlotItem::itemChanged(), QwtPlotItem::legendChanged() have been replaced
+  by QwtPlotItem::itemChanged( QwtPlotItem::UpdateFlags ) handling
+  both types of update requests.
+
+- QwtPlotItem and QwtPolarItem are QObjects
+
+  QwtPlotItem and QwtPolarItem now inherit QObject, their derived classes
+  use the Qt meta-object system ( Q_OBJECT ). Attributes are exposed as
+  Q_PROPERTY without NOTIFY signals.
+

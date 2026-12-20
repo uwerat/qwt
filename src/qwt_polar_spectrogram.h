@@ -29,6 +29,10 @@ class QwtColorMap;
  */
 class QWT_EXPORT QwtPolarSpectrogram : public QwtPolarItem
 {
+    Q_OBJECT
+
+    Q_PROPERTY( PaintAttributes paintAttributes READ paintAttributes WRITE setPaintAttributes )
+
     using Inherited = QwtPolarItem;
 
   public:
@@ -49,6 +53,7 @@ class QWT_EXPORT QwtPolarSpectrogram : public QwtPolarItem
     };
 
     Q_DECLARE_FLAGS( PaintAttributes, PaintAttribute )
+    Q_FLAG( PaintAttributes )
 
     explicit QwtPolarSpectrogram();
     ~QwtPolarSpectrogram() override;
@@ -61,6 +66,9 @@ class QWT_EXPORT QwtPolarSpectrogram : public QwtPolarItem
 
     void setPaintAttribute( PaintAttribute, bool on = true );
     bool testPaintAttribute( PaintAttribute ) const;
+
+    void setPaintAttributes( PaintAttributes );
+    PaintAttributes paintAttributes() const;
 
     int rtti() const override;
 

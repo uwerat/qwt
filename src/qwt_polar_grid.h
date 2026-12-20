@@ -42,6 +42,11 @@ class QwtScaleDraw;
 
 class QWT_EXPORT QwtPolarGrid : public QwtPolarItem
 {
+    Q_OBJECT
+
+    Q_PROPERTY( DisplayFlags displayFlags READ displayFlags WRITE setDisplayFlags )
+    Q_PROPERTY( GridAttributes gridAttributes READ gridAttributes WRITE setGridAttributes )
+
     using Inherited = QwtPolarItem;
 
   public:
@@ -90,6 +95,7 @@ class QWT_EXPORT QwtPolarGrid : public QwtPolarItem
     };
 
     Q_DECLARE_FLAGS( DisplayFlags, DisplayFlag )
+    Q_FLAG( DisplayFlags )
 
     /*!
        \brief Grid attributes
@@ -105,6 +111,7 @@ class QWT_EXPORT QwtPolarGrid : public QwtPolarItem
     };
 
     Q_DECLARE_FLAGS( GridAttributes, GridAttribute )
+    Q_FLAG( GridAttributes )
 
     explicit QwtPolarGrid();
     ~QwtPolarGrid() override;
@@ -114,8 +121,14 @@ class QWT_EXPORT QwtPolarGrid : public QwtPolarItem
     void setDisplayFlag( DisplayFlag, bool on = true );
     bool testDisplayFlag( DisplayFlag ) const;
 
+    void setDisplayFlags( DisplayFlags );
+    DisplayFlags displayFlags() const;
+
     void setGridAttribute( GridAttribute, bool on = true );
     bool testGridAttribute( GridAttribute ) const;
+
+    void setGridAttributes( GridAttributes );
+    GridAttributes gridAttributes() const;
 
     void showGrid( int scaleId, bool show = true );
     bool isGridVisible( int scaleId ) const;

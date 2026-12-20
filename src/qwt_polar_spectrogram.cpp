@@ -159,6 +159,30 @@ bool QwtPolarSpectrogram::testPaintAttribute( PaintAttribute attribute ) const
 }
 
 /*!
+   Change all paint attributes
+
+   \param attributes Paint attributes
+   \sa paintAttributes(), setPaintAttribute()
+ */
+void QwtPolarSpectrogram::setPaintAttributes( PaintAttributes attributes )
+{
+    if ( attributes != m_data->paintAttributes )
+    {
+        m_data->paintAttributes = attributes;
+        itemChanged();
+    }
+}
+
+/*!
+   \return Paint attributes
+   \sa setPaintAttributes(), testPaintAttribute()
+ */
+QwtPolarSpectrogram::PaintAttributes QwtPolarSpectrogram::paintAttributes() const
+{
+    return m_data->paintAttributes;
+}
+
+/*!
    Draw the spectrogram
 
    \param painter Painter
@@ -442,3 +466,5 @@ QwtInterval QwtPolarSpectrogram::boundingInterval( int scaleId ) const
 
     return Inherited::boundingInterval( scaleId );
 }
+
+#include "moc_qwt_polar_spectrogram.cpp"
