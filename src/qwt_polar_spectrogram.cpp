@@ -66,12 +66,6 @@ QwtPolarSpectrogram::~QwtPolarSpectrogram()
 {
 }
 
-//! \return QwtPolarItem::Rtti_PolarSpectrogram
-int QwtPolarSpectrogram::rtti() const
-{
-    return QwtPolarItem::Rtti_PolarSpectrogram;
-}
-
 /*!
    Set the data to be displayed
 

@@ -113,12 +113,6 @@ QwtPlotSpectrogram::~QwtPlotSpectrogram()
 {
 }
 
-//! \return QwtPlotItem::Rtti_PlotSpectrogram
-int QwtPlotSpectrogram::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotSpectrogram;
-}
-
 /*!
    The display mode controls how the raster data will be represented.
 

@@ -9,6 +9,16 @@ Support for Qt < Qt 5.6 has been dropped.
 
 \section ITEMS Item classes
 
+QwtPlotItem and QwtPolarItem inherit QObject and use the Qt meta-object
+system. Their attributes are exposed as Q_PROPERTY without NOTIFY signals
+The homebrew runtime type information ( rtti()/RttiValues ) has been removed.
+Use qobject_cast or QMetaObject for type queries instead.
+
 QwtPlotItem: itemChanged(), legendChanged() have been replaced
 by itemChanged( QwtPlotItem::UpdateFlags ) handling both types of update requests.
+
+
+QwtPlotDict and QwtPolarItemDict provide typed item lists via itemList<T>()
+and detachItems<T>().
+
  */

@@ -155,8 +155,6 @@ class QWT_EXPORT QwtPlotVectorField
     void drawSeries( QPainter*, const QwtScaleMap& xMap, const QwtScaleMap& yMap,
         const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const override;
 
-    int rtti() const override;
-
     QwtGraphic legendIcon( int index, const QSizeF& ) const override;
 
     void setMagnitudeScaleFactor( double factor );

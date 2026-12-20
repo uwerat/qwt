@@ -63,8 +63,6 @@ class QWT_EXPORT QwtPlotScaleItem : public QwtPlotItem
 
     ~QwtPlotScaleItem() override;
 
-    int rtti() const override;
-
     void setScaleDiv( const QwtScaleDiv& );
     const QwtScaleDiv& scaleDiv() const;
 

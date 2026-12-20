@@ -79,7 +79,7 @@ QwtPlotDict::QwtPlotDict()
  */
 QwtPlotDict::~QwtPlotDict()
 {
-    detachItems( QwtPlotItem::Rtti_PlotItem, m_data->autoDelete );
+    detachItems( m_data->autoDelete );
 }
 
 /*!
@@ -126,26 +126,16 @@ void QwtPlotDict::removeItem( QwtPlotItem* item )
     m_data->itemList.removeItem( item );
 }
 
-/*!
-   Detach items from the dictionary
-
-   \param rtti In case of QwtPlotItem::Rtti_PlotItem detach all items
-               otherwise only those items of the type rtti.
-   \param autoDelete If true, delete all detached items
- */
-void QwtPlotDict::detachItems( int rtti, bool autoDelete )
+void QwtPlotDict::detachItems( const QMetaObject* metaObject, bool autoDelete )
 {
-    PrivateData::ItemList list = m_data->itemList;
-    QwtPlotItemIterator it = list.constBegin();
-    while ( it != list.constEnd() )
+    const auto list = m_data->itemList;
+
+    for ( auto* item : list )
     {
-        QwtPlotItem* item = *it;
-
-        ++it; // increment before removing item from the list
-
-        if ( rtti == QwtPlotItem::Rtti_PlotItem || item->rtti() == rtti )
+        if ( metaObject == nullptr || metaObject->cast( item ) )
         {
             item->attach( nullptr );
+
             if ( autoDelete )
                 delete item;
         }
@@ -167,24 +157,27 @@ const QwtPlotItemList& QwtPlotDict::itemList() const
 }
 
 /*!
-   \return List of all attached plot items of a specific type.
-   \param rtti See QwtPlotItem::RttiValues
-   \sa QwtPlotItem::rtti()
+   \return List of all attached plot items being derived from a specific class
+
+   f.e itemList( &QwtPlotCurve::staticMetaObject ) retuens a list with
+   all items being derived from QwtPlotCurve.
+
+   \param metaObject Meta object of an instance derived from QwtPlotItem
+          or a static metaObject
  */
-QwtPlotItemList QwtPlotDict::itemList( int rtti ) const
+
+QwtPlotItemList QwtPlotDict::itemList( const QMetaObject* metaObject ) const
 {
-    if ( rtti == QwtPlotItem::Rtti_PlotItem )
+    if ( metaObject == nullptr )
         return m_data->itemList;
 
-    QwtPlotItemList items;
+    QwtPlotItemList list;
 
-    PrivateData::ItemList list = m_data->itemList;
-    for ( QwtPlotItemIterator it = list.constBegin(); it != list.constEnd(); ++it )
+    for ( auto* item : m_data->itemList )
     {
-        QwtPlotItem* item = *it;
-        if ( item->rtti() == rtti )
-            items += item;
+        if ( metaObject->cast( item ) )
+            list += item;
     }
 
-    return items;
+    return list;
 }

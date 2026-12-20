@@ -46,8 +46,6 @@ class QWT_EXPORT QwtPlotSpectroCurve
 
     ~QwtPlotSpectroCurve() override;
 
-    int rtti() const override;
-
     void setPaintAttribute( PaintAttribute, bool on = true );
     bool testPaintAttribute( PaintAttribute ) const;
 

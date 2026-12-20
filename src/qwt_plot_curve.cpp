@@ -133,12 +133,6 @@ QwtPlotCurve::~QwtPlotCurve()
 {
 }
 
-//! \return QwtPlotItem::Rtti_PlotCurve
-int QwtPlotCurve::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotCurve;
-}
-
 /*!
    Specify an attribute how to draw the curve
 

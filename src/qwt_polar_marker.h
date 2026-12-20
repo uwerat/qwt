@@ -49,8 +49,6 @@ class QWT_EXPORT QwtPolarMarker : public QwtPolarItem
     explicit QwtPolarMarker();
     ~QwtPolarMarker() override;
 
-    int rtti() const override;
-
     void setPosition( const QwtPointPolar& );
     QwtPointPolar position() const;
 

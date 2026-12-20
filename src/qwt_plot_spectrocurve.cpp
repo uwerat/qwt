@@ -65,12 +65,6 @@ QwtPlotSpectroCurve::~QwtPlotSpectroCurve()
 {
 }
 
-//! \return QwtPlotItem::Rtti_PlotSpectroCurve
-int QwtPlotSpectroCurve::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotSpectroCurve;
-}
-
 /*!
    Specify an attribute how to draw the curve
 

@@ -60,12 +60,6 @@ QwtPlotGraphicItem::~QwtPlotGraphicItem()
 {
 }
 
-//! \return QwtPlotItem::Rtti_PlotGraphic
-int QwtPlotGraphicItem::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotGraphic;
-}
-
 /*!
    Set the graphic to be displayed
 

@@ -12,8 +12,6 @@ class CpuPieMarker : public QwtPlotItem
   public:
     CpuPieMarker();
 
-    int rtti() const override;
-
     void draw( QPainter*, const QwtScaleMap&, const QwtScaleMap&,
         const QRectF& ) const override;
 };

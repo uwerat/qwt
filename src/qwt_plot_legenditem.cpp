@@ -182,12 +182,6 @@ QwtPlotLegendItem::~QwtPlotLegendItem()
     clearLegend();
 }
 
-//! \return QwtPlotItem::Rtti_PlotLegend
-int QwtPlotLegendItem::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotLegend;
-}
-
 /*!
    \brief Set the alignmnet
 

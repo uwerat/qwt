@@ -26,11 +26,6 @@ GridItem::~GridItem()
 {
 }
 
-int GridItem::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotUserItem + 99; // something
-}
-
 void GridItem::setGridAttribute( GridAttribute attribute, bool on )
 {
     if ( bool( m_gridAttributes & attribute ) == on )

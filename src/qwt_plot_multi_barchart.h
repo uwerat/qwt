@@ -79,8 +79,6 @@ class QWT_EXPORT QwtPlotMultiBarChart
 
     ~QwtPlotMultiBarChart() override;
 
-    int rtti() const override;
-
     void setBarTitles( const QList< QwtText >& );
     QList< QwtText > barTitles() const;
 

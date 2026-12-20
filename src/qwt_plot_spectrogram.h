@@ -99,8 +99,6 @@ class QWT_EXPORT QwtPlotSpectrogram : public QwtPlotRasterItem
     void setContourLevels( const QList< double >& );
     QList< double > contourLevels() const;
 
-    int rtti() const override;
-
     void draw( QPainter*, const QwtScaleMap& xMap, const QwtScaleMap& yMap,
         const QRectF& canvasRect ) const override;
 

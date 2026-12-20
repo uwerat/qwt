@@ -145,12 +145,6 @@ QwtPolarGrid::~QwtPolarGrid()
 {
 }
 
-//! \return QwtPlotItem::Rtti_PolarGrid
-int QwtPolarGrid::rtti() const
-{
-    return QwtPolarItem::Rtti_PolarGrid;
-}
-
 /*!
    Change the display flags
 

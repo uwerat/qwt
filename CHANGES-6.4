@@ -46,13 +46,26 @@ Qwt 6.4.0
   only by QwtPlotBarChart and QwtPlotMultiBarChart. QwtPlotBarChartLayout
   is not intended to be used directly.
 
-- QwtPlotItem::itemChanged(), QwtPlotItem::legendChanged() have been replaced
-  by QwtPlotItem::itemChanged( QwtPlotItem::UpdateFlags ) handling
-  both types of update requests.
-
 - QwtPlotItem and QwtPolarItem are QObjects
 
   QwtPlotItem and QwtPolarItem now inherit QObject, their derived classes
   use the Qt meta-object system ( Q_OBJECT ). Attributes are exposed as
   Q_PROPERTY without NOTIFY signals.
 
+- Runtime type information removed from item classes
+
+  QwtPlotItem::rtti()/RttiValues and QwtPolarItem::rtti()/RttiValues have
+  been removed. Use qobject_cast or QMetaObject instead.
+
+- Item change notifications of QwtPlotItem reorganized
+
+  QwtPlotItem::itemChanged(), QwtPlotItem::legendChanged() have been replaced
+  by QwtPlotItem::itemChanged( QwtPlotItem::UpdateFlags ) handling
+  both types of update requests.
+
+- Typed item lists for plots and polar plots
+
+  QwtPlotDict and QwtPolarItemDict offer itemList<T>() and detachItems<T>()
+  based on qobject_cast. detachItems( int rtti, bool autoDelete ) has been
+  replaced by detachItems( bool autoDelete = true ) and overloads taking
+  a QMetaObject.

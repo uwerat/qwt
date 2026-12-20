@@ -91,12 +91,6 @@ QwtPolarCurve::~QwtPolarCurve()
     delete m_series;
 }
 
-//! \return QwtPolarCurve::Rtti_PolarCurve
-int QwtPolarCurve::rtti() const
-{
-    return QwtPolarItem::Rtti_PolarCurve;
-}
-
 /*!
    Specify an attribute how to draw the legend identifier
 

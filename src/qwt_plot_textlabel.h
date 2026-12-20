@@ -57,8 +57,6 @@ class QWT_EXPORT QwtPlotTextLabel : public QwtPlotItem
     QwtPlotTextLabel();
     ~QwtPlotTextLabel() override;
 
-    int rtti() const override;
-
     void setText( const QwtText& );
     QwtText text() const;
 

@@ -474,12 +474,6 @@ bool QwtPlotVectorField::testPaintAttribute(
     return ( m_data->paintAttributes & attribute );
 }
 
-//! \return QwtPlotItem::Rtti_PlotField
-int QwtPlotVectorField::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotVectorField;
-}
-
 /*!
    Sets a new arrow symbol (implementation of arrow drawing code).
 

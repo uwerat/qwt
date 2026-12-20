@@ -48,8 +48,6 @@ class QWT_EXPORT QwtPlotGrid : public QwtPlotItem
     explicit QwtPlotGrid();
     ~QwtPlotGrid() override;
 
-    int rtti() const override;
-
     void enableX( bool );
     bool xEnabled() const;
 

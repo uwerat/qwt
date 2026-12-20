@@ -96,8 +96,6 @@ class QWT_EXPORT QwtPlotHistogram
 
     ~QwtPlotHistogram() override;
 
-    int rtti() const override;
-
     void setPen( const QColor&,
         qreal width = 0.0, Qt::PenStyle = Qt::SolidLine );
 

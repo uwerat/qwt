@@ -83,8 +83,6 @@ class QWT_EXPORT QwtPlotLegendItem : public QwtPlotItem
     explicit QwtPlotLegendItem();
     ~QwtPlotLegendItem() override;
 
-    int rtti() const override;
-
     void setAlignmentInCanvas( Qt::Alignment );
     Qt::Alignment alignmentInCanvas() const;
 

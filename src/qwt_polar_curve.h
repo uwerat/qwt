@@ -91,8 +91,6 @@ class QWT_EXPORT QwtPolarCurve : public QwtPolarItem
 
     ~QwtPolarCurve() override;
 
-    int rtti() const override;
-
     void setLegendAttribute( LegendAttribute, bool on = true );
     bool testLegendAttribute( LegendAttribute ) const;
 

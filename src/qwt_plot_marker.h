@@ -87,8 +87,6 @@ class QWT_EXPORT QwtPlotMarker : public QwtPlotItem
 
     ~QwtPlotMarker() override;
 
-    int rtti() const override;
-
     double xValue() const;
     double yValue() const;
     QPointF value() const;

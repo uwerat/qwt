@@ -51,12 +51,6 @@ QwtPolarMarker::~QwtPolarMarker()
 {
 }
 
-//! \return QwtPolarItem::Rtti_PlotMarker
-int QwtPolarMarker::rtti() const
-{
-    return QwtPolarItem::Rtti_PolarMarker;
-}
-
 //! \return Position of the marker
 QwtPointPolar QwtPolarMarker::position() const
 {

@@ -49,36 +49,6 @@ class QWT_EXPORT QwtPolarItem : public QObject
 
   public:
     /*!
-        \brief Runtime type information
-
-        RttiValues is used to cast plot items, without
-        having to enable runtime type information of the compiler.
-     */
-    enum RttiValues
-    {
-        //! Unspecific value, that can be used, when it doesn't matter
-        Rtti_PolarItem = 0,
-
-        //! For QwtPolarGrid
-        Rtti_PolarGrid,
-
-        //! For QwtPolarMarker
-        Rtti_PolarMarker,
-
-        //! For QwtPolarCurve
-        Rtti_PolarCurve,
-
-        //! For QwtPolarSpectrogram
-        Rtti_PolarSpectrogram,
-
-        /*!
-           Values >= Rtti_PolarUserItem are reserved for plot items
-           not implemented in the QwtPolar library.
-         */
-        Rtti_PolarUserItem = 1000
-    };
-
-    /*!
        \brief Plot Item Attributes
        \sa setItemAttribute(), testItemAttribute()
      */
@@ -119,8 +89,6 @@ class QWT_EXPORT QwtPolarItem : public QObject
     void setTitle( const QString& title );
     void setTitle( const QwtText& title );
     const QwtText& title() const;
-
-    virtual int rtti() const;
 
     void setItemAttribute( ItemAttribute, bool on = true );
     bool testItemAttribute( ItemAttribute ) const;

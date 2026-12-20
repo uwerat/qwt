@@ -29,6 +29,8 @@ class QWT_EXPORT QwtPlotSeriesItem : public QwtPlotItem,
 
     Q_PROPERTY( Qt::Orientation orientation READ orientation WRITE setOrientation )
 
+    using Inherited = QwtPlotItem;
+
   public:
     explicit QwtPlotSeriesItem( const QString& title = QString() );
     explicit QwtPlotSeriesItem( const QwtText& title );

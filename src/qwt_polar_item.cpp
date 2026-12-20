@@ -89,23 +89,6 @@ void QwtPolarItem::detach()
     attach( nullptr );
 }
 
-/*!
-   Return rtti for the specific class represented. QwtPolarItem is simply
-   a virtual interface class, and base classes will implement this method
-   with specific rtti values so a user can differentiate them.
-
-   The rtti value is useful for environments, where the
-   runtime type information is disabled and it is not possible
-   to do a dynamic_cast<...>.
-
-   \return rtti value
-   \sa RttiValues
- */
-int QwtPolarItem::rtti() const
-{
-    return Rtti_PolarItem;
-}
-
 //! \return Attached plot
 QwtPolarPlot* QwtPolarItem::plot() const
 {

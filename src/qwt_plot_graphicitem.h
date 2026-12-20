@@ -49,8 +49,6 @@ class QWT_EXPORT QwtPlotGraphicItem : public QwtPlotItem
     void draw( QPainter*, const QwtScaleMap& xMap, const QwtScaleMap& yMap,
         const QRectF& canvasRect ) const override;
 
-    int rtti() const override;
-
   private:
     class PrivateData;
     std::unique_ptr< PrivateData > m_data;

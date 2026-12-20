@@ -168,7 +168,7 @@ QwtPlot::QwtPlot( const QwtText& title, QWidget* parent )
 QwtPlot::~QwtPlot()
 {
     setAutoReplot( false );
-    detachItems( QwtPlotItem::Rtti_PlotItem, autoDelete() );
+    detachItems( autoDelete() );
 
     delete m_data->layout;
     deleteAxesData();

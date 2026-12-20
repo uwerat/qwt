@@ -47,8 +47,6 @@ class QWT_EXPORT QwtPlotZoneItem :
     explicit QwtPlotZoneItem();
     ~QwtPlotZoneItem() override;
 
-    int rtti() const override;
-
     void setOrientation( Qt::Orientation );
     Qt::Orientation orientation() const;
 

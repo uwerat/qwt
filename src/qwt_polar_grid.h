@@ -116,8 +116,6 @@ class QWT_EXPORT QwtPolarGrid : public QwtPolarItem
     explicit QwtPolarGrid();
     ~QwtPolarGrid() override;
 
-    int rtti() const override;
-
     void setDisplayFlag( DisplayFlag, bool on = true );
     bool testDisplayFlag( DisplayFlag ) const;
 

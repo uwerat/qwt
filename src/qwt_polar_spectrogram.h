@@ -70,8 +70,6 @@ class QWT_EXPORT QwtPolarSpectrogram : public QwtPolarItem
     void setPaintAttributes( PaintAttributes );
     PaintAttributes paintAttributes() const;
 
-    int rtti() const override;
-
     void draw( QPainter*,
         const QwtScaleMap& azimuthMap, const QwtScaleMap& radialMap,
         const QPointF& pole, double radius,

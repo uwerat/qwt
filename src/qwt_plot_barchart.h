@@ -83,8 +83,6 @@ class QWT_EXPORT QwtPlotBarChart
 
     ~QwtPlotBarChart() override;
 
-    int rtti() const override;
-
     void setSamples( const QVector< QPointF >& );
     void setSamples( const QVector< double >& );
     void setSamples( QwtSeriesData< QPointF >* );

@@ -118,8 +118,6 @@ class QWT_EXPORT QwtPlotTradingCurve
 
     ~QwtPlotTradingCurve() override;
 
-    int rtti() const override;
-
     void setPaintAttribute( PaintAttribute, bool on = true );
     bool testPaintAttribute( PaintAttribute ) const;
 

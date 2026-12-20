@@ -269,12 +269,6 @@ QRectF QwtPlotHistogram::boundingRect() const
     return rect;
 }
 
-//! \return QwtPlotItem::Rtti_PlotHistogram
-int QwtPlotHistogram::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotHistogram;
-}
-
 /*!
    Initialize data with an array of samples.
    \param samples Vector of points

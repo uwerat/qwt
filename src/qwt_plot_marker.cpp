@@ -63,12 +63,6 @@ QwtPlotMarker::~QwtPlotMarker()
 {
 }
 
-//! \return QwtPlotItem::Rtti_PlotMarker
-int QwtPlotMarker::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotMarker;
-}
-
 //! Return Value
 QPointF QwtPlotMarker::value() const
 {
