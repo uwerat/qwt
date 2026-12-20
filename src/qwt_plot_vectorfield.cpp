@@ -389,7 +389,6 @@ QBrush QwtPlotVectorField::brush() const
  */
 void QwtPlotVectorField::setIndicatorOrigin( IndicatorOrigin origin )
 {
-    m_data->indicatorOrigin = origin;
     if ( m_data->indicatorOrigin != origin )
     {
         m_data->indicatorOrigin = origin;
