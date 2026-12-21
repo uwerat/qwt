@@ -1,14 +1,30 @@
 /*!
-\page qwtchangelog What's new in Qwt 6.4
+\page qwt_changes Change History
 
-\tableofcontents
+This page summarizes the most important changes between Qwt releases.
 
-\section PLATFORM Qt >= 5.6
+For a detailed list of changes, see \ref qwt_changelog "CHANGES.md".
 
-Support for Qt < Qt 5.6 has been dropped.
+\section qwt_changes_640 Qwt 6.4
 
-\section ITEMS Item classes
+\subsection qwt_changes_640_platform Platform
 
-QwtPlotItem: itemChanged(), legendChanged() have been replaced
-by itemChanged( QwtPlotItem::UpdateFlags ) handling both types of update requests.
+Support for Qt < 5.6 has been dropped. Qwt 6.4 is compatible with Qt >= 5.6.
+With Qt 4 support removed, the code base now makes use of C++11.
+
+\subsection qwt_changes_640_removed Removed classes and APIs
+
+- QwtPlotGLCanvas has been removed; use QwtPlotOpenGLCanvas ( QOpenGLWidget )
+  instead.
+- The Qwt 6.1 compatibility API has been removed.
+- qwt_math.h: qwtFloor/qwtCeil have been removed ( use qFloor/qCeil instead ),
+  and the M_PI fallback definitions are gone.
+
+\subsection qwt_changes_640_changed Changed APIs
+
+- The QwtDate classes have been migrated to QTimeZone, significantly changing
+  the QwtDate API.
+- size_t/int have been replaced by qsizetype ( qwtsizetype ).
+- QwtPlotAbstractBarChart has been replaced by QwtPlotBarChartLayout, a mixin
+  used by QwtPlotBarChart and QwtPlotMultiBarChart.
  */
