@@ -1,0 +1,68 @@
+# Changelog {#qwt_changelog}
+
+All notable changes to this project will be documented in this file.
+
+## [Unreleased]
+
+### Requirements
+
+- Qt 5.6 or later is now required. 
+
+  Qt 5.6 is considered relevant because it is
+  the latest version released under LGPL v2.
+
+- A C++11-compliant compiler is now required.
+
+### Changed
+
+- Changes to `QwtDate`:
+
+  The QwtDate classes now use `QTimeZone`, which also affects their
+  public API.
+
+  Several workarounds related to time representation could be removed
+  because `QDateTime` has been using `qint64` since Qt 5.
+
+- The Qwt API now uses `qwtsizetype` instead of `size_t` and `int`
+  in several places. `qwtsizetype` is an alias for `qsizetype` in Qt 6.
+
+  With Qt 6, the Qt container classes switched from `int` to `qsizetype`,
+  a signed 64-bit integer type. This change also affects the Qwt API,
+  where `qsizetype` is now used for container sizes and indices.
+
+  As `qsizetype` is not available in Qt 5, Qwt introduces `qwtsizetype`
+  as a compatibility type.
+
+  Note that Qt 5 containers cannot handle indices beyond `INT_MAX`.
+  Application code has to take care of this limitation.
+
+  This change also affects the API of several virtual methods.
+  Derived classes overriding these methods need to adjust their
+  implementations accordingly.
+
+- `QwtPlotAbstractBarChart` has been replaced by `QwtPlotBarChartLayout`.
+
+  This simplifies the `QwtPlotItem` inheritance hierarchy for
+  `QwtPlotBarChart` and `QwtPlotMultiBarChart`.
+
+### Removed
+
+- `QwtPlotGLCanvas` and `QwtPlotAbstractGLCanvas` have been removed.
+
+  `QOpenGLWidget` was introduced in Qt 5.4 as the successor to `QGLWidget`,
+  making it unnecessary to maintain canvas implementations for both backends.
+  The functionality of `QwtPlotAbstractGLCanvas` has been merged
+  into `QwtPlotOpenGLCanvas`.
+
+- The Qwt 6.1 compatibility API has been removed.
+
+- The following helpers and fallback definitions have been removed
+  from `qwt_math.h`:
+
+  - `qwtFloor` and `qwtCeil`; use `qFloor` and `qCeil` instead.
+  - Fallback definitions for `M_PI`.
+
+- C++11 compatibility macros have been removed from `qwt_global.h`.
+
+  `QWT_CONSTEXPR`, `QWT_OVERRIDE` and `QWT_FINAL` can now be replaced
+  by the corresponding C++11 keywords `constexpr`, `override` and `final`.
