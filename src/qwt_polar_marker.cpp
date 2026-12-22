@@ -69,7 +69,7 @@ void QwtPolarMarker::setPosition( const QwtPointPolar& pos )
     if ( m_data->pos != pos )
     {
         m_data->pos = pos;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -148,7 +148,7 @@ void QwtPolarMarker::setSymbol( const QwtSymbol* symbol )
     {
         delete m_data->symbol;
         m_data->symbol = symbol;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -171,7 +171,7 @@ void QwtPolarMarker::setLabel( const QwtText& label )
     if ( label != m_data->label )
     {
         m_data->label = label;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -201,7 +201,7 @@ void QwtPolarMarker::setLabelAlignment( Qt::Alignment align )
         return;
 
     m_data->align = align;
-    itemChanged();
+    itemChanged( UpdatePlot );
 }
 
 /*!

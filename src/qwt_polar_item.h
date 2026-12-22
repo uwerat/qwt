@@ -15,6 +15,7 @@
 #include "qwt_graphic.h"
 #include "qwt_interval.h"
 
+#include <qmetatype.h>
 #include <memory>
 
 class QString;
@@ -99,6 +100,21 @@ class QWT_EXPORT QwtPolarItem
 
     Q_DECLARE_FLAGS( RenderHints, RenderHint )
 
+    //! Flags describing the effect of a property change
+    enum UpdateFlag
+    {
+        //! No update of the item or its legend entry
+        NoUpdate = 0x00,
+
+        //! repaint the item on the polar plot canvas
+        UpdatePlot = 0x01,
+
+        //! update the plot legend
+        UpdateLegend = 0x02
+    };
+
+    Q_DECLARE_FLAGS( UpdateFlags, UpdateFlag )
+
     explicit QwtPolarItem( const QwtText& title = QwtText() );
     virtual ~QwtPolarItem();
 
@@ -130,8 +146,7 @@ class QWT_EXPORT QwtPolarItem
     virtual void setVisible( bool );
     bool isVisible () const;
 
-    virtual void itemChanged();
-    virtual void legendChanged();
+    virtual void itemChanged( UpdateFlags );
 
     /*!
        \brief Draw the item
@@ -170,7 +185,9 @@ class QWT_EXPORT QwtPolarItem
 
 Q_DECLARE_OPERATORS_FOR_FLAGS( QwtPolarItem::ItemAttributes )
 Q_DECLARE_OPERATORS_FOR_FLAGS( QwtPolarItem::RenderHints )
+Q_DECLARE_OPERATORS_FOR_FLAGS( QwtPolarItem::UpdateFlags )
 
+Q_DECLARE_METATYPE( QwtPolarItem::UpdateFlags )
 Q_DECLARE_METATYPE( QwtPolarItem* )
 
 #endif

@@ -166,7 +166,7 @@ void QwtPolarGrid::setDisplayFlag( DisplayFlag flag, bool on )
         else
             m_data->displayFlags &= ~flag;
 
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -198,7 +198,7 @@ void QwtPolarGrid::setGridAttribute( GridAttribute attribute, bool on )
     else
         m_data->attributes &= ~attribute;
 
-    itemChanged();
+    itemChanged( UpdatePlot );
 }
 
 /*!
@@ -227,7 +227,7 @@ void QwtPolarGrid::setAxisPen( int axisId, const QPen& pen )
     if ( axisData.pen != pen )
     {
         axisData.pen = pen;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -246,7 +246,7 @@ void QwtPolarGrid::showGrid( int scaleId, bool show )
     if ( grid.isVisible != show )
     {
         grid.isVisible = show;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -282,7 +282,7 @@ void QwtPolarGrid::showMinorGrid( int scaleId, bool show )
     if ( grid.isMinorVisible != show )
     {
         grid.isMinorVisible = show;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -316,7 +316,7 @@ void QwtPolarGrid::showAxis( int axisId, bool show )
     if ( axisData.isVisible != show )
     {
         axisData.isVisible = show;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -364,7 +364,7 @@ void QwtPolarGrid::setPen( const QPen& pen )
         }
     }
     if ( isChanged )
-        itemChanged();
+        itemChanged( UpdatePlot );
 }
 
 /*!
@@ -386,7 +386,7 @@ void QwtPolarGrid::setFont( const QFont& font )
         }
     }
     if ( isChanged )
-        itemChanged();
+        itemChanged( UpdatePlot );
 }
 
 /*!
@@ -409,7 +409,7 @@ void QwtPolarGrid::setMajorGridPen( const QPen& pen )
         }
     }
     if ( isChanged )
-        itemChanged();
+        itemChanged( UpdatePlot );
 }
 
 /*!
@@ -428,7 +428,7 @@ void QwtPolarGrid::setMajorGridPen( int scaleId, const QPen& pen )
     if ( grid.majorPen != pen )
     {
         grid.majorPen = pen;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -466,7 +466,7 @@ void QwtPolarGrid::setMinorGridPen( const QPen& pen )
         }
     }
     if ( isChanged )
-        itemChanged();
+        itemChanged( UpdatePlot );
 }
 
 /*!
@@ -485,7 +485,7 @@ void QwtPolarGrid::setMinorGridPen( int scaleId, const QPen& pen )
     if ( grid.minorPen != pen )
     {
         grid.minorPen = pen;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -531,7 +531,7 @@ void QwtPolarGrid::setAxisFont( int axisId, const QFont& font )
     if ( axisData.font != font )
     {
         axisData.font = font;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -1088,7 +1088,7 @@ void QwtPolarGrid::setScaleDraw( int axisId, QwtScaleDraw* scaleDraw )
     {
         delete axisData.scaleDraw;
         axisData.scaleDraw = scaleDraw;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -1125,6 +1125,6 @@ void QwtPolarGrid::setAzimuthScaleDraw( QwtRoundScaleDraw* scaleDraw )
     {
         delete axisData.scaleDraw;
         axisData.scaleDraw = scaleDraw;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
