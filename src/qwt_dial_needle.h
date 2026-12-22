@@ -93,7 +93,7 @@ class QWT_EXPORT QwtDialSimpleNeedle : public QwtDialNeedle
         Ray
     };
 
-    QwtDialSimpleNeedle( Style, bool hasKnob = true,
+    explicit QwtDialSimpleNeedle( Style, bool hasKnob = true,
         const QColor& mid = Qt::gray, const QColor& base = Qt::darkGray );
 
     void setWidth( double width );
@@ -141,7 +141,7 @@ class QWT_EXPORT QwtCompassMagnetNeedle : public QwtDialNeedle
         ThinStyle
     };
 
-    QwtCompassMagnetNeedle( Style = TriangleStyle,
+    explicit QwtCompassMagnetNeedle( Style = TriangleStyle,
         const QColor& light = Qt::white, const QColor& dark = Qt::red );
 
   protected:
@@ -180,7 +180,7 @@ class QWT_EXPORT QwtCompassWindArrow : public QwtDialNeedle
         Style2
     };
 
-    QwtCompassWindArrow( Style, const QColor& light = Qt::white,
+    explicit QwtCompassWindArrow( Style, const QColor& light = Qt::white,
         const QColor& dark = Qt::gray );
 
   protected:

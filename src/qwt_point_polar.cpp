@@ -35,7 +35,7 @@ namespace
    \param p Point in Cartesian coordinates
    \sa setPoint(), toPoint()
  */
-QwtPointPolar::QwtPointPolar( const QPointF& p )
+QwtPointPolar::QwtPointPolar( const QPointF& p ) noexcept
 {
     m_radius = std::sqrt( qwtSqr( p.x() ) + qwtSqr( p.y() ) );
     m_azimuth = std::atan2( p.y(), p.x() );
@@ -45,7 +45,7 @@ QwtPointPolar::QwtPointPolar( const QPointF& p )
    Convert and assign values from a point in Cartesian coordinates
    \param p Point in Cartesian coordinates
  */
-void QwtPointPolar::setPoint( const QPointF& p )
+void QwtPointPolar::setPoint( const QPointF& p ) noexcept
 {
     m_radius = std::sqrt( qwtSqr( p.x() ) + qwtSqr( p.y() ) );
     m_azimuth = std::atan2( p.y(), p.x() );
@@ -59,7 +59,7 @@ void QwtPointPolar::setPoint( const QPointF& p )
    \note Invalid or null points will be returned as QPointF(0.0, 0.0)
    \sa isValid(), isNull()
  */
-QPointF QwtPointPolar::toPoint() const
+QPointF QwtPointPolar::toPoint() const noexcept
 {
     if ( m_radius <= 0.0 )
         return QPointF( 0.0, 0.0 );
@@ -71,37 +71,6 @@ QPointF QwtPointPolar::toPoint() const
 }
 
 /*!
-    \brief Compare 2 points
-
-    Two points are equal to each other if radius and
-    azimuth-coordinates are the same. Points are not equal, when
-    the azimuth differs, but other.azimuth() == azimuth() % (2 * PI).
-
-    \return True if the point is equal to other; otherwise return false.
-
-    \sa normalized()
- */
-bool QwtPointPolar::operator==( const QwtPointPolar& other ) const
-{
-    return m_radius == other.m_radius && m_azimuth == other.m_azimuth;
-}
-
-/*!
-    Compare 2 points
-
-    Two points are equal to each other if radius and
-    azimuth-coordinates are the same. Points are not equal, when
-    the azimuth differs, but other.azimuth() == azimuth() % (2 * PI).
-
-    \return True if the point is not equal to other; otherwise return false.
-    \sa normalized()
- */
-bool QwtPointPolar::operator!=( const QwtPointPolar& other ) const
-{
-    return m_radius != other.m_radius || m_azimuth != other.m_azimuth;
-}
-
-/*!
    Normalize radius and azimuth
 
    When the radius is < 0.0 it is set to 0.0. The azimuth is
@@ -109,7 +78,7 @@ bool QwtPointPolar::operator!=( const QwtPointPolar& other ) const
 
    \return Normalized point
  */
-QwtPointPolar QwtPointPolar::normalized() const
+QwtPointPolar QwtPointPolar::normalized() const noexcept
 {
     const double radius = qwtMaxF( m_radius, 0.0 );
 

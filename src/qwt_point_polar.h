@@ -28,29 +28,29 @@
 class QWT_EXPORT QwtPointPolar
 {
   public:
-    inline QwtPointPolar();
-    inline QwtPointPolar( double azimuth, double radius );
-    QwtPointPolar( const QPointF& );
+    constexpr QwtPointPolar() noexcept;
+    constexpr QwtPointPolar( double azimuth, double radius ) noexcept;
+    QwtPointPolar( const QPointF& ) noexcept;
 
-    void setPoint( const QPointF& );
-    QPointF toPoint() const;
+    void setPoint( const QPointF& ) noexcept;
+    QPointF toPoint() const noexcept;
 
-    inline bool isValid() const;
-    inline bool isNull() const;
+    constexpr bool isValid() const noexcept;
+    constexpr bool isNull() const noexcept;
 
-    inline double radius() const;
-    inline double azimuth() const;
+    constexpr double radius() const noexcept;
+    constexpr double azimuth() const noexcept;
 
-    inline double& rRadius();
-    inline double& rAzimuth();
+    inline double& rRadius() noexcept;
+    inline double& rAzimuth() noexcept;
 
-    inline void setRadius( double );
-    inline void setAzimuth( double );
+    inline void setRadius( double ) noexcept;
+    inline void setAzimuth( double ) noexcept;
 
-    bool operator==( const QwtPointPolar& ) const;
-    bool operator!=( const QwtPointPolar& ) const;
+    constexpr bool operator==( const QwtPointPolar& ) const noexcept;
+    constexpr bool operator!=( const QwtPointPolar& ) const noexcept;
 
-    QwtPointPolar normalized() const;
+    QwtPointPolar normalized() const noexcept;
 
   private:
     double m_azimuth;
@@ -68,7 +68,7 @@ QWT_EXPORT QDebug operator<<( QDebug, const QwtPointPolar& );
     Constructs a null point, with a radius and azimuth set to 0.0.
     \sa QPointF::isNull()
  */
-inline QwtPointPolar::QwtPointPolar()
+constexpr QwtPointPolar::QwtPointPolar() noexcept
     : m_azimuth( 0.0 )
     , m_radius( 0.0 )
 {
@@ -80,58 +80,91 @@ inline QwtPointPolar::QwtPointPolar()
    \param azimuth Azimuth
    \param radius Radius
  */
-inline QwtPointPolar::QwtPointPolar( double azimuth, double radius )
+constexpr QwtPointPolar::QwtPointPolar( double azimuth, double radius ) noexcept
     : m_azimuth( azimuth )
     , m_radius( radius )
 {
 }
 
 //! Returns true if radius() >= 0.0
-inline bool QwtPointPolar::isValid() const
+constexpr bool QwtPointPolar::isValid() const noexcept
 {
     return m_radius >= 0.0;
 }
 
 //! Returns true if radius() >= 0.0
-inline bool QwtPointPolar::isNull() const
+constexpr bool QwtPointPolar::isNull() const noexcept
 {
     return m_radius == 0.0;
 }
 
 //! Returns the radius.
-inline double QwtPointPolar::radius() const
+constexpr double QwtPointPolar::radius() const noexcept
 {
     return m_radius;
 }
 
 //! Returns the azimuth.
-inline double QwtPointPolar::azimuth() const
+constexpr double QwtPointPolar::azimuth() const noexcept
 {
     return m_azimuth;
 }
 
 //! Returns the radius.
-inline double& QwtPointPolar::rRadius()
+inline double& QwtPointPolar::rRadius() noexcept
 {
     return m_radius;
 }
 
 //! Returns the azimuth.
-inline double& QwtPointPolar::rAzimuth()
+inline double& QwtPointPolar::rAzimuth() noexcept
 {
     return m_azimuth;
 }
 
 //! Sets the radius to radius.
-inline void QwtPointPolar::setRadius( double radius )
+inline void QwtPointPolar::setRadius( double radius ) noexcept
 {
     m_radius = radius;
 }
 
 //! Sets the azimuth to azimuth.
-inline void QwtPointPolar::setAzimuth( double azimuth )
+inline void QwtPointPolar::setAzimuth( double azimuth ) noexcept
 {
     m_azimuth = azimuth;
+}
+
+/*!
+    \brief Compare 2 points
+
+    Two points are equal to each other if radius and
+    azimuth-coordinates are the same. Points are not equal, when
+    the azimuth differs, but other.azimuth() == azimuth() % (2 * PI).
+
+    \return True if the point is equal to other; otherwise return false.
+
+    \sa normalized()
+ */
+constexpr bool QwtPointPolar::operator==(
+    const QwtPointPolar& other ) const noexcept
+{
+    return m_radius == other.m_radius && m_azimuth == other.m_azimuth;
+}
+
+/*!
+    Compare 2 points
+
+    Two points are equal to each other if radius and
+    azimuth-coordinates are the same. Points are not equal, when
+    the azimuth differs, but other.azimuth() == azimuth() % (2 * PI).
+
+    \return True if the point is not equal to other; otherwise return false.
+    \sa normalized()
+ */
+constexpr bool QwtPointPolar::operator!=(
+    const QwtPointPolar& other ) const noexcept
+{
+    return m_radius != other.m_radius || m_azimuth != other.m_azimuth;
 }
 
 inline QPoint qwtPolar2Pos( const QPoint& pole,

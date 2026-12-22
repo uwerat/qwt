@@ -24,49 +24,49 @@
  */
 
 //! \return Minimum of a and b.
-constexpr inline float qwtMinF( float a, float b )
+constexpr float qwtMinF( float a, float b ) noexcept
 {
     return ( a < b ) ? a : b;
 }
 
 //! \return Minimum of a and b.
-constexpr inline double qwtMinF( double a, double b )
+constexpr double qwtMinF( double a, double b ) noexcept
 {
     return ( a < b ) ? a : b;
 }
 
 //! \return Minimum of a and b.
-constexpr inline qreal qwtMinF( float a, double b )
+constexpr qreal qwtMinF( float a, double b ) noexcept
 {
     return ( a < b ) ? a : b;
 }
 
 //! \return Minimum of a and b.
-constexpr inline qreal qwtMinF( double a, float b )
+constexpr qreal qwtMinF( double a, float b ) noexcept
 {
     return ( a < b ) ? a : b;
 }
 
 //! \return Maximum of a and b.
-constexpr inline float qwtMaxF( float a, float b )
+constexpr float qwtMaxF( float a, float b ) noexcept
 {
     return ( a < b ) ? b : a;
 }
 
 //! \return Maximum of a and b.
-constexpr inline double qwtMaxF( double a, double b )
+constexpr double qwtMaxF( double a, double b ) noexcept
 {
     return ( a < b ) ? b : a;
 }
 
 //! \return Maximum of a and b.
-constexpr inline qreal qwtMaxF( float a, double b )
+constexpr qreal qwtMaxF( float a, double b ) noexcept
 {
     return ( a < b ) ? b : a;
 }
 
 //! \return Maximum of a and b.
-constexpr inline qreal qwtMaxF( double a, float b )
+constexpr qreal qwtMaxF( double a, float b ) noexcept
 {
     return ( a < b ) ? b : a;
 }
@@ -77,7 +77,7 @@ constexpr inline qreal qwtMaxF( double a, float b )
     If \a index is negative, 0 is returned.
     Otherwise, \a index is returned unchanged.
 */
-constexpr inline qwtsizetype qwtNormalizedIndex( qwtsizetype index )
+constexpr qwtsizetype qwtNormalizedIndex( qwtsizetype index ) noexcept
 {
     return ( index >= 0 ) ? index : 0;
 }

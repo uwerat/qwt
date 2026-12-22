@@ -36,25 +36,25 @@ namespace QwtAxis
     //! \brief Number of axis positions
     enum { AxisPositions = XTop + 1 };
 
-    bool isValid( int axisPos );
-    bool isYAxis( int axisPos );
-    bool isXAxis( int axisPos );
+    constexpr bool isValid( int axisPos ) noexcept;
+    constexpr bool isYAxis( int axisPos ) noexcept;
+    constexpr bool isXAxis( int axisPos ) noexcept;
 }
 
 //! \return true, when axisPos is in the valid range [ YLeft, XTop ]
-inline bool QwtAxis::isValid( int axisPos )
+constexpr bool QwtAxis::isValid( int axisPos ) noexcept
 {
     return ( axisPos >= 0 && axisPos < AxisPositions );
 }
 
 //! \return true, when axisPos is XBottom or XTop
-inline bool QwtAxis::isXAxis( int axisPos )
+constexpr bool QwtAxis::isXAxis( int axisPos ) noexcept
 {
     return ( axisPos == XBottom ) || ( axisPos == XTop );
 }
 
 //! \return true, when axisPos is YLeft or YRight
-inline bool QwtAxis::isYAxis( int axisPos )
+constexpr bool QwtAxis::isYAxis( int axisPos ) noexcept
 {
     return ( axisPos == YLeft ) || ( axisPos == YRight );
 }

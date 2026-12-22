@@ -135,8 +135,8 @@ class QWT_EXPORT QwtPlotRasterItem : public QwtPlotItem
         const QSize& imageSize, double pixelSize) const;
 
   private:
-    explicit QwtPlotRasterItem( const QwtPlotRasterItem& );
-    QwtPlotRasterItem& operator=( const QwtPlotRasterItem& );
+    QwtPlotRasterItem( const QwtPlotRasterItem& ) = delete;
+    QwtPlotRasterItem& operator=( const QwtPlotRasterItem& ) = delete;
 
     QImage compose( const QwtScaleMap&, const QwtScaleMap&,
         const QRectF& imageArea, const QRectF& paintRect,

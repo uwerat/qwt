@@ -29,11 +29,11 @@ class QPolygonF;
 class QWT_EXPORT QwtBezier
 {
   public:
-    QwtBezier( double tolerance = 0.5 );
+    explicit QwtBezier( double tolerance = 0.5 );
     ~QwtBezier();
 
     void setTolerance( double tolerance );
-    inline double tolerance() const;
+    inline double tolerance() const noexcept;
 
     QPolygonF toPolygon( const QPointF& p1, const QPointF& cp1,
         const QPointF& cp2, const QPointF& p2 ) const;
@@ -53,7 +53,7 @@ class QWT_EXPORT QwtBezier
    \return Tolerance, that is used as criterion for the subdivision
    \sa setTolerance()
  */
-inline double QwtBezier::tolerance() const
+inline double QwtBezier::tolerance() const noexcept
 {
     return m_tolerance;
 }

@@ -44,21 +44,19 @@ class QWT_EXPORT QwtColumnRect
     };
 
     //! Build an rectangle with invalid intervals directed BottomToTop.
-    QwtColumnRect()
+    constexpr QwtColumnRect() noexcept
         : direction( BottomToTop )
     {
     }
 
     //! \return A normalized QRect built from the intervals
-    QRectF toRect() const;
+    QRectF toRect() const noexcept;
 
     //! \return Orientation
-    Qt::Orientation orientation() const
+    constexpr Qt::Orientation orientation() const noexcept
     {
-        if ( direction == LeftToRight || direction == RightToLeft )
-            return Qt::Horizontal;
-
-        return Qt::Vertical;
+        return ( direction == LeftToRight || direction == RightToLeft )
+            ? Qt::Horizontal : Qt::Vertical;
     }
 
     //! Interval for the horizontal coordinates

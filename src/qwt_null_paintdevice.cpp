@@ -393,9 +393,7 @@ QPaintEngine* QwtNullPaintDevice::paintEngine() const
 {
     if ( m_engine == nullptr )
     {
-        QwtNullPaintDevice* that =
-            const_cast< QwtNullPaintDevice* >( this );
-
+        auto* that = const_cast< QwtNullPaintDevice* >( this );
         that->m_engine = new PaintEngine();
     }
 

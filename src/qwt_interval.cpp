@@ -26,7 +26,7 @@ namespace
 
    \sa isValid(), inverted()
  */
-QwtInterval QwtInterval::normalized() const
+QwtInterval QwtInterval::normalized() const noexcept
 {
     if ( m_minValue > m_maxValue )
     {
@@ -45,7 +45,7 @@ QwtInterval QwtInterval::normalized() const
    \return Inverted interval
    \sa normalized()
  */
-QwtInterval QwtInterval::inverted() const
+QwtInterval QwtInterval::inverted() const noexcept
 {
     BorderFlags borderFlags = IncludeBorders;
 
@@ -64,7 +64,7 @@ QwtInterval QwtInterval::inverted() const
    \param value Value
    \return true, if value lies inside the boundaries
  */
-bool QwtInterval::contains( double value ) const
+bool QwtInterval::contains( double value ) const noexcept
 {
     if ( !isValid() )
         return false;
@@ -87,7 +87,7 @@ bool QwtInterval::contains( double value ) const
    \param interval Interval
    \return true, if interval lies inside the boundaries
  */
-bool QwtInterval::contains( const QwtInterval& interval ) const
+bool QwtInterval::contains( const QwtInterval& interval ) const noexcept
 {
     if ( !isValid() || !interval.isValid() )
         return false;
@@ -120,7 +120,7 @@ bool QwtInterval::contains( const QwtInterval& interval ) const
 }
 
 //! Unite 2 intervals
-QwtInterval QwtInterval::unite( const QwtInterval& other ) const
+QwtInterval QwtInterval::unite( const QwtInterval& other ) const noexcept
 {
     /*
        If one of the intervals is invalid return the other one.
@@ -183,7 +183,7 @@ QwtInterval QwtInterval::unite( const QwtInterval& other ) const
    \param other Interval to be intersect with
    \return Intersection
  */
-QwtInterval QwtInterval::intersect( const QwtInterval& other ) const
+QwtInterval QwtInterval::intersect( const QwtInterval& other ) const noexcept
 {
     if ( !other.isValid() || !isValid() )
         return QwtInterval();
@@ -250,7 +250,7 @@ QwtInterval QwtInterval::intersect( const QwtInterval& other ) const
    \param other Interval to be united with
    \return This interval
  */
-QwtInterval& QwtInterval::operator|=( const QwtInterval& other )
+QwtInterval& QwtInterval::operator|=( const QwtInterval& other ) noexcept
 {
     *this = *this | other;
     return *this;
@@ -262,7 +262,7 @@ QwtInterval& QwtInterval::operator|=( const QwtInterval& other )
    \param other Interval to be intersected with
    \return This interval
  */
-QwtInterval& QwtInterval::operator&=( const QwtInterval& other )
+QwtInterval& QwtInterval::operator&=( const QwtInterval& other ) noexcept
 {
     *this = *this & other;
     return *this;
@@ -274,7 +274,7 @@ QwtInterval& QwtInterval::operator&=( const QwtInterval& other )
    \param other Interval
    \return True, when the intervals are intersecting
  */
-bool QwtInterval::intersects( const QwtInterval& other ) const
+bool QwtInterval::intersects( const QwtInterval& other ) const noexcept
 {
     if ( !isValid() || !other.isValid() )
         return false;
@@ -314,7 +314,7 @@ bool QwtInterval::intersects( const QwtInterval& other ) const
    \param value Center
    \return Interval with value as center
  */
-QwtInterval QwtInterval::symmetrize( double value ) const
+QwtInterval QwtInterval::symmetrize( double value ) const noexcept
 {
     if ( !isValid() )
         return *this;
@@ -333,7 +333,7 @@ QwtInterval QwtInterval::symmetrize( double value ) const
 
    \return Limited interval
  */
-QwtInterval QwtInterval::limited( double lowerBound, double upperBound ) const
+QwtInterval QwtInterval::limited( double lowerBound, double upperBound ) const noexcept
 {
     if ( !isValid() || lowerBound > upperBound )
         return QwtInterval();
@@ -360,7 +360,7 @@ QwtInterval QwtInterval::limited( double lowerBound, double upperBound ) const
 
    \sa isValid()
  */
-QwtInterval QwtInterval::extend( double value ) const
+QwtInterval QwtInterval::extend( double value ) const noexcept
 {
     if ( !isValid() )
         return *this;
@@ -377,7 +377,7 @@ QwtInterval QwtInterval::extend( double value ) const
 
    \sa extend()
  */
-QwtInterval& QwtInterval::operator|=( double value )
+QwtInterval& QwtInterval::operator|=( double value ) noexcept
 {
     *this = *this | value;
     return *this;

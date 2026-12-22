@@ -112,12 +112,12 @@ class QWT_EXPORT QwtSplineParametrization
 
     virtual double valueIncrement( const QPointF&, const QPointF& ) const;
 
-    static inline double valueIncrementX( const QPointF&, const QPointF& );
-    static inline double valueIncrementY( const QPointF&, const QPointF& );
-    static inline double valueIncrementUniform( const QPointF&, const QPointF& );
+    static constexpr double valueIncrementX( const QPointF&, const QPointF& ) noexcept;
+    static constexpr double valueIncrementY( const QPointF&, const QPointF& ) noexcept;
+    static constexpr double valueIncrementUniform( const QPointF&, const QPointF& ) noexcept;
     static inline double valueIncrementChordal( const QPointF&, const QPointF& );
     static inline double valueIncrementCentripetal( const QPointF&, const QPointF& );
-    static inline double valueIncrementManhattan( const QPointF&, const QPointF& );
+    static constexpr double valueIncrementManhattan( const QPointF&, const QPointF& ) noexcept;
 
   private:
     const int m_type;
@@ -131,8 +131,8 @@ class QWT_EXPORT QwtSplineParametrization
 
    \return point2.x() - point1.x();
  */
-inline double QwtSplineParametrization::valueIncrementX(
-    const QPointF& point1, const QPointF& point2 )
+constexpr double QwtSplineParametrization::valueIncrementX(
+    const QPointF& point1, const QPointF& point2 ) noexcept
 {
     return point2.x() - point1.x();
 }
@@ -145,8 +145,8 @@ inline double QwtSplineParametrization::valueIncrementX(
 
    \return point2.y() - point1.y();
  */
-inline double QwtSplineParametrization::valueIncrementY(
-    const QPointF& point1, const QPointF& point2 )
+constexpr double QwtSplineParametrization::valueIncrementY(
+    const QPointF& point1, const QPointF& point2 ) noexcept
 {
     return point2.y() - point1.y();
 }
@@ -159,12 +159,9 @@ inline double QwtSplineParametrization::valueIncrementY(
 
    \return 1.0
  */
-inline double QwtSplineParametrization::valueIncrementUniform(
-    const QPointF& point1, const QPointF& point2 )
+constexpr double QwtSplineParametrization::valueIncrementUniform(
+    const QPointF&, const QPointF& ) noexcept
 {
-    Q_UNUSED( point1 )
-    Q_UNUSED( point2 )
-
     return 1.0;
 }
 
@@ -207,8 +204,8 @@ inline double QwtSplineParametrization::valueIncrementCentripetal(
 
    \return | point2.x() - point1.x() | + | point2.y() - point1.y() |
  */
-inline double QwtSplineParametrization::valueIncrementManhattan(
-    const QPointF& point1, const QPointF& point2 )
+constexpr double QwtSplineParametrization::valueIncrementManhattan(
+    const QPointF& point1, const QPointF& point2 ) noexcept
 {
     return qAbs( point2.x() - point1.x() ) + qAbs( point2.y() - point1.y() );
 }
