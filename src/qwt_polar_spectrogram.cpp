@@ -89,7 +89,7 @@ void QwtPolarSpectrogram::setData( QwtRasterData* data )
         delete m_data->data;
         m_data->data = data;
 
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -121,7 +121,7 @@ void QwtPolarSpectrogram::setColorMap( QwtColorMap* colorMap )
         m_data->colorMap = colorMap;
     }
 
-    itemChanged();
+    itemChanged( UpdatePlot );
 }
 
 /*!

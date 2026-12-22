@@ -106,10 +106,15 @@ int QwtPolarCurve::rtti() const
  */
 void QwtPolarCurve::setLegendAttribute( LegendAttribute attribute, bool on )
 {
-    if ( on )
-        m_data->legendAttributes |= attribute;
-    else
-        m_data->legendAttributes &= ~attribute;
+    if ( on != testLegendAttribute( attribute ) )
+    {
+        if ( on )
+            m_data->legendAttributes |= attribute;
+        else
+            m_data->legendAttributes &= ~attribute;
+
+        itemChanged( UpdateLegend );
+    }
 }
 
 /*!
@@ -136,7 +141,7 @@ void QwtPolarCurve::setStyle( CurveStyle style )
     if ( style != m_data->style )
     {
         m_data->style = style;
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -160,7 +165,7 @@ void QwtPolarCurve::setSymbol( QwtSymbol* symbol )
     {
         delete m_data->symbol;
         m_data->symbol = symbol;
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -183,7 +188,7 @@ void QwtPolarCurve::setPen( const QPen& pen )
     if ( pen != m_data->pen )
     {
         m_data->pen = pen;
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -210,7 +215,7 @@ void QwtPolarCurve::setData( QwtSeriesData< QwtPointPolar >* data )
     {
         delete m_series;
         m_series = data;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -232,7 +237,7 @@ void QwtPolarCurve::setCurveFitter( QwtCurveFitter* curveFitter )
         delete m_data->curveFitter;
         m_data->curveFitter = curveFitter;
 
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 

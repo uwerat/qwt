@@ -143,7 +143,7 @@ void QwtPolarItem::setZ( double z )
         if ( m_data->plot )
             m_data->plot->attachItem( this, true );
 
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -169,7 +169,7 @@ void QwtPolarItem::setTitle( const QwtText& title )
     if ( m_data->title != title )
     {
         m_data->title = title;
-        itemChanged();
+        itemChanged( UpdateLegend );
     }
 }
 
@@ -199,7 +199,7 @@ void QwtPolarItem::setItemAttribute( ItemAttribute attribute, bool on )
         else
             m_data->attributes &= ~attribute;
 
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -232,7 +232,7 @@ void QwtPolarItem::setRenderHint( RenderHint hint, bool on )
         else
             m_data->renderHints &= ~hint;
 
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -289,7 +289,7 @@ void QwtPolarItem::setLegendIconSize( const QSize& size )
     if ( m_data->legendIconSize != size )
     {
         m_data->legendIconSize = size;
-        legendChanged();
+        itemChanged( UpdateLegend );
     }
 }
 
@@ -325,7 +325,7 @@ void QwtPolarItem::setVisible( bool on )
     if ( on != m_data->isVisible )
     {
         m_data->isVisible = on;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -339,25 +339,25 @@ bool QwtPolarItem::isVisible() const
 }
 
 /*!
-   Update the legend and call QwtPolarPlot::autoRefresh for the
-   parent plot.
+   Notify the plot about changes of the item.
 
-   \sa updateLegend()
- */
-void QwtPolarItem::itemChanged()
-{
-    if ( m_data->plot )
-        m_data->plot->autoRefresh();
-}
+   \param flags Flags indicating what is affected by the change
 
-/*!
-   Update the legend of the parent plot.
-   \sa QwtPolarPlot::updateLegend(), itemChanged()
+   \note UpdateLegend is ignored when the Legend attribute is disabled.
  */
-void QwtPolarItem::legendChanged()
+void QwtPolarItem::itemChanged( UpdateFlags flags )
 {
-    if ( testItemAttribute( QwtPolarItem::Legend ) && m_data->plot )
-        m_data->plot->updateLegend( this );
+    if ( auto plot = m_data->plot )
+    {
+        if ( flags & UpdateLegend )
+        {
+            if ( testItemAttribute( QwtPolarItem::Legend ) )
+                plot->updateLegend( this );
+        }
+
+        if ( flags & UpdatePlot )
+            plot->autoRefresh();
+    }
 }
 
 /*!
