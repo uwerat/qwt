@@ -52,6 +52,19 @@ class QwtTextEngine;
 
 class QWT_EXPORT QwtText
 {
+    Q_GADGET
+
+    Q_PROPERTY( QString text READ text WRITE setText )
+    Q_PROPERTY( bool null READ isNull )
+    Q_PROPERTY( bool empty READ isEmpty )
+    Q_PROPERTY( QFont font READ font WRITE setFont )
+    Q_PROPERTY( QColor color READ color WRITE setColor )
+    Q_PROPERTY( int renderFlags READ renderFlags WRITE setRenderFlags )
+    Q_PROPERTY( double borderRadius READ borderRadius WRITE setBorderRadius )
+    Q_PROPERTY( QPen borderPen READ borderPen WRITE setBorderPen )
+    Q_PROPERTY( QBrush backgroundBrush READ backgroundBrush WRITE setBackgroundBrush )
+    Q_PROPERTY( QSizeF textSize READ textSize )
+
   public:
 
     /*!
@@ -106,6 +119,7 @@ class QWT_EXPORT QwtText
          */
         OtherFormat = 100
     };
+    Q_ENUM( TextFormat )
 
     /*!
        \brief Paint Attributes
@@ -126,6 +140,8 @@ class QWT_EXPORT QwtText
     };
 
     Q_DECLARE_FLAGS( PaintAttributes, PaintAttribute )
+    Q_ENUM( PaintAttribute )
+    Q_FLAG( PaintAttributes )
 
     /*!
        \brief Layout Attributes
@@ -143,6 +159,8 @@ class QWT_EXPORT QwtText
     };
 
     Q_DECLARE_FLAGS( LayoutAttributes, LayoutAttribute )
+    Q_ENUM( LayoutAttribute )
+    Q_FLAG( LayoutAttributes )
 
     QwtText();
     QwtText( const QString&, TextFormat textFormat = AutoText );

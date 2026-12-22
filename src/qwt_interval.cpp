@@ -401,3 +401,5 @@ QDebug operator<<( QDebug debug, const QwtInterval& interval )
 }
 
 #endif
+
+#include "moc_qwt_interval.cpp"

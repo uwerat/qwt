@@ -14,6 +14,7 @@
 #include "qwt_global.h"
 #include <qpoint.h>
 #include <qmetatype.h>
+#include <qobjectdefs.h>
 
 /*!
    \brief QwtPoint3D class defines a 3D point in double coordinates
@@ -21,6 +22,12 @@
 
 class QWT_EXPORT QwtPoint3D
 {
+    Q_GADGET
+
+    Q_PROPERTY( double x READ x WRITE setX )
+    Q_PROPERTY( double y READ y WRITE setY )
+    Q_PROPERTY( double z READ z WRITE setZ )
+
   public:
     constexpr QwtPoint3D() noexcept;
     constexpr QwtPoint3D( double x, double y, double z ) noexcept;

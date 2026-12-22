@@ -15,10 +15,17 @@
 
 #include <qvector.h>
 #include <qrect.h>
+#include <qmetatype.h>
+#include <qobjectdefs.h>
 
 //! \brief A sample of the types (x1-x2, y) or (x, y1-y2)
 class QWT_EXPORT QwtIntervalSample
 {
+    Q_GADGET
+
+    Q_PROPERTY( double value MEMBER value )
+    Q_PROPERTY( QwtInterval interval MEMBER interval )
+
   public:
     constexpr QwtIntervalSample() noexcept;
     constexpr QwtIntervalSample( double, const QwtInterval& ) noexcept;
@@ -33,8 +40,6 @@ class QWT_EXPORT QwtIntervalSample
     //! Interval
     QwtInterval interval;
 };
-
-Q_DECLARE_TYPEINFO( QwtIntervalSample, Q_PRIMITIVE_TYPE );
 
 /*!
    Constructor
@@ -74,6 +79,11 @@ constexpr bool QwtIntervalSample::operator!=( const QwtIntervalSample& other ) c
 //! \brief A sample of the types (x1...xn, y) or (x, y1..yn)
 class QWT_EXPORT QwtSetSample
 {
+    Q_GADGET
+
+    Q_PROPERTY( double value MEMBER value )
+    Q_PROPERTY( QVector< double > set MEMBER set )
+
   public:
     inline QwtSetSample();
     inline explicit QwtSetSample( double, const QVector< double >& = QVector< double >( ) );
@@ -89,8 +99,6 @@ class QWT_EXPORT QwtSetSample
     //! Vector of values associated to value
     QVector< double > set;
 };
-
-Q_DECLARE_TYPEINFO(QwtSetSample, Q_RELOCATABLE_TYPE);
 
 /*!
    Constructor
@@ -146,6 +154,15 @@ inline double QwtSetSample::added() const
  */
 class QWT_EXPORT QwtOHLCSample
 {
+    Q_GADGET
+
+    Q_PROPERTY( double time MEMBER time )
+    Q_PROPERTY( double open MEMBER open )
+    Q_PROPERTY( double high MEMBER high )
+    Q_PROPERTY( double low MEMBER low )
+    Q_PROPERTY( double close MEMBER close )
+    Q_PROPERTY( bool isValid READ isValid )
+
   public:
     constexpr QwtOHLCSample( double time = 0.0,
         double open = 0.0, double high = 0.0,
@@ -173,8 +190,6 @@ class QWT_EXPORT QwtOHLCSample
     //! Closing price
     double close;
 };
-
-Q_DECLARE_TYPEINFO( QwtOHLCSample, Q_PRIMITIVE_TYPE );
 
 /*!
    Constructor
@@ -240,6 +255,15 @@ constexpr QwtInterval QwtOHLCSample::boundingInterval() const noexcept
  */
 class QWT_EXPORT QwtVectorFieldSample
 {
+    Q_GADGET
+
+    Q_PROPERTY( double x MEMBER x )
+    Q_PROPERTY( double y MEMBER y )
+    Q_PROPERTY( double vx MEMBER vx )
+    Q_PROPERTY( double vy MEMBER vy )
+    Q_PROPERTY( QPointF pos READ pos )
+    Q_PROPERTY( bool null READ isNull )
+
   public:
     constexpr QwtVectorFieldSample( double x = 0.0, double y = 0.0,
         double vx = 0.0, double vy = 0.0 ) noexcept;
@@ -263,8 +287,6 @@ class QWT_EXPORT QwtVectorFieldSample
     //! y coordinate of the vector
     double vy;
 };
-
-Q_DECLARE_TYPEINFO( QwtVectorFieldSample, Q_PRIMITIVE_TYPE );
 
 /*!
    \brief Constructor
@@ -310,5 +332,17 @@ constexpr bool QwtVectorFieldSample::isNull() const noexcept
 {
     return ( vx == 0.0 ) && ( vy == 0.0 );
 }
+
+Q_DECLARE_METATYPE( QwtIntervalSample )
+Q_DECLARE_TYPEINFO( QwtIntervalSample, Q_PRIMITIVE_TYPE );
+
+Q_DECLARE_METATYPE( QwtOHLCSample )
+Q_DECLARE_TYPEINFO( QwtOHLCSample, Q_PRIMITIVE_TYPE );
+
+Q_DECLARE_METATYPE( QwtSetSample )
+Q_DECLARE_TYPEINFO( QwtSetSample, Q_RELOCATABLE_TYPE );
+
+Q_DECLARE_METATYPE( QwtVectorFieldSample )
+Q_DECLARE_TYPEINFO( QwtVectorFieldSample, Q_PRIMITIVE_TYPE );
 
 #endif

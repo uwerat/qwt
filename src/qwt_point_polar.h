@@ -16,6 +16,7 @@
 
 #include <qpoint.h>
 #include <qmetatype.h>
+#include <qobjectdefs.h>
 #include <qmath.h>
 
 /*!
@@ -27,6 +28,13 @@
 
 class QWT_EXPORT QwtPointPolar
 {
+    Q_GADGET
+
+    Q_PROPERTY( double azimuth READ azimuth WRITE setAzimuth )
+    Q_PROPERTY( double radius READ radius WRITE setRadius )
+    Q_PROPERTY( bool valid READ isValid )
+    Q_PROPERTY( bool null READ isNull )
+
   public:
     constexpr QwtPointPolar() noexcept;
     constexpr QwtPointPolar( double azimuth, double radius ) noexcept;

@@ -14,7 +14,8 @@
 #include "qwt_interval.h"
 
 #include <qnamespace.h>
-#include <qtypeinfo.h>
+#include <qmetatype.h>
+#include <qobjectdefs.h>
 #include <memory>
 
 class QPainter;
@@ -27,6 +28,13 @@ class QRectF;
  */
 class QWT_EXPORT QwtColumnRect
 {
+    Q_GADGET
+
+    Q_PROPERTY( QwtInterval hInterval MEMBER hInterval )
+    Q_PROPERTY( QwtInterval vInterval MEMBER vInterval )
+    Q_PROPERTY( Direction direction MEMBER direction )
+    Q_PROPERTY( Qt::Orientation orientation READ orientation )
+
   public:
     //! Direction of the column
     enum Direction
@@ -43,6 +51,7 @@ class QWT_EXPORT QwtColumnRect
         //! From top to bottom
         TopToBottom
     };
+    Q_ENUM( Direction )
 
     //! Build an rectangle with invalid intervals directed BottomToTop.
     constexpr QwtColumnRect() noexcept
@@ -141,6 +150,7 @@ class QWT_EXPORT QwtColumnSymbol
     std::unique_ptr< PrivateData > m_data;
 };
 
+Q_DECLARE_METATYPE( QwtColumnRect )
 Q_DECLARE_TYPEINFO( QwtColumnRect, Q_PRIMITIVE_TYPE );
 
 #endif

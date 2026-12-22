@@ -14,6 +14,11 @@ static QwtPointPolar qwtPointToPolar( const QPointF& point )
     return QwtPointPolar( point );
 }
 
+static QPointF qwtPolarToPoint( const QwtPointPolar& point )
+{
+    return point.toPoint();
+}
+
 namespace
 {
     static const struct RegisterQwtPointPolar
@@ -23,7 +28,7 @@ namespace
             qRegisterMetaType< QwtPointPolar >();
 
             QMetaType::registerConverter< QPointF, QwtPointPolar >( qwtPointToPolar );
-            QMetaType::registerConverter< QwtPointPolar, QPointF >( &QwtPointPolar::toPoint );
+            QMetaType::registerConverter< QwtPointPolar, QPointF >( qwtPolarToPoint );
         }
 
     } qwtRegisterQwtPointPolar;
@@ -106,3 +111,4 @@ QDebug operator<<( QDebug debug, const QwtPointPolar& point )
 
 #endif
 
+#include "moc_qwt_point_polar.cpp"

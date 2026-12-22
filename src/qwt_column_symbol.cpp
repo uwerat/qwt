@@ -307,3 +307,4 @@ QRectF QwtColumnRect::toRect() const noexcept
     return r;
 }
 
+#include "moc_qwt_column_symbol.cpp"
