@@ -21,6 +21,13 @@
 
 class QWT_EXPORT QwtInterval
 {
+    Q_GADGET
+
+    Q_PROPERTY( double minValue READ minValue WRITE setMinValue )
+    Q_PROPERTY( double maxValue READ maxValue WRITE setMaxValue )
+    Q_PROPERTY( double width READ width )
+    Q_PROPERTY( BorderFlags borderFlags READ borderFlags WRITE setBorderFlags )
+
   public:
     /*!
        Flag indicating if a border is included or excluded
@@ -40,9 +47,11 @@ class QWT_EXPORT QwtInterval
         //! Min/Max values are not included in the interval
         ExcludeBorders = ExcludeMinimum | ExcludeMaximum
     };
+    Q_ENUM( BorderFlag )
 
     //! Border flags
     Q_DECLARE_FLAGS( BorderFlags, BorderFlag )
+    Q_FLAG( BorderFlags )
 
     constexpr QwtInterval() noexcept;
     constexpr QwtInterval( double minValue, double maxValue,

@@ -14,6 +14,7 @@
 
 #include <qpoint.h>
 #include <qmetatype.h>
+#include <qobjectdefs.h>
 
 /*!
    \brief A cubic polynomial without constant term
@@ -29,6 +30,12 @@
  */
 class QWT_EXPORT QwtSplinePolynomial
 {
+    Q_GADGET
+
+    Q_PROPERTY( double c1 READ c1Value WRITE setC1 )
+    Q_PROPERTY( double c2 READ c2Value WRITE setC2 )
+    Q_PROPERTY( double c3 READ c3Value WRITE setC3 )
+
   public:
     constexpr QwtSplinePolynomial( double c3 = 0.0, double c2 = 0.0, double c1 = 0.0 ) noexcept;
 

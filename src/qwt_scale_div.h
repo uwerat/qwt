@@ -11,6 +11,7 @@
 #define QWT_SCALE_DIV_H
 
 #include "qwt_global.h"
+#include <qobjectdefs.h>
 #include <qlist.h>
 
 class QwtInterval;
@@ -32,6 +33,14 @@ class QwtInterval;
 
 class QWT_EXPORT QwtScaleDiv
 {
+    Q_GADGET
+
+    Q_PROPERTY( double lowerBound READ lowerBound WRITE setLowerBound )
+    Q_PROPERTY( double upperBound READ upperBound WRITE setUpperBound )
+    Q_PROPERTY( double range READ range )
+    Q_PROPERTY( bool empty READ isEmpty )
+    Q_PROPERTY( bool increasing READ isIncreasing )
+
   public:
     //! Scale tick types
     enum TickType
@@ -51,6 +60,7 @@ class QWT_EXPORT QwtScaleDiv
         //! Number of valid tick types
         NTickTypes
     };
+    Q_ENUM( TickType )
 
     explicit QwtScaleDiv( double lowerBound = 0.0,
         double upperBound = 0.0 );

@@ -714,3 +714,4 @@ bool QwtText::isEmpty() const
     return m_data->text.isEmpty();
 }
 
+#include "moc_qwt_text.cpp"
