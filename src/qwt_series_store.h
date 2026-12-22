@@ -26,7 +26,7 @@ class QwtAbstractSeriesStore
 {
   public:
     //! Destructor
-    virtual ~QwtAbstractSeriesStore() {}
+    virtual ~QwtAbstractSeriesStore() = default;
 
   protected:
     //! dataChanged() indicates, that the series has been changed.

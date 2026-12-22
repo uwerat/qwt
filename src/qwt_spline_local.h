@@ -64,7 +64,7 @@ class QWT_EXPORT QwtSplineLocal : public QwtSplineC1
         PChip
     };
 
-    QwtSplineLocal( Type type );
+    explicit QwtSplineLocal( Type type );
     ~QwtSplineLocal() override;
 
     Type type() const;

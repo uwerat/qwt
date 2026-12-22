@@ -20,12 +20,12 @@
 class QWT_EXPORT QwtIntervalSample
 {
   public:
-    inline QwtIntervalSample();
-    inline QwtIntervalSample( double, const QwtInterval& );
-    inline QwtIntervalSample( double value, double min, double max );
+    constexpr QwtIntervalSample() noexcept;
+    constexpr QwtIntervalSample( double, const QwtInterval& ) noexcept;
+    constexpr QwtIntervalSample( double value, double min, double max ) noexcept;
 
-    inline bool operator==( const QwtIntervalSample& ) const;
-    inline bool operator!=( const QwtIntervalSample& ) const;
+    constexpr bool operator==( const QwtIntervalSample& ) const noexcept;
+    constexpr bool operator!=( const QwtIntervalSample& ) const noexcept;
 
     //! Value
     double value;
@@ -38,33 +38,33 @@ class QWT_EXPORT QwtIntervalSample
    Constructor
    The value is set to 0.0, the interval is invalid
  */
-inline QwtIntervalSample::QwtIntervalSample()
+constexpr QwtIntervalSample::QwtIntervalSample() noexcept
     : value( 0.0 )
 {
 }
 
 //! Constructor
-inline QwtIntervalSample::QwtIntervalSample( double v, const QwtInterval& intv )
+constexpr QwtIntervalSample::QwtIntervalSample( double v, const QwtInterval& intv ) noexcept
     : value( v )
     , interval( intv )
 {
 }
 
 //! Constructor
-inline QwtIntervalSample::QwtIntervalSample( double v, double min, double max )
+constexpr QwtIntervalSample::QwtIntervalSample( double v, double min, double max ) noexcept
     : value( v )
     , interval( min, max )
 {
 }
 
 //! Compare operator
-inline bool QwtIntervalSample::operator==( const QwtIntervalSample& other ) const
+constexpr bool QwtIntervalSample::operator==( const QwtIntervalSample& other ) const noexcept
 {
     return value == other.value && interval == other.interval;
 }
 
 //! Compare operator
-inline bool QwtIntervalSample::operator!=( const QwtIntervalSample& other ) const
+constexpr bool QwtIntervalSample::operator!=( const QwtIntervalSample& other ) const noexcept
 {
     return !( *this == other );
 }
@@ -143,13 +143,13 @@ inline double QwtSetSample::added() const
 class QWT_EXPORT QwtOHLCSample
 {
   public:
-    inline QwtOHLCSample( double time = 0.0,
+    constexpr QwtOHLCSample( double time = 0.0,
         double open = 0.0, double high = 0.0,
-        double low = 0.0, double close = 0.0 );
+        double low = 0.0, double close = 0.0 ) noexcept;
 
-    inline QwtInterval boundingInterval() const;
+    constexpr QwtInterval boundingInterval() const noexcept;
 
-    inline bool isValid() const;
+    constexpr bool isValid() const noexcept;
 
     /*!
        Time of the sample, usually a number representing
@@ -179,8 +179,8 @@ class QWT_EXPORT QwtOHLCSample
    \param l Low value
    \param c Close value
  */
-inline QwtOHLCSample::QwtOHLCSample(
-        double t, double o, double h, double l, double c )
+constexpr QwtOHLCSample::QwtOHLCSample(
+        double t, double o, double h, double l, double c ) noexcept
     : time( t )
     , open( o )
     , high( h )
@@ -200,7 +200,7 @@ inline QwtOHLCSample::QwtOHLCSample(
 
    \return True, when the sample is valid
  */
-inline bool QwtOHLCSample::isValid() const
+constexpr bool QwtOHLCSample::isValid() const noexcept
 {
     return ( low <= high )
            && ( open >= low )
@@ -217,19 +217,11 @@ inline bool QwtOHLCSample::isValid() const
    \return Bounding interval
    \sa isValid()
  */
-inline QwtInterval QwtOHLCSample::boundingInterval() const
+constexpr QwtInterval QwtOHLCSample::boundingInterval() const noexcept
 {
-    double minY = open;
-    minY = qMin( minY, high );
-    minY = qMin( minY, low );
-    minY = qMin( minY, close );
-
-    double maxY = open;
-    maxY = qMax( maxY, high );
-    maxY = qMax( maxY, low );
-    maxY = qMax( maxY, close );
-
-    return QwtInterval( minY, maxY );
+    return QwtInterval(
+        qMin( qMin( qMin( open, high ), low ), close ),
+        qMax( qMax( qMax( open, high ), low ), close ) );
 }
 
 /*!
@@ -243,15 +235,15 @@ inline QwtInterval QwtOHLCSample::boundingInterval() const
 class QWT_EXPORT QwtVectorFieldSample
 {
   public:
-    inline QwtVectorFieldSample( double x = 0.0, double y = 0.0,
-        double vx = 0.0, double vy = 0.0 );
+    constexpr QwtVectorFieldSample( double x = 0.0, double y = 0.0,
+        double vx = 0.0, double vy = 0.0 ) noexcept;
 
-    inline QwtVectorFieldSample( const QPointF& pos,
-        double vx = 0.0, double vy = 0.0 );
+    constexpr QwtVectorFieldSample( const QPointF& pos,
+        double vx = 0.0, double vy = 0.0 ) noexcept;
 
-    inline QPointF pos() const;
+    constexpr QPointF pos() const noexcept;
 
-    inline bool isNull() const;
+    constexpr bool isNull() const noexcept;
 
     //! x coordinate of the position
     double x;
@@ -274,8 +266,8 @@ class QWT_EXPORT QwtVectorFieldSample
    \param vectorX x coordinate of the vector
    \param vectorY y coordinate of the vector
  */
-inline QwtVectorFieldSample::QwtVectorFieldSample(
-        double posX, double posY, double vectorX, double vectorY )
+constexpr QwtVectorFieldSample::QwtVectorFieldSample(
+        double posX, double posY, double vectorX, double vectorY ) noexcept
     : x( posX )
     , y( posY )
     , vx( vectorX )
@@ -290,8 +282,8 @@ inline QwtVectorFieldSample::QwtVectorFieldSample(
    \param vectorX x coordinate of the vector
    \param vectorY y coordinate of the vector
  */
-inline QwtVectorFieldSample::QwtVectorFieldSample(
-        const QPointF& pos, double vectorX, double vectorY )
+constexpr QwtVectorFieldSample::QwtVectorFieldSample(
+        const QPointF& pos, double vectorX, double vectorY ) noexcept
     : x( pos.x() )
     , y( pos.y() )
     , vx( vectorX )
@@ -300,13 +292,13 @@ inline QwtVectorFieldSample::QwtVectorFieldSample(
 }
 
 //! \return x/y coordinates as QPointF
-inline QPointF QwtVectorFieldSample::pos() const
+constexpr QPointF QwtVectorFieldSample::pos() const noexcept
 {
     return QPointF( x, y );
 }
 
 //! \return true, if vx and vy are 0
-inline bool QwtVectorFieldSample::isNull() const
+constexpr bool QwtVectorFieldSample::isNull() const noexcept
 {
     return ( vx == 0.0 ) && ( vy == 0.0 );
 }

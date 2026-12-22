@@ -28,7 +28,7 @@ class QWT_EXPORT QwtPolarFitter : public QwtCurveFitter
     using Inherited = QwtCurveFitter;
 
   public:
-    QwtPolarFitter( int stepCount = 5 );
+    explicit QwtPolarFitter( int stepCount = 5 );
     ~QwtPolarFitter() override;
 
     void setStepCount( int size );

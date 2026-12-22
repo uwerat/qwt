@@ -109,19 +109,19 @@ class QWT_EXPORT QwtPainterCommand
 
     QwtPainterCommand& operator=(const QwtPainterCommand& );
 
-    inline Type type() const;
+    inline Type type() const noexcept;
 
     QPainterPath* path();
-    inline const QPainterPath* path() const;
+    inline const QPainterPath* path() const noexcept;
 
     PixmapData* pixmapData();
-    inline const PixmapData* pixmapData() const;
+    inline const PixmapData* pixmapData() const noexcept;
 
     ImageData* imageData();
-    inline const ImageData* imageData() const;
+    inline const ImageData* imageData() const noexcept;
 
     StateData* stateData();
-    inline const StateData* stateData() const;
+    inline const StateData* stateData() const noexcept;
 
   private:
     void copy( const QwtPainterCommand& );
@@ -139,34 +139,34 @@ class QWT_EXPORT QwtPainterCommand
 };
 
 //! \return Type of the command
-inline QwtPainterCommand::Type QwtPainterCommand::type() const
+inline QwtPainterCommand::Type QwtPainterCommand::type() const noexcept
 {
     return m_type;
 }
 
 //! \return Painter path to be painted
-inline const QPainterPath* QwtPainterCommand::path() const
+inline const QPainterPath* QwtPainterCommand::path() const noexcept
 {
     return m_path;
 }
 
 //! \return Attributes how to paint a QPixmap
 inline const QwtPainterCommand::PixmapData*
-QwtPainterCommand::pixmapData() const
+QwtPainterCommand::pixmapData() const noexcept
 {
     return m_pixmapData;
 }
 
 //! \return Attributes how to paint a QImage
 inline const QwtPainterCommand::ImageData*
-QwtPainterCommand::imageData() const
+QwtPainterCommand::imageData() const noexcept
 {
     return m_imageData;
 }
 
 //! \return Attributes of a state change
 inline const QwtPainterCommand::StateData*
-QwtPainterCommand::stateData() const
+QwtPainterCommand::stateData() const noexcept
 {
     return m_stateData;
 }

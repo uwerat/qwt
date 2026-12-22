@@ -22,28 +22,28 @@
 class QWT_EXPORT QwtPoint3D
 {
   public:
-    inline QwtPoint3D();
-    inline QwtPoint3D( double x, double y, double z );
-    inline QwtPoint3D( const QPointF& );
+    constexpr QwtPoint3D() noexcept;
+    constexpr QwtPoint3D( double x, double y, double z ) noexcept;
+    constexpr QwtPoint3D( const QPointF& ) noexcept;
 
-    inline bool isNull()    const;
+    constexpr bool isNull() const noexcept;
 
-    inline double x() const;
-    inline double y() const;
-    inline double z() const;
+    constexpr double x() const noexcept;
+    constexpr double y() const noexcept;
+    constexpr double z() const noexcept;
 
-    inline double& rx();
-    inline double& ry();
-    inline double& rz();
+    inline double& rx() noexcept;
+    inline double& ry() noexcept;
+    inline double& rz() noexcept;
 
-    inline void setX( double x );
-    inline void setY( double y );
-    inline void setZ( double y );
+    inline void setX( double x ) noexcept;
+    inline void setY( double y ) noexcept;
+    inline void setZ( double z ) noexcept;
 
-    inline QPointF toPoint() const;
+    constexpr QPointF toPoint() const noexcept;
 
-    inline bool operator==( const QwtPoint3D& ) const;
-    inline bool operator!=( const QwtPoint3D& ) const;
+    constexpr bool operator==( const QwtPoint3D& ) const noexcept;
+    constexpr bool operator!=( const QwtPoint3D& ) const noexcept;
 
   private:
     double m_x;
@@ -62,7 +62,7 @@ QWT_EXPORT QDebug operator<<( QDebug, const QwtPoint3D& );
     Constructs a null point.
     \sa isNull()
  */
-inline QwtPoint3D::QwtPoint3D()
+constexpr QwtPoint3D::QwtPoint3D() noexcept
     : m_x( 0.0 )
     , m_y( 0.0 )
     , m_z( 0.0 )
@@ -70,7 +70,7 @@ inline QwtPoint3D::QwtPoint3D()
 }
 
 //! Constructs a point with coordinates specified by x, y and z.
-inline QwtPoint3D::QwtPoint3D( double x, double y, double z = 0.0 )
+constexpr QwtPoint3D::QwtPoint3D( double x, double y, double z = 0.0 ) noexcept
     : m_x( x )
     , m_y( y )
     , m_z( z )
@@ -81,7 +81,7 @@ inline QwtPoint3D::QwtPoint3D( double x, double y, double z = 0.0 )
     Constructs a point with x and y coordinates from a 2D point,
     and a z coordinate of 0.
  */
-inline QwtPoint3D::QwtPoint3D( const QPointF& other )
+constexpr QwtPoint3D::QwtPoint3D( const QPointF& other ) noexcept
     : m_x( other.x() )
     , m_y( other.y() )
     , m_z( 0.0 )
@@ -94,61 +94,61 @@ inline QwtPoint3D::QwtPoint3D( const QPointF& other )
     A point is considered to be null if x, y and z-coordinates
     are equal to zero.
  */
-inline bool QwtPoint3D::isNull() const
+constexpr bool QwtPoint3D::isNull() const noexcept
 {
     return m_x == 0.0 && m_y == 0.0 && m_z == 0.0;
 }
 
 //! \return The x-coordinate of the point.
-inline double QwtPoint3D::x() const
+constexpr double QwtPoint3D::x() const noexcept
 {
     return m_x;
 }
 
 //! \return The y-coordinate of the point.
-inline double QwtPoint3D::y() const
+constexpr double QwtPoint3D::y() const noexcept
 {
     return m_y;
 }
 
 //! \return The z-coordinate of the point.
-inline double QwtPoint3D::z() const
+constexpr double QwtPoint3D::z() const noexcept
 {
     return m_z;
 }
 
 //! \return A reference to the x-coordinate of the point.
-inline double& QwtPoint3D::rx()
+inline double& QwtPoint3D::rx() noexcept
 {
     return m_x;
 }
 
 //! \return A reference to the y-coordinate of the point.
-inline double& QwtPoint3D::ry()
+inline double& QwtPoint3D::ry() noexcept
 {
     return m_y;
 }
 
 //! \return A reference to the z-coordinate of the point.
-inline double& QwtPoint3D::rz()
+inline double& QwtPoint3D::rz() noexcept
 {
     return m_z;
 }
 
 //! Sets the x-coordinate of the point to the value specified by x.
-inline void QwtPoint3D::setX( double x )
+inline void QwtPoint3D::setX( double x ) noexcept
 {
     m_x = x;
 }
 
 //! Sets the y-coordinate of the point to the value specified by y.
-inline void QwtPoint3D::setY( double y )
+inline void QwtPoint3D::setY( double y ) noexcept
 {
     m_y = y;
 }
 
 //! Sets the z-coordinate of the point to the value specified by z.
-inline void QwtPoint3D::setZ( double z )
+inline void QwtPoint3D::setZ( double z ) noexcept
 {
     m_z = z;
 }
@@ -156,19 +156,19 @@ inline void QwtPoint3D::setZ( double z )
 /*!
    \return 2D point, where the z coordinate is dropped.
  */
-inline QPointF QwtPoint3D::toPoint() const
+constexpr QPointF QwtPoint3D::toPoint() const noexcept
 {
     return QPointF( m_x, m_y );
 }
 
 //! \return True, if this point and other are equal; otherwise returns false.
-inline bool QwtPoint3D::operator==( const QwtPoint3D& other ) const
+constexpr bool QwtPoint3D::operator==( const QwtPoint3D& other ) const noexcept
 {
     return ( m_x == other.m_x ) && ( m_y == other.m_y ) && ( m_z == other.m_z );
 }
 
 //! \return True if this rect and other are different; otherwise returns false.
-inline bool QwtPoint3D::operator!=( const QwtPoint3D& other ) const
+constexpr bool QwtPoint3D::operator!=( const QwtPoint3D& other ) const noexcept
 {
     return !operator==( other );
 }

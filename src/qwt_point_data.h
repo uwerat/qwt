@@ -75,7 +75,7 @@ class QwtValuePointData : public QwtSeriesData< QPointF >
     using Inherited = QwtSeriesData< QPointF >;
 
   public:
-    QwtValuePointData( const QVector< T >& y );
+    explicit QwtValuePointData( const QVector< T >& y );
     QwtValuePointData( const T* y, qwtsizetype size );
 
     qwtsizetype size() const override;
@@ -169,7 +169,7 @@ class QWT_EXPORT QwtSyntheticPointData : public QwtSeriesData< QPointF >
     using Inherited = QwtSeriesData< QPointF >;
 
   public:
-    QwtSyntheticPointData( qwtsizetype size,
+    explicit QwtSyntheticPointData( qwtsizetype size,
         const QwtInterval& = QwtInterval() );
 
     void setSize( qwtsizetype size );

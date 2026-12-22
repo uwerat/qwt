@@ -65,7 +65,7 @@ class QWT_EXPORT QwtColorMap
     virtual ~QwtColorMap();
 
     void setFormat( Format );
-    inline Format format() const;
+    inline Format format() const noexcept;
 
     /*!
        Map a value of a given interval into a RGB value.
@@ -260,7 +260,7 @@ inline QColor QwtColorMap::color( const QwtInterval& interval, double value ) co
    \return Intended format of the color map
    \sa Format
  */
-inline QwtColorMap::Format QwtColorMap::format() const
+inline QwtColorMap::Format QwtColorMap::format() const noexcept
 {
     return m_format;
 }

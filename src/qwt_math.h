@@ -29,56 +29,37 @@ QWT_EXPORT quint32 qwtRand();
 
    \return 0: if equal, -1: if value2 > value1, 1: if value1 > value2
  */
-inline int qwtFuzzyCompare( double value1, double value2, double intervalSize )
+constexpr int qwtFuzzyCompare( double value1, double value2,
+    double intervalSize ) noexcept
 {
-    const double eps = qAbs( 1.0e-6 * intervalSize );
-
-    if ( value2 - value1 > eps )
-        return -1;
-
-    if ( value1 - value2 > eps )
-        return 1;
-
-    return 0;
+    return ( value2 - value1 > qAbs( 1.0e-6 * intervalSize ) ) ? -1
+         : ( value1 - value2 > qAbs( 1.0e-6 * intervalSize ) ) ? 1 : 0;
 }
 
 //! Return the square of a number
-inline double qwtSqr( double x )
+constexpr double qwtSqr( double x ) noexcept
 {
     return x * x;
 }
 
 //! Approximation of arc tangent ( error below 0,005 radians )
-inline double qwtFastAtan( double x )
+constexpr double qwtFastAtan( double x ) noexcept
 {
-    if ( x < -1.0 )
-        return -M_PI_2 - x / ( x * x + 0.28 );
-
-    if ( x > 1.0 )
-        return M_PI_2 - x / ( x * x + 0.28 );
-
-    return x / ( 1.0 + x * x * 0.28 );
+    return ( x < -1.0 ) ? ( -M_PI_2 - x / ( x * x + 0.28 ) )
+         : ( x > 1.0 ) ? ( M_PI_2 - x / ( x * x + 0.28 ) )
+         : ( x / ( 1.0 + x * x * 0.28 ) );
 }
 
 //! Approximation of arc tangent ( error below 0,005 radians )
-inline double qwtFastAtan2( double y, double x )
+constexpr double qwtFastAtan2( double y, double x ) noexcept
 {
-    if ( x > 0 )
-        return qwtFastAtan( y / x );
-
-    if ( x < 0 )
-    {
-        const double d = qwtFastAtan( y / x );
-        return ( y >= 0 ) ? d + M_PI : d - M_PI;
-    }
-
-    if ( y < 0.0 )
-        return -M_PI_2;
-
-    if ( y > 0.0 )
-        return M_PI_2;
-
-    return 0.0;
+    return ( x > 0.0 ) ? qwtFastAtan( y / x )
+         : ( x < 0.0 ) ? ( ( y >= 0.0 )
+            ? qwtFastAtan( y / x ) + M_PI
+            : qwtFastAtan( y / x ) - M_PI )
+         : ( y < 0.0 ) ? -M_PI_2
+         : ( y > 0.0 ) ? M_PI_2
+         : 0.0;
 }
 
 /* !
@@ -92,8 +73,8 @@ inline double qwtFastAtan2( double y, double x )
 
    \return Value of the polyonom for x
  */
-constexpr inline double qwtCubicPolynomial( double x,
-    double a, double b, double c, double d )
+constexpr double qwtCubicPolynomial( double x,
+    double a, double b, double c, double d ) noexcept
 {
     return ( ( ( a * x ) + b ) * x + c ) * x + d;
 }

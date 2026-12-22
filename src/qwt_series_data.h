@@ -126,9 +126,7 @@ QwtSeriesData< T >::QwtSeriesData()
 }
 
 template< typename T >
-QwtSeriesData< T >::~QwtSeriesData()
-{
-}
+QwtSeriesData< T >::~QwtSeriesData() = default;
 
 template< typename T >
 void QwtSeriesData< T >::setRectOfInterest( const QRectF& )
@@ -182,9 +180,7 @@ class QwtArraySeriesData : public QwtSeriesData< T >
 };
 
 template< typename T >
-QwtArraySeriesData< T >::QwtArraySeriesData()
-{
-}
+QwtArraySeriesData< T >::QwtArraySeriesData() = default;
 
 template< typename T >
 QwtArraySeriesData< T >::QwtArraySeriesData( const QVector< T >& samples )

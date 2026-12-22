@@ -284,7 +284,7 @@ void QwtColumnSymbol::drawBox( QPainter* painter,
 }
 
 //! \return A normalized QRect built from the intervals
-QRectF QwtColumnRect::toRect() const
+QRectF QwtColumnRect::toRect() const noexcept
 {
     QRectF r( hInterval.minValue(), vInterval.minValue(),
         hInterval.maxValue() - hInterval.minValue(),

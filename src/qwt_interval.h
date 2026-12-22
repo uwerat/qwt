@@ -44,54 +44,54 @@ class QWT_EXPORT QwtInterval
     //! Border flags
     Q_DECLARE_FLAGS( BorderFlags, BorderFlag )
 
-    inline QwtInterval();
-    inline QwtInterval( double minValue, double maxValue,
-        BorderFlags = IncludeBorders );
+    constexpr QwtInterval() noexcept;
+    constexpr QwtInterval( double minValue, double maxValue,
+        BorderFlags = IncludeBorders ) noexcept;
 
     inline void setInterval( double minValue, double maxValue,
-        BorderFlags = IncludeBorders );
+        BorderFlags = IncludeBorders ) noexcept;
 
-    QwtInterval normalized() const;
-    QwtInterval inverted() const;
-    QwtInterval limited( double lowerBound, double upperBound ) const;
+    QwtInterval normalized() const noexcept;
+    QwtInterval inverted() const noexcept;
+    QwtInterval limited( double lowerBound, double upperBound ) const noexcept;
 
-    inline bool operator==( const QwtInterval& ) const;
-    inline bool operator!=( const QwtInterval& ) const;
+    constexpr bool operator==( const QwtInterval& ) const noexcept;
+    constexpr bool operator!=( const QwtInterval& ) const noexcept;
 
-    inline void setBorderFlags( BorderFlags );
-    inline BorderFlags borderFlags() const;
+    inline void setBorderFlags( BorderFlags ) noexcept;
+    constexpr BorderFlags borderFlags() const noexcept;
 
-    inline double minValue() const;
-    inline double maxValue() const;
+    constexpr double minValue() const noexcept;
+    constexpr double maxValue() const noexcept;
 
-    inline double width() const;
-    inline long double widthL() const;
+    constexpr double width() const noexcept;
+    constexpr long double widthL() const noexcept;
 
-    inline void setMinValue( double );
-    inline void setMaxValue( double );
+    inline void setMinValue( double ) noexcept;
+    inline void setMaxValue( double ) noexcept;
 
-    bool contains( double value ) const;
-    bool contains( const QwtInterval& ) const;
+    bool contains( double value ) const noexcept;
+    bool contains( const QwtInterval& ) const noexcept;
 
-    bool intersects( const QwtInterval& ) const;
-    QwtInterval intersect( const QwtInterval& ) const;
-    QwtInterval unite( const QwtInterval& ) const;
+    bool intersects( const QwtInterval& ) const noexcept;
+    QwtInterval intersect( const QwtInterval& ) const noexcept;
+    QwtInterval unite( const QwtInterval& ) const noexcept;
 
-    inline QwtInterval operator|( const QwtInterval& ) const;
-    inline QwtInterval operator&( const QwtInterval& ) const;
+    inline QwtInterval operator|( const QwtInterval& ) const noexcept;
+    inline QwtInterval operator&( const QwtInterval& ) const noexcept;
 
-    QwtInterval& operator|=( const QwtInterval& );
-    QwtInterval& operator&=( const QwtInterval& );
+    QwtInterval& operator|=( const QwtInterval& ) noexcept;
+    QwtInterval& operator&=( const QwtInterval& ) noexcept;
 
-    QwtInterval extend( double value ) const;
-    inline QwtInterval operator|( double ) const;
-    QwtInterval& operator|=( double );
+    QwtInterval extend( double value ) const noexcept;
+    inline QwtInterval operator|( double ) const noexcept;
+    QwtInterval& operator|=( double ) noexcept;
 
-    inline bool isValid() const;
-    inline bool isNull() const;
-    inline void invalidate();
+    constexpr bool isValid() const noexcept;
+    constexpr bool isNull() const noexcept;
+    inline void invalidate() noexcept;
 
-    QwtInterval symmetrize( double value ) const;
+    QwtInterval symmetrize( double value ) const noexcept;
 
   private:
     double m_minValue;
@@ -109,10 +109,8 @@ Q_DECLARE_TYPEINFO( QwtInterval, Q_MOVABLE_TYPE );
    Creates an invalid interval [0.0, -1.0]
    \sa setInterval(), isValid()
  */
-inline QwtInterval::QwtInterval()
-    : m_minValue( 0.0 )
-    , m_maxValue( -1.0 )
-    , m_borderFlags( IncludeBorders )
+constexpr QwtInterval::QwtInterval() noexcept
+    : QwtInterval( 0.0, -1.0, IncludeBorders )
 {
 }
 
@@ -125,8 +123,8 @@ inline QwtInterval::QwtInterval()
    \param maxValue Maximum value
    \param borderFlags Include/Exclude borders
  */
-inline QwtInterval::QwtInterval(
-        double minValue, double maxValue, BorderFlags borderFlags )
+constexpr QwtInterval::QwtInterval(
+        double minValue, double maxValue, BorderFlags borderFlags ) noexcept
     : m_minValue( minValue )
     , m_maxValue( maxValue )
     , m_borderFlags( borderFlags )
@@ -141,7 +139,7 @@ inline QwtInterval::QwtInterval(
    \param borderFlags Include/Exclude borders
  */
 inline void QwtInterval::setInterval(
-    double minValue, double maxValue, BorderFlags borderFlags )
+    double minValue, double maxValue, BorderFlags borderFlags ) noexcept
 {
     m_minValue = minValue;
     m_maxValue = maxValue;
@@ -154,7 +152,7 @@ inline void QwtInterval::setInterval(
    \param borderFlags Or'd BorderMode flags
    \sa borderFlags()
  */
-inline void QwtInterval::setBorderFlags( BorderFlags borderFlags )
+inline void QwtInterval::setBorderFlags( BorderFlags borderFlags ) noexcept
 {
     m_borderFlags = borderFlags;
 }
@@ -163,7 +161,7 @@ inline void QwtInterval::setBorderFlags( BorderFlags borderFlags )
    \return Border flags
    \sa setBorderFlags()
  */
-inline QwtInterval::BorderFlags QwtInterval::borderFlags() const
+constexpr QwtInterval::BorderFlags QwtInterval::borderFlags() const noexcept
 {
     return m_borderFlags;
 }
@@ -173,7 +171,7 @@ inline QwtInterval::BorderFlags QwtInterval::borderFlags() const
 
    \param minValue Minimum value
  */
-inline void QwtInterval::setMinValue( double minValue )
+inline void QwtInterval::setMinValue( double minValue ) noexcept
 {
     m_minValue = minValue;
 }
@@ -183,19 +181,19 @@ inline void QwtInterval::setMinValue( double minValue )
 
    \param maxValue Maximum value
  */
-inline void QwtInterval::setMaxValue( double maxValue )
+inline void QwtInterval::setMaxValue( double maxValue ) noexcept
 {
     m_maxValue = maxValue;
 }
 
 //! \return Lower limit of the interval
-inline double QwtInterval::minValue() const
+constexpr double QwtInterval::minValue() const noexcept
 {
     return m_minValue;
 }
 
 //! \return Upper limit of the interval
-inline double QwtInterval::maxValue() const
+constexpr double QwtInterval::maxValue() const noexcept
 {
     return m_maxValue;
 }
@@ -207,12 +205,11 @@ inline double QwtInterval::maxValue() const
 
    \return True, when the interval is valid
  */
-inline bool QwtInterval::isValid() const
+constexpr bool QwtInterval::isValid() const noexcept
 {
-    if ( ( m_borderFlags & ExcludeBorders ) == 0 )
-        return m_minValue <= m_maxValue;
-    else
-        return m_minValue < m_maxValue;
+    return ( m_borderFlags & ExcludeBorders )
+        ? ( m_minValue < m_maxValue )
+        : ( m_minValue <= m_maxValue );
 }
 
 /*!
@@ -224,7 +221,7 @@ inline bool QwtInterval::isValid() const
    \return Interval width
    \sa isValid()
  */
-inline double QwtInterval::width() const
+constexpr double QwtInterval::width() const noexcept
 {
     return isValid() ? ( m_maxValue - m_minValue ) : 0.0;
 }
@@ -238,13 +235,12 @@ inline double QwtInterval::width() const
    \return Interval width
    \sa isValid()
  */
-inline long double QwtInterval::widthL() const
+constexpr long double QwtInterval::widthL() const noexcept
 {
-    if ( !isValid() )
-        return 0.0;
-
-    return static_cast< long double >( m_maxValue )
-           - static_cast< long double >( m_minValue );
+    return isValid()
+        ? static_cast< long double >( m_maxValue )
+          - static_cast< long double >( m_minValue )
+        : 0.0L;
 }
 
 /*!
@@ -256,7 +252,7 @@ inline long double QwtInterval::widthL() const
    \sa intersect()
  */
 inline QwtInterval QwtInterval::operator&(
-    const QwtInterval& other ) const
+    const QwtInterval& other ) const noexcept
 {
     return intersect( other );
 }
@@ -270,7 +266,7 @@ inline QwtInterval QwtInterval::operator&(
    \sa unite()
  */
 inline QwtInterval QwtInterval::operator|(
-    const QwtInterval& other ) const
+    const QwtInterval& other ) const noexcept
 {
     return unite( other );
 }
@@ -281,7 +277,8 @@ inline QwtInterval QwtInterval::operator|(
    \param other Interval to compare with
    \return True, when this and other are equal
  */
-inline bool QwtInterval::operator==( const QwtInterval& other ) const
+constexpr bool QwtInterval::operator==(
+    const QwtInterval& other ) const noexcept
 {
     return ( m_minValue == other.m_minValue ) &&
            ( m_maxValue == other.m_maxValue ) &&
@@ -293,7 +290,8 @@ inline bool QwtInterval::operator==( const QwtInterval& other ) const
    \param other Interval to compare with
    \return True, when this and other are not equal
  */
-inline bool QwtInterval::operator!=( const QwtInterval& other ) const
+constexpr bool QwtInterval::operator!=(
+    const QwtInterval& other ) const noexcept
 {
     return ( !( *this == other ) );
 }
@@ -305,13 +303,13 @@ inline bool QwtInterval::operator!=( const QwtInterval& other ) const
    \return Extended interval
    \sa extend()
  */
-inline QwtInterval QwtInterval::operator|( double value ) const
+inline QwtInterval QwtInterval::operator|( double value ) const noexcept
 {
     return extend( value );
 }
 
 //! \return true, if isValid() && (minValue() >= maxValue())
-inline bool QwtInterval::isNull() const
+constexpr bool QwtInterval::isNull() const noexcept
 {
     return isValid() && m_minValue >= m_maxValue;
 }
@@ -322,7 +320,7 @@ inline bool QwtInterval::isNull() const
    The limits are set to interval [0.0, -1.0]
    \sa isValid()
  */
-inline void QwtInterval::invalidate()
+inline void QwtInterval::invalidate() noexcept
 {
     m_minValue = 0.0;
     m_maxValue = -1.0;

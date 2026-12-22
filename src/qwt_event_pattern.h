@@ -150,10 +150,10 @@ class QWT_EXPORT QwtEventPattern
     {
       public:
         //! Constructor
-        MousePattern( Qt::MouseButton btn = Qt::NoButton,
-            Qt::KeyboardModifiers modifierCodes = Qt::NoModifier ):
-            button( btn ),
-            modifiers( modifierCodes )
+        constexpr MousePattern( Qt::MouseButton btn = Qt::NoButton,
+                Qt::KeyboardModifiers modifierCodes = Qt::NoModifier ) noexcept
+            : button( btn )
+            , modifiers( modifierCodes )
         {
         }
 
@@ -169,10 +169,10 @@ class QWT_EXPORT QwtEventPattern
     {
       public:
         //! Constructor
-        KeyPattern( int keyCode = Qt::Key_unknown,
-            Qt::KeyboardModifiers modifierCodes = Qt::NoModifier ):
-            key( keyCode ),
-            modifiers( modifierCodes )
+        constexpr KeyPattern( int keyCode = Qt::Key_unknown,
+                Qt::KeyboardModifiers modifierCodes = Qt::NoModifier ) noexcept
+            : key( keyCode )
+            , modifiers( modifierCodes )
         {
         }
 
@@ -212,28 +212,20 @@ class QWT_EXPORT QwtEventPattern
     virtual bool keyMatch( const KeyPattern&, const QKeyEvent* ) const;
 
   private:
-
-#if defined( _MSC_VER )
-#pragma warning(push)
-#pragma warning(disable: 4251)
-#endif
     QVector< MousePattern > m_mousePattern;
     QVector< KeyPattern > m_keyPattern;
-#if defined( _MSC_VER )
-#pragma warning(pop)
-#endif
 };
 
 //! Compare operator
-inline bool operator==( QwtEventPattern::MousePattern b1,
-    QwtEventPattern::MousePattern b2 )
+constexpr bool operator==( QwtEventPattern::MousePattern b1,
+    QwtEventPattern::MousePattern b2 ) noexcept
 {
     return b1.button == b2.button && b1.modifiers == b2.modifiers;
 }
 
 //! Compare operator
-inline bool operator==( QwtEventPattern::KeyPattern b1,
-    QwtEventPattern::KeyPattern b2 )
+constexpr bool operator==( QwtEventPattern::KeyPattern b1,
+    QwtEventPattern::KeyPattern b2 ) noexcept
 {
     return b1.key == b2.key && b1.modifiers == b2.modifiers;
 }

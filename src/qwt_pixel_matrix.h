@@ -35,7 +35,7 @@ class QWT_EXPORT QwtPixelMatrix : public QBitArray
     inline bool testPixel( int x, int y ) const;
     inline bool testAndSetPixel( int x, int y, bool on );
 
-    inline int index( int x, int y ) const;
+    inline int index( int x, int y ) const noexcept;
 
   private:
     QRect m_rect;
@@ -85,7 +85,7 @@ inline bool QwtPixelMatrix::testAndSetPixel( int x, int y, bool on )
    \param y Y-coordinate
    \return Index, when rect() contains pos - otherwise -1.
  */
-inline int QwtPixelMatrix::index( int x, int y ) const
+inline int QwtPixelMatrix::index( int x, int y ) const noexcept
 {
     const int dx = x - m_rect.x();
     if ( dx < 0 || dx >= m_rect.width() )

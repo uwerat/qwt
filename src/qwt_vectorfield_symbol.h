@@ -64,7 +64,7 @@ class QWT_EXPORT QwtVectorFieldArrow : public QwtVectorFieldSymbol
     using Inherited = QwtVectorFieldSymbol;
 
   public:
-    QwtVectorFieldArrow( qreal headWidth = 6.0, qreal tailWidth = 1.0 );
+    explicit QwtVectorFieldArrow( qreal headWidth = 6.0, qreal tailWidth = 1.0 );
     ~QwtVectorFieldArrow() override;
 
     void setLength( qreal length ) override;
@@ -86,7 +86,7 @@ class QWT_EXPORT QwtVectorFieldThinArrow : public QwtVectorFieldSymbol
     using Inherited = QwtVectorFieldSymbol;
 
   public:
-    QwtVectorFieldThinArrow( qreal headWidth = 6.0 );
+    explicit QwtVectorFieldThinArrow( qreal headWidth = 6.0 );
     ~QwtVectorFieldThinArrow() override;
 
     void setLength( qreal length ) override;

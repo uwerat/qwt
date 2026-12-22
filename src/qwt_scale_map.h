@@ -42,14 +42,14 @@ class QWT_EXPORT QwtScaleMap
     inline double transform( double s ) const;
     inline double invTransform( double p ) const;
 
-    inline double p1() const;
-    inline double p2() const;
+    inline double p1() const noexcept;
+    inline double p2() const noexcept;
 
-    inline double s1() const;
-    inline double s2() const;
+    inline double s1() const noexcept;
+    inline double s2() const noexcept;
 
-    inline double pDist() const;
-    inline double sDist() const;
+    inline double pDist() const noexcept;
+    inline double sDist() const noexcept;
 
     static QRectF transform( const QwtScaleMap&,
         const QwtScaleMap&, const QRectF& );
@@ -63,7 +63,7 @@ class QWT_EXPORT QwtScaleMap
     static QPointF invTransform( const QwtScaleMap&,
         const QwtScaleMap&, const QPointF& );
 
-    inline bool isInverting() const;
+    inline bool isInverting() const noexcept;
 
   private:
     void updateFactor();
@@ -80,7 +80,7 @@ class QWT_EXPORT QwtScaleMap
 /*!
     \return First border of the scale interval
  */
-inline double QwtScaleMap::s1() const
+inline double QwtScaleMap::s1() const noexcept
 {
     return m_s1;
 }
@@ -88,7 +88,7 @@ inline double QwtScaleMap::s1() const
 /*!
     \return Second border of the scale interval
  */
-inline double QwtScaleMap::s2() const
+inline double QwtScaleMap::s2() const noexcept
 {
     return m_s2;
 }
@@ -96,7 +96,7 @@ inline double QwtScaleMap::s2() const
 /*!
     \return First border of the paint interval
  */
-inline double QwtScaleMap::p1() const
+inline double QwtScaleMap::p1() const noexcept
 {
     return m_p1;
 }
@@ -104,7 +104,7 @@ inline double QwtScaleMap::p1() const
 /*!
     \return Second border of the paint interval
  */
-inline double QwtScaleMap::p2() const
+inline double QwtScaleMap::p2() const noexcept
 {
     return m_p2;
 }
@@ -112,7 +112,7 @@ inline double QwtScaleMap::p2() const
 /*!
     \return qwtAbs(p2() - p1())
  */
-inline double QwtScaleMap::pDist() const
+inline double QwtScaleMap::pDist() const noexcept
 {
     return qAbs( m_p2 - m_p1 );
 }
@@ -120,7 +120,7 @@ inline double QwtScaleMap::pDist() const
 /*!
     \return qwtAbs(s2() - s1())
  */
-inline double QwtScaleMap::sDist() const
+inline double QwtScaleMap::sDist() const noexcept
 {
     return qAbs( m_s2 - m_s1 );
 }
@@ -161,7 +161,7 @@ inline double QwtScaleMap::invTransform( double p ) const
 }
 
 //! \return True, when ( p1() < p2() ) != ( s1() < s2() )
-inline bool QwtScaleMap::isInverting() const
+inline bool QwtScaleMap::isInverting() const noexcept
 {
     return ( ( m_p1 < m_p2 ) != ( m_s1 < m_s2 ) );
 }

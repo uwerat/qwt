@@ -30,28 +30,36 @@
 class QWT_EXPORT QwtSplinePolynomial
 {
   public:
-    inline QwtSplinePolynomial( double c3 = 0.0, double c2 = 0.0, double c1 = 0.0 );
+    constexpr QwtSplinePolynomial( double c3 = 0.0, double c2 = 0.0, double c1 = 0.0 ) noexcept;
 
-    inline bool operator==( const QwtSplinePolynomial& ) const;
-    inline bool operator!=( const QwtSplinePolynomial& ) const;
+    constexpr bool operator==( const QwtSplinePolynomial& ) const noexcept;
+    constexpr bool operator!=( const QwtSplinePolynomial& ) const noexcept;
 
-    inline double valueAt( double x ) const;
-    inline double slopeAt( double x ) const;
-    inline double curvatureAt( double x ) const;
+    constexpr double valueAt( double x ) const noexcept;
+    constexpr double slopeAt( double x ) const noexcept;
+    constexpr double curvatureAt( double x ) const noexcept;
 
-    static inline QwtSplinePolynomial fromSlopes(
+    static constexpr QwtSplinePolynomial fromSlopes(
         const QPointF& p1, double m1,
-        const QPointF& p2, double m2 );
+        const QPointF& p2, double m2 ) noexcept;
 
-    static inline QwtSplinePolynomial fromSlopes(
-        double x, double y, double m1, double m2 );
+    static constexpr QwtSplinePolynomial fromSlopes(
+        double x, double y, double m1, double m2 ) noexcept;
 
-    static inline QwtSplinePolynomial fromCurvatures(
+    static constexpr QwtSplinePolynomial fromCurvatures(
         const QPointF& p1, double cv1,
-        const QPointF& p2, double cv2 );
+        const QPointF& p2, double cv2 ) noexcept;
 
-    static inline QwtSplinePolynomial fromCurvatures(
-        double dx, double dy, double cv1, double cv2 );
+    static constexpr QwtSplinePolynomial fromCurvatures(
+        double dx, double dy, double cv1, double cv2 ) noexcept;
+
+    constexpr double c1Value() const noexcept;
+    constexpr double c2Value() const noexcept;
+    constexpr double c3Value() const noexcept;
+
+    inline void setC1( double ) noexcept;
+    inline void setC2( double ) noexcept;
+    inline void setC3( double ) noexcept;
 
   public:
     //! coefficient of the cubic summand
@@ -74,7 +82,7 @@ Q_DECLARE_METATYPE( QwtSplinePolynomial )
    \param a2 Coefficient of the quadratic summand
    \param a1 Coefficient of the linear summand
  */
-inline QwtSplinePolynomial::QwtSplinePolynomial( double a3, double a2, double a1 )
+constexpr QwtSplinePolynomial::QwtSplinePolynomial( double a3, double a2, double a1 ) noexcept
     : c3( a3 )
     , c2( a2 )
     , c1( a1 )
@@ -85,7 +93,7 @@ inline QwtSplinePolynomial::QwtSplinePolynomial( double a3, double a2, double a1
    \param other Other polynomial
    \return true, when both polynomials have the same coefficients
  */
-inline bool QwtSplinePolynomial::operator==( const QwtSplinePolynomial& other ) const
+constexpr bool QwtSplinePolynomial::operator==( const QwtSplinePolynomial& other ) const noexcept
 {
     return ( c3 == other.c3 ) && ( c2 == other.c2 ) && ( c1 == other.c1 );
 }
@@ -94,7 +102,7 @@ inline bool QwtSplinePolynomial::operator==( const QwtSplinePolynomial& other ) 
    \param other Other polynomial
    \return true, when the polynomials have different coefficients
  */
-inline bool QwtSplinePolynomial::operator!=( const QwtSplinePolynomial& other ) const
+constexpr bool QwtSplinePolynomial::operator!=( const QwtSplinePolynomial& other ) const noexcept
 {
     return ( !( *this == other ) );
 }
@@ -105,7 +113,7 @@ inline bool QwtSplinePolynomial::operator!=( const QwtSplinePolynomial& other ) 
    \param x Parameter
    \return Value at x
  */
-inline double QwtSplinePolynomial::valueAt( double x ) const
+constexpr double QwtSplinePolynomial::valueAt( double x ) const noexcept
 {
     return ( ( ( c3 * x ) + c2 ) * x + c1 ) * x;
 }
@@ -116,7 +124,7 @@ inline double QwtSplinePolynomial::valueAt( double x ) const
    \param x Parameter
    \return Slope at x
  */
-inline double QwtSplinePolynomial::slopeAt( double x ) const
+constexpr double QwtSplinePolynomial::slopeAt( double x ) const noexcept
 {
     return ( 3.0 * c3 * x + 2.0 * c2 ) * x + c1;
 }
@@ -127,9 +135,45 @@ inline double QwtSplinePolynomial::slopeAt( double x ) const
    \param x Parameter
    \return Curvature at x
  */
-inline double QwtSplinePolynomial::curvatureAt( double x ) const
+constexpr double QwtSplinePolynomial::curvatureAt( double x ) const noexcept
 {
     return 6.0 * c3 * x + 2.0 * c2;
+}
+
+//! \return coefficient of the linear summand
+constexpr double QwtSplinePolynomial::c1Value() const noexcept
+{
+    return c1;
+}
+
+//! \return coefficient of the quadratic summand
+constexpr double QwtSplinePolynomial::c2Value() const noexcept
+{
+    return c2;
+}
+
+//! \return coefficient of the cubic summand
+constexpr double QwtSplinePolynomial::c3Value() const noexcept
+{
+    return c3;
+}
+
+//! Set coefficient of the linear summand
+inline void QwtSplinePolynomial::setC1( double value ) noexcept
+{
+    c1 = value;
+}
+
+//! Set coefficient of the quadratic summand
+inline void QwtSplinePolynomial::setC2( double value ) noexcept
+{
+    c2 = value;
+}
+
+//! Set coefficient of the cubic summand
+inline void QwtSplinePolynomial::setC3( double value ) noexcept
+{
+    c3 = value;
 }
 
 /*!
@@ -144,8 +188,8 @@ inline double QwtSplinePolynomial::curvatureAt( double x ) const
    \return Coefficients of the polynomials
    \note The missing constant term of the polynomial is p1.y()
  */
-inline QwtSplinePolynomial QwtSplinePolynomial::fromSlopes(
-    const QPointF& p1, double m1, const QPointF& p2, double m2 )
+constexpr QwtSplinePolynomial QwtSplinePolynomial::fromSlopes(
+    const QPointF& p1, double m1, const QPointF& p2, double m2 ) noexcept
 {
     return fromSlopes( p2.x() - p1.x(), p2.y() - p1.y(), m1, m2 );
 }
@@ -161,13 +205,14 @@ inline QwtSplinePolynomial QwtSplinePolynomial::fromSlopes(
 
    \return Coefficients of the polynomials
  */
-inline QwtSplinePolynomial QwtSplinePolynomial::fromSlopes(
-    double dx, double dy, double m1, double m2 )
+constexpr QwtSplinePolynomial QwtSplinePolynomial::fromSlopes(
+    double dx, double dy, double m1, double m2 ) noexcept
 {
-    const double c2 = ( 3.0 * dy / dx - 2 * m1 - m2 ) / dx;
-    const double c3 = ( ( m2 - m1 ) / dx - 2.0 * c2 ) / ( 3.0 * dx );
-
-    return QwtSplinePolynomial( c3, c2, m1 );
+    return QwtSplinePolynomial(
+        ( ( m2 - m1 ) / dx - 2.0 * ( ( 3.0 * dy / dx - 2 * m1 - m2 ) / dx ) )
+            / ( 3.0 * dx ),
+        ( 3.0 * dy / dx - 2 * m1 - m2 ) / dx,
+        m1 );
 }
 
 /*!
@@ -182,8 +227,8 @@ inline QwtSplinePolynomial QwtSplinePolynomial::fromSlopes(
    \return Coefficients of the polynomials
    \note The missing constant term of the polynomial is p1.y()
  */
-inline QwtSplinePolynomial QwtSplinePolynomial::fromCurvatures(
-    const QPointF& p1, double cv1, const QPointF& p2, double cv2 )
+constexpr QwtSplinePolynomial QwtSplinePolynomial::fromCurvatures(
+    const QPointF& p1, double cv1, const QPointF& p2, double cv2 ) noexcept
 {
     return fromCurvatures( p2.x() - p1.x(), p2.y() - p1.y(), cv1, cv2 );
 }
@@ -199,14 +244,13 @@ inline QwtSplinePolynomial QwtSplinePolynomial::fromCurvatures(
 
    \return Coefficients of the polynomials
  */
-inline QwtSplinePolynomial QwtSplinePolynomial::fromCurvatures(
-    double dx, double dy, double cv1, double cv2 )
+constexpr QwtSplinePolynomial QwtSplinePolynomial::fromCurvatures(
+    double dx, double dy, double cv1, double cv2 ) noexcept
 {
-    const double c3 = ( cv2 - cv1 ) / ( 6.0 * dx );
-    const double c2 = 0.5 * cv1;
-    const double c1 = dy / dx - ( c3 * dx + c2 ) * dx;
-
-    return QwtSplinePolynomial( c3, c2, c1 );
+    return QwtSplinePolynomial(
+        ( cv2 - cv1 ) / ( 6.0 * dx ),
+        0.5 * cv1,
+        dy / dx - ( ( ( cv2 - cv1 ) / ( 6.0 * dx ) ) * dx + 0.5 * cv1 ) * dx );
 }
 
 #ifndef QT_NO_DEBUG_STREAM
