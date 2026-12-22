@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Requirements
 
-- Qt 5.6 or later is now required. 
+- Qt 5.6 or later is now required.
 
   Qt 5.6 is considered relevant because it is
   the latest version released under LGPL v2.
@@ -44,6 +44,18 @@ All notable changes to this project will be documented in this file.
 
   This simplifies the `QwtPlotItem` inheritance hierarchy for
   `QwtPlotBarChart` and `QwtPlotMultiBarChart`.
+
+- `QwtPlotItem` and `QwtPolarItem` now use `UpdateFlags` for update
+  notifications.
+
+  `itemChanged()` and `legendChanged()` were replaced by
+  `virtual void itemChanged( UpdateFlags flags )`.
+
+
+  Code overriding or calling the old notification methods must be updated.
+
+- Qt meta-object support was exended/imoroved for all Qwt classes
+
 
 ### Removed
 

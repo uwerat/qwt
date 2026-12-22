@@ -24,7 +24,14 @@ With Qt 4 support removed, the code base now makes use of C++11.
 
 - The QwtDate classes have been migrated to QTimeZone, significantly changing
   the QwtDate API.
+
 - size_t/int have been replaced by qsizetype ( qwtsizetype ).
+
 - QwtPlotAbstractBarChart has been replaced by QwtPlotBarChartLayout, a mixin
   used by QwtPlotBarChart and QwtPlotMultiBarChart.
+
+- QwtPlotItem/QwtPolarItem: itemChanged() and legendChanged() were unified into
+  itemChanged( UpdateFlags ).
+
+- Qt meta-object support was extended and improved
  */
