@@ -216,6 +216,9 @@ class QWT_EXPORT QwtEventPattern
     QVector< KeyPattern > m_keyPattern;
 };
 
+Q_DECLARE_TYPEINFO( QwtEventPattern::MousePattern, Q_PRIMITIVE_TYPE );
+Q_DECLARE_TYPEINFO( QwtEventPattern::KeyPattern, Q_PRIMITIVE_TYPE );
+
 //! Compare operator
 constexpr bool operator==( QwtEventPattern::MousePattern b1,
     QwtEventPattern::MousePattern b2 ) noexcept

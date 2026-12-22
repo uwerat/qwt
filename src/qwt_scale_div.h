@@ -98,7 +98,7 @@ class QWT_EXPORT QwtScaleDiv
     QList< double > m_ticks[NTickTypes];
 };
 
-Q_DECLARE_TYPEINFO( QwtScaleDiv, Q_MOVABLE_TYPE );
+Q_DECLARE_TYPEINFO( QwtScaleDiv, Q_RELOCATABLE_TYPE );
 
 #ifndef QT_NO_DEBUG_STREAM
 QWT_EXPORT QDebug operator<<( QDebug, const QwtScaleDiv& );

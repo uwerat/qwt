@@ -57,7 +57,7 @@ class QWT_EXPORT QwtPointPolar
     double m_radius;
 };
 
-Q_DECLARE_TYPEINFO( QwtPointPolar, Q_MOVABLE_TYPE );
+Q_DECLARE_TYPEINFO( QwtPointPolar, Q_PRIMITIVE_TYPE );
 Q_DECLARE_METATYPE( QwtPointPolar )
 
 #ifndef QT_NO_DEBUG_STREAM

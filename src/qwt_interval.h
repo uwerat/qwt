@@ -101,7 +101,7 @@ class QWT_EXPORT QwtInterval
 
 Q_DECLARE_OPERATORS_FOR_FLAGS( QwtInterval::BorderFlags )
 Q_DECLARE_METATYPE( QwtInterval )
-Q_DECLARE_TYPEINFO( QwtInterval, Q_MOVABLE_TYPE );
+Q_DECLARE_TYPEINFO( QwtInterval, Q_PRIMITIVE_TYPE );
 
 /*!
    \brief Default Constructor
