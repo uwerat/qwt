@@ -14,6 +14,7 @@
 #include "qwt_interval.h"
 
 #include <qnamespace.h>
+#include <qtypeinfo.h>
 #include <memory>
 
 class QPainter;
@@ -139,5 +140,7 @@ class QWT_EXPORT QwtColumnSymbol
     class PrivateData;
     std::unique_ptr< PrivateData > m_data;
 };
+
+Q_DECLARE_TYPEINFO( QwtColumnRect, Q_PRIMITIVE_TYPE );
 
 #endif

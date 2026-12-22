@@ -11,6 +11,7 @@
 #define QWT_BEZIER_H
 
 #include "qwt_global.h"
+#include <qtypeinfo.h>
 
 class QPointF;
 class QPolygonF;
@@ -57,5 +58,7 @@ inline double QwtBezier::tolerance() const noexcept
 {
     return m_tolerance;
 }
+
+Q_DECLARE_TYPEINFO( QwtBezier, Q_PRIMITIVE_TYPE );
 
 #endif

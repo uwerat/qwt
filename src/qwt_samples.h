@@ -34,6 +34,8 @@ class QWT_EXPORT QwtIntervalSample
     QwtInterval interval;
 };
 
+Q_DECLARE_TYPEINFO( QwtIntervalSample, Q_PRIMITIVE_TYPE );
+
 /*!
    Constructor
    The value is set to 0.0, the interval is invalid
@@ -87,6 +89,8 @@ class QWT_EXPORT QwtSetSample
     //! Vector of values associated to value
     QVector< double > set;
 };
+
+Q_DECLARE_TYPEINFO(QwtSetSample, Q_RELOCATABLE_TYPE);
 
 /*!
    Constructor
@@ -169,6 +173,8 @@ class QWT_EXPORT QwtOHLCSample
     //! Closing price
     double close;
 };
+
+Q_DECLARE_TYPEINFO( QwtOHLCSample, Q_PRIMITIVE_TYPE );
 
 /*!
    Constructor
@@ -257,6 +263,8 @@ class QWT_EXPORT QwtVectorFieldSample
     //! y coordinate of the vector
     double vy;
 };
+
+Q_DECLARE_TYPEINFO( QwtVectorFieldSample, Q_PRIMITIVE_TYPE );
 
 /*!
    \brief Constructor

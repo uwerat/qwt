@@ -72,7 +72,7 @@ class QWT_EXPORT QwtSplinePolynomial
     double c1;
 };
 
-Q_DECLARE_TYPEINFO( QwtSplinePolynomial, Q_MOVABLE_TYPE );
+Q_DECLARE_TYPEINFO( QwtSplinePolynomial, Q_PRIMITIVE_TYPE );
 Q_DECLARE_METATYPE( QwtSplinePolynomial )
 
 /*!

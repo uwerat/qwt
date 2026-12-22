@@ -14,6 +14,7 @@
 
 #include <qpoint.h>
 #include <qmath.h>
+#include <qtypeinfo.h>
 
 /*!
    \brief Curve parametrization used for a spline interpolation
@@ -122,6 +123,8 @@ class QWT_EXPORT QwtSplineParametrization
   private:
     const int m_type;
 };
+
+Q_DECLARE_TYPEINFO( QwtSplineParametrization, Q_RELOCATABLE_TYPE );
 
 /*!
    \brief Calculate the ParameterX value increment for 2 points
