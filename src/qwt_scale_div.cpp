@@ -329,3 +329,4 @@ QDebug operator<<( QDebug debug, const QwtScaleDiv& scaleDiv )
 
 #endif
 
+#include "moc_qwt_scale_div.cpp"

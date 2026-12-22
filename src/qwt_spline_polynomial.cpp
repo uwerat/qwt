@@ -32,3 +32,4 @@ QDebug operator<<( QDebug debug, const QwtSplinePolynomial& polynomial )
 
 #endif
 
+#include "moc_qwt_spline_polynomial.cpp"

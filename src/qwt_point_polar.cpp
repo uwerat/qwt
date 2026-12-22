@@ -106,3 +106,4 @@ QDebug operator<<( QDebug debug, const QwtPointPolar& point )
 
 #endif
 
+#include "moc_qwt_point_polar.cpp"

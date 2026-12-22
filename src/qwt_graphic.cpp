@@ -1116,3 +1116,5 @@ void QwtGraphic::setCommands( const QVector< QwtPainterCommand >& commands )
 
     painter.end();
 }
+
+#include "moc_qwt_graphic.cpp"

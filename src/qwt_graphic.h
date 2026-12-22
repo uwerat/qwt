@@ -75,6 +75,16 @@ class QImage;
  */
 class QWT_EXPORT QwtGraphic : public QwtNullPaintDevice
 {
+    Q_GADGET
+
+    Q_PROPERTY( bool null READ isNull )
+    Q_PROPERTY( bool empty READ isEmpty )
+    Q_PROPERTY( CommandTypes commandTypes READ commandTypes )
+    Q_PROPERTY( RenderHints renderHints READ renderHints )
+    Q_PROPERTY( QRectF boundingRect READ boundingRect )
+    Q_PROPERTY( QRectF controlPointRect READ controlPointRect )
+    Q_PROPERTY( QSizeF defaultSize READ defaultSize WRITE setDefaultSize )
+
     using Inherited = QwtNullPaintDevice;
 
   public:
@@ -98,8 +108,10 @@ class QWT_EXPORT QwtGraphic : public QwtNullPaintDevice
          */
         RenderPensUnscaled = 0x1
     };
+    Q_ENUM( RenderHint )
 
     Q_DECLARE_FLAGS( RenderHints, RenderHint )
+    Q_FLAG( RenderHints )
 
     /*!
        Indicator if the graphic contains a specific type of painter command
@@ -116,8 +128,10 @@ class QWT_EXPORT QwtGraphic : public QwtNullPaintDevice
         //! The graphic contains transformations beyond simple translations
         Transformation = 1 << 2
     };
+    Q_ENUM( CommandType )
 
     Q_DECLARE_FLAGS( CommandTypes, CommandType )
+    Q_FLAG( CommandTypes )
 
     QwtGraphic();
     QwtGraphic( const QwtGraphic& );

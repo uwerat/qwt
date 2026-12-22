@@ -39,3 +39,4 @@ QDebug operator<<( QDebug debug, const QwtPoint3D& point )
 
 #endif
 
+#include "moc_qwt_point_3d.cpp"
