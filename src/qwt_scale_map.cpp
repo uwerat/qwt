@@ -29,65 +29,22 @@ QwtScaleMap::QwtScaleMap()
 {
 }
 
-//! Copy constructor
-QwtScaleMap::QwtScaleMap( const QwtScaleMap& other )
-    : m_s1( other.m_s1 )
-    , m_s2( other.m_s2 )
-    , m_p1( other.m_p1 )
-    , m_p2( other.m_p2 )
-    , m_cnv( other.m_cnv )
-    , m_ts1( other.m_ts1 )
-    , m_transform( nullptr )
-{
-    if ( other.m_transform )
-        m_transform = other.m_transform->copy();
-}
-
-/*!
-   Destructor
- */
-QwtScaleMap::~QwtScaleMap()
-{
-    delete m_transform;
-}
-
-//! Assignment operator
-QwtScaleMap& QwtScaleMap::operator=( const QwtScaleMap& other )
-{
-    m_s1 = other.m_s1;
-    m_s2 = other.m_s2;
-    m_p1 = other.m_p1;
-    m_p2 = other.m_p2;
-    m_cnv = other.m_cnv;
-    m_ts1 = other.m_ts1;
-
-    delete m_transform;
-    m_transform = nullptr;
-
-    if ( other.m_transform )
-        m_transform = other.m_transform->copy();
-
-    return *this;
-}
-
 /*!
    Initialize the map with a transformation
  */
 void QwtScaleMap::setTransformation( QwtTransform* transform )
 {
-    if ( transform != m_transform )
+    if ( transform != m_transform.get() )
     {
-        delete m_transform;
-        m_transform = transform;
+        m_transform.reset( transform );
+        setScaleInterval( m_s1, m_s2 );
     }
-
-    setScaleInterval( m_s1, m_s2 );
 }
 
 //! Get the transformation
 const QwtTransform* QwtScaleMap::transformation() const
 {
-    return m_transform;
+    return m_transform.get();
 }
 
 /*!

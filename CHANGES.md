@@ -56,9 +56,12 @@ All notable changes to this project will be documented in this file.
 
 - Qt meta-object support was exended/imoroved for all Qwt classes
 
-- `QwtPlotTradingCurve`
+- `QwtScaleMap` now uses shared ownership for its `QwtTransform`.
 
-  Allow different symbol pens for Increasing/Decreasing directions.
+  Copying a `QwtScaleMap` shares the transformation instead of cloning it
+  via `QwtTransform::copy()`. The built-in transformations are immutable,
+  so copies can safely share the same instance.
+
 
 ### Removed
 

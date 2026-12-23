@@ -13,6 +13,8 @@
 #include "qwt_global.h"
 #include "qwt_transform.h"
 
+#include <memory>
+
 class QPointF;
 class QRectF;
 
@@ -27,11 +29,7 @@ class QWT_EXPORT QwtScaleMap
 {
   public:
     QwtScaleMap();
-    QwtScaleMap( const QwtScaleMap& );
-
-    ~QwtScaleMap();
-
-    QwtScaleMap& operator=( const QwtScaleMap& );
+    ~QwtScaleMap() = default;
 
     void setTransformation( QwtTransform* );
     const QwtTransform* transformation() const;
@@ -74,7 +72,7 @@ class QWT_EXPORT QwtScaleMap
     double m_cnv;       // conversion factor
     double m_ts1;
 
-    QwtTransform* m_transform;
+    std::shared_ptr<QwtTransform> m_transform;
 };
 
 /*!
