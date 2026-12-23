@@ -45,30 +45,24 @@ With Qt 4 support removed, the code base now makes use of C++11.
 In Qt4, constructing a QPen from a QColor ( QPen( color ) ) created a cosmetic
 pen with width 0. Since Qt5 it creates a non-cosmetic pen with width 1.
 
-To prevent application code from running into incompatibilities Qwt
-introduced overloads that would construct a pen from a color. These
-overloads have been removed. To avoid that your application code
-runs into this trap you can enable the QWT_DELETE_LEGACY_PEN_OVERLOADS
-compiler switch.
-
 Cosmetic pens are important for PDF output: lines drawn with a cosmetic pen
 keep their thickness when zooming in or out in a PDF viewer, while lines
-drawn with a non-cosmetic pen are scaled. Replacing a cosmetic QColor pen
-with an implicit QPen( color ) conversion would therefore change the
-rendering of PDF documents.
+drawn with a non-cosmetic pen are scaled. Earlier Qwt versions provided
+convenience overloads taking a QColor, which constructed cosmetic pens with
+width 0 by default. These overloads have been removed.
 
 Because QColor implicitly converts to QPen, passing a QColor to a
-setXYZ( const QPen& ) method silently uses QPen( color ) and changes the
-rendering from a cosmetic pen to a non-cosmetic pen. The QColor overloads
-have therefore been removed from the API by default.
+setXYZ( const QPen& ) method still compiles, but silently uses
+QPen( color ) with width 1. A formerly cosmetic pen becomes non-cosmetic,
+and the rendering of PDF documents changes without any warning.
 
-Defining QWT_DELETE_LEGACY_PEN_OVERLOADS adds deleted overloads of the
-setXYZ methods taking a QColor. Any call with a QColor or
-Qt::GlobalColor then fails to compile with a clear error instead of silently
-converting to QPen. With qmake this can be enabled by adding
-QwtDeleteLegacyPenOverloads to QWT_CONFIG in qwtconfig.pri, which defines
-QWT_DELETE_LEGACY_PEN_OVERLOADS for Qwt and applications using qwt.prf.
-Without qmake the macro has to be passed manually to the compiler.
+Defining QWT_DELETE_LEGACY_PEN_OVERLOADS adds deleted overloads taking a
+QColor to the setXYZ methods. Calls with QColor or Qt::GlobalColor then fail
+to compile instead of silently converting to QPen. With qmake this check can
+be enabled by adding QwtDeleteLegacyPenOverloads to QWT_CONFIG in
+qwtconfig.pri, which defines QWT_DELETE_LEGACY_PEN_OVERLOADS for Qwt and
+applications using qwt.prf. Without qmake the macro has to be passed
+manually to the compiler.
 
 If a cosmetic pen is really intended, pass QPen( color, 0 ) to the
 corresponding setXYZ( const QPen& ) overload explicitly. Otherwise use

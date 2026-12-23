@@ -65,6 +65,17 @@ All notable changes to this project will be documented in this file.
 
 ### Removed
 
+- The `setPen( const QColor&, ... )` overloads have been removed.
+
+  `QColor` implicitly converts to `QPen`, which creates a non-cosmetic pen
+  with width 1 since Qt 5, while it was a cosmetic pen with widt 0 before.
+  The overloads had been introduced to avoid running into incompatibilities
+  when calling setPen( QColor( Qt::red ) ).
+  
+  To find all affected calls in the application code you can
+  define `QWT_DELETE_LEGACY_PEN_OVERLOADS` to turn `QColor` calls into
+  compile errors. Use `QPen( color, 0, ... )` explicitly for a cosmetic pen.
+
 - `QwtPlotGLCanvas` and `QwtPlotAbstractGLCanvas` have been removed.
 
   `QOpenGLWidget` was introduced in Qt 5.4 as the successor to `QGLWidget`,
