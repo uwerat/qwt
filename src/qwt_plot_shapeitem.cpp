@@ -260,8 +260,8 @@ QPainterPath QwtPlotShapeItem::shape() const
 
    \param color Pen color
 
-   \deprecated Use setPen( QPen( color, 0 ) if you really want a cosmetic pen.
-   See \ref qwt_cosmetic_pen for details.
+   \deprecated Use setPen( QPen( color, 0 ) ) if you really want a cosmetic
+   pen. See \ref qwt_changes_640_cosmetic_pen "the explanation" for details.
 
    \sa pen(), brush()
  */

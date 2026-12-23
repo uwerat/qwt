@@ -39,4 +39,18 @@ With Qt 4 support removed, the code base now makes use of C++11.
 
 - QwtScaleMap now uses shared ownership for its QwtTransform. Copying a
   QwtScaleMap shares the transformation instead of cloning it.
+
+\subsubsection qwt_changes_640_cosmetic_pen Cosmetic pens and QPen( QColor )
+
+In Qt4, constructing a QPen from a QColor ( QPen( color ) ) created a cosmetic
+pen with width 0. Since Qt5 it creates a non-cosmetic pen with width 1.
+
+The deprecated Qwt convenience methods taking a QColor instead of a QPen were
+introduced to hide this incompatibility. They construct QPen( color, 0 )
+internally, which preserves the old cosmetic behavior.
+
+If a cosmetic pen is really intended, pass QPen( color, 0 ) to the
+corresponding setXYZ( const QPen& ) overload explicitly. Otherwise use
+QPen( color ) ( width 1 ) or construct a QPen with the desired width and
+style.
  */
