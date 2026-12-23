@@ -514,7 +514,8 @@ int QwtPlotMarker::spacing() const
 
    \param color Pen color
 
-   \deprecated Use setLinePen( const QPen& ) instead.
+   \deprecated Use setLinePen( QPen( color, 0 ) if you really want
+   a cosmetic pen. See \ref qwt_cosmetic_pen for details.
 
    \sa linePen(), brush()
  */

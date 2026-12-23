@@ -81,3 +81,20 @@ to control or display values, arrays, or ranges of type double.
   \include "COPYING"
 */
 
+/*!
+  \page qwt_cosmetic_pen Cosmetic pens and QPen( QColor )
+
+  In Qt4, constructing a QPen from a QColor ( QPen( color ) ) created a
+  cosmetic pen with width 0. Since Qt5 it creates a non-cosmetic pen with
+  width 1.
+
+  The deprecated Qwt methods taking a QColor instead of a QPen were
+  introduced to hide this incompatibility. They create QPen( color, 0 )
+  internally, preserving the old cosmetic behavior.
+
+  If a cosmetic pen is really intended, pass QPen( color, 0 ) to the
+  corresponding setPen( const QPen& ) method explicitly. Otherwise use
+  QPen( color ) ( width 1 ) or construct a QPen with the desired width and
+  style.
+*/
+

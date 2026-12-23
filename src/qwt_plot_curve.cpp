@@ -281,7 +281,8 @@ const QwtSymbol* QwtPlotCurve::symbol() const
 
    \param color Pen color
 
-   \deprecated Use setPen( const QPen& ) instead.
+   \deprecated Use setPen( QPen( color, 0 ) if you really want a cosmetic pen.
+   See \ref qwt_cosmetic_pen for details.
 
    \sa pen(), brush()
  */

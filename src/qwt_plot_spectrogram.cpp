@@ -234,7 +234,8 @@ int QwtPlotSpectrogram::colorTableSize() const
 
    \param color Pen color
 
-   \deprecated Use setDefaultContourPen( const QPen& ) instead.
+   \deprecated Use setDefaultContourPen( QPen( color, 0 ) if you really want
+   a cosmetic pen. See \ref qwt_cosmetic_pen for details.
 
    \sa defaultContourPen(), contourPen()
  */

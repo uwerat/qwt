@@ -166,7 +166,8 @@ QwtPlotTradingCurve::SymbolStyle QwtPlotTradingCurve::symbolStyle() const
    \param direction Direction type
    \param color Pen color
 
-   \deprecated Use setSymbolPen( Direction, const QPen& ) instead.
+   \deprecated Use setSymbolPen( Direction, QPen( color, 0 ) if you really
+   want a cosmetic pen. See \ref qwt_cosmetic_pen for details.
 
    \sa symbolPen(), setSymbolBrush()
  */

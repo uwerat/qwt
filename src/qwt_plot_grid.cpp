@@ -151,7 +151,8 @@ void QwtPlotGrid::setYDiv( const QwtScaleDiv& scaleDiv )
 
    \param color Pen color
 
-   \deprecated Use setPen( const QPen& ) instead.
+   \deprecated Use setPen( QPen( color, 0 ) if you really want a cosmetic pen.
+   See \ref qwt_cosmetic_pen for details.
 
    \sa pen(), brush()
  */
@@ -182,7 +183,8 @@ void QwtPlotGrid::setPen( const QPen& pen )
 
    \param color Pen color
 
-   \deprecated Use setMajorPen( const QPen& ) instead.
+   \deprecated Use setMajorPen( QPen( color, 0 ) if you really want
+   a cosmetic pen. See \ref qwt_cosmetic_pen for details.
 
    \sa pen(), brush()
  */
@@ -212,7 +214,8 @@ void QwtPlotGrid::setMajorPen( const QPen& pen )
 
    \param color Pen color
 
-   \deprecated Use setMinorPen( const QPen& ) instead.
+   \deprecated Use setMinorPen( QPen( color, 0 ) if you really want
+   a cosmetic pen. See \ref qwt_cosmetic_pen for details.
 
    \sa pen(), brush()
  */
