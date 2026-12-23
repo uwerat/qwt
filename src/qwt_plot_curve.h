@@ -289,7 +289,7 @@ class QWT_EXPORT QwtPlotCurve
     /*!
        See \ref qwt_changes_640_cosmetic_pen "the explanation" for details.
      */
-#ifdef QWT_DELETE_LEGACY_PEN_OVERLOADS
+#ifdef QWT_PEN_OVERLOAD_ERRORS
     void setPen( const QColor& ) = delete;
 #endif
     void setPen( const QPen& );

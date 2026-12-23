@@ -62,7 +62,7 @@ class QWT_EXPORT QwtPlotGrid : public QwtPlotItem
     /*!
        See \ref qwt_changes_640_cosmetic_pen "the explanation" for details.
      */
-#ifdef QWT_DELETE_LEGACY_PEN_OVERLOADS
+#ifdef QWT_PEN_OVERLOAD_ERRORS
     void setPen( const QColor& ) = delete;
 #endif
 
@@ -71,7 +71,7 @@ class QWT_EXPORT QwtPlotGrid : public QwtPlotItem
     /*!
        See \ref qwt_changes_640_cosmetic_pen "the explanation" for details.
      */
-#ifdef QWT_DELETE_LEGACY_PEN_OVERLOADS
+#ifdef QWT_PEN_OVERLOAD_ERRORS
     void setMajorPen( const QColor& ) = delete;
 #endif
 
@@ -81,7 +81,7 @@ class QWT_EXPORT QwtPlotGrid : public QwtPlotItem
     /*!
        See \ref qwt_changes_640_cosmetic_pen "the explanation" for details.
      */
-#ifdef QWT_DELETE_LEGACY_PEN_OVERLOADS
+#ifdef QWT_PEN_OVERLOAD_ERRORS
     void setMinorPen( const QColor& ) = delete;
 #endif
     void setMinorPen( const QPen& );

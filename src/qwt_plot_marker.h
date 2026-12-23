@@ -92,7 +92,7 @@ class QWT_EXPORT QwtPlotMarker : public QwtPlotItem
     /*!
        See \ref qwt_changes_640_cosmetic_pen "the explanation" for details.
      */
-#ifdef QWT_DELETE_LEGACY_PEN_OVERLOADS
+#ifdef QWT_PEN_OVERLOAD_ERRORS
     void setLinePen( const QColor& ) = delete;
 #endif
     void setLinePen( const QPen& );

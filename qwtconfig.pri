@@ -114,17 +114,17 @@ QWT_CONFIG     += QwtOpenGL
 # non-cosmetic width 1. This is important for PDF output, where cosmetic
 # pens keep their thickness when zoomed.
 #
-# Enable QwtDeleteLegacyPenOverloads to compile deleted QColor overloads.
+# Enable QwtPenOverloadErrors to compile deleted QColor overloads.
 # Calls with QColor or Qt::GlobalColor then fail to compile
 # instead of silently converting to QPen. The setting defines
-# QWT_DELETE_LEGACY_PEN_OVERLOADS, which is also passed to applications
+# QWT_PEN_OVERLOAD_ERRORS, which is also passed to applications
 # using qwt.prf.
 ######################################################################
 
-# QWT_CONFIG     += QwtDeleteLegacyPenOverloads
+# QWT_CONFIG     += QwtPenOverloadErrors
 
-contains(QWT_CONFIG, QwtDeleteLegacyPenOverloads) {
-    DEFINES += QWT_DELETE_LEGACY_PEN_OVERLOADS
+contains(QWT_CONFIG, QwtPenOverloadErrors) {
+    DEFINES += QWT_PEN_OVERLOAD_ERRORS
 }
 
 ######################################################################
