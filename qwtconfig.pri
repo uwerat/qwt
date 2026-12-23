@@ -109,25 +109,6 @@ QWT_CONFIG     += QwtSvg
 QWT_CONFIG     += QwtOpenGL
 
 ######################################################################
-# Qwt 6.4 removes the setXYZ( const QColor& ) overloads.
-# Without them a QColor silently converts to QPen( color ) with
-# non-cosmetic width 1. This is important for PDF output, where cosmetic
-# pens keep their thickness when zoomed.
-#
-# Enable QwtPenOverloadErrors to compile deleted QColor overloads.
-# Calls with QColor or Qt::GlobalColor then fail to compile
-# instead of silently converting to QPen. The setting defines
-# QWT_PEN_OVERLOAD_ERRORS, which is also passed to applications
-# using qwt.prf.
-######################################################################
-
-# QWT_CONFIG     += QwtPenOverloadErrors
-
-contains(QWT_CONFIG, QwtPenOverloadErrors) {
-    DEFINES += QWT_PEN_OVERLOAD_ERRORS
-}
-
-######################################################################
 # If you want to build the Qwt designer plugin,
 # enable the line below.
 # Otherwise you have to build it from the designer directory.
