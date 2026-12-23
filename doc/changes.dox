@@ -46,21 +46,20 @@ Cosmetic pens are relevant for PDF output: lines drawn with a cosmetic pen
 keep their thickness when zooming in or out in a PDF viewer, while lines
 drawn with a non-cosmetic pen are scaled.
 
-In Qt4, constructing a QPen from a QColor ( QPen( color ) ) created a cosmetic
-pen with width 0. Since Qt5 it creates a non-cosmetic pen with width 1.
+Constructing a QPen from a QColor ( QPen( color ) ) created a cosmetic pen
+with width 0 in Qt 4. Since Qt 5 it creates a non-cosmetic pen with width 1.
+
+Earlier Qwt versions provided compatibility overloads taking a QColor, which
+constructed cosmetic pens with width 0 by default. These overloads have been
+removed.
 
 Because QColor implicitly converts to QPen, passing a QColor to a
-setXYZ( const QPen& ) method still compiles, but silently uses
-QPen( color ) with width 1. A formerly cosmetic pen becomes non-cosmetic,
-and the rendering of PDF documents changes without any warning.
+setPen( const QPen& ) method still compiles, but silently uses QPen( color )
+with width 1 now. A formerly cosmetic pen becomes non-cosmetic, and the rendering
+of PDF documents changes without any warning.
 
-Earlier Qwt versions provided compatibility overloads taking a QColor,
-which constructed cosmetic pens with width 0 by default.
-These overloads have been removed.
-
-Defining QWT_PEN_OVERLOAD_ERRORS adds deleted overloads to have compiler
-errors for calls that would have used the compatibility overloads before.
-Use this flag to make a conscious decision about the pens in application code.
-Then it can be disabled for good.
-
+Defining QWT_PEN_OVERLOAD_ERRORS adds deleted overloads.
+Calls with QColor or Qt::GlobalColor then fail to compile
+instead of silently converting to QPen. Once all affected calls
+have been verified, the option can be disabled again.
  */
