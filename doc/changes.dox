@@ -45,6 +45,12 @@ With Qt 4 support removed, the code base now makes use of C++11.
 In Qt4, constructing a QPen from a QColor ( QPen( color ) ) created a cosmetic
 pen with width 0. Since Qt5 it creates a non-cosmetic pen with width 1.
 
+To prevent application code from running into incompatibilities Qwt
+introduced overloads that would construct a pen from a color. These
+overloads have been removed. To avoid that your application code
+runs into this trap you can enable the QWT_DELETE_LEGACY_PEN_OVERLOADS
+compiler switch.
+
 Cosmetic pens are important for PDF output: lines drawn with a cosmetic pen
 keep their thickness when zooming in or out in a PDF viewer, while lines
 drawn with a non-cosmetic pen are scaled. Replacing a cosmetic QColor pen
