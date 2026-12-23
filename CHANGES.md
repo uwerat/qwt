@@ -15,7 +15,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- Changes to `QwtDate`:
+- `QwtDate`:
 
   The QwtDate classes now use `QTimeZone`, which also affects their
   public API.
@@ -56,6 +56,9 @@ All notable changes to this project will be documented in this file.
 
 - Qt meta-object support was exended/imoroved for all Qwt classes
 
+- `QwtPlotTradingCurve`
+
+  Allow different symbol pens for Increasing/Decreasing directions.
 
 ### Removed
 

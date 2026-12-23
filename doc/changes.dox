@@ -33,5 +33,7 @@ With Qt 4 support removed, the code base now makes use of C++11.
 - QwtPlotItem/QwtPolarItem: itemChanged() and legendChanged() were unified into
   itemChanged( UpdateFlags ).
 
+- QwtPlotTradingCurve allows different symbol pens for Increasing/Decreasing directions
+
 - Qt meta-object support was extended and improved
  */
