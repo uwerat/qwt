@@ -74,12 +74,6 @@ QwtPlotTradingCurve::~QwtPlotTradingCurve()
 {
 }
 
-//! \return QwtPlotItem::Rtti_PlotTradingCurve
-int QwtPlotTradingCurve::rtti() const
-{
-    return QwtPlotTradingCurve::Rtti_PlotTradingCurve;
-}
-
 /*!
    Specify an attribute how to draw the curve
 
@@ -694,3 +688,5 @@ double QwtPlotTradingCurve::scaledSymbolWidth(
 
     return width;
 }
+
+#include "moc_qwt_plot_tradingcurve.cpp"

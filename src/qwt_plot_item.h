@@ -13,7 +13,7 @@
 #include "qwt_global.h"
 #include "qwt_axis_id.h"
 
-#include <qmetatype.h>
+#include <qobject.h>
 #include <memory>
 
 class QwtScaleMap;
@@ -65,78 +65,15 @@ template< typename T > class QList;
    \sa The cpuplot example shows the implementation of additional plot items.
  */
 
-class QWT_EXPORT QwtPlotItem
+class QWT_EXPORT QwtPlotItem : public QObject
 {
+    Q_OBJECT
+
+    Q_PROPERTY( QwtText title READ title WRITE setTitle )
+    Q_PROPERTY( double z READ z WRITE setZ )
+    Q_PROPERTY( bool visible READ isVisible WRITE setVisible )
+
   public:
-    /*!
-        \brief Runtime type information
-
-        RttiValues is used to cast plot items, without
-        having to enable runtime type information of the compiler.
-     */
-    enum RttiValues
-    {
-        //! Unspecific value, that can be used, when it doesn't matter
-        Rtti_PlotItem = 0,
-
-        //! For QwtPlotGrid
-        Rtti_PlotGrid,
-
-        //! For QwtPlotScaleItem
-        Rtti_PlotScale,
-
-        //! For QwtPlotLegendItem
-        Rtti_PlotLegend,
-
-        //! For QwtPlotMarker
-        Rtti_PlotMarker,
-
-        //! For QwtPlotCurve
-        Rtti_PlotCurve,
-
-        //! For QwtPlotSpectroCurve
-        Rtti_PlotSpectroCurve,
-
-        //! For QwtPlotIntervalCurve
-        Rtti_PlotIntervalCurve,
-
-        //! For QwtPlotHistogram
-        Rtti_PlotHistogram,
-
-        //! For QwtPlotSpectrogram
-        Rtti_PlotSpectrogram,
-
-        //! For QwtPlotGraphicItem, QwtPlotSvgItem
-        Rtti_PlotGraphic,
-
-        //! For QwtPlotTradingCurve
-        Rtti_PlotTradingCurve,
-
-        //! For QwtPlotBarChart
-        Rtti_PlotBarChart,
-
-        //! For QwtPlotMultiBarChart
-        Rtti_PlotMultiBarChart,
-
-        //! For QwtPlotShapeItem
-        Rtti_PlotShape,
-
-        //! For QwtPlotTextLabel
-        Rtti_PlotTextLabel,
-
-        //! For QwtPlotZoneItem
-        Rtti_PlotZone,
-
-        //! For QwtPlotVectorField
-        Rtti_PlotVectorField,
-
-        /*!
-           Values >= Rtti_PlotUserItem are reserved for plot items
-           not implemented in the Qwt library.
-         */
-        Rtti_PlotUserItem = 1000
-    };
-
     /*!
        \brief Plot Item Attributes
 
@@ -239,8 +176,6 @@ class QWT_EXPORT QwtPlotItem
     void setTitle( const QString& title );
     void setTitle( const QwtText& title );
     const QwtText& title() const;
-
-    virtual int rtti() const;
 
     void setItemAttribute( ItemAttribute, bool on = true );
     bool testItemAttribute( ItemAttribute ) const;

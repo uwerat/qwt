@@ -182,12 +182,6 @@ QwtPlotLegendItem::~QwtPlotLegendItem()
     clearLegend();
 }
 
-//! \return QwtPlotItem::Rtti_PlotLegend
-int QwtPlotLegendItem::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotLegend;
-}
-
 /*!
    \brief Set the alignmnet
 
@@ -904,3 +898,5 @@ QList< QRect > QwtPlotLegendItem::legendGeometries(
 
     return geometries;
 }
+
+#include "moc_qwt_plot_legenditem.cpp"

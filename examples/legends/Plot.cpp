@@ -40,6 +40,8 @@ namespace
 
     class Curve : public QwtPlotCurve
     {
+        Q_OBJECT
+
       public:
         Curve( int index ):
             m_index( index )
@@ -225,27 +227,27 @@ void Plot::applySettings( const Settings& settings )
         m_legendItem = nullptr;
     }
 
-    QwtPlotItemList curveList = itemList( QwtPlotItem::Rtti_PlotCurve );
-    if ( curveList.size() != settings.curve.numCurves )
     {
-        while ( curveList.size() > settings.curve.numCurves )
+        auto curveList = itemList< Curve >();
+        if ( curveList.size() != settings.curve.numCurves )
         {
-            QwtPlotItem* curve = curveList.takeFirst();
-            delete curve;
-        }
+            while ( curveList.size() > settings.curve.numCurves )
+                delete curveList.takeFirst();
 
-        for ( int i = curveList.size(); i < settings.curve.numCurves; i++ )
-            insertCurve();
+            for ( int i = curveList.size(); i < settings.curve.numCurves; i++ )
+                insertCurve();
+        }
     }
 
-    curveList = itemList( QwtPlotItem::Rtti_PlotCurve );
-    for ( auto* item : qwtAsConst( curveList ) )
     {
-        auto* curve = static_cast< Curve* >( item );
-        curve->setCurveTitle( settings.curve.title );
+        auto curveList = itemList< Curve >();
+        for ( auto* curve : qwtAsConst( curveList ) )
+        {
+            curve->setCurveTitle( settings.curve.title );
 
-        int sz = 0.5 * settings.legendItem.size;
-        curve->setLegendIconSize( QSize( sz, sz ) );
+            int sz = 0.5 * settings.legendItem.size;
+            curve->setLegendIconSize( QSize( sz, sz ) );
+        }
     }
 
     setAutoReplot( false );
@@ -268,3 +270,4 @@ void Plot::replot()
 }
 
 #include "moc_Plot.cpp"
+#include "Plot.moc"

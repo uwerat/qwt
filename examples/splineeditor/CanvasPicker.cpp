@@ -63,23 +63,18 @@ void CanvasPicker::select( const QPointF& pos )
     double dist = 10e10;
     qwtsizetype index = -1;
 
-    const QwtPlotItemList& itmList = plot()->itemList();
-    for ( QwtPlotItemIterator it = itmList.begin();
-        it != itmList.end(); ++it )
+    const auto curves = plot()->itemList< QwtPlotCurve >();
+    for ( auto* crv : curves )
     {
-        if ( ( *it )->rtti() == QwtPlotItem::Rtti_PlotCurve )
+        if ( crv->isVisible() )
         {
-            QwtPlotCurve* c = static_cast< QwtPlotCurve* >( *it );
-            if ( c->isVisible() )
+            double d;
+            const auto idx = crv->closestPoint( pos, &d );
+            if ( d < dist )
             {
-                double d;
-                const auto idx = c->closestPoint( pos, &d );
-                if ( d < dist )
-                {
-                    curve = c;
-                    index = idx;
-                    dist = d;
-                }
+                curve = crv;
+                index = idx;
+                dist = d;
             }
         }
     }
@@ -149,10 +144,9 @@ void CanvasPicker::move( const QPointF& pos )
     }
     m_selectedCurve->setSamples( xData, yData );
 
-    const auto curves = plot()->itemList( QwtPlotItem::Rtti_PlotCurve );
-    for ( auto* item : curves )
+    const auto curves = plot()->itemList< QwtPlotCurve >();
+    for ( auto* curve : curves )
     {
-        auto* curve = static_cast< QwtPlotCurve* >( item );
         if ( curve == m_selectedCurve )
             continue;
 

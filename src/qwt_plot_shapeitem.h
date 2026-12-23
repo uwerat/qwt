@@ -38,6 +38,13 @@ class QPolygonF;
  */
 class QWT_EXPORT QwtPlotShapeItem : public QwtPlotItem
 {
+    Q_OBJECT
+
+    Q_PROPERTY( LegendMode legendMode READ legendMode WRITE setLegendMode )
+    Q_PROPERTY( QPen pen READ pen WRITE setPen )
+    Q_PROPERTY( QBrush brush READ brush WRITE setBrush )
+    Q_PROPERTY( double renderTolerance READ renderTolerance WRITE setRenderTolerance )
+
     using Inherited = QwtPlotItem;
 
   public:
@@ -72,6 +79,7 @@ class QWT_EXPORT QwtPlotShapeItem : public QwtPlotItem
         //! Display a filled rectangle
         LegendColor
     };
+    Q_ENUM( LegendMode )
 
     explicit QwtPlotShapeItem( const QString& title = QString() );
     explicit QwtPlotShapeItem( const QwtText& title );
@@ -106,8 +114,6 @@ class QWT_EXPORT QwtPlotShapeItem : public QwtPlotItem
         const QRectF& canvasRect ) const override;
 
     QwtGraphic legendIcon( int index, const QSizeF& ) const override;
-
-    int rtti() const override;
 
   private:
     void init();

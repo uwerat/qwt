@@ -145,12 +145,6 @@ QwtPolarGrid::~QwtPolarGrid()
 {
 }
 
-//! \return QwtPlotItem::Rtti_PolarGrid
-int QwtPolarGrid::rtti() const
-{
-    return QwtPolarItem::Rtti_PolarGrid;
-}
-
 /*!
    Change the display flags
 
@@ -177,6 +171,30 @@ void QwtPolarGrid::setDisplayFlag( DisplayFlag flag, bool on )
 bool QwtPolarGrid::testDisplayFlag( DisplayFlag flag ) const
 {
     return ( m_data->displayFlags & flag );
+}
+
+/*!
+   Change all display flags
+
+   \param flags Display flags
+   \sa displayFlags(), setDisplayFlag()
+ */
+void QwtPolarGrid::setDisplayFlags( DisplayFlags flags )
+{
+    if ( m_data->displayFlags != flags )
+    {
+        m_data->displayFlags = flags;
+        itemChanged( UpdatePlot );
+    }
+}
+
+/*!
+   \return Display flags
+   \sa setDisplayFlags(), testDisplayFlag()
+ */
+QwtPolarGrid::DisplayFlags QwtPolarGrid::displayFlags() const
+{
+    return m_data->displayFlags;
 }
 
 /*!
@@ -208,6 +226,30 @@ void QwtPolarGrid::setGridAttribute( GridAttribute attribute, bool on )
 bool QwtPolarGrid::testGridAttribute( GridAttribute attribute ) const
 {
     return m_data->attributes & attribute;
+}
+
+/*!
+   Change all grid attributes
+
+   \param attributes Grid attributes
+   \sa gridAttributes(), setGridAttribute()
+ */
+void QwtPolarGrid::setGridAttributes( GridAttributes attributes )
+{
+    if ( m_data->attributes != attributes )
+    {
+        m_data->attributes = attributes;
+        itemChanged( UpdatePlot );
+    }
+}
+
+/*!
+   \return Grid attributes
+   \sa setGridAttributes(), testGridAttribute()
+ */
+QwtPolarGrid::GridAttributes QwtPolarGrid::gridAttributes() const
+{
+    return m_data->attributes;
 }
 
 /*!
@@ -344,9 +386,8 @@ void QwtPolarGrid::setPen( const QPen& pen )
 {
     bool isChanged = false;
 
-    for ( int scaleId = 0; scaleId < QwtPolar::ScaleCount; scaleId++ )
+    for ( auto& grid : m_data->gridData )
     {
-        GridData& grid = m_data->gridData[scaleId];
         if ( grid.majorPen != pen || grid.minorPen != pen )
         {
             grid.majorPen = pen;
@@ -354,9 +395,8 @@ void QwtPolarGrid::setPen( const QPen& pen )
             isChanged = true;
         }
     }
-    for ( int axisId = 0; axisId < QwtPolar::AxesCount; axisId++ )
+    for ( auto& axis : m_data->axisData )
     {
-        AxisData& axis = m_data->axisData[axisId];
         if ( axis.pen != pen )
         {
             axis.pen = pen;
@@ -376,9 +416,8 @@ void QwtPolarGrid::setPen( const QPen& pen )
 void QwtPolarGrid::setFont( const QFont& font )
 {
     bool isChanged = false;
-    for ( int axisId = 0; axisId < QwtPolar::AxesCount; axisId++ )
+    for ( AxisData& axis : m_data->axisData )
     {
-        AxisData& axis = m_data->axisData[axisId];
         if ( axis.font != font )
         {
             axis.font = font;
@@ -399,9 +438,8 @@ void QwtPolarGrid::setMajorGridPen( const QPen& pen )
 {
     bool isChanged = false;
 
-    for ( int scaleId = 0; scaleId < QwtPolar::ScaleCount; scaleId++ )
+    for ( auto& grid : m_data->gridData )
     {
-        GridData& grid = m_data->gridData[scaleId];
         if ( grid.majorPen != pen )
         {
             grid.majorPen = pen;
@@ -456,9 +494,8 @@ void QwtPolarGrid::setMinorGridPen( const QPen& pen )
 {
     bool isChanged = false;
 
-    for ( int scaleId = 0; scaleId < QwtPolar::ScaleCount; scaleId++ )
+    for ( GridData& grid : m_data->gridData )
     {
-        GridData& grid = m_data->gridData[scaleId];
         if ( grid.minorPen != pen )
         {
             grid.minorPen = pen;
@@ -1128,3 +1165,5 @@ void QwtPolarGrid::setAzimuthScaleDraw( QwtRoundScaleDraw* scaleDraw )
         itemChanged( UpdatePlot );
     }
 }
+
+#include "moc_qwt_polar_grid.cpp"

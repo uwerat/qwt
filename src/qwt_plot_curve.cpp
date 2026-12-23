@@ -133,12 +133,6 @@ QwtPlotCurve::~QwtPlotCurve()
 {
 }
 
-//! \return QwtPlotItem::Rtti_PlotCurve
-int QwtPlotCurve::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotCurve;
-}
-
 /*!
    Specify an attribute how to draw the curve
 
@@ -1501,3 +1495,5 @@ void QwtPlotCurve::setSamples( const QVector< float >& yData )
 {
     setData( new QwtValuePointData< float >( yData ) );
 }
+
+#include "moc_qwt_plot_curve.cpp"

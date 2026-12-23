@@ -34,13 +34,18 @@ class QBrush;
 class QWT_EXPORT QwtPlotZoneItem :
     public QwtPlotItem
 {
+    Q_OBJECT
+
+    Q_PROPERTY( Qt::Orientation orientation READ orientation WRITE setOrientation )
+    Q_PROPERTY( QwtInterval interval READ interval WRITE setInterval )
+    Q_PROPERTY( QPen pen READ pen WRITE setPen )
+    Q_PROPERTY( QBrush brush READ brush WRITE setBrush )
+
     using Inherited = QwtPlotItem;
 
   public:
     explicit QwtPlotZoneItem();
     ~QwtPlotZoneItem() override;
-
-    int rtti() const override;
 
     void setOrientation( Qt::Orientation );
     Qt::Orientation orientation() const;

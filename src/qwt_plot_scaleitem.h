@@ -47,6 +47,13 @@ class QPalette;
 
 class QWT_EXPORT QwtPlotScaleItem : public QwtPlotItem
 {
+    Q_OBJECT
+
+    Q_PROPERTY( QPalette palette READ palette WRITE setPalette )
+    Q_PROPERTY( QFont font READ font WRITE setFont )
+    Q_PROPERTY( double position READ position WRITE setPosition )
+    Q_PROPERTY( int borderDistance READ borderDistance WRITE setBorderDistance )
+
     using Inherited = QwtPlotItem;
 
   public:
@@ -55,8 +62,6 @@ class QWT_EXPORT QwtPlotScaleItem : public QwtPlotItem
         const double pos = 0.0 );
 
     ~QwtPlotScaleItem() override;
-
-    int rtti() const override;
 
     void setScaleDiv( const QwtScaleDiv& );
     const QwtScaleDiv& scaleDiv() const;

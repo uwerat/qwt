@@ -474,12 +474,6 @@ bool QwtPlotVectorField::testPaintAttribute(
     return ( m_data->paintAttributes & attribute );
 }
 
-//! \return QwtPlotItem::Rtti_PlotField
-int QwtPlotVectorField::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotVectorField;
-}
-
 /*!
    Sets a new arrow symbol (implementation of arrow drawing code).
 
@@ -592,6 +586,24 @@ void QwtPlotVectorField::setMagnitudeMode( MagnitudeMode mode, bool on )
 bool QwtPlotVectorField::testMagnitudeMode( MagnitudeMode mode ) const
 {
     return m_data->magnitudeModes & mode;
+}
+
+/*!
+   Set the magnitude modes
+ */
+void QwtPlotVectorField::setMagnitudeModes( MagnitudeModes modes )
+{
+    if ( modes != m_data->magnitudeModes )
+    {
+        m_data->magnitudeModes = modes;
+        itemChanged( UpdatePlot );
+    }
+}
+
+//! \return Magnitude modes
+QwtPlotVectorField::MagnitudeModes QwtPlotVectorField::magnitudeModes() const
+{
+    return m_data->magnitudeModes;
 }
 
 /*!
@@ -1009,3 +1021,5 @@ void QwtPlotVectorField::dataChanged()
     m_data->boundingMagnitudeRange.invalidate();
     Inherited::dataChanged();
 }
+
+#include "moc_qwt_plot_vectorfield.cpp"

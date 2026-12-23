@@ -60,12 +60,6 @@ QwtPlotZoneItem::~QwtPlotZoneItem()
 {
 }
 
-//! \return QwtPlotItem::Rtti_PlotZone
-int QwtPlotZoneItem::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotZone;
-}
-
 /*!
    Build and assign a pen
 
@@ -312,3 +306,5 @@ QRectF QwtPlotZoneItem::boundingRect() const
 
     return br;
 }
+
+#include "moc_qwt_plot_zoneitem.cpp"

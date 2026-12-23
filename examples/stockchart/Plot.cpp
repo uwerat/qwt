@@ -245,13 +245,9 @@ void Plot::setMode( int style )
     const auto symbolStyle =
         static_cast< QwtPlotTradingCurve::SymbolStyle >( style );
 
-    const auto curves = itemList( QwtPlotItem::Rtti_PlotTradingCurve );
-    for ( auto* item : curves )
-    {
-        QwtPlotTradingCurve* curve =
-            static_cast< QwtPlotTradingCurve* >( item );
+    const auto curves = itemList< QwtPlotTradingCurve >();
+    for ( auto* curve : curves )
         curve->setSymbolStyle( symbolStyle );
-    }
 
     replot();
 }

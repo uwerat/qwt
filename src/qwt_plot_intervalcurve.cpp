@@ -527,12 +527,6 @@ QwtPlotIntervalCurve::~QwtPlotIntervalCurve()
 {
 }
 
-//! \return QwtPlotItem::Rtti_PlotIntervalCurve
-int QwtPlotIntervalCurve::rtti() const
-{
-    return QwtPlotIntervalCurve::Rtti_PlotIntervalCurve;
-}
-
 /*!
    Specify an attribute how to draw the curve
 
@@ -922,3 +916,5 @@ QwtGraphic QwtPlotIntervalCurve::legendIcon(
 
     return icon;
 }
+
+#include "moc_qwt_plot_intervalcurve.cpp"

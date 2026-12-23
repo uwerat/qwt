@@ -51,12 +51,6 @@ QwtPolarMarker::~QwtPolarMarker()
 {
 }
 
-//! \return QwtPolarItem::Rtti_PlotMarker
-int QwtPolarMarker::rtti() const
-{
-    return QwtPolarItem::Rtti_PolarMarker;
-}
-
 //! \return Position of the marker
 QwtPointPolar QwtPolarMarker::position() const
 {
@@ -229,3 +223,5 @@ QwtInterval QwtPolarMarker::boundingInterval( int scaleId ) const
 
     return QwtInterval( v, v );
 }
+
+#include "moc_qwt_polar_marker.cpp"

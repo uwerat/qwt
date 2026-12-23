@@ -37,6 +37,11 @@ class QwtInterval;
 
 class QWT_EXPORT QwtPlotRasterItem : public QwtPlotItem
 {
+    Q_OBJECT
+
+    Q_PROPERTY( int alpha READ alpha WRITE setAlpha )
+    Q_PROPERTY( CachePolicy cachePolicy READ cachePolicy WRITE setCachePolicy )
+
     using Inherited = QwtPlotItem;
 
   public:
@@ -61,6 +66,7 @@ class QWT_EXPORT QwtPlotRasterItem : public QwtPlotItem
          */
         PaintCache
     };
+    Q_ENUM( CachePolicy )
 
     /*!
         Attributes to modify the drawing algorithm.

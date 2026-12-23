@@ -266,15 +266,13 @@ QwtPlotShapeItem* Editor::itemAt( const QPoint& pos ) const
     coords[ YLeft ] = plot->canvasMap( YLeft ).invTransform( pos.y() );
     coords[ YRight ] = plot->canvasMap( YRight ).invTransform( pos.y() );
 
-    QwtPlotItemList items = plot->itemList();
+    const auto items = plot->itemList< QwtPlotShapeItem >();
     for ( int i = items.size() - 1; i >= 0; i-- )
     {
-        QwtPlotItem* item = items[ i ];
-        if ( item->isVisible() &&
-            item->rtti() == QwtPlotItem::Rtti_PlotShape )
+        auto* shapeItem = items[ i ];
+        if ( shapeItem->isVisible() )
         {
-            QwtPlotShapeItem* shapeItem = static_cast< QwtPlotShapeItem* >( item );
-            const QPointF p( coords[ item->xAxis() ], coords[ item->yAxis() ] );
+            const QPointF p( coords[ shapeItem->xAxis() ], coords[ shapeItem->yAxis() ] );
 
             if ( shapeItem->boundingRect().contains( p )
                 && shapeItem->shape().contains( p ) )
@@ -330,15 +328,14 @@ void Editor::raiseItem( QwtPlotShapeItem* shapeItem )
     if ( plot == nullptr || shapeItem == nullptr )
         return;
 
-    const QwtPlotItemList items = plot->itemList();
+    const auto items = plot->itemList< QwtPlotShapeItem >();
     for ( int i = items.size() - 1; i >= 0; i-- )
     {
-        QwtPlotItem* item = items[ i ];
+        auto* item = items[ i ];
         if ( shapeItem == item )
             return;
 
-        if ( item->isVisible() &&
-            item->rtti() == QwtPlotItem::Rtti_PlotShape )
+        if ( item->isVisible() )
         {
             shapeItem->setZ( item->z() + 1 );
             return;

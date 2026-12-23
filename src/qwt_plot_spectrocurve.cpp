@@ -65,12 +65,6 @@ QwtPlotSpectroCurve::~QwtPlotSpectroCurve()
 {
 }
 
-//! \return QwtPlotItem::Rtti_PlotSpectroCurve
-int QwtPlotSpectroCurve::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotSpectroCurve;
-}
-
 /*!
    Specify an attribute how to draw the curve
 
@@ -307,3 +301,5 @@ void QwtPlotSpectroCurve::drawDots( QPainter* painter,
 
     m_data->colorTable.clear();
 }
+
+#include "moc_qwt_plot_spectrocurve.cpp"

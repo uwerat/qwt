@@ -58,6 +58,14 @@ class QWT_EXPORT QwtPlotCurve
     : public QwtPlotSeriesItem
     , public QwtSeriesStore< QPointF >
 {
+    Q_OBJECT
+
+    Q_PROPERTY( QPen pen READ pen WRITE setPen )
+    Q_PROPERTY( QBrush brush READ brush WRITE setBrush )
+    Q_PROPERTY( double baseline READ baseline WRITE setBaseline )
+    Q_PROPERTY( CurveStyle style READ style WRITE setStyle )
+    Q_PROPERTY( LegendAttributes legendAttributes READ legendAttributes WRITE setLegendAttributes )
+
     using Inherited = QwtPlotSeriesItem;
 
   public:
@@ -107,6 +115,7 @@ class QWT_EXPORT QwtPlotCurve
          */
         UserCurve = 100
     };
+    Q_ENUM( CurveStyle )
 
     /*!
        Attribute for drawing the curve
@@ -169,6 +178,7 @@ class QWT_EXPORT QwtPlotCurve
     };
 
     Q_DECLARE_FLAGS( LegendAttributes, LegendAttribute )
+    Q_FLAG( LegendAttributes )
 
     /*!
         Attributes to modify the drawing algorithm.
@@ -240,8 +250,6 @@ class QWT_EXPORT QwtPlotCurve
     explicit QwtPlotCurve( const QwtText& title );
 
     ~QwtPlotCurve() override;
-
-    int rtti() const override;
 
     void setPaintAttribute( PaintAttribute, bool on = true );
     bool testPaintAttribute( PaintAttribute ) const;

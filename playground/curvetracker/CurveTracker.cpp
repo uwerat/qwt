@@ -27,13 +27,12 @@ QRect CurveTracker::trackerRect( const QFont& font ) const
 
     // align r to the first curve
 
-    const QwtPlotItemList curves = plot()->itemList( QwtPlotItem::Rtti_PlotCurve );
+    const auto curves = plot()->itemList< QwtPlotCurve >();
     if ( curves.size() > 0 )
     {
         QPointF pos = invTransform( trackerPosition() );
 
-        const QLineF line = curveLineAt(
-            static_cast< const QwtPlotCurve* >( curves[0] ), pos.x() );
+        const QLineF line = curveLineAt( curves[0], pos.x() );
         if ( !line.isNull() )
         {
             const double curveY = line.pointAt(
@@ -62,13 +61,11 @@ QwtText CurveTracker::trackerTextF( const QPointF& pos ) const
 
     QString info;
 
-    const QwtPlotItemList curves =
-        plot()->itemList( QwtPlotItem::Rtti_PlotCurve );
+    const auto curves = plot()->itemList< QwtPlotCurve >();
 
     for ( int i = 0; i < curves.size(); i++ )
     {
-        const QString curveInfo = curveInfoAt(
-            static_cast< const QwtPlotCurve* >( curves[i] ), pos );
+        const QString curveInfo = curveInfoAt( curves[i], pos );
 
         if ( !curveInfo.isEmpty() )
         {

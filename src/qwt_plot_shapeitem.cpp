@@ -134,12 +134,6 @@ QwtPlotShapeItem::~QwtPlotShapeItem()
 {
 }
 
-//! \return QwtPlotItem::Rtti_PlotShape
-int QwtPlotShapeItem::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotShape;
-}
-
 /*!
    Specify an attribute how to draw the shape
 
@@ -486,3 +480,5 @@ QwtGraphic QwtPlotShapeItem::legendIcon( int index,
     return icon;
 }
 
+
+#include "moc_qwt_plot_shapeitem.cpp"

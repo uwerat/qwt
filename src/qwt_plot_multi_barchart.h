@@ -46,6 +46,11 @@ class QWT_EXPORT QwtPlotMultiBarChart
     , public QwtSeriesStore< QwtSetSample >
     , public QwtPlotBarChartLayout
 {
+    Q_OBJECT
+
+    Q_PROPERTY( ChartStyle style READ style WRITE setStyle )
+    Q_PROPERTY( QList< QwtText > barTitles READ barTitles WRITE setBarTitles )
+
     using Inherited = QwtPlotSeriesItem;
 
   public:
@@ -67,13 +72,12 @@ class QWT_EXPORT QwtPlotMultiBarChart
          */
         Stacked
     };
+    Q_ENUM( ChartStyle )
 
     explicit QwtPlotMultiBarChart( const QString& title = QString() );
     explicit QwtPlotMultiBarChart( const QwtText& title );
 
     ~QwtPlotMultiBarChart() override;
-
-    int rtti() const override;
 
     void setBarTitles( const QList< QwtText >& );
     QList< QwtText > barTitles() const;

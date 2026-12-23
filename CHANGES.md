@@ -45,12 +45,31 @@ All notable changes to this project will be documented in this file.
   This simplifies the `QwtPlotItem` inheritance hierarchy for
   `QwtPlotBarChart` and `QwtPlotMultiBarChart`.
 
+- QwtPlotItem and QwtPolarItem are QObjects
+
+  QwtPlotItem and QwtPolarItem now inherit QObject, their derived classes
+  use the Qt meta-object system ( Q_OBJECT ). Attributes are exposed as
+  Q_PROPERTY without NOTIFY signals.
+
+  QwtPlotItem::rtti()/RttiValues and QwtPolarItem::rtti()/RttiValues have
+  been removed. Use qobject_cast or QMetaObject instead.
+
+  User-defined item classes need Q_OBJECT and MOC processing to work with
+  qobject_cast and the typed item list functions.
+
+- `QwtPlotDict` and `QwtPolarItemDict` provide typed item lists.
+
+  `itemList<T>()` and `detachItems<T>()` replace filtering by
+  `QwtPlotItem::rtti()` / `QwtPolarItem::rtti()`. `T` needs to inherit the
+  corresponding item class and provide Qt meta-object information
+  ( `Q_OBJECT` ). The dictionaries also offer `itemList( const QMetaObject* )`
+  and `detachItems( const QMetaObject*, bool autoDelete )`.
+
 - `QwtPlotItem` and `QwtPolarItem` now use `UpdateFlags` for update
   notifications.
 
   `itemChanged()` and `legendChanged()` were replaced by
   `virtual void itemChanged( UpdateFlags flags )`.
-
 
   Code overriding or calling the old notification methods must be updated.
 
