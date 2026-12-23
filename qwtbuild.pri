@@ -41,6 +41,7 @@ sanitize {
 }
 
 # DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000
+DEFINES += QWT_PEN_OVERLOAD_ERRORS
 
 ######################################################################
 # release/debug mode
