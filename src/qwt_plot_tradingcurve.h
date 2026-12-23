@@ -120,7 +120,12 @@ class QWT_EXPORT QwtPlotTradingCurve
     void setSymbolStyle( SymbolStyle style );
     SymbolStyle symbolStyle() const;
 
-    Q_DECL_DEPRECATED void setSymbolPen( Direction, const QColor& );
+    /*!
+       See \ref qwt_changes_640_cosmetic_pen "the explanation" for details.
+     */
+#ifdef QWT_DELETE_LEGACY_PEN_OVERLOADS
+    void setSymbolPen( Direction, const QColor& ) = delete;
+#endif
     void setSymbolPen( Direction, const QPen& );
     QPen symbolPen( Direction ) const;
 

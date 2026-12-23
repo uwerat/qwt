@@ -45,9 +45,24 @@ With Qt 4 support removed, the code base now makes use of C++11.
 In Qt4, constructing a QPen from a QColor ( QPen( color ) ) created a cosmetic
 pen with width 0. Since Qt5 it creates a non-cosmetic pen with width 1.
 
-The deprecated Qwt convenience methods taking a QColor instead of a QPen were
-introduced to hide this incompatibility. They construct QPen( color, 0 )
-internally, which preserves the old cosmetic behavior.
+Cosmetic pens are important for PDF output: lines drawn with a cosmetic pen
+keep their thickness when zooming in or out in a PDF viewer, while lines
+drawn with a non-cosmetic pen are scaled. Replacing a cosmetic QColor pen
+with an implicit QPen( color ) conversion would therefore change the
+rendering of PDF documents.
+
+Because QColor implicitly converts to QPen, passing a QColor to a
+setXYZ( const QPen& ) method silently uses QPen( color ) and changes the
+rendering from a cosmetic pen to a non-cosmetic pen. The QColor overloads
+have therefore been removed from the API by default.
+
+Defining QWT_DELETE_LEGACY_PEN_OVERLOADS adds deleted overloads of the
+setXYZ methods taking a QColor. Any call with a QColor or
+Qt::GlobalColor then fails to compile with a clear error instead of silently
+converting to QPen. With qmake this can be enabled by adding
+QwtDeleteLegacyPenOverloads to QWT_CONFIG in qwtconfig.pri, which defines
+QWT_DELETE_LEGACY_PEN_OVERLOADS for Qwt and applications using qwt.prf.
+Without qmake the macro has to be passed manually to the compiler.
 
 If a cosmetic pen is really intended, pass QPen( color, 0 ) to the
 corresponding setXYZ( const QPen& ) overload explicitly. Otherwise use

@@ -230,22 +230,6 @@ int QwtPlotSpectrogram::colorTableSize() const
 }
 
 /*!
-   Build and assign a cosmetic default pen for the contour lines
-
-   \param color Pen color
-
-   \deprecated Use setDefaultContourPen( QPen( color, 0 ) ) if you
-   really want a cosmetic pen. See
-   \ref qwt_changes_640_cosmetic_pen "the explanation" for details.
-
-   \sa defaultContourPen(), contourPen()
- */
-void QwtPlotSpectrogram::setDefaultContourPen( const QColor& color )
-{
-    setDefaultContourPen( QPen( color, 0.0, Qt::SolidLine ) );
-}
-
-/*!
    \brief Set the default pen for the contour lines
 
    If the spectrogram has a valid default contour pen

@@ -1115,21 +1115,6 @@ const QBrush& QwtSymbol::brush() const
 }
 
 /*!
-   Build and assign a cosmetic pen
-
-   \param color Pen color
-
-   \deprecated Use setPen( QPen( color, 0 ) ) if you really want a cosmetic
-   pen. See \ref qwt_changes_640_cosmetic_pen "the explanation" for details.
-
-   \sa pen(), brush()
- */
-void QwtSymbol::setPen( const QColor& color )
-{
-    setPen( QPen( color, 0.0, Qt::SolidLine ) );
-}
-
-/*!
    Assign a pen
 
    The pen is used to draw the symbol's outline.

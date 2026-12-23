@@ -161,23 +161,6 @@ QwtPlotTradingCurve::SymbolStyle QwtPlotTradingCurve::symbolStyle() const
 }
 
 /*!
-   Build and assign a cosmetic symbol pen
-
-   \param direction Direction type
-   \param color Pen color
-
-   \deprecated Use setSymbolPen( Direction, QPen( color, 0 ) ) if you
-   really want a cosmetic pen. See
-   \ref qwt_changes_640_cosmetic_pen "the explanation" for details.
-
-   \sa symbolPen(), setSymbolBrush()
- */
-void QwtPlotTradingCurve::setSymbolPen( Direction direction, const QColor& color )
-{
-    setSymbolPen( direction, QPen( color, 0.0, Qt::SolidLine ) );
-}
-
-/*!
    \brief Set the symbol pen
 
    The symbol pen is used for rendering the lines of the

@@ -89,7 +89,12 @@ class QWT_EXPORT QwtPlotMarker : public QwtPlotItem
     void setLineStyle( LineStyle );
     LineStyle lineStyle() const;
 
-    Q_DECL_DEPRECATED void setLinePen( const QColor& );
+    /*!
+       See \ref qwt_changes_640_cosmetic_pen "the explanation" for details.
+     */
+#ifdef QWT_DELETE_LEGACY_PEN_OVERLOADS
+    void setLinePen( const QColor& ) = delete;
+#endif
     void setLinePen( const QPen& );
     const QPen& linePen() const;
 

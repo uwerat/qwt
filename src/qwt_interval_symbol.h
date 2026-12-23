@@ -71,7 +71,12 @@ class QWT_EXPORT QwtIntervalSymbol
     void setBrush( const QBrush& );
     const QBrush& brush() const;
 
-    Q_DECL_DEPRECATED void setPen( const QColor& );
+    /*!
+       See \ref qwt_changes_640_cosmetic_pen "the explanation" for details.
+     */
+#ifdef QWT_DELETE_LEGACY_PEN_OVERLOADS
+    void setPen( const QColor& ) = delete;
+#endif
     void setPen( const QPen& );
     const QPen& pen() const;
 

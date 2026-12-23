@@ -510,22 +510,6 @@ int QwtPlotMarker::spacing() const
 }
 
 /*!
-   Build and assign a cosmetic line pen
-
-   \param color Pen color
-
-   \deprecated Use setLinePen( QPen( color, 0 ) ) if you really want a
-   cosmetic pen. See \ref qwt_changes_640_cosmetic_pen "the explanation"
-   for details.
-
-   \sa linePen(), brush()
- */
-void QwtPlotMarker::setLinePen( const QColor& color )
-{
-    setLinePen( QPen( color, 0.0, Qt::SolidLine ) );
-}
-
-/*!
    Specify a pen for the line.
 
    \param pen New pen

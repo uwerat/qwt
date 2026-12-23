@@ -147,21 +147,6 @@ void QwtPlotGrid::setYDiv( const QwtScaleDiv& scaleDiv )
 }
 
 /*!
-   Build and assign a cosmetic pen for both major and minor grid lines
-
-   \param color Pen color
-
-   \deprecated Use setPen( QPen( color, 0 ) ) if you really want a cosmetic
-   pen. See \ref qwt_changes_640_cosmetic_pen "the explanation" for details.
-
-   \sa pen(), brush()
- */
-void QwtPlotGrid::setPen( const QColor& color )
-{
-    setPen( QPen( color, 0.0, Qt::SolidLine ) );
-}
-
-/*!
    Assign a pen for both major and minor grid lines
 
    \param pen Pen
@@ -179,22 +164,6 @@ void QwtPlotGrid::setPen( const QPen& pen )
 }
 
 /*!
-   Build and assign a cosmetic pen for both major grid lines
-
-   \param color Pen color
-
-   \deprecated Use setMajorPen( QPen( color, 0 ) ) if you really want a
-   cosmetic pen. See \ref qwt_changes_640_cosmetic_pen "the explanation"
-   for details.
-
-   \sa pen(), brush()
- */
-void QwtPlotGrid::setMajorPen( const QColor& color )
-{
-    setMajorPen( QPen( color, 0.0, Qt::SolidLine ) );
-}
-
-/*!
    Assign a pen for the major grid lines
 
    \param pen Pen
@@ -208,22 +177,6 @@ void QwtPlotGrid::setMajorPen( const QPen& pen )
 
         itemChanged( UpdatePlot | UpdateLegend );
     }
-}
-
-/*!
-   Build and assign a cosmetic pen for the minor grid lines
-
-   \param color Pen color
-
-   \deprecated Use setMinorPen( QPen( color, 0 ) ) if you really want a
-   cosmetic pen. See \ref qwt_changes_640_cosmetic_pen "the explanation"
-   for details.
-
-   \sa pen(), brush()
- */
-void QwtPlotGrid::setMinorPen( const QColor& color )
-{
-    setMinorPen( QPen( color, 0.0, Qt::SolidLine ) );
 }
 
 /*!

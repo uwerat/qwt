@@ -108,21 +108,6 @@ QwtPlotHistogram::HistogramStyle QwtPlotHistogram::style() const
 }
 
 /*!
-   Build and assign a cosmetic pen
-
-   \param color Pen color
-
-   \deprecated Use setPen( QPen( color, 0 ) ) if you really want a cosmetic
-   pen. See \ref qwt_changes_640_cosmetic_pen "the explanation" for details.
-
-   \sa pen(), brush()
- */
-void QwtPlotHistogram::setPen( const QColor& color )
-{
-    setPen( QPen( color, 0.0, Qt::SolidLine ) );
-}
-
-/*!
    Assign a pen, that is used in a style() depending way.
 
    \param pen New pen

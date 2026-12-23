@@ -59,16 +59,31 @@ class QWT_EXPORT QwtPlotGrid : public QwtPlotItem
     void setYDiv( const QwtScaleDiv& );
     const QwtScaleDiv& yScaleDiv() const;
 
-    Q_DECL_DEPRECATED void setPen( const QColor& );
+    /*!
+       See \ref qwt_changes_640_cosmetic_pen "the explanation" for details.
+     */
+#ifdef QWT_DELETE_LEGACY_PEN_OVERLOADS
+    void setPen( const QColor& ) = delete;
+#endif
 
     void setPen( const QPen& );
 
-    Q_DECL_DEPRECATED void setMajorPen( const QColor& );
+    /*!
+       See \ref qwt_changes_640_cosmetic_pen "the explanation" for details.
+     */
+#ifdef QWT_DELETE_LEGACY_PEN_OVERLOADS
+    void setMajorPen( const QColor& ) = delete;
+#endif
 
     void setMajorPen( const QPen& );
     const QPen& majorPen() const;
 
-    Q_DECL_DEPRECATED void setMinorPen( const QColor& );
+    /*!
+       See \ref qwt_changes_640_cosmetic_pen "the explanation" for details.
+     */
+#ifdef QWT_DELETE_LEGACY_PEN_OVERLOADS
+    void setMinorPen( const QColor& ) = delete;
+#endif
     void setMinorPen( const QPen& );
     const QPen& minorPen() const;
 
