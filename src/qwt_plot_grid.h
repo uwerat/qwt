@@ -59,18 +59,16 @@ class QWT_EXPORT QwtPlotGrid : public QwtPlotItem
     void setYDiv( const QwtScaleDiv& );
     const QwtScaleDiv& yScaleDiv() const;
 
-    void setPen( const QColor&,
-        qreal width = 0.0, Qt::PenStyle = Qt::SolidLine );
+    Q_DECL_DEPRECATED void setPen( const QColor& );
 
     void setPen( const QPen& );
 
-    void setMajorPen( const QColor&,
-        qreal width = 0.0, Qt::PenStyle = Qt::SolidLine );
+    Q_DECL_DEPRECATED void setMajorPen( const QColor& );
 
     void setMajorPen( const QPen& );
     const QPen& majorPen() const;
 
-    void setMinorPen( const QColor&, qreal width = 0.0, Qt::PenStyle = Qt::SolidLine );
+    Q_DECL_DEPRECATED void setMinorPen( const QColor& );
     void setMinorPen( const QPen& );
     const QPen& minorPen() const;
 

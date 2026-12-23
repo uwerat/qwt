@@ -58,8 +58,8 @@ Plot::Plot( QWidget* parent )
     // grid
     QwtPlotGrid* grid = new QwtPlotGrid;
     grid->enableXMin( true );
-    grid->setMajorPen( Qt::white, 0, Qt::DotLine );
-    grid->setMinorPen( Qt::gray, 0, Qt::DotLine );
+    grid->setMajorPen( QPen( Qt::white, 0, Qt::DotLine ) );
+    grid->setMinorPen( QPen( Qt::gray, 0, Qt::DotLine ) );
     grid->attach( this );
 
     // axes
@@ -75,14 +75,14 @@ Plot::Plot( QWidget* parent )
     // curves
     m_curve1 = new QwtPlotCurve( "Amplitude" );
     m_curve1->setRenderHint( QwtPlotItem::RenderAntialiased );
-    m_curve1->setPen( Qt::yellow );
+    m_curve1->setPen( QPen( Qt::yellow, 0.0 ) );
     m_curve1->setLegendAttribute( QwtPlotCurve::LegendShowLine );
     m_curve1->setYAxis( QwtAxis::YLeft );
     m_curve1->attach( this );
 
     m_curve2 = new QwtPlotCurve( "Phase" );
     m_curve2->setRenderHint( QwtPlotItem::RenderAntialiased );
-    m_curve2->setPen( Qt::cyan );
+    m_curve2->setPen( QPen( Qt::cyan, 0.0 ) );
     m_curve2->setLegendAttribute( QwtPlotCurve::LegendShowLine );
     m_curve2->setYAxis( QwtAxis::YRight );
     m_curve2->attach( this );
@@ -92,13 +92,13 @@ Plot::Plot( QWidget* parent )
     m_marker1->setValue( 0.0, 0.0 );
     m_marker1->setLineStyle( QwtPlotMarker::VLine );
     m_marker1->setLabelAlignment( Qt::AlignRight | Qt::AlignBottom );
-    m_marker1->setLinePen( Qt::green, 0, Qt::DashDotLine );
+    m_marker1->setLinePen( QPen( Qt::green, 0, Qt::DashDotLine ) );
     m_marker1->attach( this );
 
     m_marker2 = new QwtPlotMarker();
     m_marker2->setLineStyle( QwtPlotMarker::HLine );
     m_marker2->setLabelAlignment( Qt::AlignRight | Qt::AlignBottom );
-    m_marker2->setLinePen( QColor( 200, 150, 0 ), 0, Qt::DashDotLine );
+    m_marker2->setLinePen( QPen( QColor( 200, 150, 0 ), 0, Qt::DashDotLine ) );
     m_marker2->setSymbol( new QwtSymbol( QwtSymbol::Diamond,
         QColor( Qt::yellow ), QColor( Qt::green ), QSize( 8, 8 ) ) );
     m_marker2->attach( this );

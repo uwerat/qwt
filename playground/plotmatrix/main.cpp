@@ -11,6 +11,7 @@
 #include <QwtMath>
 
 #include <QApplication>
+#include <QPen>
 
 namespace
 {
@@ -55,8 +56,8 @@ MainWindow::MainWindow()
 
             QwtPlotGrid* grid = new QwtPlotGrid();
             grid->enableXMin( true );
-            grid->setMajorPen( Qt::white, 0, Qt::DotLine );
-            grid->setMinorPen( Qt::gray, 0, Qt::DotLine );
+            grid->setMajorPen( QPen( Qt::white, 0, Qt::DotLine ) );
+            grid->setMinorPen( QPen( Qt::gray, 0, Qt::DotLine ) );
             grid->attach( plot );
         }
     }

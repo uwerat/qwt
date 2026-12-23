@@ -15,6 +15,7 @@
 #include <QwtPlotLayout>
 
 #include <QTimeZone>
+#include <QPen>
 
 Plot::Plot( QWidget* parent )
     : QwtPlot( parent )
@@ -44,8 +45,8 @@ Plot::Plot( QWidget* parent )
     }
 
     QwtPlotGrid* grid = new QwtPlotGrid();
-    grid->setMajorPen( Qt::black, 0, Qt::SolidLine );
-    grid->setMinorPen( Qt::gray, 0, Qt::SolidLine );
+    grid->setMajorPen( QPen( Qt::black, 0, Qt::SolidLine ) );
+    grid->setMinorPen( QPen( Qt::gray, 0, Qt::SolidLine ) );
     grid->enableX( false );
     grid->enableXMin( false );
     grid->enableY( true );

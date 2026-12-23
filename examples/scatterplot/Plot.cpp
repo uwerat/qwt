@@ -61,7 +61,7 @@ Plot::Plot( QWidget* parent )
 
     // attach curve
     m_curve = new QwtPlotCurve( "Scattered Points" );
-    m_curve->setPen( QColor( "Purple" ) );
+    m_curve->setPen( QPen( QColor( "Purple" ) ) );
 
     // when using QwtPlotCurve::ImageBuffer simple dots can be
     // rendered in parallel on multicore systems.

@@ -161,23 +161,18 @@ QwtPlotTradingCurve::SymbolStyle QwtPlotTradingCurve::symbolStyle() const
 }
 
 /*!
-   Build and assign the symbol pen
-
-   In Qt5 the default pen width is 1.0 ( 0.0 in Qt4 ) what makes it
-   non cosmetic ( see QPen::isCosmetic() ). This method has been introduced
-   to hide this incompatibility.
+   Build and assign a cosmetic symbol pen
 
    \param direction Direction type
    \param color Pen color
-   \param width Pen width
-   \param style Pen style
+
+   \deprecated Use setSymbolPen( Direction, const QPen& ) instead.
 
    \sa symbolPen(), setSymbolBrush()
  */
-void QwtPlotTradingCurve::setSymbolPen( Direction direction,
-    const QColor& color, qreal width, Qt::PenStyle style )
+void QwtPlotTradingCurve::setSymbolPen( Direction direction, const QColor& color )
 {
-    setSymbolPen( direction, QPen( color, width, style ) );
+    setSymbolPen( direction, QPen( color, 0.0, Qt::SolidLine ) );
 }
 
 /*!

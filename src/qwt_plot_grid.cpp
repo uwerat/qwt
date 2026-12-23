@@ -147,21 +147,17 @@ void QwtPlotGrid::setYDiv( const QwtScaleDiv& scaleDiv )
 }
 
 /*!
-   Build and assign a pen for both major and minor grid lines
-
-   In Qt5 the default pen width is 1.0 ( 0.0 in Qt4 ) what makes it
-   non cosmetic ( see QPen::isCosmetic() ). This method has been introduced
-   to hide this incompatibility.
+   Build and assign a cosmetic pen for both major and minor grid lines
 
    \param color Pen color
-   \param width Pen width
-   \param style Pen style
+
+   \deprecated Use setPen( const QPen& ) instead.
 
    \sa pen(), brush()
  */
-void QwtPlotGrid::setPen( const QColor& color, qreal width, Qt::PenStyle style )
+void QwtPlotGrid::setPen( const QColor& color )
 {
-    setPen( QPen( color, width, style ) );
+    setPen( QPen( color, 0.0, Qt::SolidLine ) );
 }
 
 /*!
@@ -182,21 +178,17 @@ void QwtPlotGrid::setPen( const QPen& pen )
 }
 
 /*!
-   Build and assign a pen for both major grid lines
-
-   In Qt5 the default pen width is 1.0 ( 0.0 in Qt4 ) what makes it
-   non cosmetic ( see QPen::isCosmetic() ). This method has been introduced
-   to hide this incompatibility.
+   Build and assign a cosmetic pen for both major grid lines
 
    \param color Pen color
-   \param width Pen width
-   \param style Pen style
+
+   \deprecated Use setMajorPen( const QPen& ) instead.
 
    \sa pen(), brush()
  */
-void QwtPlotGrid::setMajorPen( const QColor& color, qreal width, Qt::PenStyle style )
+void QwtPlotGrid::setMajorPen( const QColor& color )
 {
-    setMajorPen( QPen( color, width, style ) );
+    setMajorPen( QPen( color, 0.0, Qt::SolidLine ) );
 }
 
 /*!
@@ -216,21 +208,17 @@ void QwtPlotGrid::setMajorPen( const QPen& pen )
 }
 
 /*!
-   Build and assign a pen for the minor grid lines
-
-   In Qt5 the default pen width is 1.0 ( 0.0 in Qt4 ) what makes it
-   non cosmetic ( see QPen::isCosmetic() ). This method has been introduced
-   to hide this incompatibility.
+   Build and assign a cosmetic pen for the minor grid lines
 
    \param color Pen color
-   \param width Pen width
-   \param style Pen style
+
+   \deprecated Use setMinorPen( const QPen& ) instead.
 
    \sa pen(), brush()
  */
-void QwtPlotGrid::setMinorPen( const QColor& color, qreal width, Qt::PenStyle style )
+void QwtPlotGrid::setMinorPen( const QColor& color )
 {
-    setMinorPen( QPen( color, width, style ) );
+    setMinorPen( QPen( color, 0.0, Qt::SolidLine ) );
 }
 
 /*!

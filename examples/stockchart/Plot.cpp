@@ -95,7 +95,7 @@ namespace
             QColor c = color;
 
             c.setAlpha( 100 );
-            setPen( c );
+            setPen( QPen( c ) );
 
             c.setAlpha( 20 );
             setBrush( c );
@@ -194,7 +194,7 @@ void Plot::populate( const QTimeZone& timeZone )
 
         const Qt::GlobalColor color = colors[ i % numColors ];
 
-        curve->setSymbolPen( QwtPlotTradingCurve::Decreasing, color );
+        curve->setSymbolPen( QwtPlotTradingCurve::Decreasing, QPen( color ) );
         curve->setSymbolBrush( QwtPlotTradingCurve::Decreasing, color );
         curve->setSymbolBrush( QwtPlotTradingCurve::Increasing, Qt::white );
         curve->attach( this );
@@ -208,7 +208,7 @@ void Plot::populate( const QTimeZone& timeZone )
 
         marker->setTitle( QString( "Event %1" ).arg( i + 1 ) );
         marker->setLineStyle( QwtPlotMarker::VLine );
-        marker->setLinePen( colors[ i % numColors ], 0, Qt::DashLine );
+        marker->setLinePen( QPen( colors[ i % numColors ], 1, Qt::DashLine ) );
         marker->setVisible( false );
 
 #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)

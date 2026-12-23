@@ -175,7 +175,7 @@ class Plot : public QwtPlot
         {
             QwtPlotCurve* curve = new QwtPlotCurve();
             curve->setRenderHint( QwtPlotItem::RenderAntialiased, true );
-            curve->setPen( Qt::blue );
+            curve->setPen( QPen( Qt::blue ) );
 
             QBrush brush;
             QwtSymbol::Style style = QwtSymbol::NoSymbol;

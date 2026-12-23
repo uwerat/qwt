@@ -112,7 +112,7 @@ void IncrementalPlot::showSymbols( bool on )
     }
     else
     {
-        m_curve->setPen( Qt::white );
+        m_curve->setPen( QPen( Qt::white ) );
         m_curve->setStyle( QwtPlotCurve::Dots );
         m_curve->setSymbol( nullptr );
     }

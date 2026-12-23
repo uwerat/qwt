@@ -114,8 +114,7 @@ class QWT_EXPORT QwtPlotIntervalCurve
     void setSamples( const QVector< QwtIntervalSample >& );
     void setSamples( QwtSeriesData< QwtIntervalSample >* );
 
-    void setPen( const QColor&,
-        qreal width = 0.0, Qt::PenStyle = Qt::SolidLine );
+    Q_DECL_DEPRECATED void setPen( const QColor& );
 
     void setPen( const QPen& );
     const QPen& pen() const;

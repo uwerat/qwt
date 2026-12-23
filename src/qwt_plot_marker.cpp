@@ -510,21 +510,17 @@ int QwtPlotMarker::spacing() const
 }
 
 /*!
-   Build and assign a line pen
-
-   In Qt5 the default pen width is 1.0 ( 0.0 in Qt4 ) what makes it
-   non cosmetic ( see QPen::isCosmetic() ). This method has been introduced
-   to hide this incompatibility.
+   Build and assign a cosmetic line pen
 
    \param color Pen color
-   \param width Pen width
-   \param style Pen style
 
-   \sa pen(), brush()
+   \deprecated Use setLinePen( const QPen& ) instead.
+
+   \sa linePen(), brush()
  */
-void QwtPlotMarker::setLinePen( const QColor& color, qreal width, Qt::PenStyle style )
+void QwtPlotMarker::setLinePen( const QColor& color )
 {
-    setLinePen( QPen( color, width, style ) );
+    setLinePen( QPen( color, 0.0, Qt::SolidLine ) );
 }
 
 /*!

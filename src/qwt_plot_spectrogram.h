@@ -75,8 +75,7 @@ class QWT_EXPORT QwtPlotSpectrogram : public QwtPlotRasterItem
     QwtInterval interval( Qt::Axis ) const override;
     QRectF pixelHint( const QRectF& ) const override;
 
-    void setDefaultContourPen( const QColor&,
-        qreal width = 0.0, Qt::PenStyle = Qt::SolidLine );
+    Q_DECL_DEPRECATED void setDefaultContourPen( const QColor& );
     void setDefaultContourPen( const QPen& );
     QPen defaultContourPen() const;
 

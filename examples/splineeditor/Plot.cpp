@@ -40,7 +40,7 @@ namespace
             c.setAlpha( 100 );
             setBrush( c );
 
-            setPen( Qt::black );
+            setPen( QPen( Qt::black ) );
             setSize( 8 );
         }
     };
@@ -220,7 +220,7 @@ namespace
             setCurveAttribute( QwtPlotCurve::Fitted, true );
             setRenderHint( QwtPlotItem::RenderAntialiased );
 
-            setPen( color );
+            setPen( QPen( color, 0.0 ) );
             setZ( 100 ); // on top of the marker
         }
     };

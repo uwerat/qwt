@@ -68,27 +68,27 @@ void CurveBox::populate()
 
     m_curves[i].setSymbol( new QwtSymbol( QwtSymbol::Cross, Qt::NoBrush,
         QPen( Qt::black ), QSize( 5, 5 ) ) );
-    m_curves[i].setPen( Qt::darkGreen );
+    m_curves[i].setPen( QPen( Qt::darkGreen ) );
     m_curves[i].setStyle( QwtPlotCurve::Lines );
     m_curves[i].setCurveAttribute( QwtPlotCurve::Fitted );
     i++;
 
     m_curves[i].setSymbol( new QwtSymbol( QwtSymbol::Ellipse, Qt::yellow,
         QPen( Qt::blue ), QSize( 5, 5 ) ) );
-    m_curves[i].setPen( Qt::red );
+    m_curves[i].setPen( QPen( Qt::red ) );
     m_curves[i].setStyle( QwtPlotCurve::Sticks );
     i++;
 
-    m_curves[i].setPen( Qt::darkBlue );
+    m_curves[i].setPen( QPen( Qt::darkBlue ) );
     m_curves[i].setStyle( QwtPlotCurve::Lines );
     i++;
 
-    m_curves[i].setPen( Qt::darkBlue );
+    m_curves[i].setPen( QPen( Qt::darkBlue ) );
     m_curves[i].setStyle( QwtPlotCurve::Lines );
     m_curves[i].setRenderHint( QwtPlotItem::RenderAntialiased );
     i++;
 
-    m_curves[i].setPen( Qt::darkCyan );
+    m_curves[i].setPen( QPen( Qt::darkCyan ) );
     m_curves[i].setStyle( QwtPlotCurve::Steps );
     i++;
 

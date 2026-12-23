@@ -11,6 +11,7 @@
 
 #include <QApplication>
 #include <QPainterPath>
+#include <QPen>
 
 namespace
 {
@@ -23,7 +24,7 @@ namespace
             setRenderHint( QwtPlotItem::RenderAntialiased, true );
             setRenderTolerance( 1.0 );
 
-            setPen( Qt::yellow );
+            setPen( QPen( Qt::yellow, 0.0 ) );
 
             QColor c = Qt::darkRed;
             c.setAlpha( 100 );

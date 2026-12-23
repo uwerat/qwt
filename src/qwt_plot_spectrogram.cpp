@@ -230,22 +230,17 @@ int QwtPlotSpectrogram::colorTableSize() const
 }
 
 /*!
-   Build and assign the default pen for the contour lines
-
-   In Qt5 the default pen width is 1.0 ( 0.0 in Qt4 ) what makes it
-   non cosmetic ( see QPen::isCosmetic() ). This method has been introduced
-   to hide this incompatibility.
+   Build and assign a cosmetic default pen for the contour lines
 
    \param color Pen color
-   \param width Pen width
-   \param style Pen style
 
-   \sa pen(), brush()
+   \deprecated Use setDefaultContourPen( const QPen& ) instead.
+
+   \sa defaultContourPen(), contourPen()
  */
-void QwtPlotSpectrogram::setDefaultContourPen(
-    const QColor& color, qreal width, Qt::PenStyle style )
+void QwtPlotSpectrogram::setDefaultContourPen( const QColor& color )
 {
-    setDefaultContourPen( QPen( color, width, style ) );
+    setDefaultContourPen( QPen( color, 0.0, Qt::SolidLine ) );
 }
 
 /*!

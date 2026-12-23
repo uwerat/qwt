@@ -120,8 +120,7 @@ class QWT_EXPORT QwtPlotTradingCurve
     void setSymbolStyle( SymbolStyle style );
     SymbolStyle symbolStyle() const;
 
-    void setSymbolPen( Direction, const QColor&,
-        qreal width = 0.0, Qt::PenStyle = Qt::SolidLine );
+    Q_DECL_DEPRECATED void setSymbolPen( Direction, const QColor& );
     void setSymbolPen( Direction, const QPen& );
     QPen symbolPen( Direction ) const;
 

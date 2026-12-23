@@ -53,7 +53,7 @@ Plot::Plot( QWidget* parent )
     //QColor c( "PaleVioletRed" );
 
     QwtPlotZoneItem* zone = new QwtPlotZoneItem();
-    zone->setPen( Qt::darkGray );
+    zone->setPen( QPen( Qt::darkGray ) );
     zone->setBrush( QColor( "#834358" ) );
     zone->setOrientation( Qt::Horizontal );
     zone->setInterval( 3.8, 5.7 );
@@ -63,8 +63,8 @@ Plot::Plot( QWidget* parent )
     // grid
 
     QwtPlotGrid* grid = new QwtPlotGrid();
-    grid->setMajorPen( Qt::white, 0, Qt::DotLine );
-    grid->setMinorPen( Qt::gray, 0, Qt::DotLine );
+    grid->setMajorPen( QPen( Qt::white, 0, Qt::DotLine ) );
+    grid->setMinorPen( QPen( Qt::gray, 0, Qt::DotLine ) );
     grid->attach( this );
 #endif
 
@@ -97,7 +97,7 @@ void Plot::insertCurve( const QString& title,
 {
     QwtPlotCurve* curve = new QwtPlotCurve();
     curve->setTitle( title );
-    curve->setPen( color, 2 ),
+    curve->setPen( QPen( color, 2 ) ),
     curve->setRenderHint( QwtPlotItem::RenderAntialiased, true );
 
     QwtSymbol* symbol = new QwtSymbol( QwtSymbol::Ellipse,

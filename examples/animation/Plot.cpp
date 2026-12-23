@@ -39,13 +39,13 @@ class Curve1 : public Curve
   public:
     Curve1()
     {
-        setPen( QColor( 150, 150, 200 ), 2 );
+        setPen( QPen( QColor( 150, 150, 200 ), 2 ) );
         setStyle( QwtPlotCurve::Lines );
 
         setCurveAttribute( QwtPlotCurve::Fitted, true );
 
         QwtSymbol* symbol = new QwtSymbol( QwtSymbol::XCross );
-        symbol->setPen( Qt::yellow );
+        symbol->setPen( QPen( Qt::yellow ) );
         symbol->setSize( 7 );
 
         setSymbol( symbol );
@@ -79,7 +79,7 @@ class Curve2 : public Curve
     Curve2()
     {
         setStyle( QwtPlotCurve::Sticks );
-        setPen( QColor( 200, 150, 50 ) );
+        setPen( QPen( QColor( 200, 150, 50 ) ) );
 
         setSymbol( new QwtSymbol( QwtSymbol::Ellipse,
             QColor( Qt::gray ), QColor( Qt::yellow ), QSize( 5, 5 ) ) );
@@ -107,7 +107,7 @@ class Curve3 : public Curve
     Curve3()
     {
         setStyle( QwtPlotCurve::Lines );
-        setPen( QColor( 100, 200, 150 ), 2 );
+        setPen( QPen( QColor( 100, 200, 150 ), 2 ) );
 
         setCurveAttribute( QwtPlotCurve::Fitted, true );
 
@@ -141,7 +141,7 @@ class Curve4 : public Curve
     Curve4()
     {
         setStyle( QwtPlotCurve::Lines );
-        setPen( Qt::red, 2 );
+        setPen( QPen( Qt::red, 2 ) );
 
         initSamples();
 

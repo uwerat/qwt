@@ -42,8 +42,8 @@ namespace
         Grid()
         {
             enableXMin( true );
-            setMajorPen( Qt::white, 0, Qt::DotLine );
-            setMinorPen( Qt::gray, 0, Qt::DotLine );
+            setMajorPen( QPen( Qt::white, 1, Qt::DotLine ) );
+            setMinorPen( QPen( Qt::gray, 1, Qt::DotLine ) );
         }
 
         void updateScaleDiv( const QwtScaleDiv& xScaleDiv,
@@ -195,7 +195,7 @@ void Plot::insertCurve( const QString& title,
 
     QwtSymbol* symbol = new QwtSymbol( QwtSymbol::XCross );
     symbol->setSize( 4 );
-    symbol->setPen( color );
+    symbol->setPen( QPen( color ) );
     m_curve->setSymbol( symbol );
 
     m_curve->setSamples( samples );
@@ -209,7 +209,7 @@ void Plot::insertErrorBars(
 {
     m_intervalCurve = new QwtPlotIntervalCurve( title );
     m_intervalCurve->setRenderHint( QwtPlotItem::RenderAntialiased );
-    m_intervalCurve->setPen( Qt::white );
+    m_intervalCurve->setPen( QPen( Qt::white ) );
 
     m_intervalCurve->setOrientation(
         isHorizontal( m_direction ) ? Qt::Vertical : Qt::Horizontal );
@@ -240,7 +240,7 @@ void Plot::setMode( int style )
         QwtIntervalSymbol* errorBar =
             new QwtIntervalSymbol( QwtIntervalSymbol::Bar );
         errorBar->setWidth( 8 ); // should be something even
-        errorBar->setPen( c );
+        errorBar->setPen( QPen( c ) );
 
         m_intervalCurve->setSymbol( errorBar );
         m_intervalCurve->setRenderHint( QwtPlotItem::RenderAntialiased, false );

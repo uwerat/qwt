@@ -125,7 +125,7 @@ Plot::Plot( QWidget* parent )
     setAxisScale( QwtAxis::YLeft, -200.0, 200.0 );
 
     QwtPlotGrid* grid = new QwtPlotGrid();
-    grid->setPen( Qt::gray, 0.0, Qt::DotLine );
+    grid->setPen( QPen( Qt::gray, 1, Qt::DotLine ) );
     grid->enableX( true );
     grid->enableXMin( true );
     grid->enableY( true );
@@ -135,12 +135,12 @@ Plot::Plot( QWidget* parent )
     m_origin = new QwtPlotMarker();
     m_origin->setLineStyle( QwtPlotMarker::Cross );
     m_origin->setValue( m_interval.minValue() + m_interval.width() / 2.0, 0.0 );
-    m_origin->setLinePen( Qt::gray, 0.0, Qt::DashLine );
+    m_origin->setLinePen( QPen( Qt::gray, 1, Qt::DashLine ) );
     m_origin->attach( this );
 
     m_curve = new QwtPlotCurve();
     m_curve->setStyle( QwtPlotCurve::Lines );
-    m_curve->setPen( canvas()->palette().color( QPalette::WindowText ) );
+    m_curve->setPen( QPen( canvas()->palette().color( QPalette::WindowText ), 0.0 ) );
     m_curve->setRenderHint( QwtPlotItem::RenderAntialiased, true );
     m_curve->setPaintAttribute( QwtPlotCurve::ClipPolygons, false );
     m_curve->setData( new CurveData() );
@@ -279,7 +279,7 @@ bool Plot::eventFilter( QObject* object, QEvent* event )
     if ( object == canvas() &&
         event->type() == QEvent::PaletteChange )
     {
-        m_curve->setPen( canvas()->palette().color( QPalette::WindowText ) );
+        m_curve->setPen( QPen( canvas()->palette().color( QPalette::WindowText ), 0.0 ) );
     }
 
     return QwtPlot::eventFilter( object, event );

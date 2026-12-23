@@ -637,21 +637,17 @@ const QwtIntervalSymbol* QwtPlotIntervalCurve::symbol() const
 }
 
 /*!
-   Build and assign a pen
-
-   In Qt5 the default pen width is 1.0 ( 0.0 in Qt4 ) what makes it
-   non cosmetic ( see QPen::isCosmetic() ). This method has been introduced
-   to hide this incompatibility.
+   Build and assign a cosmetic pen
 
    \param color Pen color
-   \param width Pen width
-   \param style Pen style
+
+   \deprecated Use setPen( const QPen& ) instead.
 
    \sa pen(), brush()
  */
-void QwtPlotIntervalCurve::setPen( const QColor& color, qreal width, Qt::PenStyle style )
+void QwtPlotIntervalCurve::setPen( const QColor& color )
 {
-    setPen( QPen( color, width, style ) );
+    setPen( QPen( color, 0.0, Qt::SolidLine ) );
 }
 
 /*!

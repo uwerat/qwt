@@ -61,7 +61,7 @@ Plot::Plot( QWidget* parent )
 
     // Insert curve
     m_curve = new QwtPlotCurve( "Data Moving Right" );
-    m_curve->setPen( Qt::black );
+    m_curve->setPen( QPen( Qt::black ) );
     m_curve->setData( new CircularBuffer( m_interval, 10 ) );
     m_curve->attach( this );
 

@@ -90,7 +90,7 @@ class QWT_EXPORT QwtPlotShapeItem : public QwtPlotItem
     void setShape( const QPainterPath& );
     QPainterPath shape() const;
 
-    void setPen( const QColor&, qreal width = 0.0, Qt::PenStyle = Qt::SolidLine );
+    Q_DECL_DEPRECATED void setPen( const QColor& );
     void setPen( const QPen& );
     QPen pen() const;
 

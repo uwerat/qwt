@@ -89,7 +89,7 @@ class QWT_EXPORT QwtPlotMarker : public QwtPlotItem
     void setLineStyle( LineStyle );
     LineStyle lineStyle() const;
 
-    void setLinePen( const QColor&, qreal width = 0.0, Qt::PenStyle = Qt::SolidLine );
+    Q_DECL_DEPRECATED void setLinePen( const QColor& );
     void setLinePen( const QPen& );
     const QPen& linePen() const;
 

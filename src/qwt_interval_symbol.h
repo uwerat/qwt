@@ -71,7 +71,7 @@ class QWT_EXPORT QwtIntervalSymbol
     void setBrush( const QBrush& );
     const QBrush& brush() const;
 
-    void setPen( const QColor&, qreal width = 0.0, Qt::PenStyle = Qt::SolidLine );
+    Q_DECL_DEPRECATED void setPen( const QColor& );
     void setPen( const QPen& );
     const QPen& pen() const;
 

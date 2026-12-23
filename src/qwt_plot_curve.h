@@ -286,7 +286,7 @@ class QWT_EXPORT QwtPlotCurve
     void setCurveAttribute( CurveAttribute, bool on = true );
     bool testCurveAttribute( CurveAttribute ) const;
 
-    void setPen( const QColor&, qreal width = 0.0, Qt::PenStyle = Qt::SolidLine );
+    Q_DECL_DEPRECATED void setPen( const QColor& );
     void setPen( const QPen& );
     const QPen& pen() const;
 

@@ -11,6 +11,8 @@
 #include <QwtLegend>
 #include <QwtLegendLabel>
 
+#include <QPen>
+
 namespace
 {
     class TransformData : public QwtSyntheticPointData
@@ -73,7 +75,7 @@ void TransformPlot::insertTransformation(
 {
     QwtPlotCurve* curve = new QwtPlotCurve( title );
     curve->setRenderHint( QwtPlotItem::RenderAntialiased, true );
-    curve->setPen( color, 2 );
+    curve->setPen( QPen( color, 2 ) );
     curve->setData( new TransformData( transform ) );
     curve->attach( this );
 }
