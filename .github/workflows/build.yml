@@ -154,50 +154,42 @@ jobs:
           cache: false
           setup-python: false
 
-      - name: Prepare Qwt
+      - name: Configure Qwt (CMake)
         shell: bash
         run: |
-          printf '\nQWT_CONFIG += QwtExamples QwtTests\n' >> qwtconfig.pri
+          QT_PREFIX="$QT_ROOT_DIR"
+
+          CMAKE_ARGS=(
+            -S .
+            -B build
+            -DCMAKE_BUILD_TYPE=Release
+          )
 
           if [ "$RUNNER_OS" = "Windows" ]; then
-            # MSVC mkspecs enable debug_and_release by default; build release only
-            printf '\nwin32-msvc* {\n    CONFIG -= debug_and_release debug_and_release_target\n}\n' >> qwtconfig.pri
+            # CMake erwartet unter Git Bash bevorzugt Vorwärtsschrägstriche.
+            QT_PREFIX="$(cygpath -m "$QT_ROOT_DIR")"
 
-            # Treat C4275 (non-exported base class in DLL-exported class) as an error
-            printf '\nwin32-msvc* {\n    QMAKE_CXXFLAGS += /we4275\n}\n' >> qwtbuild.pri
+            # C4275 (nicht exportierte Basisklasse in einer DLL-exportierten
+            # Klasse) wie in der bisherigen qmake-Konfiguration als Fehler
+            # behandeln. CXXFLAGS wird von CMake mit den Plattform-Flags
+            # kombiniert.
+            export CXXFLAGS="${CXXFLAGS:+$CXXFLAGS }/we4275"
 
-            # Avoid compiling the Qwt sources a second time into the designer plugin
-            printf '\nQWT_CONFIG -= QwtDesignerSelfContained\n' >> qwtconfig.pri
+            # Qwt auf Windows ohne QwtDesignerSelfContained konfigurieren,
+            # damit die Qwt-Quellen nicht ein zweites Mal ins Designer-Plugin
+            # kompiliert werden.
+            CMAKE_ARGS+=(
+              "-DQWT_CONFIG=QwtDll;QwtPlot;QwtPolar;QwtWidgets;QwtSvg;QwtOpenGL;QwtDesigner;QwtExamples;QwtPlayground;QwtTests"
+            )
           fi
 
-      - name: Configure Qwt (Release)
-        run: qmake qwt.pro
+          CMAKE_ARGS+=("-DCMAKE_PREFIX_PATH=$QT_PREFIX")
 
-      - name: Build Qwt (Linux)
-        if: runner.os == 'Linux'
+          cmake "${CMAKE_ARGS[@]}"
+
+      - name: Build Qwt (Release)
         shell: bash
         run: |
-          JOBS=$(nproc)
+          JOBS=$(python -c 'import os; print(os.cpu_count() or 2)')
           echo "Building Qwt with $JOBS jobs"
-          make -j"$JOBS"
-
-      - name: Build Qwt (macOS)
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          JOBS=$(sysctl -n hw.ncpu)
-          echo "Building Qwt with $JOBS jobs"
-          make -j"$JOBS"
-
-      - name: Install JOM (Windows)
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: choco install jom --no-progress -y
-
-      - name: Build Qwt (Windows)
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          $JOBS = [Environment]::ProcessorCount
-          Write-Host "Building Qwt Release with $JOBS jobs"
-          jom "-j$JOBS"
+          cmake --build build --config Release --parallel "$JOBS"
