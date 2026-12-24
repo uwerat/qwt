@@ -119,11 +119,6 @@ QwtBezier::QwtBezier( double tolerance )
 {
 }
 
-//! Destructor
-QwtBezier::~QwtBezier()
-{
-}
-
 /*!
    Set the tolerance
 
