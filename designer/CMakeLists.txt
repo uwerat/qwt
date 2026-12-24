@@ -7,7 +7,7 @@
 # modify it under the terms of the Qwt License, Version 1.0
 ################################################################
 
-# Designer-Plugin.
+# Designer plugin.
 
 set(_qwt_designer_sources
     "${PROJECT_SOURCE_DIR}/designer/qwt_designer_plugin.cpp"
@@ -48,7 +48,7 @@ else()
         Qt${QT_VERSION_MAJOR}::UiPlugin
     )
 
-    # Installations-RPATH auf das Bibliotheksverzeichnis setzen.
+    # Set the install RPATH to the library directory.
     if(UNIX AND NOT APPLE)
         set_target_properties(qwt_designer_plugin PROPERTIES
             INSTALL_RPATH "${CMAKE_INSTALL_FULL_LIBDIR}"
@@ -71,7 +71,7 @@ endif()
 qwt_set_target_output_dir(qwt_designer_plugin
     "${CMAKE_BINARY_DIR}/plugins/designer")
 
-# Qwt-Widgets als Plugin-Export kennzeichnen.
+# Mark Qwt widgets as plugin export.
 target_compile_definitions(qwt_designer_plugin PRIVATE
     QDESIGNER_EXPORT_WIDGETS
 )

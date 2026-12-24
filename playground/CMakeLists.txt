@@ -3,7 +3,7 @@
 # This file may be used under the terms of the 3-clause BSD License
 ######################################################################
 
-# Playground-Programme.
+# Playground programs.
 
 qwt_configure_runtime_output_dir(playground)
 
@@ -45,7 +45,7 @@ if(QWT_ENABLE_PLOT)
         SOURCES main.cpp
     )
 
-    # Die SVG-Beispiele benötigen nur das Qt-SVG-Modul, nicht QwtSvg.
+    # The SVG examples only need the Qt SVG module, not QwtSvg.
     if(NOT TARGET Qt${QT_VERSION_MAJOR}::Svg)
         find_package(Qt${QT_VERSION_MAJOR} QUIET COMPONENTS Svg)
     endif()

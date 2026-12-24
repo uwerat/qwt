@@ -3,7 +3,7 @@
 # This file may be used under the terms of the 3-clause BSD License
 ######################################################################
 
-# Beispielprogramme.
+# Example programs.
 
 qwt_configure_runtime_output_dir(examples)
 

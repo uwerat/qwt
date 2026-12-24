@@ -7,8 +7,8 @@
 # modify it under the terms of the Qwt License, Version 1.0
 ################################################################
 
-# Ausgabeverzeichnis eines Ziels festlegen (ohne Konfigurations-Unterordner
-# bei Multi-Config-Generatoren).
+# Set the output directory of a target (without configuration subdirectories
+# for multi-config generators).
 function(qwt_set_target_output_dir target dir)
     set_target_properties(${target} PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY "${dir}"
@@ -25,7 +25,7 @@ function(qwt_set_target_output_dir target dir)
     endforeach()
 endfunction()
 
-# Ausgabeverzeichnis für Beispiele/Playground/Tests.
+# Output directory for examples/playground/tests.
 function(qwt_configure_runtime_output_dir relative)
     if(CMAKE_CONFIGURATION_TYPES)
         foreach(_config IN LISTS CMAKE_CONFIGURATION_TYPES)
@@ -44,7 +44,7 @@ function(qwt_configure_runtime_output_dir relative)
     endif()
 endfunction()
 
-# Eine Beispiel-/Playground-/Testanwendung hinzufügen.
+# Add an example/playground/test application.
 function(qwt_add_application directory target)
     cmake_parse_arguments(QWT_APP "" "" "SOURCES;HEADERS;RESOURCES;LIBRARIES"
         ${ARGN})
@@ -66,7 +66,7 @@ function(qwt_add_application directory target)
     add_executable(${target} ${_files})
     target_link_libraries(${target} PRIVATE Qwt::Qwt ${QWT_APP_LIBRARIES})
 
-    # RPATH-Unterstützung im Build-Baum für die Bibliothek gewährleisten.
+    # Ensure RPATH support in the build tree for the library.
     if(UNIX AND NOT APPLE)
         set_target_properties(${target} PROPERTIES
             BUILD_RPATH "${CMAKE_BINARY_DIR}/lib"

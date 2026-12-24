@@ -11,15 +11,15 @@ cmake_minimum_required(VERSION 3.16)
 
 project(Qwt VERSION 6.4.0 LANGUAGES CXX)
 
-# Qt >= 5.6 und C++11 sind die Mindestanforderungen;
-# für Qt 6 wird auf C++17 umgeschaltet (siehe cmake/QwtOptions.cmake).
+# Qt >= 5.6 and C++11 are the minimum requirements;
+# Qt 6 switches to C++17 (see cmake/QwtOptions.cmake).
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Standardmäßig im Release-Modus bauen.
+# Build in Release mode by default.
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
-    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build-Typ" FORCE)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
     set_property(CACHE CMAKE_BUILD_TYPE PROPERTY
         STRINGS Debug Release RelWithDebInfo MinSizeRel)
 endif()
@@ -28,11 +28,11 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
-# Qt-Schlüsselwörter deaktivieren.
+# Disable Qt keywords.
 add_compile_definitions(QT_NO_KEYWORDS)
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-    # Warnungen aktivieren.
+    # Enable warnings.
     add_compile_options(-Wall -Wextra)
 
     if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
@@ -43,7 +43,7 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
             add_compile_options(-Wsuggest-override)
         endif()
 
-        # Linux-Optimierungsoptionen.
+        # Linux optimization options.
         add_compile_options(-fno-math-errno -funsafe-math-optimizations)
     endif()
 endif()
@@ -77,12 +77,12 @@ endif()
 
 include(CMakePackageConfigHelpers)
 
-# Klassenweiterleitungsheader direkt im Include-Ordner installieren.
+# Install class forwarding headers directly into the include directory.
 install(FILES ${QWT_CLASS_HEADERS}
     DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
 )
 
-# CMake-Paketkonfiguration für find_package(Qwt) installieren.
+# Install the CMake package configuration for find_package(Qwt).
 set(QWT_CMAKE_INSTALL_DIR
     "${CMAKE_INSTALL_LIBDIR}/cmake/Qwt")
 
@@ -104,7 +104,7 @@ install(FILES
     DESTINATION "${QWT_CMAKE_INSTALL_DIR}"
 )
 
-# pkg-config-Datei (Qt5Qwt6.pc bzw. Qt6Qwt6.pc) erzeugen.
+# Generate the pkg-config file (Qt5Qwt6.pc or Qt6Qwt6.pc).
 if(QWT_ENABLE_PKGCONFIG)
     if(IS_ABSOLUTE "${CMAKE_INSTALL_LIBDIR}")
         set(QWT_PKGCONFIG_LIBDIR "${CMAKE_INSTALL_LIBDIR}")
@@ -139,7 +139,7 @@ if(QWT_ENABLE_PKGCONFIG)
     )
 endif()
 
-# Dokumentation nur installieren, wenn sie (z.B. durch Doxygen) erzeugt wurde.
+# Only install documentation if it has been generated (e.g. by Doxygen).
 if(EXISTS "${PROJECT_SOURCE_DIR}/doc/html")
     install(DIRECTORY "${PROJECT_SOURCE_DIR}/doc/html"
         DESTINATION doc

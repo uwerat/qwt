@@ -7,7 +7,7 @@
 # modify it under the terms of the Qwt License, Version 1.0
 ################################################################
 
-# Qwt-Bibliothek (Shared oder Static).
+# Qwt library (shared or static).
 
 if(QWT_BUILD_SHARED)
     add_library(qwt SHARED ${QWT_SOURCES} ${QWT_HEADERS})
@@ -21,12 +21,12 @@ set_target_properties(qwt PROPERTIES
     OUTPUT_NAME qwt
     EXPORT_NAME Qwt
     VERSION "${PROJECT_VERSION}"
-    # SONAME wird bei jeder Minor-Version erhöht.
+    # The SONAME is incremented with every minor version.
     SOVERSION "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}"
     POSITION_INDEPENDENT_CODE ON
 )
 
-# Debug-Bibliotheken erhalten auf Windows das Suffix "d".
+# Debug libraries get the suffix "d" on Windows.
 if(WIN32)
     set_target_properties(qwt PROPERTIES DEBUG_POSTFIX d)
 endif()
@@ -47,7 +47,7 @@ target_include_directories(qwt PUBLIC
 )
 
 if(QWT_USE_FRAMEWORK)
-    # Die Klassenweiterleitungen werden zusätzlich nach include installiert.
+    # Class forwarding headers are additionally installed to include.
     target_include_directories(qwt PUBLIC
         "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
     )

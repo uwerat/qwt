@@ -1,6 +1,6 @@
 @PACKAGE_INIT@
 
-# Qt-Abhängigkeiten der exportierten Bibliothek laden.
+# Load the Qt dependencies of the exported library.
 include(CMakeFindDependencyMacro)
 
 find_dependency(Qt@QT_VERSION_MAJOR@ COMPONENTS @QWT_CONFIG_QT_COMPONENTS@)

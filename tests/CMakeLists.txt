@@ -7,7 +7,7 @@
 # modify it under the terms of the Qwt License, Version 1.0
 ################################################################
 
-# Testprogramme.
+# Test programs.
 
 qwt_configure_runtime_output_dir(tests)
 

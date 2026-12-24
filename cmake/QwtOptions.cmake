@@ -7,21 +7,21 @@
 # modify it under the terms of the Qwt License, Version 1.0
 ################################################################
 
-# Build-Konfiguration von Qwt:
+# Qwt build configuration:
 #
-# Die Liste QWT_CONFIG wählt die zu bauenden Komponenten aus und kann
-# beim Konfigurieren z.B. so gesetzt werden:
+# The QWT_CONFIG list selects the components to build and can be set
+# during configuration, for example:
 #
 #   cmake -DQWT_CONFIG="QwtDll;QwtPlot;QwtWidgets;QwtExamples" ...
 #
-# Unterstützte Schalter:
+# Supported switches:
 #   QwtDll, QwtPlot, QwtPolar, QwtWidgets, QwtSvg, QwtOpenGL,
 #   QwtDesigner, QwtDesignerSelfContained, QwtFramework,
 #   QwtExamples, QwtPlayground, QwtTests, QwtPkgConfig
 
 include(GNUInstallDirs)
 
-# Bisheriges Standardinstallationsverzeichnis beibehalten.
+# Keep the previous default installation prefix.
 if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
     if(WIN32)
         set(_qwt_default_prefix "C:/Qwt-${PROJECT_VERSION}-dev")
@@ -29,10 +29,10 @@ if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
         set(_qwt_default_prefix "/usr/local/qwt-${PROJECT_VERSION}-dev")
     endif()
     set(CMAKE_INSTALL_PREFIX "${_qwt_default_prefix}"
-        CACHE PATH "Installationspräfix für Qwt" FORCE)
+        CACHE PATH "Installation prefix for Qwt" FORCE)
 endif()
 
-# Qt >= 5.6 (Qt 6 wird ebenfalls unterstützt).
+# Qt >= 5.6 (Qt 6 is supported as well).
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Core)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS
     Core
@@ -49,15 +49,15 @@ else()
 endif()
 
 if(QWT_QT_VERSION VERSION_LESS "5.6.0")
-    message(FATAL_ERROR "Qwt benötigt Qt >= 5.6 (gefunden: ${QWT_QT_VERSION})")
+    message(FATAL_ERROR "Qwt requires Qt >= 5.6 (found: ${QWT_QT_VERSION})")
 endif()
 
-# Qt 6 erfordert C++17; für Qt 5 bleibt es bei C++11.
+# Qt 6 requires C++17; Qt 5 continues to use C++11.
 if(QT_VERSION_MAJOR GREATER_EQUAL 6)
     set(CMAKE_CXX_STANDARD 17)
 endif()
 
-# Standardkonfiguration.
+# Default configuration.
 if(NOT DEFINED QWT_CONFIG)
     set(_qwt_default_config
         QwtDll
@@ -90,16 +90,16 @@ if(NOT DEFINED QWT_CONFIG)
     endif()
 
     set(QWT_CONFIG "${_qwt_default_config}" CACHE STRING
-        "Aktivierte Qwt-Komponenten")
+        "Enabled Qwt components")
 endif()
 
-# Sowohl Leerzeichen als auch Semikolon/Komma als Trenner akzeptieren.
+# Accept spaces, semicolons and commas as separators.
 string(REPLACE " " ";" _qwt_config_list "${QWT_CONFIG}")
 string(REPLACE "," ";" _qwt_config_list "${_qwt_config_list}")
 list(REMOVE_ITEM _qwt_config_list "")
 list(REMOVE_DUPLICATES _qwt_config_list)
 
-# Umgebungsvariablen zum Deaktivieren einzelner Komponenten beachten.
+# Honor environment variables for disabling individual components.
 if(NOT "$ENV{QWT_NO_EXAMPLES}" STREQUAL "")
     list(REMOVE_ITEM _qwt_config_list QwtExamples)
 endif()
@@ -160,11 +160,11 @@ endif()
 
 if(QWT_ENABLE_POLAR AND NOT QWT_ENABLE_PLOT)
     message(WARNING
-        "QwtPolar benötigt QwtPlot; QwtPolar wird deaktiviert.")
+        "QwtPolar requires QwtPlot; disabling QwtPolar.")
     set(QWT_ENABLE_POLAR OFF)
 endif()
 
-# Optionale Qt-Module nur laden, wenn sie in QWT_CONFIG aktiviert sind.
+# Only load optional Qt modules when they are enabled in QWT_CONFIG.
 set(QWT_ENABLE_SVG OFF)
 if("QwtSvg" IN_LIST _qwt_config_list)
     find_package(Qt${QT_VERSION_MAJOR} QUIET COMPONENTS Svg)
@@ -172,8 +172,8 @@ if("QwtSvg" IN_LIST _qwt_config_list)
         set(QWT_ENABLE_SVG ON)
     else()
         message(WARNING
-            "QwtSvg ist aktiviert, aber Qt wurde ohne SVG-Unterstützung "
-            "gebaut; QwtSvg wird deaktiviert.")
+            "QwtSvg is enabled, but Qt was built without SVG support; "
+            "disabling QwtSvg.")
     endif()
 endif()
 
@@ -198,8 +198,8 @@ if("QwtOpenGL" IN_LIST _qwt_config_list)
         set(QWT_ENABLE_OPENGL ON)
     else()
         message(WARNING
-            "QwtOpenGL ist aktiviert, aber Qt wurde ohne "
-            "OpenGL-Unterstützung gebaut; QwtOpenGL wird deaktiviert.")
+            "QwtOpenGL is enabled, but Qt was built without OpenGL "
+            "support; disabling QwtOpenGL.")
     endif()
 endif()
 
@@ -211,8 +211,8 @@ if("QwtDesigner" IN_LIST _qwt_config_list)
         set(QWT_ENABLE_DESIGNER ON)
     else()
         message(WARNING
-            "QwtDesigner ist aktiviert, aber Qt wurde ohne "
-            "Designer-Unterstützung gebaut; QwtDesigner wird deaktiviert.")
+            "QwtDesigner is enabled, but Qt was built without Designer "
+            "support; disabling QwtDesigner.")
     endif()
 endif()
 
@@ -227,7 +227,7 @@ if(APPLE AND QWT_BUILD_SHARED AND "QwtFramework" IN_LIST _qwt_config_list)
     set(QWT_USE_FRAMEWORK ON)
 endif()
 
-# Gemeinsame Qt-Bibliotheken für Bibliothek und Designer-Plugin.
+# Common Qt libraries for the library and the Designer plugin.
 set(QWT_QT_LIBRARIES
     Qt${QT_VERSION_MAJOR}::Widgets
     Qt${QT_VERSION_MAJOR}::PrintSupport

@@ -7,7 +7,7 @@
 # modify it under the terms of the Qwt License, Version 1.0
 ################################################################
 
-# Quell- und Headerlisten der Qwt-Bibliothek.
+# Source and header lists of the Qwt library.
 
 set(_qwt_src_dir "${PROJECT_SOURCE_DIR}/src")
 
