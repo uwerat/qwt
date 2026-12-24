@@ -17,7 +17,7 @@ set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Wie in qwtbuild.pri standardmäßig im Release-Modus bauen.
+# Standardmäßig im Release-Modus bauen.
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE Release CACHE STRING "Build-Typ" FORCE)
     set_property(CACHE CMAKE_BUILD_TYPE PROPERTY
@@ -28,11 +28,11 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
-# qwtbuild.pri verwendet CONFIG += no_keywords.
+# Qt-Schlüsselwörter deaktivieren.
 add_compile_definitions(QT_NO_KEYWORDS)
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-    # Entspricht CONFIG += warn_on aus qwtbuild.pri.
+    # Warnungen aktivieren.
     add_compile_options(-Wall -Wextra)
 
     if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
@@ -43,7 +43,7 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
             add_compile_options(-Wsuggest-override)
         endif()
 
-        # Entspricht den Compileroptionen aus qwtbuild.pri.
+        # Linux-Optimierungsoptionen.
         add_compile_options(-fno-math-errno -funsafe-math-optimizations)
     endif()
 endif()
@@ -77,7 +77,7 @@ endif()
 
 include(CMakePackageConfigHelpers)
 
-# Klassenweiterleitungsheader landen wie bei qmake direkt im Include-Ordner.
+# Klassenweiterleitungsheader direkt im Include-Ordner installieren.
 install(FILES ${QWT_CLASS_HEADERS}
     DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
 )
@@ -136,17 +136,6 @@ if(QWT_ENABLE_PKGCONFIG)
 
     install(FILES "${QWT_PKGCONFIG_FILE}"
         DESTINATION "${CMAKE_INSTALL_LIBDIR}/pkgconfig"
-    )
-endif()
-
-# Die bisherigen qmake-Features weiter mitinstallieren, solange die
-# qmake-Dateien im Quellbaum vorhanden sind.
-if(EXISTS "${PROJECT_SOURCE_DIR}/qwt.prf")
-    install(FILES
-        "${PROJECT_SOURCE_DIR}/qwtconfig.pri"
-        "${PROJECT_SOURCE_DIR}/qwtfunctions.pri"
-        "${PROJECT_SOURCE_DIR}/qwt.prf"
-        DESTINATION features
     )
 endif()
 

@@ -55,35 +55,24 @@ function cleanQwt {
     rm -rf admin
     rm -rf doc/tex
 
-    PROFILES="qwtbuild.pri"
-    for PROFILE in $PROFILES
-    do
-        sed -i -e 's/= debug/= release/' $PROFILE 
-        sed -i -e 's/= release_and_release/= debug_and_release/' $PROFILE 
-    done
-
     HEADERS=`find . -type f -name '*.h' -print`
     SOURCES=`find . -type f -name '*.cpp' -print`
-    PROFILES=`find . -type f -name '*.pro' -print`
-    PRIFILES=`find . -type f -name '*.pri' -print`
 
-    for EXPANDFILE in $HEADERS $SOURCES $PROFILES $PRIFILES
+    for EXPANDFILE in $HEADERS $SOURCES
     do
         expand -4 $EXPANDFILE > $EXPANDFILE.expand
         mv $EXPANDFILE.expand $EXPANDFILE
     done
 
-    for SRCFILE in $SOURCES $PROFILES $PRIFILES
+    for SRCFILE in $SOURCES
     do
         sed -i -e '/#warning/d' $SRCFILE 
     done 
 
     if [ "$SUFFIX" != "" ]
     then
-        sed -i -e "s/\$\$QWT_VERSION-dev/\$\$QWT_VERSION-$SUFFIX/" qwtconfig.pri 
     	sed -i -e "s/\$(QWTVERSION)/$VERSION-$SUFFIX/" doc/install.dox
     else
-        sed -i -e "s/\$\$QWT_VERSION-dev/\$\$QWT_VERSION/" qwtconfig.pri
     	sed -i -e "s/\$(QWTVERSION)/$VERSION/" doc/install.dox
     fi
 
@@ -196,11 +185,8 @@ function prepare4Win {
     BATCHES=`find . -type f -name '*.bat' -print`
     HEADERS=`find . -type f -name '*.h' -print`
     SOURCES=`find . -type f -name '*.cpp' -print`
-    PROFILES=`find . -type f -name '*.pro' -print`
-    PRIFILES=`find . -type f -name '*.pri' -print`
-    PRFFILES=`find . -type f -name '*.prf' -print`
 
-    for FILE in $BATCHES $HEADERS $SOURCES $PROFILES $PRIFILES $PRFFILES
+    for FILE in $BATCHES $HEADERS $SOURCES
     do
         posix2dos $FILE
     done

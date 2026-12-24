@@ -33,18 +33,18 @@
 
 \section INSTALL Installing Qwt
 
-  Beside headers, libraries and the html version of the class documentation a proper
-  Qwt installation contains a Designer plugin and a Qwt features file for building 
-  applications using Qwt.
+  Beside headers and libraries a proper Qwt installation contains a Designer
+  plugin, a pkg-config file ( on Unix systems ) and a CMake package configuration
+  for building applications using Qwt.
 
   All files will be copied to an installation directory, that is configurable
-  by editing qwtconfig.pri. Its default settings is:
+  with CMAKE_INSTALL_PREFIX. Its default setting is:
 
   - Windows\n
-    C:\\Qwt-$(QWTVERSION)
+    C:/Qwt-$(QWTVERSION)-dev
 
   - Unix like systems\n
-    /usr/local/qwt-$(QWTVERSION)
+    /usr/local/qwt-$(QWTVERSION)-dev
 
   For the rest of the document this install path will be written as <i>${QWT_ROOT}</i> 
   and needs to be replaced by the real path in all commands below.
@@ -69,117 +69,125 @@
   directory in a proper way. After removing build and installation directories the
   system is in the same state as it was before.
 
+  Building Qwt requires CMake 3.16 or newer and Qt 5.6 or newer. Qt 5 is built
+  with C++11, Qt 6 requires C++17.
+
 \subsection CONFIGSUBSECTION Configuration
 
-  Configuring Qwt has to be done by editing the Project files used for building:
+  Qwt is configured with CMake cache variables passed to the configure step.
+  The most important one is QWT_CONFIG, a semicolon separated list of the
+  components that should be built and installed:
 
-  - qwtbuild.pri\n
-    qwtbuild.pri contains settings for how to build Qwt. All settings
-    of this file are only for building Qwt itself and doesn't have an impact
-    on how an application using Qwt is built. Usually its default settings
-    doesn't need to be modified.
+  - QwtDll\n
+    Build a shared library. Without this switch a static library is built.
+  - QwtPlot, QwtPolar, QwtWidgets\n
+    Select the Qwt modules to build. QwtPolar requires QwtPlot.
+  - QwtSvg, QwtOpenGL\n
+    Enable SVG and OpenGL support if the used Qt installation provides the
+    required modules. Otherwise the feature is disabled with a warning.
+  - QwtDesigner\n
+    Build the Qt Designer plugin. It is disabled with a warning if Qt has not
+    been built with Designer support.
+  - QwtDesignerSelfContained\n
+    Compile the Qwt sources directly into the Designer plugin instead of
+    linking it against the shared Qwt library. This is the default on Windows,
+    where it avoids having to configure the library search path for Qt Creator.
+  - QwtFramework\n
+    Build a macOS framework ( detected automatically for framework builds of Qt ).
+  - QwtExamples, QwtPlayground, QwtTests\n
+    Build the examples, playground applications and test programs.
+  - QwtPkgConfig\n
+    Generate and install a pkg-config file ( default on Unix systems ).
 
-  - qwtconfig.pri\n
-    qwtconfig.pri defines what modules of Qwt will be built and where to
-    install them. qwtconfig.pri gets installed together with the Qwt features
-    file qwt.prf and all its settings are known to project files for building
-    Qwt applications.
+  The default configuration enables the shared library, all Qwt modules, the
+  Designer plugin, examples, playground and tests. On Unix systems pkg-config
+  support is added, on Windows QwtDesignerSelfContained is enabled and on macOS
+  QwtFramework is added when Qt is a framework build.
 
-  In qwtconfig.pri the meaning of each option is explained in detail - it's worth
-  reading it before running into problems later.
+  The examples, playground and tests can also be disabled by setting the
+  environment variables QWT_NO_EXAMPLES, QWT_NO_PLAYGROUND or QWT_NO_TESTS
+  to a non-empty value when running CMake.
+
+  The installation prefix is set with CMAKE_INSTALL_PREFIX:
+
+\code
+  cmake -S . -B build -DCMAKE_INSTALL_PREFIX=${QWT_ROOT}
+\endcode
 
 \subsection BUILDSUBSECTION Build and installation
 
-  The Qt Creator is a graphical frontend for calling qmake/make and - technically -
-  it could be used for building and installing Qwt. But as this way requires a lot
-  more understanding of details the following step by step instructions are for 
-  the easier way using the command line.
+  The Qt Creator can be used as a graphical frontend for CMake, but the
+  following step by step instructions use the command line. Make sure that
+  CMAKE_PREFIX_PATH points to the Qt installation that should be used or pass
+  it with -DCMAKE_PREFIX_PATH=/path/to/Qt.
 
 \subsubsection qwtinstall-unix Unix-like systems
 
-  The first step before creating the Makefile is to check that the correct version
-  of qmake is used. F.e. on older Linux distribution you often find a Qt3 qmake 
-  and in the path.
-
-  The default setting of qmake is to generate a makefile that builds Qwt for the 
-  same environment where the version of qmake has been built for. 
-  So creating a makefile usually means something like:
+  Configure, build and install Qwt:
 
 \code
   cd qwt-$(QWTVERSION)
-  /usr/local/Qt-5.0.1/bin/qmake qwt.pro
+  cmake -S . -B build -G Ninja \
+      -DCMAKE_PREFIX_PATH=/path/to/Qt \
+      -DCMAKE_INSTALL_PREFIX=${QWT_ROOT}
+  cmake --build build
+  cmake --install build
 \endcode
 
-  The generated Makefile includes all paths related to the chosen Qt version 
-  and the next step is:
+  If the installation directory requires root permissions, run the
+  installation step with sudo:
 
 \code
-  make
+  sudo cmake --install build
 \endcode
-  ( On multicore systems you can speed up building the Qwt libraries with running several 
-  jobs simultaneously:  f.e. "make -j4" on a dual core. )
 
+  On systems where sudo is not supported you can do the same with:
+  su -c "cmake --install build".
 
-  Finally you have to install everything below the directories you have specified
-  in qwtconfig.pri. Usually this is one of the system directories ( /usr/local, /opt, ... )
-  where you don't have write permission and then the installation
-  needs to be done as root:
-
-\code
-  sudo make install
-\endcode
-  ( On systems where sudo is not supported you can do the same with: su -c "make install" )
+  Instead of the Ninja generator the default generator ( usually Unix
+  Makefiles ) can be used by omitting -G Ninja. For single-configuration
+  generators the build type defaults to Release; it can be changed with
+  -DCMAKE_BUILD_TYPE=Debug or another CMake build type.
 
 \subsubsection qwtinstall-windows Windows 
 
-  Qt packages offer a command line interface, that can be found in the Qt application 
-  menu: f.e "All Programs -> Qt -> Command Prompt".  It is not mandatory to use it, but 
-  probably the easiest way as it offers an environment, where everything is 
-  initialized for a version of Qt ( f.e qmake is in the PATH ).
+  The Qt packages offer a command line environment with all tools and Qt
+  directories configured, for example the "Qt Command Prompt". Alternatively
+  configure the environment with the MSVC developer tools and add CMake and
+  Ninja ( or use the Visual Studio generator ) to PATH.
 
-  Creating a makefile usually means something like:
+  With Ninja the build uses the default Release configuration:
 
 \code
   cd qwt-$(QWTVERSION)
-  qmake qwt.pro
+  cmake -S . -B build -G Ninja ^
+      -DCMAKE_PREFIX_PATH=C:\Qt\6.8.3\msvc2022_64 ^
+      -DCMAKE_INSTALL_PREFIX=${QWT_ROOT}
+  cmake --build build
+  cmake --install build
 \endcode
 
-  The generated makefile includes all paths related to the chosen Qt version.
-
-\paragraph qwtinstall-windows-mingw MinGW
-
-  For MinGW builds the name of the make tool is "mingw32-make" 
+  With a multi-configuration generator, such as Visual Studio, the
+  configuration is selected during the build and install step:
 
 \code
-  mingw32-make
-\endcode
-  ( On multicore systems you can speed up building the Qwt libraries with running several 
-  jobs simultaneously: "mingw32-make -j" )
-
-  Finally you have to install everything below the directories you have specified
-  in qwtconfig.pri. 
-
-\code
-  mingw32-make install
+  cmake -S . -B build ^
+      -DCMAKE_PREFIX_PATH=C:\Qt\6.8.3\msvc2022_64 ^
+      -DCMAKE_INSTALL_PREFIX=${QWT_ROOT}
+  cmake --build build --config Release
+  cmake --install build --config Release
 \endcode
 
+  For MinGW use the corresponding Qt toolchain and generator instead.
 
-\paragraph qwtinstall-windows-msvc MSVC
+  The installed layout below ${QWT_ROOT} is:
 
-  For MSVC builds the name of the make tool is "nmake". Alternatively
-  it is possible to use "jom" ( https://wiki.qt.io/Jom ),
-  that is usually included in a Qt Creator package.
-
-\code
-  nmake
-\endcode
-
-  Finally you have to install everything below the directories you have specified
-  in qwtconfig.pri. 
-
-\code
-  nmake install
-\endcode
+  - include/ - public headers and class forwarding headers
+  - lib/ - the Qwt library
+  - lib/cmake/Qwt/ - CMake package configuration ( find_package(Qwt) )
+  - lib/pkgconfig/ - Qt5Qwt6.pc or Qt6Qwt6.pc ( when QwtPkgConfig is enabled )
+  - plugins/designer/ - the Qt Designer plugin ( when QwtDesigner is enabled )
+  - doc/ - documentation ( if a generated doc/html directory exists )
 
 
 \section INTEGRATION Qwt and the Qt tool chain
@@ -209,7 +217,7 @@
 \endcode
 
   When the plugin has not been built including the Qwt library 
-  ( see QwtDesignerSelfContained in qwtconfig.pri )
+  ( see QwtDesignerSelfContained in QWT_CONFIG )
   the Qt Designer/Creator also needs to locate the Qwt libraries. On Unix systems the 
   path to the installed library is compiled into the plugin ( see rpath, ldd ), but on 
   Windows the Qt Creator needs to be configured ( ( \ref RUNAPP ) in the same way as for 
@@ -218,7 +226,7 @@
   In case of problems the diagnostics of Qt Creator and Designer are very limited 
   ( usually none ), but setting the environment variable QT_DEBUG_PLUGINS might help. 
   In the Qt Creator it is possible to check which plugins were loaded 
-  successfully and for certain problems it also lists those that were recognized
+  successfully and for certain problems it also lists those that were recognized 
   but failed  ( <i>Tools > Form Editor > About Qt Designer Plugins</i> ).
 
 \subsection USEHELP Online Help
@@ -239,43 +247,35 @@
 
 \section COMPILEANDLINKAPP Building a Qwt application
 
-All flags and settings that are necessary to compile and link an application using Qwt 
-can be found in the file ${QWT_ROOT}/features/qwt.prf. 
+  A CMake application can load the installed package configuration and link
+  against the imported target Qwt::Qwt:
 
-When using qmake it can included from the application project file in 2 different ways:
-
-  - Adding Qwt as qmake feature\n\n
-    When using the qmake feature mechanism you can bind a special version
-    of qmake to a special installation of Qwt without having to add
-    this dependency to the application project.
-    How to add Qwt as feature is documented in the 
-    <a href="http://doc.qt.io/qt-5/qmake-advanced-usage.html#adding-new-configuration-features">qmake docs</a>.
-
-    After adding Qwt as a feature f.e on Linux as a persistent property ....
-@code
-    qmake -set QMAKEFEATURES ${QWT_ROOT}/features
-@endcode
-    .. the following line can be added to the application project file:
 \code
-    CONFIG += qwt
-\endcode 
+  find_package(Qwt CONFIG REQUIRED)
 
-  - Including qwt.prf in the application project file\n\n
-    Instead of using qwt.prf as qmake feature it can be included from
-    the application project file:\n\n
+  target_link_libraries(myapp PRIVATE Qwt::Qwt)
+\endcode
+
+  CMake finds the package if ${QWT_ROOT} is part of CMAKE_PREFIX_PATH:
+
 \code
-include ( ${QWT_ROOT}/features/qwt.prf )
-\endcode \n
-    The advantage of using a direct include is, that all settings of qwt.prf 
-    are known to the application project file ( qmake features are included after the
-    application project file has been parsed ) and it can be implemented depending on - 
-    f.e. settings made in qwtconfig.pri.
+  cmake -S . -B build -DCMAKE_PREFIX_PATH="${QWT_ROOT};/path/to/Qt"
+\endcode
 
-On Unix platforms it is possible to link a runtime path into the executable, so that the
-location of the Qwt libraries can be found without having to configure a runtime environment:
-  - <a href="/https://doc.qt.io/qt-5/qmake-variable-reference.html#qmake-lflags-rpath">QMAKE_LFLAGS_RPATH</a> 
-  - <a href="/https://doc.qt.io/qt-5/qmake-variable-reference.html#qmake-rpath">QMAKE_RPATH</a> 
-  - <a href="/https://doc.qt.io/qt-5/qmake-variable-reference.html#qmake-rpathdir">QMAKE_RPATHDIR</a> 
+  The target Qwt::Qwt carries all required include directories, link
+  dependencies and compile definitions ( f.e. QWT_NO_SVG or QWT_NO_OPENGL
+  when the corresponding feature was disabled at build time ).
+
+  Applications using pkg-config can query the installed file instead:
+
+\code
+  pkg-config --cflags --libs Qt6Qwt6
+\endcode
+
+  On Unix platforms it is possible to link a runtime path into the executable, so that the
+  location of the Qwt libraries can be found without having to configure a runtime environment.
+  This can be done with the CMake properties INSTALL_RPATH and
+  CMAKE_INSTALL_RPATH_USE_LINK_PATH or with the corresponding linker options.
 
 
 \section RUNAPP Running a Qwt application
@@ -287,7 +287,7 @@ location of the Qwt libraries can be found without having to configure a runtime
 \subsection RUNWINDOWS Windows
 
 The only reasonable way to configure the runtime environment - without having to copy the
-Qwt libraries around - is to modify the PATH variable. F.e. this could be done by adding
+Qwt libraries around - is to modify the PATH variable. F.e this could be done by adding
 the following line to some batch file:
 
 \code

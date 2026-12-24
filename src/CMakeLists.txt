@@ -7,7 +7,7 @@
 # modify it under the terms of the Qwt License, Version 1.0
 ################################################################
 
-# Bibliotheksziel entsprechend src/src.pro.
+# Qwt-Bibliothek (Shared oder Static).
 
 if(QWT_BUILD_SHARED)
     add_library(qwt SHARED ${QWT_SOURCES} ${QWT_HEADERS})
@@ -21,13 +21,12 @@ set_target_properties(qwt PROPERTIES
     OUTPUT_NAME qwt
     EXPORT_NAME Qwt
     VERSION "${PROJECT_VERSION}"
-    # Wie bei qmake wird die SONAME bei jeder Minor-Version erhöht.
+    # SONAME wird bei jeder Minor-Version erhöht.
     SOVERSION "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}"
     POSITION_INDEPENDENT_CODE ON
 )
 
-# Entspricht qwtLibraryTarget() in qwtfunctions.pri: Debug-Bibliotheken
-# erhalten auf Windows das Suffix "d".
+# Debug-Bibliotheken erhalten auf Windows das Suffix "d".
 if(WIN32)
     set_target_properties(qwt PROPERTIES DEBUG_POSTFIX d)
 endif()

@@ -25,7 +25,7 @@ function(qwt_set_target_output_dir target dir)
     endforeach()
 endfunction()
 
-# Ausgabeverzeichnis für Beispiele/Playground/Tests entsprechend examples.pri.
+# Ausgabeverzeichnis für Beispiele/Playground/Tests.
 function(qwt_configure_runtime_output_dir relative)
     if(CMAKE_CONFIGURATION_TYPES)
         foreach(_config IN LISTS CMAKE_CONFIGURATION_TYPES)
@@ -66,7 +66,7 @@ function(qwt_add_application directory target)
     add_executable(${target} ${_files})
     target_link_libraries(${target} PRIVATE Qwt::Qwt ${QWT_APP_LIBRARIES})
 
-    # Im Build-Baum dieselbe RPATH-Unterstützung wie bei qmake gewährleisten.
+    # RPATH-Unterstützung im Build-Baum für die Bibliothek gewährleisten.
     if(UNIX AND NOT APPLE)
         set_target_properties(${target} PROPERTIES
             BUILD_RPATH "${CMAKE_BINARY_DIR}/lib"

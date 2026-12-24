@@ -7,7 +7,7 @@
 # modify it under the terms of the Qwt License, Version 1.0
 ################################################################
 
-# Quell- und Headerlisten entsprechend src/src.pri.
+# Quell- und Headerlisten der Qwt-Bibliothek.
 
 set(_qwt_src_dir "${PROJECT_SOURCE_DIR}/src")
 

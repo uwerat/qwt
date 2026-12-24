@@ -3,7 +3,7 @@
 # This file may be used under the terms of the 3-clause BSD License
 ######################################################################
 
-# Playground-Programme entsprechend playground/playground.pro.
+# Playground-Programme.
 
 qwt_configure_runtime_output_dir(playground)
 

@@ -7,7 +7,7 @@
 # modify it under the terms of the Qwt License, Version 1.0
 ################################################################
 
-# Weiterleitungsheader (Klasse -> qwt_*.h) entsprechend classincludes.pro.
+# Weiterleitungsheader (Klasse -> qwt_*.h).
 
 set(_qwt_classincludes_dir "${PROJECT_SOURCE_DIR}/classincludes")
 

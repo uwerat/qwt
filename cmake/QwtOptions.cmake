@@ -7,10 +7,10 @@
 # modify it under the terms of the Qwt License, Version 1.0
 ################################################################
 
-# CMake-Entsprechung zu qwtconfig.pri:
+# Build-Konfiguration von Qwt:
 #
-# Die Liste QWT_CONFIG enthält die gleichen Schalter wie in qwtconfig.pri.
-# Sie kann beim Konfigurieren z.B. so gesetzt werden:
+# Die Liste QWT_CONFIG wählt die zu bauenden Komponenten aus und kann
+# beim Konfigurieren z.B. so gesetzt werden:
 #
 #   cmake -DQWT_CONFIG="QwtDll;QwtPlot;QwtWidgets;QwtExamples" ...
 #
@@ -21,7 +21,7 @@
 
 include(GNUInstallDirs)
 
-# Das bisherige qmake-Standardinstallationsverzeichnis beibehalten.
+# Bisheriges Standardinstallationsverzeichnis beibehalten.
 if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
     if(WIN32)
         set(_qwt_default_prefix "C:/Qwt-${PROJECT_VERSION}-dev")
@@ -57,7 +57,7 @@ if(QT_VERSION_MAJOR GREATER_EQUAL 6)
     set(CMAKE_CXX_STANDARD 17)
 endif()
 
-# Standardkonfiguration, die qwtconfig.pri entspricht.
+# Standardkonfiguration.
 if(NOT DEFINED QWT_CONFIG)
     set(_qwt_default_config
         QwtDll
@@ -90,7 +90,7 @@ if(NOT DEFINED QWT_CONFIG)
     endif()
 
     set(QWT_CONFIG "${_qwt_default_config}" CACHE STRING
-        "Aktivierte Qwt-Komponenten (qmake-äquivalent zu QWT_CONFIG)")
+        "Aktivierte Qwt-Komponenten")
 endif()
 
 # Sowohl Leerzeichen als auch Semikolon/Komma als Trenner akzeptieren.
@@ -99,7 +99,7 @@ string(REPLACE "," ";" _qwt_config_list "${_qwt_config_list}")
 list(REMOVE_ITEM _qwt_config_list "")
 list(REMOVE_DUPLICATES _qwt_config_list)
 
-# Die Umgebungsvariablen aus qwtconfig.pri weiterhin unterstützen.
+# Umgebungsvariablen zum Deaktivieren einzelner Komponenten beachten.
 if(NOT "$ENV{QWT_NO_EXAMPLES}" STREQUAL "")
     list(REMOVE_ITEM _qwt_config_list QwtExamples)
 endif()

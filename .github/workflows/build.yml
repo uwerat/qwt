@@ -170,9 +170,8 @@ jobs:
             QT_PREFIX="$(cygpath -m "$QT_ROOT_DIR")"
 
             # C4275 (nicht exportierte Basisklasse in einer DLL-exportierten
-            # Klasse) wie in der bisherigen qmake-Konfiguration als Fehler
-            # behandeln. CXXFLAGS wird von CMake mit den Plattform-Flags
-            # kombiniert.
+            # Klasse) als Fehler behandeln. CXXFLAGS wird von CMake mit den
+            # Plattform-Flags kombiniert.
             export CXXFLAGS="${CXXFLAGS:+$CXXFLAGS }/we4275"
 
             # Qwt auf Windows ohne QwtDesignerSelfContained konfigurieren,
