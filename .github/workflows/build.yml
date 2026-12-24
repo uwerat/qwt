@@ -166,17 +166,17 @@ jobs:
           )
 
           if [ "$RUNNER_OS" = "Windows" ]; then
-            # CMake erwartet unter Git Bash bevorzugt Vorwärtsschrägstriche.
+            # CMake prefers forward slashes under Git Bash.
             QT_PREFIX="$(cygpath -m "$QT_ROOT_DIR")"
 
-            # C4275 (nicht exportierte Basisklasse in einer DLL-exportierten
-            # Klasse) als Fehler behandeln. CXXFLAGS wird von CMake mit den
-            # Plattform-Flags kombiniert.
-            export CXXFLAGS="${CXXFLAGS:+$CXXFLAGS }/we4275"
+            # Treat C4275 (non-exported base class in a DLL-exported class)
+            # as an error. CMake combines CXXFLAGS with the platform flags.
+            # Use the dash form: Git Bash would turn /we4275 into a path.
+            export CXXFLAGS="${CXXFLAGS:+$CXXFLAGS }-we4275"
 
-            # Qwt auf Windows ohne QwtDesignerSelfContained konfigurieren,
-            # damit die Qwt-Quellen nicht ein zweites Mal ins Designer-Plugin
-            # kompiliert werden.
+            # Configure Qwt on Windows without QwtDesignerSelfContained so
+            # that the Qwt sources are not compiled a second time into the
+            # Designer plugin.
             CMAKE_ARGS+=(
               "-DQWT_CONFIG=QwtDll;QwtPlot;QwtPolar;QwtWidgets;QwtSvg;QwtOpenGL;QwtDesigner;QwtExamples;QwtPlayground;QwtTests"
             )
