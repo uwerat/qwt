@@ -45,22 +45,19 @@ function(qwt_configure_runtime_output_dir relative)
 endfunction()
 
 # Add an example/playground/test application.
-function(qwt_add_application directory target)
+function(qwt_add_application target)
     cmake_parse_arguments(QWT_APP "" "" "SOURCES;HEADERS;RESOURCES;LIBRARIES"
         ${ARGN})
 
     set(_files)
     foreach(_file IN LISTS QWT_APP_SOURCES)
-        list(APPEND _files
-            "${CMAKE_CURRENT_SOURCE_DIR}/${directory}/${_file}")
+        list(APPEND _files "${CMAKE_CURRENT_SOURCE_DIR}/${_file}")
     endforeach()
     foreach(_file IN LISTS QWT_APP_HEADERS)
-        list(APPEND _files
-            "${CMAKE_CURRENT_SOURCE_DIR}/${directory}/${_file}")
+        list(APPEND _files "${CMAKE_CURRENT_SOURCE_DIR}/${_file}")
     endforeach()
     foreach(_file IN LISTS QWT_APP_RESOURCES)
-        list(APPEND _files
-            "${CMAKE_CURRENT_SOURCE_DIR}/${directory}/${_file}")
+        list(APPEND _files "${CMAKE_CURRENT_SOURCE_DIR}/${_file}")
     endforeach()
 
     add_executable(${target} ${_files})

@@ -11,10 +11,5 @@
 
 qwt_configure_runtime_output_dir(tests)
 
-qwt_add_application(splinetest splinetest
-    SOURCES main.cpp
-)
-
-qwt_add_application(splineprof splineprof
-    SOURCES main.cpp
-)
+add_subdirectory(splinetest)
+add_subdirectory(splineprof)

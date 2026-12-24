@@ -8,42 +8,14 @@
 qwt_configure_runtime_output_dir(playground)
 
 if(QWT_ENABLE_PLOT)
-    qwt_add_application(plotmatrix plotmatrix
-        HEADERS PlotMatrix.h
-        SOURCES PlotMatrix.cpp main.cpp
-    )
-
-    qwt_add_application(timescale timescale
-        HEADERS Panel.h Plot.h MainWindow.h
-        SOURCES Panel.cpp Plot.cpp MainWindow.cpp main.cpp
-    )
-
-    qwt_add_application(scaleengine scaleengine
-        HEADERS TransformPlot.h Plot.h MainWindow.h
-        SOURCES TransformPlot.cpp Plot.cpp MainWindow.cpp main.cpp
-    )
-
-    qwt_add_application(rescaler rescaler
-        HEADERS MainWindow.h Plot.h
-        SOURCES MainWindow.cpp Plot.cpp main.cpp
-    )
-
-    qwt_add_application(shapes shapes
-        SOURCES main.cpp
-    )
-
-    qwt_add_application(curvetracker curvetracker
-        HEADERS CurveTracker.h Plot.h
-        SOURCES CurveTracker.cpp Plot.cpp main.cpp
-    )
-
-    qwt_add_application(vectorfield vectorfield
-        SOURCES main.cpp
-    )
-
-    qwt_add_application(symbols symbols
-        SOURCES main.cpp
-    )
+    add_subdirectory(plotmatrix)
+    add_subdirectory(timescale)
+    add_subdirectory(scaleengine)
+    add_subdirectory(rescaler)
+    add_subdirectory(shapes)
+    add_subdirectory(curvetracker)
+    add_subdirectory(vectorfield)
+    add_subdirectory(symbols)
 
     # The SVG examples only need the Qt SVG module, not QwtSvg.
     if(NOT TARGET Qt${QT_VERSION_MAJOR}::Svg)
@@ -51,17 +23,7 @@ if(QWT_ENABLE_PLOT)
     endif()
 
     if(TARGET Qt${QT_VERSION_MAJOR}::Svg)
-        qwt_add_application(svgmap svgmap
-            HEADERS Plot.h
-            SOURCES Plot.cpp main.cpp
-            RESOURCES svgmap.qrc
-            LIBRARIES Qt${QT_VERSION_MAJOR}::Svg
-        )
-
-        qwt_add_application(graphicscale graphicscale
-            HEADERS Canvas.h MainWindow.h
-            SOURCES Canvas.cpp MainWindow.cpp main.cpp
-            LIBRARIES Qt${QT_VERSION_MAJOR}::Svg
-        )
+        add_subdirectory(svgmap)
+        add_subdirectory(graphicscale)
     endif()
 endif()

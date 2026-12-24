@@ -105,9 +105,9 @@ Contains three helper functions:
 - **`qwt_configure_runtime_output_dir(relative)`**: sets the output directory for applications:
   - single-config: `<build>/<relative>/bin`
   - multi-config: `<build>/<relative>/bin` or `bin_debug` for Debug
-- **`qwt_add_application(directory target ...)`**:
+- **`qwt_add_application(target ...)`**:
   - accepts `SOURCES`, `HEADERS`, `RESOURCES`, `LIBRARIES`
-  - builds the paths relative to `<directory>`
+  - builds the file paths relative to the current source directory (the application directory)
   - creates the executable
   - links against `Qwt::Qwt` and the specified additional libraries
   - sets `BUILD_RPATH` to `<build>/lib` on Unix (not macOS) so examples find the built library.
@@ -184,7 +184,7 @@ Builds the Qt Designer plugin `qwt_designer_plugin` as a `MODULE`.
 
 ## `examples/CMakeLists.txt`
 
-Creates the example programs, grouped by requirements:
+Selects the example applications via `add_subdirectory()`; every example directory has its own `CMakeLists.txt` that defines the executable with `qwt_add_application(...)`. Output goes to `<build>/examples/bin`.
 
 - always `qwt_configure_runtime_output_dir(examples)`
 - only with `QwtPlot`: plot examples (animation, barchart, curvedemo, realtime, spectrogram, …)
@@ -192,13 +192,13 @@ Creates the example programs, grouped by requirements:
 - additionally with `QwtPolar`: polardemo, polarspectrogram
 - only with `QwtWidgets` (independent of Plot): sysinfo, radio, dials, controls
 
-Each example is defined via `qwt_add_application(...)` with sources/headers and linked against `Qwt::Qwt`. Output goes to `<build>/examples/bin`.
+Each application `CMakeLists.txt` lists its sources/headers and is linked against `Qwt::Qwt` through `qwt_add_application(...)`.
 
 ---
 
 ## `playground/CMakeLists.txt`
 
-Similar to the examples, but for the playground programs (plotmatrix, timescale, scaleengine, rescaler, shapes, curvetracker, vectorfield, symbols).
+Similar to the examples, but for the playground programs (plotmatrix, timescale, scaleengine, rescaler, shapes, curvetracker, vectorfield, symbols). Each program directory has its own `CMakeLists.txt` and is added via `add_subdirectory()`.
 
 Special case: `svgmap` and `graphicscale` are only built if Qt provides the `Svg` module. For this, `Svg` is looked up separately if needed (independent of `QwtSvg`), and these programs additionally link against `Qt::Svg`.
 
@@ -208,7 +208,7 @@ Output goes to `<build>/playground/bin`.
 
 ## `tests/CMakeLists.txt`
 
-Builds the two test programs `splinetest` and `splineprof` via `qwt_add_application(...)`; output goes to `<build>/tests/bin`. They are currently not registered as CTest tests (`add_test` is missing), so they are only built and can be started directly.
+Adds the two test program directories `splinetest` and `splineprof` via `add_subdirectory()`. Each has its own `CMakeLists.txt` defining the executable with `qwt_add_application(...)`; output goes to `<build>/tests/bin`. They are currently not registered as CTest tests (`add_test` is missing), so they are only built and can be started directly.
 
 ---
 
