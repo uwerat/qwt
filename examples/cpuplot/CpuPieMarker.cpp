@@ -17,11 +17,6 @@ CpuPieMarker::CpuPieMarker()
     setRenderHint( QwtPlotItem::RenderAntialiased, true );
 }
 
-int CpuPieMarker::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotUserItem;
-}
-
 void CpuPieMarker::draw( QPainter* painter,
     const QwtScaleMap&, const QwtScaleMap&,
     const QRectF& rect ) const

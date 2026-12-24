@@ -60,12 +60,6 @@ QwtPlotGraphicItem::~QwtPlotGraphicItem()
 {
 }
 
-//! \return QwtPlotItem::Rtti_PlotGraphic
-int QwtPlotGraphicItem::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotGraphic;
-}
-
 /*!
    Set the graphic to be displayed
 
@@ -126,3 +120,5 @@ void QwtPlotGraphicItem::draw( QPainter* painter,
 
     m_data->graphic.render( painter, r );
 }
+
+#include "moc_qwt_plot_graphicitem.cpp"

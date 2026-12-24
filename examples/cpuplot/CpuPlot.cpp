@@ -43,11 +43,6 @@ namespace
             setZ( 0.0 );
         }
 
-        int rtti() const override
-        {
-            return QwtPlotItem::Rtti_PlotUserItem;
-        }
-
         void draw( QPainter* painter,
             const QwtScaleMap&, const QwtScaleMap& yMap,
             const QRectF& canvasRect ) const override

@@ -25,6 +25,10 @@ class QWT_EXPORT QwtPlotSpectroCurve
     : public QwtPlotSeriesItem
     , public QwtSeriesStore< QwtPoint3D >
 {
+    Q_OBJECT
+
+    Q_PROPERTY( double penWidth READ penWidth WRITE setPenWidth )
+
     using Inherited = QwtPlotSeriesItem;
 
   public:
@@ -41,8 +45,6 @@ class QWT_EXPORT QwtPlotSpectroCurve
     explicit QwtPlotSpectroCurve( const QwtText& title );
 
     ~QwtPlotSpectroCurve() override;
-
-    int rtti() const override;
 
     void setPaintAttribute( PaintAttribute, bool on = true );
     bool testPaintAttribute( PaintAttribute ) const;

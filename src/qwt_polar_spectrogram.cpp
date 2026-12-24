@@ -66,12 +66,6 @@ QwtPolarSpectrogram::~QwtPolarSpectrogram()
 {
 }
 
-//! \return QwtPolarItem::Rtti_PolarSpectrogram
-int QwtPolarSpectrogram::rtti() const
-{
-    return QwtPolarItem::Rtti_PolarSpectrogram;
-}
-
 /*!
    Set the data to be displayed
 
@@ -156,6 +150,30 @@ void QwtPolarSpectrogram::setPaintAttribute( PaintAttribute attribute, bool on )
 bool QwtPolarSpectrogram::testPaintAttribute( PaintAttribute attribute ) const
 {
     return ( m_data->paintAttributes & attribute );
+}
+
+/*!
+   Change all paint attributes
+
+   \param attributes Paint attributes
+   \sa paintAttributes(), setPaintAttribute()
+ */
+void QwtPolarSpectrogram::setPaintAttributes( PaintAttributes attributes )
+{
+    if ( attributes != m_data->paintAttributes )
+    {
+        m_data->paintAttributes = attributes;
+        itemChanged( UpdatePlot );
+    }
+}
+
+/*!
+   \return Paint attributes
+   \sa setPaintAttributes(), testPaintAttribute()
+ */
+QwtPolarSpectrogram::PaintAttributes QwtPolarSpectrogram::paintAttributes() const
+{
+    return m_data->paintAttributes;
 }
 
 /*!
@@ -442,3 +460,5 @@ QwtInterval QwtPolarSpectrogram::boundingInterval( int scaleId ) const
 
     return Inherited::boundingInterval( scaleId );
 }
+
+#include "moc_qwt_polar_spectrogram.cpp"

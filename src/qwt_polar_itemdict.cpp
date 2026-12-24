@@ -79,7 +79,7 @@ QwtPolarItemDict::QwtPolarItemDict()
  */
 QwtPolarItemDict::~QwtPolarItemDict()
 {
-    detachItems( QwtPolarItem::Rtti_PolarItem, m_data->autoDelete );
+    detachItems( m_data->autoDelete );
 }
 
 /*!
@@ -129,23 +129,20 @@ void QwtPolarItemDict::removeItem( QwtPolarItem* item )
 /*!
    Detach items from the dictionary
 
-   \param rtti In case of QwtPolarItem::Rtti_PlotItem detach all items
-               otherwise only those items of the type rtti.
+   \param metaObject If nullptr detach all items, otherwise only items
+                     inheriting metaObject.
    \param autoDelete If true, delete all detached items
  */
-void QwtPolarItemDict::detachItems( int rtti, bool autoDelete )
+void QwtPolarItemDict::detachItems( const QMetaObject* metaObject, bool autoDelete )
 {
-    PrivateData::ItemList list = m_data->itemList;
-    QwtPolarItemIterator it = list.constBegin();
-    while ( it != list.constEnd() )
+    const auto list = m_data->itemList;
+
+    for ( auto* item : list )
     {
-        QwtPolarItem* item = *it;
-
-        ++it; // increment before removing item from the list
-
-        if ( rtti == QwtPolarItem::Rtti_PolarItem || item->rtti() == rtti )
+        if ( metaObject == nullptr || metaObject->cast( item ) )
         {
             item->attach( nullptr );
+
             if ( autoDelete )
                 delete item;
         }
@@ -164,4 +161,30 @@ void QwtPolarItemDict::detachItems( int rtti, bool autoDelete )
 const QwtPolarItemList& QwtPolarItemDict::itemList() const
 {
     return m_data->itemList;
+}
+
+/*!
+   \return List of all attached polar plot items being derived from a
+           specific class
+
+   f.e itemList( &QwtPolarCurve::staticMetaObject ) returns a list with
+   all items being derived from QwtPolarCurve.
+
+   \param metaObject Meta object of an instance derived from QwtPolarItem
+          or a static metaObject
+ */
+QwtPolarItemList QwtPolarItemDict::itemList( const QMetaObject* metaObject ) const
+{
+    if ( metaObject == nullptr )
+        return m_data->itemList;
+
+    QwtPolarItemList list;
+
+    for ( auto* item : m_data->itemList )
+    {
+        if ( metaObject->cast( item ) )
+            list += item;
+    }
+
+    return list;
 }

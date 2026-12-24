@@ -8,6 +8,9 @@
 #include <QwtLegendData>
 #include <QwtText>
 #include <QwtPlotItem>
+#include <QwtPlotMarker>
+#include <QwtPlotZoneItem>
+#include <QwtPlotTradingCurve>
 
 #include <QTreeView>
 #include <QLayout>
@@ -16,6 +19,30 @@
 #include <QItemDelegate>
 #include <QPainter>
 #include <QMargins>
+
+namespace
+{
+    enum ItemType
+    {
+        Curve,
+        Zone,
+        Event
+    };
+
+    ItemType itemType( const QwtPlotItem* plotItem )
+    {
+        if ( qobject_cast< const QwtPlotTradingCurve* >( plotItem ) )
+            return Curve;
+
+        if ( qobject_cast< const QwtPlotZoneItem* >( plotItem ) )
+            return Zone;
+
+        if ( qobject_cast< const QwtPlotMarker* >( plotItem ) )
+            return Event;
+
+        return static_cast< ItemType >( -1 );
+    }
+}
 
 static void qwtRenderBackground( QPainter* painter,
     const QRectF& rect, const QWidget* widget )
@@ -43,10 +70,10 @@ class LegendTreeView : public QTreeView
   public:
     LegendTreeView( Legend* );
 
-    QStandardItem* rootItem( int rtti );
-    QStandardItem* insertRootItem( int rtti );
+    QStandardItem* rootItem( ItemType );
+    QStandardItem* insertRootItem( ItemType );
 
-    QList< QStandardItem* > itemList( const QwtPlotItem* );
+    QStandardItem* childItem( const QwtPlotItem* );
 
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override;
@@ -70,81 +97,75 @@ LegendTreeView::LegendTreeView( Legend* legend )
     setItemDelegate( new QItemDelegate( this ) );
 }
 
-QStandardItem* LegendTreeView::rootItem( int rtti )
+QStandardItem* LegendTreeView::rootItem( ItemType itemType )
 {
-    QStandardItemModel* mdl =
-        qobject_cast< QStandardItemModel* >( model() );
+    auto* mdl = qobject_cast< QStandardItemModel* >( model() );
 
     for ( int row = 0; row < mdl->rowCount(); row++ )
     {
-        QStandardItem* item = mdl->item( row );
-        if ( item->data() == rtti )
+        auto* item = mdl->item( row );
+        if ( item->data() == itemType )
             return item;
     }
 
     return nullptr;
 }
 
-QList< QStandardItem* > LegendTreeView::itemList(
-    const QwtPlotItem* plotItem )
+QStandardItem* LegendTreeView::childItem( const QwtPlotItem* plotItem )
 {
-    QList< QStandardItem* > itemList;
-
-    const QStandardItem* rootItem = this->rootItem( plotItem->rtti() );
-    if ( rootItem )
+    if ( const auto* rootItem = this->rootItem( itemType( plotItem ) ) )
     {
         for ( int i = 0; i < rootItem->rowCount(); i++ )
         {
-            QStandardItem* item = rootItem->child( i );
+            auto* treeItem = rootItem->child( i );
 
-            const QVariant key = item->data();
+            const QVariant key = treeItem->data();
 
             if ( key.canConvert< qlonglong >() )
             {
                 const qlonglong ptr = key.value< qlonglong >();
                 if ( ptr == qlonglong( plotItem ) )
-                    itemList += item;
+                    return treeItem;
             }
         }
     }
 
-    return itemList;
+    return nullptr;
 }
 
-QStandardItem* LegendTreeView::insertRootItem( int rtti )
+QStandardItem* LegendTreeView::insertRootItem( ItemType itemType )
 {
-    QStandardItem* item = new QStandardItem();
-    item->setEditable( false );
-    item->setData( rtti );
+    auto* treeItem = new QStandardItem();
+    treeItem->setEditable( false );
+    treeItem->setData( itemType );
 
-    switch( rtti )
+    switch( itemType )
     {
-        case QwtPlotItem::Rtti_PlotTradingCurve:
+        case Curve:
         {
-            item->setText( "Curves" );
+            treeItem->setText( "Curves" );
             break;
         }
-        case QwtPlotItem::Rtti_PlotZone:
+        case Zone:
         {
-            item->setText( "Zones" );
+            treeItem->setText( "Zones" );
             break;
         }
-        case QwtPlotItem::Rtti_PlotMarker:
+        case Event:
         {
-            item->setText( "Events" );
+            treeItem->setText( "Events" );
             break;
         }
         default:
             break;
     }
 
-    QStandardItemModel* mdl =
-        qobject_cast< QStandardItemModel* >( model() );
+    auto* mdl = qobject_cast< QStandardItemModel* >( model() );
 
-    mdl->appendRow( item );
+    mdl->appendRow( treeItem );
     setExpanded( mdl->index( mdl->rowCount() - 1, 0 ), true );
 
-    return item;
+    return treeItem;
 }
 
 QSize LegendTreeView::minimumSizeHint() const
@@ -167,7 +188,7 @@ QSize LegendTreeView::sizeHint() const
 
     for ( int row = 0; row < mdl->rowCount(); row++ )
     {
-        const QStandardItem* rootItem = mdl->item( row );
+        const auto* rootItem = mdl->item( row );
 
         int wRow = 0;
         for ( int i = 0; i < rootItem->rowCount(); i++ )
@@ -278,37 +299,31 @@ int Legend::scrollExtent( Qt::Orientation orientation ) const
 void Legend::updateLegend( const QVariant& itemInfo,
     const QList< QwtLegendData >& legendData )
 {
-    QwtPlotItem* plotItem = qvariant_cast< QwtPlotItem* >( itemInfo );
+    auto* plotItem = qvariant_cast< QwtPlotItem* >( itemInfo );
+    const auto itemType = ::itemType( plotItem );
 
-    QStandardItem* rootItem = m_treeView->rootItem( plotItem->rtti() );
-    QList< QStandardItem* > itemList = m_treeView->itemList( plotItem );
+    auto* rootItem = m_treeView->rootItem( itemType );
 
-    while ( itemList.size() > legendData.size() )
+    if ( rootItem )
     {
-        QStandardItem* item = itemList.takeLast();
-        rootItem->removeRow( item->row() );
+        if ( auto item = m_treeView->childItem( plotItem ) )
+            rootItem->removeRow( item->row() );
     }
 
     if ( !legendData.isEmpty() )
     {
         if ( rootItem == nullptr )
-            rootItem = m_treeView->insertRootItem( plotItem->rtti() );
+            rootItem = m_treeView->insertRootItem( itemType );
 
-        while ( itemList.size() < legendData.size() )
-        {
-            QStandardItem* item = new QStandardItem();
-            item->setEditable( false );
-            item->setData( qlonglong( plotItem ) );
-            item->setCheckable( true );
-            item->setCheckState( plotItem->isVisible() ?
-                Qt::Checked : Qt::Unchecked );
+        auto item = new QStandardItem();
+        item->setEditable( false );
+        item->setData( qlonglong( plotItem ) );
+        item->setCheckable( true );
+        item->setCheckState( plotItem->isVisible() ?
+            Qt::Checked : Qt::Unchecked );
 
-            itemList += item;
-            rootItem->appendRow( item );
-        }
-
-        for ( int i = 0; i < itemList.size(); i++ )
-            updateItem( itemList[i], legendData[i] );
+        rootItem->appendRow( item );
+        updateItem( item, legendData[0] );
     }
     else
     {

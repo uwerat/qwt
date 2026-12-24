@@ -62,12 +62,6 @@ void QwtPlotBarChart::getCanvasMarginHint( const QwtScaleMap& xMap,
         orientation(), dataSize(), dataRect(), left, top, right, bottom );
 }
 
-//! \return QwtPlotItem::Rtti_PlotBarChart
-int QwtPlotBarChart::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotBarChart;
-}
-
 /*!
    Initialize data with an array of points
 
@@ -477,3 +471,5 @@ QwtGraphic QwtPlotBarChart::legendIcon(
 
     return icon;
 }
+
+#include "moc_qwt_plot_barchart.cpp"

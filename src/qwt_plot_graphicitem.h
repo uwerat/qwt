@@ -29,6 +29,10 @@
 
 class QWT_EXPORT QwtPlotGraphicItem : public QwtPlotItem
 {
+    Q_OBJECT
+
+    Q_PROPERTY( QwtGraphic graphic READ graphic )
+
     using Inherited = QwtPlotItem;
 
   public:
@@ -44,8 +48,6 @@ class QWT_EXPORT QwtPlotGraphicItem : public QwtPlotItem
 
     void draw( QPainter*, const QwtScaleMap& xMap, const QwtScaleMap& yMap,
         const QRectF& canvasRect ) const override;
-
-    int rtti() const override;
 
   private:
     class PrivateData;

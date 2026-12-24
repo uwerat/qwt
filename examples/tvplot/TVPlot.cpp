@@ -78,7 +78,7 @@ TVPlot::TVPlot( QWidget* parent )
 
     replot(); // creating the legend items
 
-    const auto items = itemList( QwtPlotItem::Rtti_PlotHistogram );
+    const auto items = itemList< QwtPlotHistogram >();
     for ( int i = 0; i < items.size(); i++ )
     {
         auto* item = items[i];
@@ -134,11 +134,10 @@ void TVPlot::exportPlot()
 
 void TVPlot::setMode( int mode )
 {
-    const auto items = itemList( QwtPlotItem::Rtti_PlotHistogram );
+    const auto items = itemList< QwtPlotHistogram >();
 
-    for ( auto* item : items )
+    for ( auto* histogram : items )
     {
-        auto* histogram = static_cast< QwtPlotHistogram* >( item );
         if ( mode < 3 )
         {
             histogram->setStyle( static_cast< QwtPlotHistogram::HistogramStyle >( mode ) );

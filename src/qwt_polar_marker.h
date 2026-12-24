@@ -37,13 +37,17 @@ class QwtSymbol;
  */
 class QWT_EXPORT QwtPolarMarker : public QwtPolarItem
 {
+    Q_OBJECT
+
+    Q_PROPERTY( QwtPointPolar position READ position WRITE setPosition )
+    Q_PROPERTY( QwtText label READ label WRITE setLabel )
+    Q_PROPERTY( Qt::Alignment labelAlignment READ labelAlignment WRITE setLabelAlignment )
+
     using Inherited = QwtPolarItem;
 
   public:
     explicit QwtPolarMarker();
     ~QwtPolarMarker() override;
-
-    int rtti() const override;
 
     void setPosition( const QwtPointPolar& );
     QwtPointPolar position() const;

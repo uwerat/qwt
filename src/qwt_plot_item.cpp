@@ -108,23 +108,6 @@ void QwtPlotItem::detach()
     attach( nullptr );
 }
 
-/*!
-   Return rtti for the specific class represented. QwtPlotItem is simply
-   a virtual interface class, and base classes will implement this method
-   with specific rtti values so a user can differentiate them.
-
-   The rtti value is useful for environments, where the
-   runtime type information is disabled and it is not possible
-   to do a dynamic_cast<...>.
-
-   \return rtti value
-   \sa RttiValues
- */
-int QwtPlotItem::rtti() const
-{
-    return Rtti_PlotItem;
-}
-
 //! Return attached plot
 QwtPlot* QwtPlotItem::plot() const
 {
@@ -711,3 +694,5 @@ QRectF QwtPlotItem::paintRect( const QwtScaleMap& xMap,
 
     return rect;
 }
+
+#include "moc_qwt_plot_item.cpp"

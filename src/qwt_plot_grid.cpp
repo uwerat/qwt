@@ -50,12 +50,6 @@ QwtPlotGrid::~QwtPlotGrid()
 {
 }
 
-//! \return QwtPlotItem::Rtti_PlotGrid
-int QwtPlotGrid::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotGrid;
-}
-
 /*!
    \brief Enable or disable vertical grid lines
    \param on Enable (true) or disable
@@ -370,3 +364,5 @@ void QwtPlotGrid::updateScaleDiv( const QwtScaleDiv& xScaleDiv,
     setXDiv( xScaleDiv );
     setYDiv( yScaleDiv );
 }
+
+#include "moc_qwt_plot_grid.cpp"

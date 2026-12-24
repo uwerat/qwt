@@ -40,13 +40,20 @@ class QWT_EXPORT QwtPlotTradingCurve
     : public QwtPlotSeriesItem
     , public QwtSeriesStore< QwtOHLCSample >
 {
+    Q_OBJECT
+
+    Q_PROPERTY( SymbolStyle symbolStyle READ symbolStyle WRITE setSymbolStyle )
+    Q_PROPERTY( double symbolExtent READ symbolExtent WRITE setSymbolExtent )
+    Q_PROPERTY( double minSymbolWidth READ minSymbolWidth WRITE setMinSymbolWidth )
+    Q_PROPERTY( double maxSymbolWidth READ maxSymbolWidth WRITE setMaxSymbolWidth )
+
     using Inherited = QwtPlotSeriesItem;
 
   public:
     /*!
         \brief Symbol styles.
 
-        The default setting is CandleStick.
+        The default setting is QwtPlotTradingCurve::CandleStick.
         \sa setSymbolStyle(), symbolStyle()
      */
     enum SymbolStyle
@@ -79,6 +86,7 @@ class QWT_EXPORT QwtPlotTradingCurve
          */
         UserSymbol = 100
     };
+    Q_ENUM( SymbolStyle )
 
     /*!
         \brief Direction of a price movement
@@ -108,8 +116,6 @@ class QWT_EXPORT QwtPlotTradingCurve
     explicit QwtPlotTradingCurve( const QwtText& title );
 
     ~QwtPlotTradingCurve() override;
-
-    int rtti() const override;
 
     void setPaintAttribute( PaintAttribute, bool on = true );
     bool testPaintAttribute( PaintAttribute ) const;

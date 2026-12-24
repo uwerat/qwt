@@ -7,6 +7,7 @@
 #include "Plot.h"
 #include "TransformPlot.h"
 
+#include <QwtPlotCurve>
 #include <QwtTransform>
 #include <QwtMath>
 
@@ -115,8 +116,7 @@ MainWindow::MainWindow( QWidget* parent ):
     m_transformPlot->insertTransformation( "At 400",
         QColor( "Crimson" ), new TransformPos( 400.0, 100.0, 1.4 ) );
 
-    const QwtPlotItemList curves =
-        m_transformPlot->itemList( QwtPlotItem::Rtti_PlotCurve );
+    const auto curves = m_transformPlot->itemList< QwtPlotCurve >();
     if ( !curves.isEmpty() )
         m_transformPlot->setLegendChecked( curves[ 2 ] );
 

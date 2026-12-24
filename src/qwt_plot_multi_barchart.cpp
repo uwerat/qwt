@@ -74,12 +74,6 @@ void QwtPlotMultiBarChart::getCanvasMarginHint( const QwtScaleMap& xMap,
         orientation(), dataSize(), dataRect(), left, top, right, bottom );
 }
 
-//! \return QwtPlotItem::Rtti_PlotBarChart
-int QwtPlotMultiBarChart::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotMultiBarChart;
-}
-
 /*!
    Initialize data with an array of samples.
    \param samples Vector of points
@@ -732,3 +726,5 @@ QwtGraphic QwtPlotMultiBarChart::legendIcon( int index,
     return icon;
 }
 
+
+#include "moc_qwt_plot_multi_barchart.cpp"

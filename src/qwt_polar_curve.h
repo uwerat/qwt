@@ -31,6 +31,12 @@ class QwtCurveFitter;
 
 class QWT_EXPORT QwtPolarCurve : public QwtPolarItem
 {
+    Q_OBJECT
+
+    Q_PROPERTY( QPen pen READ pen WRITE setPen )
+    Q_PROPERTY( CurveStyle style READ style WRITE setStyle )
+    Q_PROPERTY( LegendAttributes legendAttributes READ legendAttributes WRITE setLegendAttributes )
+
     using Inherited = QwtPolarItem;
 
   public:
@@ -53,6 +59,7 @@ class QWT_EXPORT QwtPolarCurve : public QwtPolarItem
         //! Values > 100 are reserved for user specific curve styles
         UserCurve = 100
     };
+    Q_ENUM( CurveStyle )
 
     /*!
         \brief Attributes how to represent the curve on the legend
@@ -77,16 +84,18 @@ class QWT_EXPORT QwtPolarCurve : public QwtPolarItem
     };
 
     Q_DECLARE_FLAGS( LegendAttributes, LegendAttribute )
+    Q_FLAG( LegendAttributes )
 
     explicit QwtPolarCurve( const QString& title = QString() );
     explicit QwtPolarCurve( const QwtText& title );
 
     ~QwtPolarCurve() override;
 
-    int rtti() const override;
-
     void setLegendAttribute( LegendAttribute, bool on = true );
     bool testLegendAttribute( LegendAttribute ) const;
+
+    void setLegendAttributes( LegendAttributes );
+    LegendAttributes legendAttributes() const;
 
     void setData( QwtSeriesData< QwtPointPolar >* data );
     inline const QwtSeriesData< QwtPointPolar >* data() const;

@@ -63,12 +63,6 @@ QwtPlotMarker::~QwtPlotMarker()
 {
 }
 
-//! \return QwtPlotItem::Rtti_PlotMarker
-int QwtPlotMarker::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotMarker;
-}
-
 //! Return Value
 QPointF QwtPlotMarker::value() const
 {
@@ -607,3 +601,5 @@ QwtGraphic QwtPlotMarker::legendIcon( int index, const QSizeF& size ) const
     return icon;
 }
 
+
+#include "moc_qwt_plot_marker.cpp"

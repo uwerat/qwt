@@ -90,12 +90,6 @@ QwtPlotTextLabel::~QwtPlotTextLabel()
 {
 }
 
-//! \return QwtPlotItem::Rtti_PlotTextLabel
-int QwtPlotTextLabel::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotTextLabel;
-}
-
 /*!
    Set the text
 
@@ -259,3 +253,5 @@ void QwtPlotTextLabel::invalidateCache()
 {
     m_data->pixmap = QPixmap();
 }
+
+#include "moc_qwt_plot_textlabel.cpp"

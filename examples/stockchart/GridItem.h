@@ -23,8 +23,6 @@ class GridItem : public QwtPlotItem
     explicit GridItem();
     ~GridItem() override;
 
-    int rtti() const override;
-
     void setGridAttribute( GridAttribute, bool on = true );
     bool testGridAttribute( GridAttribute ) const;
 

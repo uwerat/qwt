@@ -86,12 +86,6 @@ QwtPlotScaleItem::~QwtPlotScaleItem()
 {
 }
 
-//! \return QwtPlotItem::Rtti_PlotScale
-int QwtPlotScaleItem::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotScale;
-}
-
 /*!
    \brief Assign a scale division
 
@@ -475,3 +469,5 @@ void QwtPlotScaleItem::updateScaleDiv( const QwtScaleDiv& xScaleDiv,
         }
     }
 }
+
+#include "moc_qwt_plot_scaleitem.cpp"

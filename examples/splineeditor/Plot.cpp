@@ -497,11 +497,9 @@ void Plot::showCurve( QwtPlotItem* item, bool on )
 
 void Plot::setClosed( bool on )
 {
-    const auto curves = itemList( QwtPlotItem::Rtti_PlotCurve );
-    for ( auto* item : curves )
+    const auto curves = itemList< QwtPlotCurve >();
+    for ( auto* curve : curves )
     {
-        auto* curve = dynamic_cast< QwtPlotCurve* >( item );
-
         SplineFitter* fitter = dynamic_cast< SplineFitter* >( curve->curveFitter() );
         if ( fitter )
             fitter->setClosing( on );
@@ -512,11 +510,9 @@ void Plot::setClosed( bool on )
 
 void Plot::setBoundaryCondition( const QString& condition )
 {
-    const auto curves = itemList( QwtPlotItem::Rtti_PlotCurve );
-    for ( auto* item : curves )
+    const auto curves = itemList< QwtPlotCurve >();
+    for ( auto* curve : curves )
     {
-        auto* curve = dynamic_cast< QwtPlotCurve* >( item );
-
         SplineFitter* fitter = dynamic_cast< SplineFitter* >( curve->curveFitter() );
         if ( fitter )
             fitter->setBoundaryCondition( condition );
@@ -527,11 +523,9 @@ void Plot::setBoundaryCondition( const QString& condition )
 
 void Plot::setParametric( const QString& parameterType )
 {
-    const auto curves = itemList( QwtPlotItem::Rtti_PlotCurve );
-    for ( auto* item : curves )
+    const auto curves = itemList< QwtPlotCurve >();
+    for ( auto* curve : curves )
     {
-        auto* curve = static_cast< QwtPlotCurve* >( item );
-
         SplineFitter* fitter = dynamic_cast< SplineFitter* >( curve->curveFitter() );
         if ( fitter )
             fitter->setParametric( parameterType );
@@ -546,11 +540,10 @@ void Plot::setOverlaying( bool on )
     for ( qwtsizetype i = 0; i < m_curve->dataSize(); i++ )
         points += m_curve->sample( i );
 
-    const auto curves = itemList( QwtPlotItem::Rtti_PlotCurve );
+    const auto curves = itemList< QwtPlotCurve >();
 
-    for ( auto* item : curves )
+    for ( auto* curve : curves )
     {
-        auto* curve = static_cast< QwtPlotCurve* >( item );
         if ( curve == m_curve )
             continue;
 

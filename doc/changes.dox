@@ -22,6 +22,21 @@ With Qt 4 support removed, the code base now makes use of C++11.
 
 \subsection qwt_changes_640_changed Changed APIs
 
+- QwtPlotItem/QwtPolarItem
+
+  Items inherit QObject and use the Qt meta-object
+  system. Their attributes are exposed as Q_PROPERTY without NOTIFY signals
+
+  The homebrew runtime type information ( rtti()/RttiValues ) has been removed.
+  Use qobject_cast or QMetaObject for type queries instead.
+
+  itemChanged() and legendChanged() were unified into
+  itemChanged( UpdateFlags ).
+
+- QwtPlotDict and QwtPolarItemDict provide typed item lists via itemList<T>()
+  and detachItems<T>(). User-defined item classes need Q_OBJECT to work with
+  qobject_cast and the typed item list functions.
+
 - The QwtDate classes have been migrated to QTimeZone, significantly changing
   the QwtDate API.
 
@@ -29,9 +44,6 @@ With Qt 4 support removed, the code base now makes use of C++11.
 
 - QwtPlotAbstractBarChart has been replaced by QwtPlotBarChartLayout, a mixin
   used by QwtPlotBarChart and QwtPlotMultiBarChart.
-
-- QwtPlotItem/QwtPolarItem: itemChanged() and legendChanged() were unified into
-  itemChanged( UpdateFlags ).
 
 - QwtPlotTradingCurve allows different symbol pens for Increasing/Decreasing directions
 

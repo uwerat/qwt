@@ -113,12 +113,6 @@ QwtPlotSpectrogram::~QwtPlotSpectrogram()
 {
 }
 
-//! \return QwtPlotItem::Rtti_PlotSpectrogram
-int QwtPlotSpectrogram::rtti() const
-{
-    return QwtPlotItem::Rtti_PlotSpectrogram;
-}
-
 /*!
    The display mode controls how the raster data will be represented.
 
@@ -151,6 +145,24 @@ void QwtPlotSpectrogram::setDisplayMode( DisplayMode mode, bool on )
 bool QwtPlotSpectrogram::testDisplayMode( DisplayMode mode ) const
 {
     return ( m_data->displayMode & mode );
+}
+
+/*!
+    Set the display modes
+ */
+void QwtPlotSpectrogram::setDisplayModes( DisplayModes modes )
+{
+    if ( modes != m_data->displayMode )
+    {
+        m_data->displayMode = modes;
+        itemChanged( UpdatePlot | UpdateLegend );
+    }
+}
+
+//! \return Display modes
+QwtPlotSpectrogram::DisplayModes QwtPlotSpectrogram::displayModes() const
+{
+    return m_data->displayMode;
 }
 
 /*!
@@ -756,3 +768,5 @@ void QwtPlotSpectrogram::draw( QPainter* painter,
         }
     }
 }
+
+#include "moc_qwt_plot_spectrogram.cpp"
