@@ -1,0 +1,206 @@
+################################################################
+# Qwt Widget Library
+# Copyright (C) 1997   Josef Wilgen
+# Copyright (C) 2002   Uwe Rathmann
+#
+# This library is free software; you can redistribute it and/or
+# modify it under the terms of the Qwt License, Version 1.0
+################################################################
+
+# Weiterleitungsheader (Klasse -> qwt_*.h) entsprechend classincludes.pro.
+
+set(_qwt_classincludes_dir "${PROJECT_SOURCE_DIR}/classincludes")
+
+set(QWT_CLASS_HEADERS
+    "${_qwt_classincludes_dir}/QwtAbstractScaleDraw"
+    "${_qwt_classincludes_dir}/QwtAlphaColorMap"
+    "${_qwt_classincludes_dir}/QwtAxis"
+    "${_qwt_classincludes_dir}/QwtAxisId"
+    "${_qwt_classincludes_dir}/QwtBezier"
+    "${_qwt_classincludes_dir}/QwtClipper"
+    "${_qwt_classincludes_dir}/QwtColorMap"
+    "${_qwt_classincludes_dir}/QwtColumnRect"
+    "${_qwt_classincludes_dir}/QwtColumnSymbol"
+    "${_qwt_classincludes_dir}/QwtDate"
+    "${_qwt_classincludes_dir}/QwtDateScaleDraw"
+    "${_qwt_classincludes_dir}/QwtDateScaleEngine"
+    "${_qwt_classincludes_dir}/QwtDynGridLayout"
+    "${_qwt_classincludes_dir}/QwtGlobal"
+    "${_qwt_classincludes_dir}/QwtGraphic"
+    "${_qwt_classincludes_dir}/QwtHueColorMap"
+    "${_qwt_classincludes_dir}/QwtInterval"
+    "${_qwt_classincludes_dir}/QwtIntervalSymbol"
+    "${_qwt_classincludes_dir}/QwtLinearColorMap"
+    "${_qwt_classincludes_dir}/QwtLinearScaleEngine"
+    "${_qwt_classincludes_dir}/QwtLogScaleEngine"
+    "${_qwt_classincludes_dir}/QwtLogTransform"
+    "${_qwt_classincludes_dir}/QwtMagnifier"
+    "${_qwt_classincludes_dir}/QwtMath"
+    "${_qwt_classincludes_dir}/QwtNullPaintDevice"
+    "${_qwt_classincludes_dir}/QwtNullTransform"
+    "${_qwt_classincludes_dir}/QwtPainter"
+    "${_qwt_classincludes_dir}/QwtPainterCommand"
+    "${_qwt_classincludes_dir}/QwtPanner"
+    "${_qwt_classincludes_dir}/QwtPicker"
+    "${_qwt_classincludes_dir}/QwtPickerClickPointMachine"
+    "${_qwt_classincludes_dir}/QwtPickerClickRectMachine"
+    "${_qwt_classincludes_dir}/QwtPickerDragLineMachine"
+    "${_qwt_classincludes_dir}/QwtPickerDragPointMachine"
+    "${_qwt_classincludes_dir}/QwtPickerDragRectMachine"
+    "${_qwt_classincludes_dir}/QwtPickerMachine"
+    "${_qwt_classincludes_dir}/QwtPickerPolygonMachine"
+    "${_qwt_classincludes_dir}/QwtPickerTrackerMachine"
+    "${_qwt_classincludes_dir}/QwtPixelMatrix"
+    "${_qwt_classincludes_dir}/QwtPlainTextEngine"
+    "${_qwt_classincludes_dir}/QwtPoint3D"
+    "${_qwt_classincludes_dir}/QwtPointPolar"
+    "${_qwt_classincludes_dir}/QwtPowerTransform"
+    "${_qwt_classincludes_dir}/QwtRichTextEngine"
+    "${_qwt_classincludes_dir}/QwtRoundScaleDraw"
+    "${_qwt_classincludes_dir}/QwtSaturationValueColorMap"
+    "${_qwt_classincludes_dir}/QwtScaleArithmetic"
+    "${_qwt_classincludes_dir}/QwtScaleDiv"
+    "${_qwt_classincludes_dir}/QwtScaleDraw"
+    "${_qwt_classincludes_dir}/QwtScaleEngine"
+    "${_qwt_classincludes_dir}/QwtScaleMap"
+    "${_qwt_classincludes_dir}/QwtSimpleCompassRose"
+    "${_qwt_classincludes_dir}/QwtSplineBasis"
+    "${_qwt_classincludes_dir}/QwtSpline"
+    "${_qwt_classincludes_dir}/QwtSplineC1"
+    "${_qwt_classincludes_dir}/QwtSplineC2"
+    "${_qwt_classincludes_dir}/QwtSplineCubic"
+    "${_qwt_classincludes_dir}/QwtSplineG1"
+    "${_qwt_classincludes_dir}/QwtSplineInterpolating"
+    "${_qwt_classincludes_dir}/QwtSplineLocal"
+    "${_qwt_classincludes_dir}/QwtSplineParameter"
+    "${_qwt_classincludes_dir}/QwtSplineParametrization"
+    "${_qwt_classincludes_dir}/QwtSplinePleasing"
+    "${_qwt_classincludes_dir}/QwtSplinePolynomial"
+    "${_qwt_classincludes_dir}/QwtSymbol"
+    "${_qwt_classincludes_dir}/QwtSystemClock"
+    "${_qwt_classincludes_dir}/QwtText"
+    "${_qwt_classincludes_dir}/QwtTextEngine"
+    "${_qwt_classincludes_dir}/QwtTextLabel"
+    "${_qwt_classincludes_dir}/QwtTransform"
+    "${_qwt_classincludes_dir}/QwtWidgetOverlay"
+)
+
+if(QWT_ENABLE_PLOT)
+    list(APPEND QWT_CLASS_HEADERS
+        "${_qwt_classincludes_dir}/QwtAbstractLegend"
+        "${_qwt_classincludes_dir}/QwtCurveFitter"
+        "${_qwt_classincludes_dir}/QwtEventPattern"
+        "${_qwt_classincludes_dir}/QwtIntervalSample"
+        "${_qwt_classincludes_dir}/QwtLegend"
+        "${_qwt_classincludes_dir}/QwtLegendData"
+        "${_qwt_classincludes_dir}/QwtLegendLabel"
+        "${_qwt_classincludes_dir}/QwtPointMapper"
+        "${_qwt_classincludes_dir}/QwtMatrixRasterData"
+        "${_qwt_classincludes_dir}/QwtOHLCSample"
+        "${_qwt_classincludes_dir}/QwtPlot"
+        "${_qwt_classincludes_dir}/QwtPlotAbstractCanvas"
+        "${_qwt_classincludes_dir}/QwtPlotBarChart"
+        "${_qwt_classincludes_dir}/QwtPlotCanvas"
+        "${_qwt_classincludes_dir}/QwtPlotCurve"
+        "${_qwt_classincludes_dir}/QwtPlotDict"
+        "${_qwt_classincludes_dir}/QwtPlotDirectPainter"
+        "${_qwt_classincludes_dir}/QwtPlotGraphicItem"
+        "${_qwt_classincludes_dir}/QwtPlotGrid"
+        "${_qwt_classincludes_dir}/QwtPlotHistogram"
+        "${_qwt_classincludes_dir}/QwtPlotIntervalCurve"
+        "${_qwt_classincludes_dir}/QwtPlotItem"
+        "${_qwt_classincludes_dir}/QwtPlotLayout"
+        "${_qwt_classincludes_dir}/QwtPlotLegendItem"
+        "${_qwt_classincludes_dir}/QwtPlotMagnifier"
+        "${_qwt_classincludes_dir}/QwtPlotMarker"
+        "${_qwt_classincludes_dir}/QwtPlotMultiBarChart"
+        "${_qwt_classincludes_dir}/QwtPlotPanner"
+        "${_qwt_classincludes_dir}/QwtPlotPicker"
+        "${_qwt_classincludes_dir}/QwtPlotRasterItem"
+        "${_qwt_classincludes_dir}/QwtPlotRenderer"
+        "${_qwt_classincludes_dir}/QwtPlotRescaler"
+        "${_qwt_classincludes_dir}/QwtPlotScaleItem"
+        "${_qwt_classincludes_dir}/QwtPlotSeriesItem"
+        "${_qwt_classincludes_dir}/QwtPlotShapeItem"
+        "${_qwt_classincludes_dir}/QwtPlotSpectroCurve"
+        "${_qwt_classincludes_dir}/QwtPlotSpectrogram"
+        "${_qwt_classincludes_dir}/QwtPlotTextLabel"
+        "${_qwt_classincludes_dir}/QwtPlotTradingCurve"
+        "${_qwt_classincludes_dir}/QwtPlotVectorField"
+        "${_qwt_classincludes_dir}/QwtPlotZoneItem"
+        "${_qwt_classincludes_dir}/QwtPlotZoomer"
+        "${_qwt_classincludes_dir}/QwtScaleWidget"
+        "${_qwt_classincludes_dir}/QwtRasterData"
+        "${_qwt_classincludes_dir}/QwtSeriesData"
+        "${_qwt_classincludes_dir}/QwtSetSample"
+        "${_qwt_classincludes_dir}/QwtSamplingThread"
+        "${_qwt_classincludes_dir}/QwtSplineCurveFitter"
+        "${_qwt_classincludes_dir}/QwtWeedingCurveFitter"
+        "${_qwt_classincludes_dir}/QwtIntervalSeriesData"
+        "${_qwt_classincludes_dir}/QwtPoint3DSeriesData"
+        "${_qwt_classincludes_dir}/QwtPointSeriesData"
+        "${_qwt_classincludes_dir}/QwtSetSeriesData"
+        "${_qwt_classincludes_dir}/QwtSyntheticPointData"
+        "${_qwt_classincludes_dir}/QwtPointArrayData"
+        "${_qwt_classincludes_dir}/QwtTradingChartData"
+        "${_qwt_classincludes_dir}/QwtVectorFieldSymbol"
+        "${_qwt_classincludes_dir}/QwtVectorFieldArrow"
+        "${_qwt_classincludes_dir}/QwtVectorFieldThinArrow"
+        "${_qwt_classincludes_dir}/QwtVectorFieldData"
+        "${_qwt_classincludes_dir}/QwtVectorFieldSample"
+        "${_qwt_classincludes_dir}/QwtCPointerData"
+    )
+
+    if(QWT_ENABLE_POLAR)
+        list(APPEND QWT_CLASS_HEADERS
+            "${_qwt_classincludes_dir}/QwtPolarCanvas"
+            "${_qwt_classincludes_dir}/QwtPolarCurve"
+            "${_qwt_classincludes_dir}/QwtPolarFitter"
+            "${_qwt_classincludes_dir}/QwtPolarGrid"
+            "${_qwt_classincludes_dir}/QwtPolarItem"
+            "${_qwt_classincludes_dir}/QwtPolarItemDict"
+            "${_qwt_classincludes_dir}/QwtPolarLayout"
+            "${_qwt_classincludes_dir}/QwtPolarMagnifier"
+            "${_qwt_classincludes_dir}/QwtPolarMarker"
+            "${_qwt_classincludes_dir}/QwtPolarPanner"
+            "${_qwt_classincludes_dir}/QwtPolarPicker"
+            "${_qwt_classincludes_dir}/QwtPolarPlot"
+            "${_qwt_classincludes_dir}/QwtPolarRenderer"
+            "${_qwt_classincludes_dir}/QwtPolarSpectrogram"
+        )
+    endif()
+endif()
+
+if(QWT_ENABLE_PLOT AND QWT_ENABLE_OPENGL)
+    list(APPEND QWT_CLASS_HEADERS
+        "${_qwt_classincludes_dir}/QwtPlotOpenGLCanvas"
+    )
+endif()
+
+if(QWT_ENABLE_WIDGETS)
+    list(APPEND QWT_CLASS_HEADERS
+        "${_qwt_classincludes_dir}/QwtAbstractSlider"
+        "${_qwt_classincludes_dir}/QwtAbstractScale"
+        "${_qwt_classincludes_dir}/QwtArrowButton"
+        "${_qwt_classincludes_dir}/QwtAnalogClock"
+        "${_qwt_classincludes_dir}/QwtCompass"
+        "${_qwt_classincludes_dir}/QwtCompassMagnetNeedle"
+        "${_qwt_classincludes_dir}/QwtCompassRose"
+        "${_qwt_classincludes_dir}/QwtCompassScaleDraw"
+        "${_qwt_classincludes_dir}/QwtCompassWindArrow"
+        "${_qwt_classincludes_dir}/QwtCounter"
+        "${_qwt_classincludes_dir}/QwtDial"
+        "${_qwt_classincludes_dir}/QwtDialNeedle"
+        "${_qwt_classincludes_dir}/QwtDialSimpleNeedle"
+        "${_qwt_classincludes_dir}/QwtKnob"
+        "${_qwt_classincludes_dir}/QwtSlider"
+        "${_qwt_classincludes_dir}/QwtThermo"
+        "${_qwt_classincludes_dir}/QwtWheel"
+    )
+endif()
+
+if(QWT_ENABLE_PLOT AND QWT_ENABLE_SVG)
+    list(APPEND QWT_CLASS_HEADERS
+        "${_qwt_classincludes_dir}/QwtPlotSvgItem"
+    )
+endif()

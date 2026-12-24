@@ -1,0 +1,11 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+exec_prefix=${prefix}
+libdir=@QWT_PKGCONFIG_LIBDIR@
+includedir=@QWT_PKGCONFIG_INCLUDEDIR@
+
+Name: Qwt6
+Description: Qt Widgets for Technical Applications
+Version: @PROJECT_VERSION@
+Libs: -L${libdir} -lqwt
+Cflags: -I${includedir}
+Requires: @QWT_PKGCONFIG_REQUIRES@
