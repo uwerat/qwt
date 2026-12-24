@@ -31,7 +31,7 @@ class QWT_EXPORT QwtBezier
 {
   public:
     explicit QwtBezier( double tolerance = 0.5 );
-    ~QwtBezier();
+    ~QwtBezier() = default;
 
     void setTolerance( double tolerance );
     inline double tolerance() const noexcept;
