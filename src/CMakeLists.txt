@@ -55,11 +55,9 @@ endif()
 
 target_link_libraries(qwt PUBLIC ${QWT_QT_LIBRARIES})
 
-if(QWT_BUILD_SHARED)
-    target_compile_definitions(qwt PUBLIC QT_DLL QWT_DLL)
-    if(WIN32)
-        target_compile_definitions(qwt PRIVATE QWT_MAKEDLL)
-    endif()
+if(WIN32 AND QWT_BUILD_SHARED)
+    target_compile_definitions(qwt PUBLIC QWT_DLL)
+    target_compile_definitions(qwt PRIVATE QWT_MAKEDLL)
 endif()
 
 if(NOT QWT_ENABLE_SVG)

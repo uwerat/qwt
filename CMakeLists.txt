@@ -49,8 +49,8 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
 endif()
 
 include(cmake/QwtOptions.cmake)
-include(cmake/QwtSources.cmake)
-include(cmake/QwtClassIncludes.cmake)
+include(src/QwtSources.cmake)
+include(classincludes/QwtClassIncludes.cmake)
 include(cmake/QwtHelpers.cmake)
 
 add_subdirectory(src)

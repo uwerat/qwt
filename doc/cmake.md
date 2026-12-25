@@ -10,8 +10,8 @@ order:
 
 1. `CMakeLists.txt` (root)
 2. `cmake/QwtOptions.cmake` – decides which components and Qt modules are built
-3. `cmake/QwtSources.cmake` – source and header lists of the library
-4. `cmake/QwtClassIncludes.cmake` – class forwarding headers
+3. `src/QwtSources.cmake` – source and header lists of the library
+4. `classincludes/QwtClassIncludes.cmake` – class forwarding headers
 5. `cmake/QwtHelpers.cmake` – helper functions for output directories and applications
 6. `src/`, `designer/`, `examples/`, `playground/`, `tests/` (depending on `QWT_CONFIG`)
 7. Install rules at the end of the root `CMakeLists.txt`
@@ -27,7 +27,7 @@ Defines the project and controls the overall build.
 - **Build type**: defaults to `Release` if not specified and for single-config generators.
 - **Qt tools**: enables `AUTOMOC`, `AUTOUIC` and `AUTORCC`, so `Q_OBJECT`, `.ui` and `.qrc` files are processed automatically.
 - **Compilation**: `QT_NO_KEYWORDS` globally; for GCC/Clang `-Wall -Wextra`, on Linux additionally `-Wsuggest-override` (if available) and `-fno-math-errno -funsafe-math-optimizations`.
-- **Modules**: includes the four `cmake/Qwt*.cmake` files.
+- **Modules**: includes `cmake/QwtOptions.cmake`, `src/QwtSources.cmake`, `classincludes/QwtClassIncludes.cmake` and `cmake/QwtHelpers.cmake`.
 - **Subdirectories**: always builds `src/`; `designer/`, `examples/`, `playground/` and `tests/` only when the respective option is enabled.
 - **Installation**:
   - installs the class forwarding headers to `include/`,
@@ -63,7 +63,7 @@ Central configuration logic.
 
 ---
 
-## `cmake/QwtSources.cmake`
+## `src/QwtSources.cmake`
 
 Defines the library file lists as CMake variables:
 
@@ -80,7 +80,7 @@ This way only the sources of enabled modules are compiled.
 
 ---
 
-## `cmake/QwtClassIncludes.cmake`
+## `classincludes/QwtClassIncludes.cmake`
 
 Defines `QWT_CLASS_HEADERS`: the header stubs from `classincludes/` (e.g. `classincludes/QwtPlot`) that forward to the actual `qwt_*.h` headers.
 
@@ -157,7 +157,7 @@ Builds the actual Qwt library.
   - build: `src/` and `classincludes/`
   - installed: `include/` (or the framework headers)
 - Links publicly against the Qt libraries from `QWT_QT_LIBRARIES`.
-- Shared build: public defines `QT_DLL` and `QWT_DLL`; under Windows private `QWT_MAKEDLL`.
+- Shared Windows build: public define `QWT_DLL`; private define `QWT_MAKEDLL`.
 - Missing features: public defines `QWT_NO_SVG` or `QWT_NO_OPENGL` so consumers compile headers correctly.
 - macOS framework build: sets `FRAMEWORK TRUE`, version and `PUBLIC_HEADER`.
 - Installation:
