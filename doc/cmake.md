@@ -49,16 +49,16 @@ Central configuration logic.
   - `QwtDll`, `QwtPlot`, `QwtPolar`, `QwtWidgets`, `QwtSvg`, `QwtOpenGL`, `QwtDesigner`, `QwtExamples`, `QwtPlayground`, `QwtTests`
   - Unix: additionally `QwtPkgConfig`
   - Windows: additionally `QwtDesignerSelfContained`
-  - macOS with framework Qt: additionally `QwtFramework`
 - **Environment variables**: `QWT_NO_EXAMPLES`, `QWT_NO_PLAYGROUND` and `QWT_NO_TESTS` remove the respective switches.
-- **Derived options**: sets `QWT_BUILD_SHARED`, `QWT_ENABLE_PLOT/POLAR/WIDGETS/EXAMPLES/PLAYGROUND/TESTS/PKGCONFIG`.
+- **macOS framework**: the CMake cache option `QWT_BUILD_FRAMEWORK` (`-DQWT_BUILD_FRAMEWORK=ON`, default `OFF`) requests a framework build. It is only effective for shared builds on macOS; otherwise a warning is printed and a regular library is built.
+- **Derived options**: sets `QWT_BUILD_SHARED`, `QWT_ENABLE_PLOT/POLAR/WIDGETS/EXAMPLES/PLAYGROUND/TESTS/PKGCONFIG` and `QWT_ENABLE_FRAMEWORK`.
 - **Dependency checks**:
   - `QwtPolar` requires `QwtPlot`; otherwise a warning is printed and `QwtPolar` is disabled.
   - `QwtSvg` is only enabled if Qt provides the `Svg` module.
   - `QwtOpenGL` checks `OpenGL` (and additionally `OpenGLWidgets` for Qt 6).
   - `QwtDesigner` requires `Designer` and `UiPlugin`.
   - All missing modules are disabled with a warning.
-  - `QwtDesignerSelfContained` only applies to shared builds with Designer; `QwtFramework` only to shared builds on macOS.
+  - `QwtDesignerSelfContained` only applies to shared builds with Designer.
 - **Lists for further use**: collects `QWT_QT_LIBRARIES`, `QWT_CONFIG_QT_COMPONENTS` and `QWT_PKGCONFIG_REQUIRES` (including SVG/OpenGL when enabled).
 
 ---
@@ -158,7 +158,7 @@ Builds the actual Qwt library.
 - Links publicly against the Qt libraries from `QWT_QT_LIBRARIES`.
 - Shared Windows build: public define `QWT_DLL`; private define `QWT_MAKEDLL`.
 - Missing features: public defines `QWT_NO_SVG` or `QWT_NO_OPENGL` so consumers compile headers correctly.
-- macOS framework build: sets `FRAMEWORK TRUE`, version and `PUBLIC_HEADER`.
+- macOS framework build (`QWT_BUILD_FRAMEWORK=ON` on a shared build): sets `FRAMEWORK TRUE`, version and `PUBLIC_HEADER`.
 - Installation:
   - library to `<libdir>`
   - headers to `include/` (unless framework build)

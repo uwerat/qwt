@@ -26,7 +26,7 @@ set_target_properties(qwt PROPERTIES
     POSITION_INDEPENDENT_CODE ON
 )
 
-if(QWT_USE_FRAMEWORK)
+if(QWT_ENABLE_FRAMEWORK)
     set(_qwt_install_include
         "${CMAKE_INSTALL_LIBDIR}/qwt.framework/Headers")
 else()
@@ -39,7 +39,7 @@ target_include_directories(qwt PUBLIC
     "$<INSTALL_INTERFACE:${_qwt_install_include}>"
 )
 
-if(QWT_USE_FRAMEWORK)
+if(QWT_ENABLE_FRAMEWORK)
     # Class forwarding headers are additionally installed to include.
     target_include_directories(qwt PUBLIC
         "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
@@ -61,7 +61,7 @@ if(NOT QWT_ENABLE_OPENGL)
     target_compile_definitions(qwt PUBLIC QWT_NO_OPENGL)
 endif()
 
-if(QWT_USE_FRAMEWORK)
+if(QWT_ENABLE_FRAMEWORK)
     set_target_properties(qwt PROPERTIES
         FRAMEWORK TRUE
         FRAMEWORK_VERSION
@@ -79,7 +79,7 @@ install(TARGETS qwt
     FRAMEWORK DESTINATION "${CMAKE_INSTALL_LIBDIR}"
 )
 
-if(NOT QWT_USE_FRAMEWORK)
+if(NOT QWT_ENABLE_FRAMEWORK)
     install(FILES ${QWT_HEADERS}
         DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
     )

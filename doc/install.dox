@@ -92,8 +92,6 @@
     Compile the Qwt sources directly into the Designer plugin instead of
     linking it against the shared Qwt library. This is the default on Windows,
     where it avoids having to configure the library search path for Qt Creator.
-  - QwtFramework\n
-    Build a macOS framework ( detected automatically for framework builds of Qt ).
   - QwtExamples, QwtPlayground, QwtTests\n
     Build the examples, playground applications and test programs.
   - QwtPkgConfig\n
@@ -101,8 +99,17 @@
 
   The default configuration enables the shared library, all Qwt modules, the
   Designer plugin, examples, playground and tests. On Unix systems pkg-config
-  support is added, on Windows QwtDesignerSelfContained is enabled and on macOS
-  QwtFramework is added when Qt is a framework build.
+  support is added and on Windows QwtDesignerSelfContained is enabled.
+
+  On macOS Qwt can be built as a framework by enabling the CMake cache
+  variable QWT_BUILD_FRAMEWORK:
+
+\code
+  cmake -S . -B build -DQWT_BUILD_FRAMEWORK=ON ...
+\endcode
+
+  This requires a shared build ( QwtDll ). On other platforms, or for a static
+  build, the option is ignored with a warning.
 
   The examples, playground and tests can also be disabled by setting the
   environment variables QWT_NO_EXAMPLES, QWT_NO_PLAYGROUND or QWT_NO_TESTS

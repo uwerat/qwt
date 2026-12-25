@@ -16,10 +16,16 @@
 #
 # Supported switches:
 #   QwtDll, QwtPlot, QwtPolar, QwtWidgets, QwtSvg, QwtOpenGL,
-#   QwtDesigner, QwtDesignerSelfContained, QwtFramework,
+#   QwtDesigner, QwtDesignerSelfContained,
 #   QwtExamples, QwtPlayground, QwtTests, QwtPkgConfig
+#
+# macOS framework builds are enabled with the cache variable:
+#
+#   cmake -DQWT_BUILD_FRAMEWORK=ON ...
 
 include(GNUInstallDirs)
+
+option(QWT_BUILD_FRAMEWORK "Build Qwt as a macOS framework" OFF)
 
 # Keep the previous default installation prefix.
 if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
@@ -78,15 +84,6 @@ if(NOT DEFINED QWT_CONFIG)
 
     if(WIN32)
         list(APPEND _qwt_default_config QwtDesignerSelfContained)
-    endif()
-
-    if(APPLE)
-        get_filename_component(_qwt_qt_prefix
-            "${Qt${QT_VERSION_MAJOR}_DIR}/../../.." ABSOLUTE)
-        if(EXISTS "${_qwt_qt_prefix}/QtCore.framework" OR
-           EXISTS "${_qwt_qt_prefix}/lib/QtCore.framework")
-            list(APPEND _qwt_default_config QwtFramework)
-        endif()
     endif()
 
     set(QWT_CONFIG "${_qwt_default_config}" CACHE STRING
@@ -222,9 +219,19 @@ if(QWT_ENABLE_DESIGNER AND QWT_BUILD_SHARED AND
     set(QWT_ENABLE_DESIGNER_SELF_CONTAINED ON)
 endif()
 
-set(QWT_USE_FRAMEWORK OFF)
-if(APPLE AND QWT_BUILD_SHARED AND "QwtFramework" IN_LIST _qwt_config_list)
-    set(QWT_USE_FRAMEWORK ON)
+set(QWT_ENABLE_FRAMEWORK OFF)
+if(QWT_BUILD_FRAMEWORK)
+    if(NOT APPLE)
+        message(WARNING
+            "QWT_BUILD_FRAMEWORK is only supported on macOS; "
+            "disabling framework build.")
+    elseif(NOT QWT_BUILD_SHARED)
+        message(WARNING
+            "QWT_BUILD_FRAMEWORK requires a shared Qwt library; "
+            "disabling framework build.")
+    else()
+        set(QWT_ENABLE_FRAMEWORK ON)
+    endif()
 endif()
 
 # Common Qt libraries for the library and the Designer plugin.
