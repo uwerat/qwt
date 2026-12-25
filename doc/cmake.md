@@ -27,7 +27,7 @@ Defines the project and controls the overall build.
 - **Build type**: defaults to `Release` if not specified and for single-config generators.
 - **Qt tools**: enables `AUTOMOC`, `AUTOUIC` and `AUTORCC`, so `Q_OBJECT`, `.ui` and `.qrc` files are processed automatically.
 - **Compilation**: `QT_NO_KEYWORDS` globally; for GCC/Clang `-Wall -Wextra`, on Linux additionally `-Wsuggest-override` (if available) and `-fno-math-errno -funsafe-math-optimizations`.
-- **Symbol visibility**: `CMAKE_CXX_VISIBILITY_PRESET` defaults to `hidden` and can be overridden through the CMake cache; public API is exported via `QWT_EXPORT`.
+- **Symbol visibility**: `CMAKE_CXX_VISIBILITY_PRESET` defaults to `hidden` and can be overridden through the CMake cache. Export macros are generated with `GenerateExportHeader` into `qwt_export.h`, which is included by `qwt_global.h`.
 - **Modules**: includes `cmake/QwtOptions.cmake`, `src/QwtSources.cmake`, `classincludes/QwtClassIncludes.cmake` and `cmake/QwtHelpers.cmake`.
 - **Subdirectories**: always builds `src/`; `designer/`, `examples/`, `playground/` and `tests/` only when the respective option is enabled.
 - **Installation**:
@@ -147,6 +147,7 @@ Builds the actual Qwt library.
 
 - Creates `qwt` as `SHARED` or `STATIC` depending on `QWT_BUILD_SHARED`.
 - Creates the alias target `Qwt::Qwt` so the build itself can use the same name as the installed library later.
+- Generates `qwt_export.h` with `GenerateExportHeader` (`generate_export_header(qwt)`); it provides `QWT_EXPORT` and the other export macros and is included by `qwt_global.h`.
 - Target properties:
   - `OUTPUT_NAME qwt`, `EXPORT_NAME Qwt`
   - `VERSION` = project version, `SOVERSION` = `Major.Minor`
@@ -154,15 +155,14 @@ Builds the actual Qwt library.
 - Library output uses the default CMake location in the `src/` binary directory, with a configuration subdirectory for multi-config generators.
 - Depending on whether this is a framework build, the include directory for installation is set (`qwt.framework/Headers` or regular `include`).
 - Include paths:
-  - build: `src/` and `classincludes/`
+  - build: `src/`, the `src/` binary directory (for the generated `qwt_export.h`) and `classincludes/`
   - installed: `include/` (or the framework headers)
 - Links publicly against the Qt libraries from `QWT_QT_LIBRARIES`.
-- Shared build: public define `QWT_DLL`; private define `QWT_MAKEDLL` (required for symbol export with hidden visibility on all platforms).
 - Missing features: public defines `QWT_NO_SVG` or `QWT_NO_OPENGL` so consumers compile headers correctly.
-- macOS framework build (`QWT_BUILD_FRAMEWORK=ON` on a shared build): sets `FRAMEWORK TRUE`, version and `PUBLIC_HEADER`.
+- macOS framework build (`QWT_BUILD_FRAMEWORK=ON` on a shared build): sets `FRAMEWORK TRUE`, version and `PUBLIC_HEADER` (including the generated `qwt_export.h`).
 - Installation:
   - library to `<libdir>`
-  - headers to `include/` (unless framework build)
+  - headers and `qwt_export.h` to `include/` (unless framework build)
   - exports the target as `QwtTargets.cmake` with namespace `Qwt::` to `<libdir>/cmake/Qwt`.
 
 ---
@@ -172,7 +172,7 @@ Builds the actual Qwt library.
 Builds the Qt Designer plugin `qwt_designer_plugin` as a `MODULE`.
 
 - Two variants:
-  - **Self-contained** (`QWT_ENABLE_DESIGNER_SELF_CONTAINED`): compiles all Qwt sources directly into the plugin, does not link against `Qwt::Qwt`, only against the Qt libraries and `Designer`/`UiPlugin`.
+  - **Self-contained** (`QWT_ENABLE_DESIGNER_SELF_CONTAINED`): compiles all Qwt sources directly into the plugin, does not link against `Qwt::Qwt`, only against the Qt libraries and `Designer`/`UiPlugin`. It includes the generated `qwt_export.h` and defines `QWT_STATIC_DEFINE` so the embedded Qwt sources use empty export macros.
   - **Normal**: links against `Qwt::Qwt` and `Designer`/`UiPlugin`; on Unix (not macOS) `INSTALL_RPATH` is set to the library directory.
 - Defines matching the configuration:
   - `NO_QWT_PLOT`, `NO_QWT_POLAR`, `NO_QWT_WIDGETS` depending on disabled modules (controls which widgets the plugin registers),

@@ -9,6 +9,8 @@
 
 # Qwt library (shared or static).
 
+include(GenerateExportHeader)
+
 if(QWT_BUILD_SHARED)
     add_library(qwt SHARED ${QWT_SOURCES} ${QWT_HEADERS})
 else()
@@ -16,6 +18,9 @@ else()
 endif()
 
 add_library(Qwt::Qwt ALIAS qwt)
+
+generate_export_header(qwt)
+set(_qwt_export_header "${CMAKE_CURRENT_BINARY_DIR}/qwt_export.h")
 
 set_target_properties(qwt PROPERTIES
     OUTPUT_NAME qwt
@@ -35,6 +40,7 @@ endif()
 
 target_include_directories(qwt PUBLIC
     "$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/src>"
+    "$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>"
     "$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/classincludes>"
     "$<INSTALL_INTERFACE:${_qwt_install_include}>"
 )
@@ -47,11 +53,6 @@ if(QWT_ENABLE_FRAMEWORK)
 endif()
 
 target_link_libraries(qwt PUBLIC ${QWT_QT_LIBRARIES})
-
-if(QWT_BUILD_SHARED)
-    target_compile_definitions(qwt PUBLIC QWT_DLL)
-    target_compile_definitions(qwt PRIVATE QWT_MAKEDLL)
-endif()
 
 if(NOT QWT_ENABLE_SVG)
     target_compile_definitions(qwt PUBLIC QWT_NO_SVG)
@@ -67,7 +68,7 @@ if(QWT_ENABLE_FRAMEWORK)
         FRAMEWORK_VERSION
             "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}"
         MACOSX_FRAMEWORK_IDENTIFIER "org.qwt.Qwt"
-        PUBLIC_HEADER "${QWT_HEADERS}"
+        PUBLIC_HEADER "${QWT_HEADERS};${_qwt_export_header}"
     )
 endif()
 
@@ -80,7 +81,7 @@ install(TARGETS qwt
 )
 
 if(NOT QWT_ENABLE_FRAMEWORK)
-    install(FILES ${QWT_HEADERS}
+    install(FILES ${QWT_HEADERS} "${_qwt_export_header}"
         DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
     )
 endif()

@@ -11,6 +11,7 @@
 #define QWT_GLOBAL_H
 
 #include <qglobal.h>
+#include "qwt_export.h"
 
 #if QT_VERSION < QT_VERSION_CHECK( 5, 6, 0 )
     static_assert( false, "Qwt requires Qt >= 5.6" );
@@ -25,19 +26,5 @@
 /* inherits via dominance */
 #pragma warning(disable: 4250)
 #endif // _MSC_VER
-
-#ifdef QWT_DLL
-
-#if defined( QWT_MAKEDLL )     // create a Qwt DLL library
-#define QWT_EXPORT Q_DECL_EXPORT
-#else                        // use a Qwt DLL library
-#define QWT_EXPORT Q_DECL_IMPORT
-#endif
-
-#endif // QWT_DLL
-
-#ifndef QWT_EXPORT
-#define QWT_EXPORT
-#endif
 
 #endif

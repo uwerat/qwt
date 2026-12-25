@@ -24,7 +24,11 @@ if(QWT_ENABLE_DESIGNER_SELF_CONTAINED)
     target_include_directories(qwt_designer_plugin PRIVATE
         "${PROJECT_SOURCE_DIR}/src"
         "${PROJECT_SOURCE_DIR}/classincludes"
+        "${PROJECT_BINARY_DIR}/src"
     )
+
+    # Qwt is compiled into the plugin; use empty export macros.
+    target_compile_definitions(qwt_designer_plugin PRIVATE QWT_STATIC_DEFINE)
 
     target_link_libraries(qwt_designer_plugin PRIVATE
         ${QWT_QT_LIBRARIES}
