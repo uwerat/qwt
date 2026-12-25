@@ -17,6 +17,10 @@ set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# Hide symbols by default; public symbols are exported with QWT_EXPORT.
+set(CMAKE_CXX_VISIBILITY_PRESET hidden CACHE STRING
+    "Default symbol visibility for C++ targets")
+
 # Build in Release mode by default.
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)

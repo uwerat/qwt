@@ -27,6 +27,7 @@ Defines the project and controls the overall build.
 - **Build type**: defaults to `Release` if not specified and for single-config generators.
 - **Qt tools**: enables `AUTOMOC`, `AUTOUIC` and `AUTORCC`, so `Q_OBJECT`, `.ui` and `.qrc` files are processed automatically.
 - **Compilation**: `QT_NO_KEYWORDS` globally; for GCC/Clang `-Wall -Wextra`, on Linux additionally `-Wsuggest-override` (if available) and `-fno-math-errno -funsafe-math-optimizations`.
+- **Symbol visibility**: `CMAKE_CXX_VISIBILITY_PRESET` defaults to `hidden` and can be overridden through the CMake cache; public API is exported via `QWT_EXPORT`.
 - **Modules**: includes `cmake/QwtOptions.cmake`, `src/QwtSources.cmake`, `classincludes/QwtClassIncludes.cmake` and `cmake/QwtHelpers.cmake`.
 - **Subdirectories**: always builds `src/`; `designer/`, `examples/`, `playground/` and `tests/` only when the respective option is enabled.
 - **Installation**:
@@ -156,7 +157,7 @@ Builds the actual Qwt library.
   - build: `src/` and `classincludes/`
   - installed: `include/` (or the framework headers)
 - Links publicly against the Qt libraries from `QWT_QT_LIBRARIES`.
-- Shared Windows build: public define `QWT_DLL`; private define `QWT_MAKEDLL`.
+- Shared build: public define `QWT_DLL`; private define `QWT_MAKEDLL` (required for symbol export with hidden visibility on all platforms).
 - Missing features: public defines `QWT_NO_SVG` or `QWT_NO_OPENGL` so consumers compile headers correctly.
 - macOS framework build (`QWT_BUILD_FRAMEWORK=ON` on a shared build): sets `FRAMEWORK TRUE`, version and `PUBLIC_HEADER`.
 - Installation:

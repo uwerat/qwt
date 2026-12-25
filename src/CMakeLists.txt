@@ -48,7 +48,7 @@ endif()
 
 target_link_libraries(qwt PUBLIC ${QWT_QT_LIBRARIES})
 
-if(WIN32 AND QWT_BUILD_SHARED)
+if(QWT_BUILD_SHARED)
     target_compile_definitions(qwt PUBLIC QWT_DLL)
     target_compile_definitions(qwt PRIVATE QWT_MAKEDLL)
 endif()
