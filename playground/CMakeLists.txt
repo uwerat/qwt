@@ -5,8 +5,6 @@
 
 # Playground programs.
 
-qwt_configure_runtime_output_dir(playground)
-
 if(QWT_ENABLE_PLOT)
     add_subdirectory(plotmatrix)
     add_subdirectory(timescale)

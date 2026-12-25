@@ -12,7 +12,7 @@ order:
 2. `cmake/QwtOptions.cmake` – decides which components and Qt modules are built
 3. `src/QwtSources.cmake` – source and header lists of the library
 4. `classincludes/QwtClassIncludes.cmake` – class forwarding headers
-5. `cmake/QwtHelpers.cmake` – helper functions for output directories and applications
+5. `cmake/QwtHelpers.cmake` – helper function for applications
 6. `src/`, `designer/`, `examples/`, `playground/`, `tests/` (depending on `QWT_CONFIG`)
 7. Install rules at the end of the root `CMakeLists.txt`
 
@@ -99,18 +99,18 @@ The root `CMakeLists.txt` installs these files directly to `include/`.
 
 ## `cmake/QwtHelpers.cmake`
 
-Contains three helper functions:
+Contains the helper function **`qwt_add_application(target ...)`**:
 
-- **`qwt_set_target_output_dir(target dir)`**: sets the runtime/library/archive output directories of a target and does the same for every configuration in multi-config generators (Visual Studio), so they also output directly to `dir` instead of `Debug/`/`Release/`.
-- **`qwt_configure_runtime_output_dir(relative)`**: sets the output directory for applications:
-  - single-config: `<build>/<relative>/bin`
-  - multi-config: `<build>/<relative>/bin` or `bin_debug` for Debug
-- **`qwt_add_application(target ...)`**:
-  - accepts `SOURCES`, `HEADERS`, `RESOURCES`, `LIBRARIES`
-  - builds the file paths relative to the current source directory (the application directory)
-  - creates the executable
-  - links against `Qwt::Qwt` and the specified additional libraries
-  - sets `BUILD_RPATH` to `<build>/lib` on Unix (not macOS) so examples find the built library.
+- accepts `SOURCES`, `HEADERS`, `RESOURCES`, `LIBRARIES`
+- builds the file paths relative to the current source directory (the application directory)
+- creates the executable
+- links against `Qwt::Qwt` and the specified additional libraries
+
+No custom output directories are set for targets. The library, plugin and
+applications use the standard CMake output locations in their binary
+directories; for multi-config generators CMake adds a per-configuration
+subdirectory (`Debug/`, `Release/`, ...). CMake also sets the build RPATH for
+linked shared libraries automatically.
 
 ---
 
@@ -150,8 +150,7 @@ Builds the actual Qwt library.
   - `OUTPUT_NAME qwt`, `EXPORT_NAME Qwt`
   - `VERSION` = project version, `SOVERSION` = `Major.Minor`
   - `POSITION_INDEPENDENT_CODE ON` (also for static builds)
-  - `DEBUG_POSTFIX d` on Windows
-- Library output goes to `<build>/lib`.
+- Library output uses the default CMake location in the `src/` binary directory, with a configuration subdirectory for multi-config generators.
 - Depending on whether this is a framework build, the include directory for installation is set (`qwt.framework/Headers` or regular `include`).
 - Include paths:
   - build: `src/` and `classincludes/`
@@ -178,15 +177,14 @@ Builds the Qt Designer plugin `qwt_designer_plugin` as a `MODULE`.
   - `NO_QWT_PLOT`, `NO_QWT_POLAR`, `NO_QWT_WIDGETS` depending on disabled modules (controls which widgets the plugin registers),
   - `QWT_NO_SVG`/`QWT_NO_OPENGL` in the self-contained variant,
   - `QDESIGNER_EXPORT_WIDGETS` (plugin export of the widgets).
-- Output goes to `<build>/plugins/designer`, installation to `plugins/designer`.
+- Uses the default CMake output location in the build tree; installation goes to `plugins/designer`.
 
 ---
 
 ## `examples/CMakeLists.txt`
 
-Selects the example applications via `add_subdirectory()`; every example directory has its own `CMakeLists.txt` that defines the executable with `qwt_add_application(...)`. Output goes to `<build>/examples/bin`.
+Selects the example applications via `add_subdirectory()`; every example directory has its own `CMakeLists.txt` that defines the executable with `qwt_add_application(...)`.
 
-- always `qwt_configure_runtime_output_dir(examples)`
 - only with `QwtPlot`: plot examples (animation, barchart, curvedemo, realtime, spectrogram, …)
 - additionally with `QwtWidgets`: bode, splineeditor, oscilloscope
 - additionally with `QwtPolar`: polardemo, polarspectrogram
@@ -202,13 +200,11 @@ Similar to the examples, but for the playground programs (plotmatrix, timescale,
 
 Special case: `svgmap` and `graphicscale` are only built if Qt provides the `Svg` module. For this, `Svg` is looked up separately if needed (independent of `QwtSvg`), and these programs additionally link against `Qt::Svg`.
 
-Output goes to `<build>/playground/bin`.
-
 ---
 
 ## `tests/CMakeLists.txt`
 
-Adds the two test program directories `splinetest` and `splineprof` via `add_subdirectory()`. Each has its own `CMakeLists.txt` defining the executable with `qwt_add_application(...)`; output goes to `<build>/tests/bin`. They are currently not registered as CTest tests (`add_test` is missing), so they are only built and can be started directly.
+Adds the two test program directories `splinetest` and `splineprof` via `add_subdirectory()`. Each has its own `CMakeLists.txt` defining the executable with `qwt_add_application(...)`. They are currently not registered as CTest tests (`add_test` is missing), so they are only built and can be started directly.
 
 ---
 
@@ -216,6 +212,6 @@ Adds the two test program directories `splinetest` and `splineprof` via `add_sub
 
 - `QwtOptions.cmake` decides **what** is built and **which Qt modules** are required.
 - `QwtSources.cmake` and `QwtClassIncludes.cmake` provide **which files** belong to it.
-- `QwtHelpers.cmake` provides **how** applications and output directories are created.
+- `QwtHelpers.cmake` provides **how** applications are created.
 - The subdirectory `CMakeLists.txt` files create the concrete targets.
 - The export/install rules in `CMakeLists.txt` and `src/`, together with the templates `QwtConfig.cmake.in` and `Qwt6.pc.in`, make the result usable for CMake and pkg-config consumers.

@@ -7,43 +7,6 @@
 # modify it under the terms of the Qwt License, Version 1.0
 ################################################################
 
-# Set the output directory of a target (without configuration subdirectories
-# for multi-config generators).
-function(qwt_set_target_output_dir target dir)
-    set_target_properties(${target} PROPERTIES
-        RUNTIME_OUTPUT_DIRECTORY "${dir}"
-        LIBRARY_OUTPUT_DIRECTORY "${dir}"
-        ARCHIVE_OUTPUT_DIRECTORY "${dir}"
-    )
-    foreach(_config IN LISTS CMAKE_CONFIGURATION_TYPES)
-        string(TOUPPER "${_config}" _config_upper)
-        set_target_properties(${target} PROPERTIES
-            RUNTIME_OUTPUT_DIRECTORY_${_config_upper} "${dir}"
-            LIBRARY_OUTPUT_DIRECTORY_${_config_upper} "${dir}"
-            ARCHIVE_OUTPUT_DIRECTORY_${_config_upper} "${dir}"
-        )
-    endforeach()
-endfunction()
-
-# Output directory for examples/playground/tests.
-function(qwt_configure_runtime_output_dir relative)
-    if(CMAKE_CONFIGURATION_TYPES)
-        foreach(_config IN LISTS CMAKE_CONFIGURATION_TYPES)
-            string(TOUPPER "${_config}" _config_upper)
-            if(_config STREQUAL "Debug")
-                set(_dir "${CMAKE_BINARY_DIR}/${relative}/bin_debug")
-            else()
-                set(_dir "${CMAKE_BINARY_DIR}/${relative}/bin")
-            endif()
-            set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_${_config_upper} "${_dir}"
-                PARENT_SCOPE)
-        endforeach()
-    else()
-        set(CMAKE_RUNTIME_OUTPUT_DIRECTORY
-            "${CMAKE_BINARY_DIR}/${relative}/bin" PARENT_SCOPE)
-    endif()
-endfunction()
-
 # Add an example/playground/test application.
 function(qwt_add_application target)
     cmake_parse_arguments(QWT_APP "" "" "SOURCES;HEADERS;RESOURCES;LIBRARIES"
@@ -62,11 +25,4 @@ function(qwt_add_application target)
 
     add_executable(${target} ${_files})
     target_link_libraries(${target} PRIVATE Qwt::Qwt ${QWT_APP_LIBRARIES})
-
-    # Ensure RPATH support in the build tree for the library.
-    if(UNIX AND NOT APPLE)
-        set_target_properties(${target} PROPERTIES
-            BUILD_RPATH "${CMAKE_BINARY_DIR}/lib"
-        )
-    endif()
 endfunction()

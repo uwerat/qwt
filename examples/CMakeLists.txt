@@ -5,8 +5,6 @@
 
 # Example programs.
 
-qwt_configure_runtime_output_dir(examples)
-
 if(QWT_ENABLE_PLOT)
     add_subdirectory(animation)
     add_subdirectory(barchart)

@@ -9,7 +9,5 @@
 
 # Test programs.
 
-qwt_configure_runtime_output_dir(tests)
-
 add_subdirectory(splinetest)
 add_subdirectory(splineprof)

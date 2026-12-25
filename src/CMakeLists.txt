@@ -26,13 +26,6 @@ set_target_properties(qwt PROPERTIES
     POSITION_INDEPENDENT_CODE ON
 )
 
-# Debug libraries get the suffix "d" on Windows.
-if(WIN32)
-    set_target_properties(qwt PROPERTIES DEBUG_POSTFIX d)
-endif()
-
-qwt_set_target_output_dir(qwt "${CMAKE_BINARY_DIR}/lib")
-
 if(QWT_USE_FRAMEWORK)
     set(_qwt_install_include
         "${CMAKE_INSTALL_LIBDIR}/qwt.framework/Headers")

@@ -68,9 +68,6 @@ if(NOT QWT_ENABLE_WIDGETS)
     target_compile_definitions(qwt_designer_plugin PRIVATE NO_QWT_WIDGETS)
 endif()
 
-qwt_set_target_output_dir(qwt_designer_plugin
-    "${CMAKE_BINARY_DIR}/plugins/designer")
-
 # Mark Qwt widgets as plugin export.
 target_compile_definitions(qwt_designer_plugin PRIVATE
     QDESIGNER_EXPORT_WIDGETS
