@@ -31,26 +31,11 @@ set_target_properties(qwt PROPERTIES
     POSITION_INDEPENDENT_CODE ON
 )
 
-if(QWT_ENABLE_FRAMEWORK)
-    set(_qwt_install_include
-        "${CMAKE_INSTALL_LIBDIR}/qwt.framework/Headers")
-else()
-    set(_qwt_install_include "${CMAKE_INSTALL_INCLUDEDIR}")
-endif()
-
 target_include_directories(qwt PUBLIC
     "$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/src>"
     "$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>"
     "$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/classincludes>"
-    "$<INSTALL_INTERFACE:${_qwt_install_include}>"
 )
-
-if(QWT_ENABLE_FRAMEWORK)
-    # Class forwarding headers are additionally installed to include.
-    target_include_directories(qwt PUBLIC
-        "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
-    )
-endif()
 
 target_link_libraries(qwt PUBLIC ${QWT_QT_LIBRARIES})
 
@@ -63,12 +48,26 @@ if(NOT QWT_ENABLE_OPENGL)
 endif()
 
 if(QWT_ENABLE_FRAMEWORK)
+    target_include_directories(qwt PUBLIC
+        "$<INSTALL_INTERFACE:${CMAKE_INSTALL_LIBDIR}/qwt.framework/Headers>"
+        # Class forwarding headers are additionally installed to include.
+        "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
+    )
+
     set_target_properties(qwt PROPERTIES
         FRAMEWORK TRUE
         FRAMEWORK_VERSION
             "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}"
         MACOSX_FRAMEWORK_IDENTIFIER "org.qwt.Qwt"
         PUBLIC_HEADER "${QWT_HEADERS};${_qwt_export_header}"
+    )
+else()
+    target_include_directories(qwt PUBLIC
+        "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
+    )
+
+    install(FILES ${QWT_HEADERS} "${_qwt_export_header}"
+        DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
     )
 endif()
 
@@ -79,12 +78,6 @@ install(TARGETS qwt
     ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
     FRAMEWORK DESTINATION "${CMAKE_INSTALL_LIBDIR}"
 )
-
-if(NOT QWT_ENABLE_FRAMEWORK)
-    install(FILES ${QWT_HEADERS} "${_qwt_export_header}"
-        DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
-    )
-endif()
 
 install(EXPORT QwtTargets
     FILE QwtTargets.cmake
