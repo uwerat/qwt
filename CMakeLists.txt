@@ -35,6 +35,80 @@ set(CMAKE_AUTORCC ON)
 # Disable Qt keywords.
 add_compile_definitions(QT_NO_KEYWORDS)
 
+# Optional AddressSanitizer instrumentation for all targets.
+option(QWT_ENABLE_ASAN "Build with AddressSanitizer support" OFF)
+
+if(QWT_ENABLE_ASAN)
+    include(CheckCXXCompilerFlag)
+
+    if(MSVC)
+        set(_qwt_asan_flag "/fsanitize=address")
+        set(_qwt_asan_compile_options "/fsanitize=address")
+    elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        set(_qwt_asan_flag "-fsanitize=address")
+        set(_qwt_asan_compile_options
+            "-fsanitize=address"
+            "-fno-omit-frame-pointer"
+        )
+    else()
+        message(FATAL_ERROR
+            "QWT_ENABLE_ASAN is not supported by "
+            "${CMAKE_CXX_COMPILER_ID}.")
+    endif()
+
+    # The sanitizer flag has to be passed to the linker as well.
+    set(_qwt_asan_saved_link_options "${CMAKE_REQUIRED_LINK_OPTIONS}")
+    set(CMAKE_REQUIRED_LINK_OPTIONS "${_qwt_asan_flag}")
+    check_cxx_compiler_flag("${_qwt_asan_flag}" QWT_HAVE_ASAN)
+    set(CMAKE_REQUIRED_LINK_OPTIONS "${_qwt_asan_saved_link_options}")
+    unset(_qwt_asan_saved_link_options)
+
+    if(NOT QWT_HAVE_ASAN)
+        message(FATAL_ERROR
+            "AddressSanitizer is not supported by "
+            "${CMAKE_CXX_COMPILER_ID} (flag: ${_qwt_asan_flag}).")
+    endif()
+
+    add_compile_options(${_qwt_asan_compile_options})
+    add_link_options("${_qwt_asan_flag}")
+endif()
+
+# Optional UndefinedBehaviorSanitizer instrumentation for all targets.
+option(QWT_ENABLE_UBSAN
+    "Build with UndefinedBehaviorSanitizer support" OFF)
+
+if(QWT_ENABLE_UBSAN)
+    include(CheckCXXCompilerFlag)
+
+    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        set(_qwt_ubsan_flag "-fsanitize=undefined")
+        set(_qwt_ubsan_compile_options
+            "-fsanitize=undefined"
+            "-fno-sanitize-recover=all"
+        )
+    else()
+        message(FATAL_ERROR
+            "QWT_ENABLE_UBSAN is not supported by "
+            "${CMAKE_CXX_COMPILER_ID}.")
+    endif()
+
+    # The sanitizer flag has to be passed to the linker as well.
+    set(_qwt_ubsan_saved_link_options "${CMAKE_REQUIRED_LINK_OPTIONS}")
+    set(CMAKE_REQUIRED_LINK_OPTIONS "${_qwt_ubsan_flag}")
+    check_cxx_compiler_flag("${_qwt_ubsan_flag}" QWT_HAVE_UBSAN)
+    set(CMAKE_REQUIRED_LINK_OPTIONS "${_qwt_ubsan_saved_link_options}")
+    unset(_qwt_ubsan_saved_link_options)
+
+    if(NOT QWT_HAVE_UBSAN)
+        message(FATAL_ERROR
+            "UndefinedBehaviorSanitizer is not supported by "
+            "${CMAKE_CXX_COMPILER_ID} (flag: ${_qwt_ubsan_flag}).")
+    endif()
+
+    add_compile_options(${_qwt_ubsan_compile_options})
+    add_link_options("${_qwt_ubsan_flag}")
+endif()
+
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     # Enable warnings.
     add_compile_options(-Wall -Wextra)
@@ -53,8 +127,6 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
 endif()
 
 include(cmake/QwtOptions.cmake)
-include(src/QwtSources.cmake)
-include(classincludes/QwtClassIncludes.cmake)
 include(cmake/QwtHelpers.cmake)
 
 add_subdirectory(src)
@@ -75,6 +147,10 @@ if(QWT_ENABLE_TESTS)
     add_subdirectory(tests)
 endif()
 
+if(QWT_ENABLE_DOCS OR QWT_ENABLE_MANPAGES)
+    add_subdirectory(doc)
+endif()
+
 ######################################################################
 # Installation
 ######################################################################
@@ -82,9 +158,12 @@ endif()
 include(CMakePackageConfigHelpers)
 
 # Install class forwarding headers directly into the include directory.
-install(FILES ${QWT_CLASS_HEADERS}
-    DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
-)
+# macOS framework builds install them as part of the framework bundle instead.
+if(NOT QWT_ENABLE_MACOS_FRAMEWORK)
+    install(FILES ${QWT_CLASS_HEADERS}
+        DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
+    )
+endif()
 
 # Install the CMake package configuration for find_package(Qwt).
 set(QWT_CMAKE_INSTALL_DIR
@@ -117,11 +196,21 @@ if(QWT_ENABLE_PKGCONFIG)
             "\${prefix}/${CMAKE_INSTALL_LIBDIR}")
     endif()
 
-    if(IS_ABSOLUTE "${CMAKE_INSTALL_INCLUDEDIR}")
-        set(QWT_PKGCONFIG_INCLUDEDIR "${CMAKE_INSTALL_INCLUDEDIR}")
-    else()
+    if(QWT_ENABLE_MACOS_FRAMEWORK)
         set(QWT_PKGCONFIG_INCLUDEDIR
-            "\${prefix}/${CMAKE_INSTALL_INCLUDEDIR}")
+            "\${libdir}/qwt.framework/Headers")
+        set(QWT_PKGCONFIG_LIBS "-F\${libdir} -framework qwt")
+        set(QWT_PKGCONFIG_CFLAGS "-F\${libdir} -I\${includedir}")
+    else()
+        if(IS_ABSOLUTE "${CMAKE_INSTALL_INCLUDEDIR}")
+            set(QWT_PKGCONFIG_INCLUDEDIR "${CMAKE_INSTALL_INCLUDEDIR}")
+        else()
+            set(QWT_PKGCONFIG_INCLUDEDIR
+                "\${prefix}/${CMAKE_INSTALL_INCLUDEDIR}")
+        endif()
+
+        set(QWT_PKGCONFIG_LIBS "-L\${libdir} -lqwt")
+        set(QWT_PKGCONFIG_CFLAGS "-I\${includedir}")
     endif()
 
     string(REPLACE ";" " " QWT_PKGCONFIG_REQUIRES
@@ -143,15 +232,88 @@ if(QWT_ENABLE_PKGCONFIG)
     )
 endif()
 
-# Only install documentation if it has been generated (e.g. by Doxygen).
-if(EXISTS "${PROJECT_SOURCE_DIR}/doc/html")
+# Generate the qmake feature file (qwt.prf).
+set(QWT_PRF_QT_MODULES
+    widgets
+    printsupport
+    concurrent
+)
+
+if(QWT_ENABLE_SVG)
+    list(APPEND QWT_PRF_QT_MODULES svg)
+endif()
+
+if(QWT_ENABLE_OPENGL)
+    list(APPEND QWT_PRF_QT_MODULES opengl)
+    if(QT_VERSION_MAJOR GREATER_EQUAL 6)
+        list(APPEND QWT_PRF_QT_MODULES openglwidgets)
+    endif()
+endif()
+
+string(REPLACE ";" " " QWT_PRF_QT_MODULES "${QWT_PRF_QT_MODULES}")
+
+set(_qwt_prf_defines)
+if(NOT QWT_BUILD_SHARED)
+    list(APPEND _qwt_prf_defines QWT_STATIC_DEFINE)
+endif()
+if(NOT QWT_ENABLE_SVG)
+    list(APPEND _qwt_prf_defines QWT_NO_SVG)
+endif()
+if(NOT QWT_ENABLE_OPENGL)
+    list(APPEND _qwt_prf_defines QWT_NO_OPENGL)
+endif()
+
+set(QWT_PRF_DEFINES_LINE)
+if(_qwt_prf_defines)
+    string(REPLACE ";" " " _qwt_prf_defines "${_qwt_prf_defines}")
+    set(QWT_PRF_DEFINES_LINE "DEFINES *= ${_qwt_prf_defines}")
+endif()
+
+if(QWT_ENABLE_MACOS_FRAMEWORK)
+    set(QWT_PRF_INCLUDEPATH
+        "${CMAKE_INSTALL_FULL_LIBDIR}/qwt.framework/Headers")
+    set(QWT_PRF_LIBS
+        "-F${CMAKE_INSTALL_FULL_LIBDIR} -framework qwt")
+else()
+    set(QWT_PRF_INCLUDEPATH "${CMAKE_INSTALL_FULL_INCLUDEDIR}")
+    set(QWT_PRF_LIBS
+        "-L${CMAKE_INSTALL_FULL_LIBDIR} -lqwt")
+endif()
+
+file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/features")
+set(QWT_PRF_FILE "${CMAKE_BINARY_DIR}/features/qwt.prf")
+
+configure_file(
+    "${PROJECT_SOURCE_DIR}/cmake/qwt.prf.in"
+    "${QWT_PRF_FILE}"
+    @ONLY
+)
+
+install(FILES "${QWT_PRF_FILE}"
+    DESTINATION "features"
+)
+
+# Install generated HTML documentation when QWT_ENABLE_DOCS is enabled.
+# Otherwise install pre-generated documentation from the source tree if present.
+if(QWT_ENABLE_DOCS)
+    install(DIRECTORY "${CMAKE_BINARY_DIR}/doc/html"
+        DESTINATION doc
+    )
+elseif(EXISTS "${PROJECT_SOURCE_DIR}/doc/html")
     install(DIRECTORY "${PROJECT_SOURCE_DIR}/doc/html"
         DESTINATION doc
     )
 endif()
 
-if(UNIX AND EXISTS "${PROJECT_SOURCE_DIR}/doc/man")
-    install(DIRECTORY "${PROJECT_SOURCE_DIR}/doc/man"
-        DESTINATION doc
-    )
+# Man pages are generated independently with QWT_ENABLE_MANPAGES.
+if(UNIX)
+    if(QWT_ENABLE_MANPAGES)
+        install(DIRECTORY "${CMAKE_BINARY_DIR}/doc/man"
+            DESTINATION doc
+        )
+    elseif(EXISTS "${PROJECT_SOURCE_DIR}/doc/man")
+        install(DIRECTORY "${PROJECT_SOURCE_DIR}/doc/man"
+            DESTINATION doc
+        )
+    endif()
 endif()

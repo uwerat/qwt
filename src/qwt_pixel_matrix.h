@@ -21,7 +21,7 @@
    QwtPixelMatrix is intended to filter out duplicates in an
    unsorted array of points.
  */
-class QWT_EXPORT QwtPixelMatrix : public QBitArray
+class QwtPixelMatrix : public QBitArray
 {
     using Inherited = QBitArray;
 

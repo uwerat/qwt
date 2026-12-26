@@ -10,10 +10,10 @@ order:
 
 1. `CMakeLists.txt` (root)
 2. `cmake/QwtOptions.cmake` – decides which components and Qt modules are built
-3. `src/QwtSources.cmake` – source and header lists of the library
-4. `classincludes/QwtClassIncludes.cmake` – class forwarding headers
-5. `cmake/QwtHelpers.cmake` – helper function for applications
-6. `src/`, `designer/`, `examples/`, `playground/`, `tests/` (depending on `QWT_CONFIG`)
+3. `cmake/QwtHelpers.cmake` – helper functions
+4. `src/CMakeLists.txt` – defines the source/header lists, includes `cmake/QwtClassIncludes.cmake`, then builds the library
+5. `designer/`, `examples/`, `playground/`, `tests/` (depending on `QWT_CONFIG`)
+6. `doc/CMakeLists.txt` (when `QWT_ENABLE_DOCS` or `QWT_ENABLE_MANPAGES` is enabled)
 7. Install rules at the end of the root `CMakeLists.txt`
 
 ---
@@ -28,13 +28,17 @@ Defines the project and controls the overall build.
 - **Qt tools**: enables `AUTOMOC`, `AUTOUIC` and `AUTORCC`, so `Q_OBJECT`, `.ui` and `.qrc` files are processed automatically.
 - **Compilation**: `QT_NO_KEYWORDS` globally; for GCC/Clang `-Wall -Wextra`, on Linux additionally `-Wsuggest-override` (if available) and `-fno-math-errno -funsafe-math-optimizations`.
 - **Symbol visibility**: `CMAKE_CXX_VISIBILITY_PRESET` defaults to `hidden` and can be overridden through the CMake cache. Export macros are generated with `GenerateExportHeader` into `qwt_export.h`, which is included by `qwt_global.h`.
-- **Modules**: includes `cmake/QwtOptions.cmake`, `src/QwtSources.cmake`, `classincludes/QwtClassIncludes.cmake` and `cmake/QwtHelpers.cmake`.
-- **Subdirectories**: always builds `src/`; `designer/`, `examples/`, `playground/` and `tests/` only when the respective option is enabled.
+- **AddressSanitizer**: the cache option `QWT_ENABLE_ASAN` (default `OFF`) instruments all targets and links them with AddressSanitizer when enabled (`-DQWT_ENABLE_ASAN=ON`). GCC/Clang use `-fsanitize=address -fno-omit-frame-pointer` for compilation and `-fsanitize=address` for linking; MSVC uses `/fsanitize=address`. Configuration fails with an error if the compiler does not support the flag. Combine it with a debug-friendly build type such as `-DCMAKE_BUILD_TYPE=RelWithDebInfo` for useful stack traces.
+- **UndefinedBehaviorSanitizer**: the cache option `QWT_ENABLE_UBSAN` (default `OFF`) instruments all targets and links them with UndefinedBehaviorSanitizer when enabled (`-DQWT_ENABLE_UBSAN=ON`). GCC/Clang use `-fsanitize=undefined -fno-sanitize-recover=all` for compilation and `-fsanitize=undefined` for linking. Configuration fails with an error if the compiler does not support it. It can be combined with `QWT_ENABLE_ASAN`.
+- **Documentation**: the cache option `QWT_ENABLE_DOCS` (default `OFF`) generates HTML documentation with Doxygen when enabled (`-DQWT_ENABLE_DOCS=ON`). The separate cache option `QWT_ENABLE_MANPAGES` (default `OFF`) generates man pages (`-DQWT_ENABLE_MANPAGES=ON`). Either option adds the `doc` target to the default build and requires Doxygen; configuration fails if Doxygen was not found.
+- **Modules**: includes `cmake/QwtOptions.cmake` and `cmake/QwtHelpers.cmake`.
+- **Subdirectories**: always builds `src/`, which defines the source/header lists and includes `cmake/QwtClassIncludes.cmake`; `designer/`, `examples/`, `playground/`, `tests/` and `doc/` are added only when the respective option is enabled.
 - **Installation**:
-  - installs the class forwarding headers to `include/`,
+  - installs the class forwarding headers to `include/` (macOS framework builds install them as part of the framework bundle),
   - generates and installs `QwtConfig.cmake` and `QwtConfigVersion.cmake` (`find_package(Qwt)`),
   - generates and installs the `Qt5Qwt6.pc` or `Qt6Qwt6.pc` file when `QwtPkgConfig` is enabled,
-  - installs `doc/html` and (on Unix) `doc/man` only if present.
+  - generates and installs the qmake feature file `features/qwt.prf`,
+  - installs `doc/html` from the build directory when `QWT_ENABLE_DOCS` is enabled and (on Unix) `doc/man` when `QWT_ENABLE_MANPAGES` is enabled; for disabled options, pre-generated files in the source tree are installed if present.
 
 ---
 
@@ -51,8 +55,9 @@ Central configuration logic.
   - Unix: additionally `QwtPkgConfig`
   - Windows: additionally `QwtDesignerSelfContained`
 - **Environment variables**: `QWT_NO_EXAMPLES`, `QWT_NO_PLAYGROUND` and `QWT_NO_TESTS` remove the respective switches.
-- **macOS framework**: the CMake cache option `QWT_BUILD_FRAMEWORK` (`-DQWT_BUILD_FRAMEWORK=ON`, default `OFF`) requests a framework build. It is only effective for shared builds on macOS; otherwise a warning is printed and a regular library is built.
-- **Derived options**: sets `QWT_BUILD_SHARED`, `QWT_ENABLE_PLOT/POLAR/WIDGETS/EXAMPLES/PLAYGROUND/TESTS/PKGCONFIG` and `QWT_ENABLE_FRAMEWORK`.
+- **Documentation**: the CMake cache options `QWT_ENABLE_DOCS` and `QWT_ENABLE_MANPAGES` (both default `OFF`) enable Doxygen-based HTML documentation and man page generation in `doc/`.
+- **macOS framework**: the CMake cache option `QWT_BUILD_MACOS_FRAMEWORK` (`-DQWT_BUILD_MACOS_FRAMEWORK=ON`, default `OFF`) requests a macOS framework build. It is only effective for shared builds on macOS; otherwise a warning is printed and a regular library is built.
+- **Derived options**: sets `QWT_BUILD_SHARED`, `QWT_LIBRARY_TYPE` (`SHARED` or `STATIC`), `QWT_ENABLE_PLOT/POLAR/WIDGETS/EXAMPLES/PLAYGROUND/TESTS/PKGCONFIG` and `QWT_ENABLE_MACOS_FRAMEWORK`.
 - **Dependency checks**:
   - `QwtPolar` requires `QwtPlot`; otherwise a warning is printed and `QwtPolar` is disabled.
   - `QwtSvg` is only enabled if Qt provides the `Svg` module.
@@ -64,47 +69,56 @@ Central configuration logic.
 
 ---
 
-## `src/QwtSources.cmake`
+## `cmake/QwtClassIncludes.cmake`
 
-Defines the library file lists as CMake variables:
+Defines `QWT_CLASS_HEADERS`: forwarding headers (e.g. `QwtPlot`) generated into `<build>/classincludes/` that forward to the actual `qwt_*.h` headers. It is included by `src/CMakeLists.txt`, which exports `QWT_CLASS_HEADERS` to the parent scope for the root install rules.
 
-- `QWT_HEADERS`: the public headers from `src/`.
-- `QWT_SOURCES`: the sources from `src/`.
+The files are generated from the enabled `QWT_HEADERS`:
 
-First the base files that are always needed, then depending on the options:
+- Every `class QWT_EXPORT` or `struct QWT_EXPORT` declaration creates one forwarding header named after the class.
+- Namespaces and template classes declared in enabled headers also create a forwarding header named after the namespace or class.
+- `QwtGlobal` and `QwtMath` are utility headers without a matching class, namespace or template declaration and are always generated explicitly.
+- Typedefs do not get forwarding headers.
+- Stale generated forwarding headers from previous configurations are removed.
 
-- `QWT_ENABLE_PLOT`: plot classes and submodules (including OpenGL plot, SVG plot, Polar).
-- `QWT_ENABLE_POLAR`: Polar classes (inside Plot).
-- `QWT_ENABLE_WIDGETS`: sliders, knob, dial, wheel, thermo, etc.
-
-This way only the sources of enabled modules are compiled.
-
----
-
-## `classincludes/QwtClassIncludes.cmake`
-
-Defines `QWT_CLASS_HEADERS`: the header stubs from `classincludes/` (e.g. `classincludes/QwtPlot`) that forward to the actual `qwt_*.h` headers.
-
-The list is staged by:
-
-- always: core classes
-- only with `QwtPlot`
-- only with `QwtPolar`
-- only with `QwtOpenGL` (OpenGL plot)
-- only with `QwtWidgets`
-- only with `QwtSvg` (SVG plot)
-
-The root `CMakeLists.txt` installs these files directly to `include/`.
+The root `CMakeLists.txt` installs these generated files directly to `include/`. macOS framework builds list them in the target's `PUBLIC_HEADER` property and install them into `qwt.framework/Headers/` together with the other public headers.
 
 ---
 
 ## `cmake/QwtHelpers.cmake`
 
-Contains the helper function **`qwt_add_application(target ...)`**:
+Contains the helper functions **`qwt_add_library(target ...)`**,
+**`qwt_generate_export_header(target export_header_var)`**,
+**`qwt_install_library(target export_header)`** and
+**`qwt_add_application(target ...)`**:
+
+`qwt_add_library`:
+
+- accepts `SOURCES`, `HEADERS`, `PRIVATE_HEADERS` and `LIBRARIES`
+- creates the library as `SHARED` or `STATIC` according to `QWT_LIBRARY_TYPE`
+- creates the alias target `Qwt::Qwt`
+- links the specified libraries publicly
+- sets the target properties `OUTPUT_NAME qwt`, `EXPORT_NAME Qwt`, `VERSION` (project version), `SOVERSION` (`Major.Minor`) and `POSITION_INDEPENDENT_CODE ON`
+
+`qwt_generate_export_header`:
+
+- generates `${target}_export.h` with `GenerateExportHeader` (`qwt_export.h` for the `qwt` target)
+- marks the header as generated and adds it as a private target source
+- returns the header path through `export_header_var`
+
+`qwt_install_library`:
+
+- configures the install interface and installs `qwt_*.h` and the generated export header to `include/` in regular builds
+- in macOS framework builds adds the generated headers as target sources, sets the framework target properties and public headers, and exposes only `qwt.framework/Headers`
+- installs the library target to `<libdir>` (including framework bundles)
+- installs the `QwtTargets` export set as `QwtTargets.cmake` with namespace `Qwt::` to `<libdir>/cmake/Qwt`
+
+`qwt_add_application`:
 
 - accepts `SOURCES`, `HEADERS`, `RESOURCES`, `LIBRARIES`
 - builds the file paths relative to the current source directory (the application directory)
 - creates the executable
+- adds the build-tree include paths `src/`, the `src/` binary directory and the generated `classincludes/` directory
 - links against `Qwt::Qwt` and the specified additional libraries
 
 No custom output directories are set for targets. The library, plugin and
@@ -133,37 +147,80 @@ This allows consumers to use `find_package(Qwt)` and `target_link_libraries(app 
 Template for the pkg-config file `Qt5Qwt6.pc` or `Qt6Qwt6.pc`.
 
 - `@CMAKE_INSTALL_PREFIX@`, `@PROJECT_VERSION@` and the lists from `QwtOptions.cmake` are substituted.
-- `Libs: -L${libdir} -lqwt`
-- `Cflags: -I${includedir}`
+- `@QWT_PKGCONFIG_LIBS@` and `@QWT_PKGCONFIG_CFLAGS@` expand to:
+  - regular builds: `-L${libdir} -lqwt` and `-I${includedir}`
+  - macOS framework builds: `-F${libdir} -framework qwt` and `-F${libdir} -I${includedir}`, with `includedir=${libdir}/qwt.framework/Headers`
 - `Requires:` names the Qt modules (Widgets, Concurrent, PrintSupport and optionally Svg/OpenGL/OpenGLWidgets).
 
 The root `CMakeLists.txt` writes it to `<build>/lib/pkgconfig/` and installs it to `<libdir>/pkgconfig`.
 
 ---
 
+## `cmake/qwt.prf.in`
+
+Template for the installed qmake feature file `features/qwt.prf`.
+
+- `@QWT_PRF_QT_MODULES@` adds the required Qt modules (`widgets`, `printsupport`, `concurrent`, and optionally `svg`, `opengl`, `openglwidgets`) to `QT`.
+- `@QWT_PRF_DEFINES_LINE@` adds the required compile definitions (`QWT_STATIC_DEFINE` for static builds, `QWT_NO_SVG`/`QWT_NO_OPENGL` for disabled features) to `DEFINES`.
+- `@QWT_PRF_INCLUDEPATH@` and `@QWT_PRF_LIBS@` provide the include and link flags:
+  - regular builds: `include/` and `-L<libdir> -lqwt`
+  - macOS framework builds: `qwt.framework/Headers` and `-F<libdir> -framework qwt`
+
+The root `CMakeLists.txt` writes it to `<build>/features/qwt.prf` and installs it to `<prefix>/features/qwt.prf`.
+
+---
+
 ## `src/CMakeLists.txt`
+
+Defines the library file lists directly as CMake variables and exports them to the parent scope for the Designer plugin and the root install rules:
+
+- `QWT_HEADERS`: the public headers from `src/`.
+- `QWT_PRIVATE_HEADERS`: internal headers from `src/` that are compiled into the library but not installed (e.g. `qwt_pixel_matrix.h`).
+- `QWT_SOURCES`: the sources from `src/`.
+
+First the base files that are always needed, then depending on the options:
+
+- `QWT_ENABLE_PLOT`: plot classes and submodules (including OpenGL plot, SVG plot, Polar).
+- `QWT_ENABLE_POLAR`: Polar classes (inside Plot).
+- `QWT_ENABLE_WIDGETS`: sliders, knob, dial, wheel, thermo, etc.
+
+This way only the sources of enabled modules are compiled.
 
 Builds the actual Qwt library.
 
-- Creates `qwt` as `SHARED` or `STATIC` depending on `QWT_BUILD_SHARED`.
-- Creates the alias target `Qwt::Qwt` so the build itself can use the same name as the installed library later.
-- Generates `qwt_export.h` with `GenerateExportHeader` (`generate_export_header(qwt)`); it provides `QWT_EXPORT` and the other export macros and is included by `qwt_global.h`.
-- Target properties:
-  - `OUTPUT_NAME qwt`, `EXPORT_NAME Qwt`
-  - `VERSION` = project version, `SOVERSION` = `Major.Minor`
-  - `POSITION_INDEPENDENT_CODE ON` (also for static builds)
+- Creates `qwt` as `SHARED` or `STATIC` depending on `QWT_BUILD_SHARED` via `qwt_add_library(...)`.
+- Generates `qwt_export.h` via `qwt_generate_export_header(qwt _qwt_export_header)`; it provides `QWT_EXPORT` and the other export macros and is included by `qwt_global.h`.
 - Library output uses the default CMake location in the `src/` binary directory, with a configuration subdirectory for multi-config generators.
-- Depending on whether this is a framework build, the include directory for installation is set (`qwt.framework/Headers` or regular `include`).
 - Include paths:
-  - build: `src/`, the `src/` binary directory (for the generated `qwt_export.h`) and `classincludes/`
-  - installed: `include/` (or the framework headers)
+  - the library itself compiles with the `src/` binary directory for the generated `qwt_export.h`
+  - in-tree applications get `src/`, the `src/` binary directory and the generated `classincludes/` directory from `qwt_add_application`; the Designer plugin sets the first two directly
+  - installed applications get `include/` in regular builds, or `qwt.framework/Headers` in macOS framework builds, through the target's `INSTALL_INTERFACE`
 - Links publicly against the Qt libraries from `QWT_QT_LIBRARIES`.
 - Missing features: public defines `QWT_NO_SVG` or `QWT_NO_OPENGL` so consumers compile headers correctly.
-- macOS framework build (`QWT_BUILD_FRAMEWORK=ON` on a shared build): sets `FRAMEWORK TRUE`, version and `PUBLIC_HEADER` (including the generated `qwt_export.h`).
-- Installation:
+- Handles the install interface, headers and target installation via `qwt_install_library(qwt "${_qwt_export_header}")`:
   - library to `<libdir>`
-  - headers and `qwt_export.h` to `include/` (unless framework build)
+  - in regular builds `qwt_*.h`, `qwt_export.h` and the forwarding headers to `include/`
+  - for macOS framework builds sets `FRAMEWORK TRUE`, version and `PUBLIC_HEADER` containing `QWT_HEADERS`, `QWT_CLASS_HEADERS` and the generated `qwt_export.h`; all public headers are installed into `qwt.framework/Headers/`, and the installed target only exposes that directory
   - exports the target as `QwtTargets.cmake` with namespace `Qwt::` to `<libdir>/cmake/Qwt`.
+
+---
+
+## `doc/CMakeLists.txt`
+
+Generates HTML documentation and/or man pages with Doxygen when `QWT_ENABLE_DOCS`
+and/or `QWT_ENABLE_MANPAGES` is enabled.
+
+- `find_package(Doxygen QUIET)` locates Doxygen; configuration stops with an error if it is not found.
+- Reads the source `doc/Doxyfile` and writes a generated `Doxyfile` to `<build>/doc/` with build-specific overrides:
+  - `OUTPUT_DIRECTORY` and `WARN_LOGFILE` point to `<build>/doc`
+  - `PROJECT_NUMBER` is set to the project version
+  - `EXAMPLE_PATH` includes the source root so `COPYING` can be included
+  - `GENERATE_HTML` is set according to `QWT_ENABLE_DOCS`
+  - `GENERATE_MAN` is set according to `QWT_ENABLE_MANPAGES`
+- Runs Doxygen with `doc/` as working directory, so the relative paths in the source `Doxyfile` (`../src`, `images`, `DoxygenLayout.xml`, `doxyfilter.sh`) remain valid.
+- Creates the custom target `doc`, which is part of `ALL`; a stamp file avoids rerunning Doxygen when nothing changed.
+- HTML output is written to `<build>/doc/html` when `QWT_ENABLE_DOCS` is enabled and man pages to `<build>/doc/man` when `QWT_ENABLE_MANPAGES` is enabled.
+- The root `CMakeLists.txt` installs `doc/html` and (on Unix) `doc/man` from the build directory to `<prefix>/doc` according to the respective option.
 
 ---
 
@@ -179,6 +236,7 @@ Builds the Qt Designer plugin `qwt_designer_plugin` as a `MODULE`.
   - `QWT_NO_SVG`/`QWT_NO_OPENGL` in the self-contained variant,
   - `QDESIGNER_EXPORT_WIDGETS` (plugin export of the widgets).
 - Uses the default CMake output location in the build tree; installation goes to `plugins/designer`.
+- Adds `${PROJECT_SOURCE_DIR}/src` and `${PROJECT_BINARY_DIR}/src` as private include directories for both variants.
 
 ---
 
@@ -212,7 +270,8 @@ Adds the two test program directories `splinetest` and `splineprof` via `add_sub
 ## Interaction
 
 - `QwtOptions.cmake` decides **what** is built and **which Qt modules** are required.
-- `QwtSources.cmake` and `QwtClassIncludes.cmake` provide **which files** belong to it.
+- `src/CMakeLists.txt` defines **which files** belong to the library.
+- `QwtClassIncludes.cmake` generates the forwarding headers from those lists.
 - `QwtHelpers.cmake` provides **how** applications are created.
 - The subdirectory `CMakeLists.txt` files create the concrete targets.
 - The export/install rules in `CMakeLists.txt` and `src/`, together with the templates `QwtConfig.cmake.in` and `Qwt6.pc.in`, make the result usable for CMake and pkg-config consumers.

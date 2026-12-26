@@ -19,13 +19,19 @@
 #   QwtDesigner, QwtDesignerSelfContained,
 #   QwtExamples, QwtPlayground, QwtTests, QwtPkgConfig
 #
+# Documentation and man page generation are enabled with the cache variables:
+#
+#   cmake -DQWT_ENABLE_DOCS=ON -DQWT_ENABLE_MANPAGES=ON ...
+#
 # macOS framework builds are enabled with the cache variable:
 #
-#   cmake -DQWT_BUILD_FRAMEWORK=ON ...
+#   cmake -DQWT_BUILD_MACOS_FRAMEWORK=ON ...
 
 include(GNUInstallDirs)
 
-option(QWT_BUILD_FRAMEWORK "Build Qwt as a macOS framework" OFF)
+option(QWT_ENABLE_DOCS "Generate Qwt HTML documentation with Doxygen" OFF)
+option(QWT_ENABLE_MANPAGES "Generate Qwt man pages with Doxygen" OFF)
+option(QWT_BUILD_MACOS_FRAMEWORK "Build Qwt as a macOS framework" OFF)
 
 # Keep the previous default installation prefix.
 if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
@@ -109,8 +115,10 @@ endif()
 
 if("QwtDll" IN_LIST _qwt_config_list)
     set(QWT_BUILD_SHARED ON)
+    set(QWT_LIBRARY_TYPE SHARED)
 else()
     set(QWT_BUILD_SHARED OFF)
+    set(QWT_LIBRARY_TYPE STATIC)
 endif()
 
 if("QwtPlot" IN_LIST _qwt_config_list)
@@ -219,18 +227,18 @@ if(QWT_ENABLE_DESIGNER AND QWT_BUILD_SHARED AND
     set(QWT_ENABLE_DESIGNER_SELF_CONTAINED ON)
 endif()
 
-set(QWT_ENABLE_FRAMEWORK OFF)
-if(QWT_BUILD_FRAMEWORK)
+set(QWT_ENABLE_MACOS_FRAMEWORK OFF)
+if(QWT_BUILD_MACOS_FRAMEWORK)
     if(NOT APPLE)
         message(WARNING
-            "QWT_BUILD_FRAMEWORK is only supported on macOS; "
-            "disabling framework build.")
+            "QWT_BUILD_MACOS_FRAMEWORK is only supported on macOS; "
+            "disabling macOS framework build.")
     elseif(NOT QWT_BUILD_SHARED)
         message(WARNING
-            "QWT_BUILD_FRAMEWORK requires a shared Qwt library; "
-            "disabling framework build.")
+            "QWT_BUILD_MACOS_FRAMEWORK requires a shared Qwt library; "
+            "disabling macOS framework build.")
     else()
-        set(QWT_ENABLE_FRAMEWORK ON)
+        set(QWT_ENABLE_MACOS_FRAMEWORK ON)
     endif()
 endif()
 

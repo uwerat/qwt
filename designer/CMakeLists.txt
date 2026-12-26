@@ -18,13 +18,8 @@ if(QWT_ENABLE_DESIGNER_SELF_CONTAINED)
     add_library(qwt_designer_plugin MODULE
         ${_qwt_designer_sources}
         ${QWT_HEADERS}
+        ${QWT_PRIVATE_HEADERS}
         ${QWT_SOURCES}
-    )
-
-    target_include_directories(qwt_designer_plugin PRIVATE
-        "${PROJECT_SOURCE_DIR}/src"
-        "${PROJECT_SOURCE_DIR}/classincludes"
-        "${PROJECT_BINARY_DIR}/src"
     )
 
     # Qwt is compiled into the plugin; use empty export macros.
@@ -59,6 +54,11 @@ else()
         )
     endif()
 endif()
+
+target_include_directories(qwt_designer_plugin PRIVATE
+    "${PROJECT_SOURCE_DIR}/src"
+    "${PROJECT_BINARY_DIR}/src"
+)
 
 if(NOT QWT_ENABLE_PLOT)
     target_compile_definitions(qwt_designer_plugin PRIVATE NO_QWT_PLOT)

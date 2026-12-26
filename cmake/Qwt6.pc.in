@@ -6,6 +6,6 @@ includedir=@QWT_PKGCONFIG_INCLUDEDIR@
 Name: Qwt6
 Description: Qt Widgets for Technical Applications
 Version: @PROJECT_VERSION@
-Libs: -L${libdir} -lqwt
-Cflags: -I${includedir}
+Libs: @QWT_PKGCONFIG_LIBS@
+Cflags: @QWT_PKGCONFIG_CFLAGS@
 Requires: @QWT_PKGCONFIG_REQUIRES@

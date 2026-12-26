@@ -34,8 +34,8 @@
 \section INSTALL Installing Qwt
 
   Beside headers and libraries a proper Qwt installation contains a Designer
-  plugin, a pkg-config file ( on Unix systems ) and a CMake package configuration
-  for building applications using Qwt.
+  plugin, a qmake feature file, a pkg-config file ( on Unix systems ) and a
+  CMake package configuration for building applications using Qwt.
 
   All files will be copied to an installation directory, that is configurable
   with CMAKE_INSTALL_PREFIX. Its default setting is:
@@ -101,11 +101,11 @@
   Designer plugin, examples, playground and tests. On Unix systems pkg-config
   support is added and on Windows QwtDesignerSelfContained is enabled.
 
-  On macOS Qwt can be built as a framework by enabling the CMake cache
-  variable QWT_BUILD_FRAMEWORK:
+  Qwt can be built as a macOS framework by enabling the CMake cache
+  variable QWT_BUILD_MACOS_FRAMEWORK:
 
 \code
-  cmake -S . -B build -DQWT_BUILD_FRAMEWORK=ON ...
+  cmake -S . -B build -DQWT_BUILD_MACOS_FRAMEWORK=ON ...
 \endcode
 
   This requires a shared build ( QwtDll ). On other platforms, or for a static
@@ -114,6 +114,49 @@
   The examples, playground and tests can also be disabled by setting the
   environment variables QWT_NO_EXAMPLES, QWT_NO_PLAYGROUND or QWT_NO_TESTS
   to a non-empty value when running CMake.
+
+  AddressSanitizer instrumentation is enabled with the cache variable
+  QWT_ENABLE_ASAN ( default OFF ). When enabled, all Qwt targets and
+  applications are compiled and linked with AddressSanitizer support:
+
+\code
+  cmake -S . -B build -DQWT_ENABLE_ASAN=ON
+\endcode
+
+  Configuration stops with an error if the used compiler does not support
+  AddressSanitizer. For meaningful reports a build type with debug
+  information, such as RelWithDebInfo, is recommended.
+
+  UndefinedBehaviorSanitizer is enabled similarly with QWT_ENABLE_UBSAN
+  ( default OFF ). GCC and Clang builds are compiled with
+  -fsanitize=undefined -fno-sanitize-recover=all and linked with
+  -fsanitize=undefined. Configuration stops with an error for compilers
+  without UndefinedBehaviorSanitizer support. Both sanitizers can be
+  enabled together:
+
+\code
+  cmake -S . -B build -DQWT_ENABLE_ASAN=ON -DQWT_ENABLE_UBSAN=ON
+\endcode
+
+  HTML documentation can be generated with Doxygen by enabling the cache
+  variable QWT_ENABLE_DOCS ( default OFF ):
+
+\code
+  cmake -S . -B build -DQWT_ENABLE_DOCS=ON
+\endcode
+
+  Man pages are generated with the separate cache variable QWT_ENABLE_MANPAGES
+  ( default OFF ):
+
+\code
+  cmake -S . -B build -DQWT_ENABLE_MANPAGES=ON
+\endcode
+
+  Both options can be enabled together. They require a Doxygen installation
+  and add the doc target to the default build. Generated HTML is written to
+  doc/html and the man pages to doc/man in the build directory. When
+  cmake --install is run, doc/html is installed and on Unix systems doc/man is
+  installed as well, below ${QWT_ROOT}/doc.
 
   The installation prefix is set with CMAKE_INSTALL_PREFIX:
 
@@ -193,8 +236,11 @@
   - lib/ - the Qwt library
   - lib/cmake/Qwt/ - CMake package configuration ( find_package(Qwt) )
   - lib/pkgconfig/ - Qt5Qwt6.pc or Qt6Qwt6.pc ( when QwtPkgConfig is enabled )
+  - features/qwt.prf - qmake feature file
   - plugins/designer/ - the Qt Designer plugin ( when QwtDesigner is enabled )
-  - doc/ - documentation ( if a generated doc/html directory exists )
+  - doc/ - documentation ( doc/html when QWT_ENABLE_DOCS is enabled and, on
+    Unix, doc/man when QWT_ENABLE_MANPAGES is enabled, or pre-generated files
+    exist in the source tree )
 
 
 \section INTEGRATION Qwt and the Qt tool chain
@@ -277,6 +323,19 @@
 
 \code
   pkg-config --cflags --libs Qt6Qwt6
+\endcode
+
+  qmake applications can include the installed feature file directly:
+
+\code
+  include(${QWT_ROOT}/features/qwt.prf)
+\endcode
+
+  Alternatively, add ${QWT_ROOT}/features to QMAKEFEATURES and enable Qwt
+  in the project file:
+
+\code
+  CONFIG += qwt
 \endcode
 
   On Unix platforms it is possible to link a runtime path into the executable, so that the
