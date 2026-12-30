@@ -1,0 +1,96 @@
+name: Qwt Release Archive
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch, tag or commit SHA (empty: current branch/ref)'
+        required: false
+        default: ''
+        type: string
+
+      version_suffix:
+        description: 'Package version suffix: empty (default), or e.g. -rc1 or -dev'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  release-archive:
+    name: Build release source archive
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout Qwt
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Install documentation tools
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y doxygen qttools5-dev-tools
+
+          DOXYGEN="$(command -v doxygen || true)"
+          if [ -z "$DOXYGEN" ]; then
+            echo "doxygen was not found" >&2
+            exit 1
+          fi
+          echo "Using doxygen: $DOXYGEN"
+
+          QHG="$(command -v qhelpgenerator || true)"
+          if [ -z "$QHG" ]; then
+            QHG="$(find /usr/lib/qt5 /usr/lib/x86_64-linux-gnu/qt5 /usr/lib/qt6 \
+              -type f -name qhelpgenerator 2>/dev/null | head -n 1)"
+          fi
+          if [ -z "$QHG" ]; then
+            echo "qhelpgenerator was not found" >&2
+            exit 1
+          fi
+          echo "QWT_QHELPGENERATOR=$QHG" >> "$GITHUB_ENV"
+          echo "Using qhelpgenerator: $QHG"
+
+      - name: Configure Qwt
+        shell: bash
+        env:
+          INPUT_VERSION_SUFFIX: ${{ inputs.version_suffix }}
+        run: |
+          CMAKE_ARGS=(
+            -S .
+            -B build
+            -DCMAKE_BUILD_TYPE=Release
+            -DBUILD_SHARED_LIBS=ON
+            -DQWT_ENABLE_LIBRARY=OFF
+            -DQWT_ENABLE_DESIGNER=OFF
+            -DQWT_ENABLE_EXAMPLES=OFF
+            -DQWT_ENABLE_TESTS=OFF
+            -DQWT_QHELPGENERATOR="$QWT_QHELPGENERATOR"
+          )
+
+          case "$INPUT_VERSION_SUFFIX" in
+            release)
+              CMAKE_ARGS+=("-DQWT_VERSION_SUFFIX=")
+              ;;
+            *)
+              CMAKE_ARGS+=("-DQWT_VERSION_SUFFIX=$INPUT_VERSION_SUFFIX")
+              ;;
+          esac
+
+          cmake "${CMAKE_ARGS[@]}"
+
+      - name: Build release archive and documentation
+        shell: bash
+        run: |
+          JOBS=$(python -c 'import os; print(os.cpu_count() or 2)')
+          cmake --build build --target release_archive --parallel "$JOBS"
+
+      - name: Upload release archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: qwt-release-archive
+          path: build/qwt-*.tar.gz
+          if-no-files-found: error

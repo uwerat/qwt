@@ -15,6 +15,10 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
+- cmake
+
+  The qmake build system has been replaced by cmake
+
 - `QwtDate`:
 
   The QwtDate classes now use `QTimeZone`, which also affects their
@@ -50,7 +54,6 @@ All notable changes to this project will be documented in this file.
 
   `itemChanged()` and `legendChanged()` were replaced by
   `virtual void itemChanged( UpdateFlags flags )`.
-
 
   Code overriding or calling the old notification methods must be updated.
 

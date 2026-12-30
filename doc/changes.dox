@@ -12,6 +12,8 @@ For a detailed list of changes, see \ref qwt_changelog "CHANGES.md".
 Support for Qt < 5.6 has been dropped. Qwt 6.4 is compatible with Qt >= 5.6.
 With Qt 4 support removed, the code base now makes use of C++11.
 
+The build system has been replaced by cmake.
+
 \subsection qwt_changes_640_removed Removed classes and APIs
 
 - QwtPlotGLCanvas has been removed; use QwtPlotOpenGLCanvas ( QOpenGLWidget )
