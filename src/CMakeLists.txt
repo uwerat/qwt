@@ -15,11 +15,11 @@ qwt_add_library(qwt
 
 target_sources(qwt PRIVATE "${QWT_EXPORT_HEADER}")
 
-if(NOT QWT_HAVE_SVG)
+if(NOT QWT_ENABLE_SVG)
     target_compile_definitions(qwt PUBLIC QWT_NO_SVG)
 endif()
 
-if(NOT QWT_HAVE_OPENGL)
+if(NOT QWT_ENABLE_OPENGL)
     target_compile_definitions(qwt PUBLIC QWT_NO_OPENGL)
 endif()
 

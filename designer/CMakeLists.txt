@@ -35,11 +35,11 @@ if(QWT_ENABLE_DESIGNER_SELF_CONTAINED)
         Qt${QT_VERSION_MAJOR}::UiPlugin
     )
 
-    if(NOT QWT_HAVE_SVG)
+    if(NOT QWT_ENABLE_SVG)
         target_compile_definitions(qwt_designer_plugin PRIVATE QWT_NO_SVG)
     endif()
 
-    if(NOT QWT_HAVE_OPENGL)
+    if(NOT QWT_ENABLE_OPENGL)
         target_compile_definitions(qwt_designer_plugin PRIVATE QWT_NO_OPENGL)
     endif()
 else()

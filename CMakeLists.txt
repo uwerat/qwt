@@ -65,8 +65,8 @@ macro(qwt_setup_options)
         "Build QwtPolar"
         ON "QWT_ENABLE_PLOT" OFF)
     option(QWT_ENABLE_CONTROLS "Build Qwt controls" ON)
-    option(QWT_ENABLE_SVG "Enable SVG support when available in Qt" ON)
-    option(QWT_ENABLE_OPENGL "Enable OpenGL support when available in Qt" ON)
+    option(QWT_ENABLE_SVG "Enable SVG support (requires Qt Svg)" ON)
+    option(QWT_ENABLE_OPENGL "Enable OpenGL support (requires Qt OpenGL)" ON)
     option(QWT_ENABLE_DESIGNER "Build the Qt Designer plugin when available" ON)
     cmake_dependent_option(QWT_ENABLE_DESIGNER_SELF_CONTAINED
         "Compile Qwt sources into the Designer plugin"
@@ -94,10 +94,8 @@ macro(qwt_setup_options)
     unset(_qwt_pkgconfig_default)
     unset(_qwt_designer_self_contained_default)
 
-    # Effective feature flags for the build. qwt_setup_qt() clears a flag when
-    # the requested module is unavailable in the detected Qt installation.
-    set(QWT_HAVE_SVG ${QWT_ENABLE_SVG})
-    set(QWT_HAVE_OPENGL ${QWT_ENABLE_OPENGL})
+    # Effective Designer flag. qwt_setup_qt() clears it when the requested
+    # Designer modules are unavailable in the detected Qt installation.
     set(QWT_HAVE_DESIGNER ${QWT_ENABLE_DESIGNER})
 
     # Keep the previous default installation prefix.

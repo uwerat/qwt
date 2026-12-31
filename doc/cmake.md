@@ -30,10 +30,12 @@ cmake --install .
 ## Build options
 
 Options are defined in the `qwt_setup_options()` macro in the top-level `CMakeLists.txt` and in `cmake/QwtSetup.cmake`.
-Unavailable optional Qt modules disable the related feature with a warning
-for the current configuration. The requested option value is preserved in the
-CMake cache, so it becomes active again when a Qt installation providing the
-module is used.
+`QWT_ENABLE_SVG` and `QWT_ENABLE_OPENGL` require the corresponding Qt modules:
+if enabled and Qt lacks them, configuration fails with an error. For
+`QWT_ENABLE_DESIGNER`, missing Qt Designer support disables the plugin with a
+warning for the current configuration; the requested option value is
+preserved in the CMake cache, so it becomes active again when a Qt
+installation providing the module is used.
 
 ### Components
 
@@ -42,9 +44,9 @@ module is used.
 | `QWT_ENABLE_PLOT` | `ON` | Build the `QwtPlot` classes. |
 | `QWT_ENABLE_POLAR` | `ON` | Build the polar classes. Requires `QWT_ENABLE_PLOT`. |
 | `QWT_ENABLE_CONTROLS` | `ON` | Build sliders, dials, knobs, wheels, thermometers and related controls. |
-| `QWT_ENABLE_SVG` | `ON` | Enable SVG support when Qt provides the `Svg` module. |
-| `QWT_ENABLE_OPENGL` | `ON` | Enable OpenGL support when Qt provides `OpenGL` (and `OpenGLWidgets` for Qt 6). |
-| `QWT_ENABLE_DESIGNER` | `ON` | Build the Qt Designer plugin when Qt provides `Designer` and `UiPlugin`. |
+| `QWT_ENABLE_SVG` | `ON` | Enable SVG support. Requires the Qt `Svg` module; configuration fails if unavailable. |
+| `QWT_ENABLE_OPENGL` | `ON` | Enable OpenGL support. Requires Qt `OpenGL` (and `OpenGLWidgets` for Qt 6); configuration fails if unavailable. |
+| `QWT_ENABLE_DESIGNER` | `ON` | Build the Qt Designer plugin when Qt provides `Designer` and `UiPlugin`; otherwise disabled with a warning for the current configuration. |
 | `QWT_ENABLE_DESIGNER_SELF_CONTAINED` | `ON` on Windows, `OFF` elsewhere (automatically `ON` when `QWT_ENABLE_LIBRARY=OFF`) | Compile the Qwt sources directly into the Designer plugin instead of linking against `Qwt::Qwt`. Motivation: on Windows the plugin then has no runtime dependency on a separately deployed Qwt DLL, so Qt Designer/Creator can load it without additional `PATH`/`qt.conf` setup. On Unix-like systems `OFF` avoids a second embedded copy of the library. |
 | `QWT_ENABLE_EXAMPLES` | `OFF` | Build the example and playground applications. |
 | `QWT_ENABLE_TESTS` | `OFF` | Build the test programs. |

@@ -11,322 +11,307 @@
 set(_qwt_src_dir "${PROJECT_SOURCE_DIR}/src")
 
 set(QWT_HEADERS
-    "${_qwt_src_dir}/qwt_abstract_scale_draw.h"
-    "${_qwt_src_dir}/qwt_bezier.h"
-    "${_qwt_src_dir}/qwt_clipper.h"
-    "${_qwt_src_dir}/qwt_color_map.h"
-    "${_qwt_src_dir}/qwt_column_symbol.h"
-    "${_qwt_src_dir}/qwt_date.h"
-    "${_qwt_src_dir}/qwt_date_scale_draw.h"
-    "${_qwt_src_dir}/qwt_date_scale_engine.h"
-    "${_qwt_src_dir}/qwt_dyngrid_layout.h"
-    "${_qwt_src_dir}/qwt_global.h"
-    "${_qwt_src_dir}/qwt_graphic.h"
-    "${_qwt_src_dir}/qwt_interval.h"
-    "${_qwt_src_dir}/qwt_interval_symbol.h"
-    "${_qwt_src_dir}/qwt_math.h"
-    "${_qwt_src_dir}/qwt_math_utils.h"
-    "${_qwt_src_dir}/qwt_magnifier.h"
-    "${_qwt_src_dir}/qwt_null_paintdevice.h"
-    "${_qwt_src_dir}/qwt_painter.h"
-    "${_qwt_src_dir}/qwt_painter_command.h"
-    "${_qwt_src_dir}/qwt_panner.h"
-    "${_qwt_src_dir}/qwt_picker.h"
-    "${_qwt_src_dir}/qwt_picker_machine.h"
-    "${_qwt_src_dir}/qwt_pixel_matrix.h"
-    "${_qwt_src_dir}/qwt_point_3d.h"
-    "${_qwt_src_dir}/qwt_point_polar.h"
-    "${_qwt_src_dir}/qwt_qt_compat.h"
-    "${_qwt_src_dir}/qwt_round_scale_draw.h"
-    "${_qwt_src_dir}/qwt_scale_div.h"
-    "${_qwt_src_dir}/qwt_scale_draw.h"
-    "${_qwt_src_dir}/qwt_scale_engine.h"
-    "${_qwt_src_dir}/qwt_scale_map.h"
-    "${_qwt_src_dir}/qwt_spline.h"
-    "${_qwt_src_dir}/qwt_spline_basis.h"
-    "${_qwt_src_dir}/qwt_spline_parametrization.h"
-    "${_qwt_src_dir}/qwt_spline_local.h"
-    "${_qwt_src_dir}/qwt_spline_cubic.h"
-    "${_qwt_src_dir}/qwt_spline_pleasing.h"
-    "${_qwt_src_dir}/qwt_spline_polynomial.h"
-    "${_qwt_src_dir}/qwt_symbol.h"
-    "${_qwt_src_dir}/qwt_text_engine.h"
-    "${_qwt_src_dir}/qwt_text_label.h"
-    "${_qwt_src_dir}/qwt_text.h"
-    "${_qwt_src_dir}/qwt_transform.h"
-    "${_qwt_src_dir}/qwt_widget_overlay.h"
+    qwt_abstract_scale_draw.h
+    qwt_bezier.h
+    qwt_clipper.h
+    qwt_color_map.h
+    qwt_column_symbol.h
+    qwt_date.h
+    qwt_date_scale_draw.h
+    qwt_date_scale_engine.h
+    qwt_dyngrid_layout.h
+    qwt_global.h
+    qwt_graphic.h
+    qwt_interval.h
+    qwt_interval_symbol.h
+    qwt_math.h
+    qwt_math_utils.h
+    qwt_magnifier.h
+    qwt_null_paintdevice.h
+    qwt_painter.h
+    qwt_painter_command.h
+    qwt_panner.h
+    qwt_picker.h
+    qwt_picker_machine.h
+    qwt_pixel_matrix.h
+    qwt_point_3d.h
+    qwt_point_polar.h
+    qwt_qt_compat.h
+    qwt_round_scale_draw.h
+    qwt_scale_div.h
+    qwt_scale_draw.h
+    qwt_scale_engine.h
+    qwt_scale_map.h
+    qwt_spline.h
+    qwt_spline_basis.h
+    qwt_spline_parametrization.h
+    qwt_spline_local.h
+    qwt_spline_cubic.h
+    qwt_spline_pleasing.h
+    qwt_spline_polynomial.h
+    qwt_symbol.h
+    qwt_text_engine.h
+    qwt_text_label.h
+    qwt_text.h
+    qwt_transform.h
+    qwt_widget_overlay.h
 )
 
 # Internal headers: used to build Qwt, but not installed.
 set(QWT_PRIVATE_HEADERS
-    "${_qwt_src_dir}/qwt_utils.h"
+    qwt_utils.h
 )
 
 set(QWT_SOURCES
-    "${_qwt_src_dir}/qwt_utils.cpp"
-    "${_qwt_src_dir}/qwt_abstract_scale_draw.cpp"
-    "${_qwt_src_dir}/qwt_bezier.cpp"
-    "${_qwt_src_dir}/qwt_clipper.cpp"
-    "${_qwt_src_dir}/qwt_color_map.cpp"
-    "${_qwt_src_dir}/qwt_column_symbol.cpp"
-    "${_qwt_src_dir}/qwt_date.cpp"
-    "${_qwt_src_dir}/qwt_date_scale_draw.cpp"
-    "${_qwt_src_dir}/qwt_date_scale_engine.cpp"
-    "${_qwt_src_dir}/qwt_dyngrid_layout.cpp"
-    "${_qwt_src_dir}/qwt_event_pattern.cpp"
-    "${_qwt_src_dir}/qwt_graphic.cpp"
-    "${_qwt_src_dir}/qwt_interval.cpp"
-    "${_qwt_src_dir}/qwt_interval_symbol.cpp"
-    "${_qwt_src_dir}/qwt_math.cpp"
-    "${_qwt_src_dir}/qwt_magnifier.cpp"
-    "${_qwt_src_dir}/qwt_null_paintdevice.cpp"
-    "${_qwt_src_dir}/qwt_painter.cpp"
-    "${_qwt_src_dir}/qwt_painter_command.cpp"
-    "${_qwt_src_dir}/qwt_panner.cpp"
-    "${_qwt_src_dir}/qwt_picker.cpp"
-    "${_qwt_src_dir}/qwt_picker_machine.cpp"
-    "${_qwt_src_dir}/qwt_pixel_matrix.cpp"
-    "${_qwt_src_dir}/qwt_point_3d.cpp"
-    "${_qwt_src_dir}/qwt_point_polar.cpp"
-    "${_qwt_src_dir}/qwt_round_scale_draw.cpp"
-    "${_qwt_src_dir}/qwt_scale_div.cpp"
-    "${_qwt_src_dir}/qwt_scale_draw.cpp"
-    "${_qwt_src_dir}/qwt_scale_map.cpp"
-    "${_qwt_src_dir}/qwt_scale_engine.cpp"
-    "${_qwt_src_dir}/qwt_spline.cpp"
-    "${_qwt_src_dir}/qwt_spline_basis.cpp"
-    "${_qwt_src_dir}/qwt_spline_parametrization.cpp"
-    "${_qwt_src_dir}/qwt_spline_local.cpp"
-    "${_qwt_src_dir}/qwt_spline_cubic.cpp"
-    "${_qwt_src_dir}/qwt_spline_pleasing.cpp"
-    "${_qwt_src_dir}/qwt_spline_polynomial.cpp"
-    "${_qwt_src_dir}/qwt_symbol.cpp"
-    "${_qwt_src_dir}/qwt_text_engine.cpp"
-    "${_qwt_src_dir}/qwt_text_label.cpp"
-    "${_qwt_src_dir}/qwt_text.cpp"
-    "${_qwt_src_dir}/qwt_transform.cpp"
-    "${_qwt_src_dir}/qwt_widget_overlay.cpp"
+    qwt_utils.cpp
+    qwt_abstract_scale_draw.cpp
+    qwt_bezier.cpp
+    qwt_clipper.cpp
+    qwt_color_map.cpp
+    qwt_column_symbol.cpp
+    qwt_date.cpp
+    qwt_date_scale_draw.cpp
+    qwt_date_scale_engine.cpp
+    qwt_dyngrid_layout.cpp
+    qwt_event_pattern.cpp
+    qwt_graphic.cpp
+    qwt_interval.cpp
+    qwt_interval_symbol.cpp
+    qwt_math.cpp
+    qwt_magnifier.cpp
+    qwt_null_paintdevice.cpp
+    qwt_painter.cpp
+    qwt_painter_command.cpp
+    qwt_panner.cpp
+    qwt_picker.cpp
+    qwt_picker_machine.cpp
+    qwt_pixel_matrix.cpp
+    qwt_point_3d.cpp
+    qwt_point_polar.cpp
+    qwt_round_scale_draw.cpp
+    qwt_scale_div.cpp
+    qwt_scale_draw.cpp
+    qwt_scale_map.cpp
+    qwt_scale_engine.cpp
+    qwt_spline.cpp
+    qwt_spline_basis.cpp
+    qwt_spline_parametrization.cpp
+    qwt_spline_local.cpp
+    qwt_spline_cubic.cpp
+    qwt_spline_pleasing.cpp
+    qwt_spline_polynomial.cpp
+    qwt_symbol.cpp
+    qwt_text_engine.cpp
+    qwt_text_label.cpp
+    qwt_text.cpp
+    qwt_transform.cpp
+    qwt_widget_overlay.cpp
 )
 
 if(QWT_ENABLE_PLOT)
     list(APPEND QWT_HEADERS
-        "${_qwt_src_dir}/qwt_axis.h"
-        "${_qwt_src_dir}/qwt_axis_id.h"
-        "${_qwt_src_dir}/qwt_curve_fitter.h"
-        "${_qwt_src_dir}/qwt_spline_curve_fitter.h"
-        "${_qwt_src_dir}/qwt_weeding_curve_fitter.h"
-        "${_qwt_src_dir}/qwt_event_pattern.h"
-        "${_qwt_src_dir}/qwt_abstract_legend.h"
-        "${_qwt_src_dir}/qwt_legend.h"
-        "${_qwt_src_dir}/qwt_legend_data.h"
-        "${_qwt_src_dir}/qwt_legend_label.h"
-        "${_qwt_src_dir}/qwt_plot.h"
-        "${_qwt_src_dir}/qwt_plot_renderer.h"
-        "${_qwt_src_dir}/qwt_plot_curve.h"
-        "${_qwt_src_dir}/qwt_plot_dict.h"
-        "${_qwt_src_dir}/qwt_plot_directpainter.h"
-        "${_qwt_src_dir}/qwt_plot_graphicitem.h"
-        "${_qwt_src_dir}/qwt_plot_grid.h"
-        "${_qwt_src_dir}/qwt_plot_histogram.h"
-        "${_qwt_src_dir}/qwt_plot_item.h"
-        "${_qwt_src_dir}/qwt_plot_barchart_layout.h"
-        "${_qwt_src_dir}/qwt_plot_barchart.h"
-        "${_qwt_src_dir}/qwt_plot_multi_barchart.h"
-        "${_qwt_src_dir}/qwt_plot_intervalcurve.h"
-        "${_qwt_src_dir}/qwt_plot_tradingcurve.h"
-        "${_qwt_src_dir}/qwt_plot_layout.h"
-        "${_qwt_src_dir}/qwt_plot_marker.h"
-        "${_qwt_src_dir}/qwt_plot_zoneitem.h"
-        "${_qwt_src_dir}/qwt_plot_textlabel.h"
-        "${_qwt_src_dir}/qwt_plot_rasteritem.h"
-        "${_qwt_src_dir}/qwt_plot_spectrogram.h"
-        "${_qwt_src_dir}/qwt_plot_spectrocurve.h"
-        "${_qwt_src_dir}/qwt_plot_scaleitem.h"
-        "${_qwt_src_dir}/qwt_plot_legenditem.h"
-        "${_qwt_src_dir}/qwt_plot_seriesitem.h"
-        "${_qwt_src_dir}/qwt_plot_shapeitem.h"
-        "${_qwt_src_dir}/qwt_plot_vectorfield.h"
-        "${_qwt_src_dir}/qwt_plot_abstract_canvas.h"
-        "${_qwt_src_dir}/qwt_plot_canvas.h"
-        "${_qwt_src_dir}/qwt_plot_panner.h"
-        "${_qwt_src_dir}/qwt_plot_picker.h"
-        "${_qwt_src_dir}/qwt_plot_zoomer.h"
-        "${_qwt_src_dir}/qwt_plot_magnifier.h"
-        "${_qwt_src_dir}/qwt_plot_rescaler.h"
-        "${_qwt_src_dir}/qwt_point_mapper.h"
-        "${_qwt_src_dir}/qwt_raster_data.h"
-        "${_qwt_src_dir}/qwt_matrix_raster_data.h"
-        "${_qwt_src_dir}/qwt_vectorfield_symbol.h"
-        "${_qwt_src_dir}/qwt_sampling_thread.h"
-        "${_qwt_src_dir}/qwt_samples.h"
-        "${_qwt_src_dir}/qwt_series_data.h"
-        "${_qwt_src_dir}/qwt_series_store.h"
-        "${_qwt_src_dir}/qwt_point_data.h"
-        "${_qwt_src_dir}/qwt_scale_widget.h"
+        qwt_axis.h
+        qwt_axis_id.h
+        qwt_curve_fitter.h
+        qwt_spline_curve_fitter.h
+        qwt_weeding_curve_fitter.h
+        qwt_event_pattern.h
+        qwt_abstract_legend.h
+        qwt_legend.h
+        qwt_legend_data.h
+        qwt_legend_label.h
+        qwt_plot.h
+        qwt_plot_renderer.h
+        qwt_plot_curve.h
+        qwt_plot_dict.h
+        qwt_plot_directpainter.h
+        qwt_plot_graphicitem.h
+        qwt_plot_grid.h
+        qwt_plot_histogram.h
+        qwt_plot_item.h
+        qwt_plot_barchart_layout.h
+        qwt_plot_barchart.h
+        qwt_plot_multi_barchart.h
+        qwt_plot_intervalcurve.h
+        qwt_plot_tradingcurve.h
+        qwt_plot_layout.h
+        qwt_plot_marker.h
+        qwt_plot_zoneitem.h
+        qwt_plot_textlabel.h
+        qwt_plot_rasteritem.h
+        qwt_plot_spectrogram.h
+        qwt_plot_spectrocurve.h
+        qwt_plot_scaleitem.h
+        qwt_plot_legenditem.h
+        qwt_plot_seriesitem.h
+        qwt_plot_shapeitem.h
+        qwt_plot_vectorfield.h
+        qwt_plot_abstract_canvas.h
+        qwt_plot_canvas.h
+        qwt_plot_panner.h
+        qwt_plot_picker.h
+        qwt_plot_zoomer.h
+        qwt_plot_magnifier.h
+        qwt_plot_rescaler.h
+        qwt_point_mapper.h
+        qwt_raster_data.h
+        qwt_matrix_raster_data.h
+        qwt_vectorfield_symbol.h
+        qwt_sampling_thread.h
+        qwt_samples.h
+        qwt_series_data.h
+        qwt_series_store.h
+        qwt_point_data.h
+        qwt_scale_widget.h
     )
 
     list(APPEND QWT_SOURCES
-        "${_qwt_src_dir}/qwt_curve_fitter.cpp"
-        "${_qwt_src_dir}/qwt_spline_curve_fitter.cpp"
-        "${_qwt_src_dir}/qwt_weeding_curve_fitter.cpp"
-        "${_qwt_src_dir}/qwt_abstract_legend.cpp"
-        "${_qwt_src_dir}/qwt_legend.cpp"
-        "${_qwt_src_dir}/qwt_legend_data.cpp"
-        "${_qwt_src_dir}/qwt_legend_label.cpp"
-        "${_qwt_src_dir}/qwt_plot.cpp"
-        "${_qwt_src_dir}/qwt_plot_renderer.cpp"
-        "${_qwt_src_dir}/qwt_plot_axis.cpp"
-        "${_qwt_src_dir}/qwt_plot_curve.cpp"
-        "${_qwt_src_dir}/qwt_plot_dict.cpp"
-        "${_qwt_src_dir}/qwt_plot_directpainter.cpp"
-        "${_qwt_src_dir}/qwt_plot_graphicitem.cpp"
-        "${_qwt_src_dir}/qwt_plot_grid.cpp"
-        "${_qwt_src_dir}/qwt_plot_histogram.cpp"
-        "${_qwt_src_dir}/qwt_plot_item.cpp"
-        "${_qwt_src_dir}/qwt_plot_barchart_layout.cpp"
-        "${_qwt_src_dir}/qwt_plot_barchart.cpp"
-        "${_qwt_src_dir}/qwt_plot_multi_barchart.cpp"
-        "${_qwt_src_dir}/qwt_plot_intervalcurve.cpp"
-        "${_qwt_src_dir}/qwt_plot_zoneitem.cpp"
-        "${_qwt_src_dir}/qwt_plot_tradingcurve.cpp"
-        "${_qwt_src_dir}/qwt_plot_spectrogram.cpp"
-        "${_qwt_src_dir}/qwt_plot_spectrocurve.cpp"
-        "${_qwt_src_dir}/qwt_plot_scaleitem.cpp"
-        "${_qwt_src_dir}/qwt_plot_legenditem.cpp"
-        "${_qwt_src_dir}/qwt_plot_seriesitem.cpp"
-        "${_qwt_src_dir}/qwt_plot_shapeitem.cpp"
-        "${_qwt_src_dir}/qwt_plot_vectorfield.cpp"
-        "${_qwt_src_dir}/qwt_plot_marker.cpp"
-        "${_qwt_src_dir}/qwt_plot_textlabel.cpp"
-        "${_qwt_src_dir}/qwt_plot_layout.cpp"
-        "${_qwt_src_dir}/qwt_plot_abstract_canvas.cpp"
-        "${_qwt_src_dir}/qwt_plot_canvas.cpp"
-        "${_qwt_src_dir}/qwt_plot_panner.cpp"
-        "${_qwt_src_dir}/qwt_plot_rasteritem.cpp"
-        "${_qwt_src_dir}/qwt_plot_picker.cpp"
-        "${_qwt_src_dir}/qwt_plot_zoomer.cpp"
-        "${_qwt_src_dir}/qwt_plot_magnifier.cpp"
-        "${_qwt_src_dir}/qwt_plot_rescaler.cpp"
-        "${_qwt_src_dir}/qwt_point_mapper.cpp"
-        "${_qwt_src_dir}/qwt_raster_data.cpp"
-        "${_qwt_src_dir}/qwt_matrix_raster_data.cpp"
-        "${_qwt_src_dir}/qwt_vectorfield_symbol.cpp"
-        "${_qwt_src_dir}/qwt_sampling_thread.cpp"
-        "${_qwt_src_dir}/qwt_series_data.cpp"
-        "${_qwt_src_dir}/qwt_point_data.cpp"
-        "${_qwt_src_dir}/qwt_scale_widget.cpp"
+        qwt_curve_fitter.cpp
+        qwt_spline_curve_fitter.cpp
+        qwt_weeding_curve_fitter.cpp
+        qwt_abstract_legend.cpp
+        qwt_legend.cpp
+        qwt_legend_data.cpp
+        qwt_legend_label.cpp
+        qwt_plot.cpp
+        qwt_plot_renderer.cpp
+        qwt_plot_axis.cpp
+        qwt_plot_curve.cpp
+        qwt_plot_dict.cpp
+        qwt_plot_directpainter.cpp
+        qwt_plot_graphicitem.cpp
+        qwt_plot_grid.cpp
+        qwt_plot_histogram.cpp
+        qwt_plot_item.cpp
+        qwt_plot_barchart_layout.cpp
+        qwt_plot_barchart.cpp
+        qwt_plot_multi_barchart.cpp
+        qwt_plot_intervalcurve.cpp
+        qwt_plot_zoneitem.cpp
+        qwt_plot_tradingcurve.cpp
+        qwt_plot_spectrogram.cpp
+        qwt_plot_spectrocurve.cpp
+        qwt_plot_scaleitem.cpp
+        qwt_plot_legenditem.cpp
+        qwt_plot_seriesitem.cpp
+        qwt_plot_shapeitem.cpp
+        qwt_plot_vectorfield.cpp
+        qwt_plot_marker.cpp
+        qwt_plot_textlabel.cpp
+        qwt_plot_layout.cpp
+        qwt_plot_abstract_canvas.cpp
+        qwt_plot_canvas.cpp
+        qwt_plot_panner.cpp
+        qwt_plot_rasteritem.cpp
+        qwt_plot_picker.cpp
+        qwt_plot_zoomer.cpp
+        qwt_plot_magnifier.cpp
+        qwt_plot_rescaler.cpp
+        qwt_point_mapper.cpp
+        qwt_raster_data.cpp
+        qwt_matrix_raster_data.cpp
+        qwt_vectorfield_symbol.cpp
+        qwt_sampling_thread.cpp
+        qwt_series_data.cpp
+        qwt_point_data.cpp
+        qwt_scale_widget.cpp
     )
 
     if(QWT_ENABLE_OPENGL)
         list(APPEND QWT_HEADERS
-            "${_qwt_src_dir}/qwt_plot_opengl_canvas.h"
+            qwt_plot_opengl_canvas.h
         )
         list(APPEND QWT_SOURCES
-            "${_qwt_src_dir}/qwt_plot_opengl_canvas.cpp"
+            qwt_plot_opengl_canvas.cpp
         )
     endif()
 
     if(QWT_ENABLE_SVG)
         list(APPEND QWT_HEADERS
-            "${_qwt_src_dir}/qwt_plot_svgitem.h"
+            qwt_plot_svgitem.h
         )
         list(APPEND QWT_SOURCES
-            "${_qwt_src_dir}/qwt_plot_svgitem.cpp"
+            qwt_plot_svgitem.cpp
         )
     endif()
 
     if(QWT_ENABLE_POLAR)
         list(APPEND QWT_HEADERS
-            "${_qwt_src_dir}/qwt_polar.h"
-            "${_qwt_src_dir}/qwt_polar_canvas.h"
-            "${_qwt_src_dir}/qwt_polar_curve.h"
-            "${_qwt_src_dir}/qwt_polar_fitter.h"
-            "${_qwt_src_dir}/qwt_polar_grid.h"
-            "${_qwt_src_dir}/qwt_polar_itemdict.h"
-            "${_qwt_src_dir}/qwt_polar_item.h"
-            "${_qwt_src_dir}/qwt_polar_layout.h"
-            "${_qwt_src_dir}/qwt_polar_magnifier.h"
-            "${_qwt_src_dir}/qwt_polar_marker.h"
-            "${_qwt_src_dir}/qwt_polar_panner.h"
-            "${_qwt_src_dir}/qwt_polar_picker.h"
-            "${_qwt_src_dir}/qwt_polar_plot.h"
-            "${_qwt_src_dir}/qwt_polar_renderer.h"
-            "${_qwt_src_dir}/qwt_polar_spectrogram.h"
+            qwt_polar.h
+            qwt_polar_canvas.h
+            qwt_polar_curve.h
+            qwt_polar_fitter.h
+            qwt_polar_grid.h
+            qwt_polar_itemdict.h
+            qwt_polar_item.h
+            qwt_polar_layout.h
+            qwt_polar_magnifier.h
+            qwt_polar_marker.h
+            qwt_polar_panner.h
+            qwt_polar_picker.h
+            qwt_polar_plot.h
+            qwt_polar_renderer.h
+            qwt_polar_spectrogram.h
         )
         list(APPEND QWT_SOURCES
-            "${_qwt_src_dir}/qwt_polar_canvas.cpp"
-            "${_qwt_src_dir}/qwt_polar_curve.cpp"
-            "${_qwt_src_dir}/qwt_polar_fitter.cpp"
-            "${_qwt_src_dir}/qwt_polar_grid.cpp"
-            "${_qwt_src_dir}/qwt_polar_item.cpp"
-            "${_qwt_src_dir}/qwt_polar_itemdict.cpp"
-            "${_qwt_src_dir}/qwt_polar_layout.cpp"
-            "${_qwt_src_dir}/qwt_polar_magnifier.cpp"
-            "${_qwt_src_dir}/qwt_polar_marker.cpp"
-            "${_qwt_src_dir}/qwt_polar_panner.cpp"
-            "${_qwt_src_dir}/qwt_polar_picker.cpp"
-            "${_qwt_src_dir}/qwt_polar_plot.cpp"
-            "${_qwt_src_dir}/qwt_polar_renderer.cpp"
-            "${_qwt_src_dir}/qwt_polar_spectrogram.cpp"
+            qwt_polar_canvas.cpp
+            qwt_polar_curve.cpp
+            qwt_polar_fitter.cpp
+            qwt_polar_grid.cpp
+            qwt_polar_item.cpp
+            qwt_polar_itemdict.cpp
+            qwt_polar_layout.cpp
+            qwt_polar_magnifier.cpp
+            qwt_polar_marker.cpp
+            qwt_polar_panner.cpp
+            qwt_polar_picker.cpp
+            qwt_polar_plot.cpp
+            qwt_polar_renderer.cpp
+            qwt_polar_spectrogram.cpp
         )
     endif()
 endif()
 
 if(QWT_ENABLE_CONTROLS)
     list(APPEND QWT_HEADERS
-        "${_qwt_src_dir}/qwt_abstract_slider.h"
-        "${_qwt_src_dir}/qwt_abstract_scale.h"
-        "${_qwt_src_dir}/qwt_arrow_button.h"
-        "${_qwt_src_dir}/qwt_analog_clock.h"
-        "${_qwt_src_dir}/qwt_compass.h"
-        "${_qwt_src_dir}/qwt_compass_rose.h"
-        "${_qwt_src_dir}/qwt_counter.h"
-        "${_qwt_src_dir}/qwt_dial.h"
-        "${_qwt_src_dir}/qwt_dial_needle.h"
-        "${_qwt_src_dir}/qwt_knob.h"
-        "${_qwt_src_dir}/qwt_slider.h"
-        "${_qwt_src_dir}/qwt_thermo.h"
-        "${_qwt_src_dir}/qwt_wheel.h"
+        qwt_abstract_slider.h
+        qwt_abstract_scale.h
+        qwt_arrow_button.h
+        qwt_analog_clock.h
+        qwt_compass.h
+        qwt_compass_rose.h
+        qwt_counter.h
+        qwt_dial.h
+        qwt_dial_needle.h
+        qwt_knob.h
+        qwt_slider.h
+        qwt_thermo.h
+        qwt_wheel.h
     )
     list(APPEND QWT_SOURCES
-        "${_qwt_src_dir}/qwt_abstract_slider.cpp"
-        "${_qwt_src_dir}/qwt_abstract_scale.cpp"
-        "${_qwt_src_dir}/qwt_arrow_button.cpp"
-        "${_qwt_src_dir}/qwt_analog_clock.cpp"
-        "${_qwt_src_dir}/qwt_compass.cpp"
-        "${_qwt_src_dir}/qwt_compass_rose.cpp"
-        "${_qwt_src_dir}/qwt_counter.cpp"
-        "${_qwt_src_dir}/qwt_dial.cpp"
-        "${_qwt_src_dir}/qwt_dial_needle.cpp"
-        "${_qwt_src_dir}/qwt_knob.cpp"
-        "${_qwt_src_dir}/qwt_slider.cpp"
-        "${_qwt_src_dir}/qwt_thermo.cpp"
-        "${_qwt_src_dir}/qwt_wheel.cpp"
+        qwt_abstract_slider.cpp
+        qwt_abstract_scale.cpp
+        qwt_arrow_button.cpp
+        qwt_analog_clock.cpp
+        qwt_compass.cpp
+        qwt_compass_rose.cpp
+        qwt_counter.cpp
+        qwt_dial.cpp
+        qwt_dial_needle.cpp
+        qwt_knob.cpp
+        qwt_slider.cpp
+        qwt_thermo.cpp
+        qwt_wheel.cpp
     )
 endif()
+
+# Convert relative file names to absolute paths.
+list(TRANSFORM QWT_HEADERS PREPEND "${_qwt_src_dir}/")
+list(TRANSFORM QWT_PRIVATE_HEADERS PREPEND "${_qwt_src_dir}/")
+list(TRANSFORM QWT_SOURCES PREPEND "${_qwt_src_dir}/")
 
 # The source archive follows the QWT_ENABLE_* options and is independent of
 # the Qt modules available for building the library.
 set(QWT_SOURCE_ARCHIVE_HEADERS "${QWT_HEADERS}")
 set(QWT_SOURCE_ARCHIVE_SOURCES "${QWT_SOURCES}")
 set(QWT_SOURCE_ARCHIVE_PRIVATE_HEADERS "${QWT_PRIVATE_HEADERS}")
-
-# Remove sources that cannot be built with the detected Qt modules from the
-# build lists only.
-if(QWT_ENABLE_SVG AND NOT QWT_HAVE_SVG)
-    list(REMOVE_ITEM QWT_HEADERS
-        "${_qwt_src_dir}/qwt_plot_svgitem.h"
-    )
-    list(REMOVE_ITEM QWT_SOURCES
-        "${_qwt_src_dir}/qwt_plot_svgitem.cpp"
-    )
-endif()
-
-if(QWT_ENABLE_OPENGL AND NOT QWT_HAVE_OPENGL)
-    list(REMOVE_ITEM QWT_HEADERS
-        "${_qwt_src_dir}/qwt_plot_opengl_canvas.h"
-    )
-    list(REMOVE_ITEM QWT_SOURCES
-        "${_qwt_src_dir}/qwt_plot_opengl_canvas.cpp"
-    )
-endif()

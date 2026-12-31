@@ -45,23 +45,21 @@ function(qwt_setup_qt)
         "Qt${QT_VERSION_MAJOR}PrintSupport"
     )
 
-    set(QWT_HAVE_SVG OFF)
     if(QWT_ENABLE_SVG)
         find_package(Qt${QT_VERSION_MAJOR} QUIET COMPONENTS Svg)
         if(TARGET Qt${QT_VERSION_MAJOR}::Svg)
-            set(QWT_HAVE_SVG ON)
             list(APPEND _qwt_qt_libraries Qt${QT_VERSION_MAJOR}::Svg)
             list(APPEND _qwt_qt_dependency_components Svg)
             list(APPEND _qwt_pkgconfig_requires
                 "Qt${QT_VERSION_MAJOR}Svg")
         else()
-            message(WARNING
-                "QwtSvg is enabled, but Qt was built without SVG support; "
-                "disabling QwtSvg for this configuration.")
+            message(FATAL_ERROR
+                "QwtSvg is enabled (QWT_ENABLE_SVG=ON), but Qt was built "
+                "without SVG support. Disable QWT_ENABLE_SVG or use a Qt "
+                "installation with the Svg module.")
         endif()
     endif()
 
-    set(QWT_HAVE_OPENGL OFF)
     if(QWT_ENABLE_OPENGL)
         set(_qwt_opengl_components OpenGL)
         if(QT_VERSION_MAJOR GREATER_EQUAL 6)
@@ -79,7 +77,6 @@ function(qwt_setup_qt)
         endforeach()
 
         if(_qwt_have_opengl)
-            set(QWT_HAVE_OPENGL ON)
             list(APPEND _qwt_qt_libraries
                 Qt${QT_VERSION_MAJOR}::OpenGL)
             list(APPEND _qwt_qt_dependency_components OpenGL)
@@ -94,9 +91,10 @@ function(qwt_setup_qt)
                     "Qt${QT_VERSION_MAJOR}OpenGLWidgets")
             endif()
         else()
-            message(WARNING
-                "QwtOpenGL is enabled, but Qt was built without OpenGL "
-                "support; disabling QwtOpenGL for this configuration.")
+            message(FATAL_ERROR
+                "QwtOpenGL is enabled (QWT_ENABLE_OPENGL=ON), but Qt was "
+                "built without OpenGL support. Disable QWT_ENABLE_OPENGL or "
+                "use a Qt installation with the OpenGL module.")
         endif()
     endif()
 
@@ -115,8 +113,6 @@ function(qwt_setup_qt)
     endif()
 
     set(QT_VERSION_MAJOR "${QT_VERSION_MAJOR}" PARENT_SCOPE)
-    set(QWT_HAVE_SVG "${QWT_HAVE_SVG}" PARENT_SCOPE)
-    set(QWT_HAVE_OPENGL "${QWT_HAVE_OPENGL}" PARENT_SCOPE)
     set(QWT_HAVE_DESIGNER "${QWT_HAVE_DESIGNER}" PARENT_SCOPE)
     set(QWT_QT_LIBRARIES "${_qwt_qt_libraries}" PARENT_SCOPE)
     set(QWT_QT_DEPENDENCY_COMPONENTS
