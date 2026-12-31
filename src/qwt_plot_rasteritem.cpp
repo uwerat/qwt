@@ -961,3 +961,5 @@ QwtScaleMap QwtPlotRasterItem::imageMap(
 
     return newMap;
 }
+
+#include "moc_qwt_plot_rasteritem.cpp"

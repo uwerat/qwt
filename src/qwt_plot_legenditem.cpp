@@ -904,3 +904,5 @@ QList< QRect > QwtPlotLegendItem::legendGeometries(
 
     return geometries;
 }
+
+#include "moc_qwt_plot_legenditem.cpp"

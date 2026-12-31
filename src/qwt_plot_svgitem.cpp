@@ -89,3 +89,5 @@ bool QwtPlotSvgItem::loadData( const QRectF& rect,
 
     return ok;
 }
+
+#include "moc_qwt_plot_svgitem.cpp"

@@ -673,3 +673,5 @@ QwtGraphic QwtPlotHistogram::legendIcon( int index, const QSizeF& size ) const
     Q_UNUSED( index );
     return defaultIcon( m_data->brush, size );
 }
+
+#include "moc_qwt_plot_histogram.cpp"

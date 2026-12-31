@@ -131,13 +131,13 @@ int QwtPlotSpectrogram::rtti() const
  */
 void QwtPlotSpectrogram::setDisplayMode( DisplayMode mode, bool on )
 {
-    if ( on != bool( mode & m_data->displayMode ) )
-    {
-        if ( on )
-            m_data->displayMode |= mode;
-        else
-            m_data->displayMode &= ~mode;
-    }
+    if ( on == testDisplayMode( mode ) )
+        return;
+
+    if ( on )
+        m_data->displayMode |= mode;
+    else
+        m_data->displayMode &= ~mode;
 
     itemChanged( UpdatePlot | UpdateLegend );
 }
@@ -151,6 +151,24 @@ void QwtPlotSpectrogram::setDisplayMode( DisplayMode mode, bool on )
 bool QwtPlotSpectrogram::testDisplayMode( DisplayMode mode ) const
 {
     return ( m_data->displayMode & mode );
+}
+
+/*!
+    Set the display modes
+ */
+void QwtPlotSpectrogram::setDisplayModes( DisplayModes modes )
+{
+    if ( modes != m_data->displayMode )
+    {
+        m_data->displayMode = modes;
+        itemChanged( UpdatePlot | UpdateLegend );
+    }
+}
+
+//! \return Display modes
+QwtPlotSpectrogram::DisplayModes QwtPlotSpectrogram::displayModes() const
+{
+    return m_data->displayMode;
 }
 
 /*!
@@ -560,7 +578,7 @@ void QwtPlotSpectrogram::renderTile(
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
     const QRect& tile, QImage* image ) const
 {
-    const QwtInterval range = m_data->data->interval( Qt::ZAxis );
+    const auto range = m_data->data->interval( Qt::ZAxis );
     if ( range.width() <= 0.0 )
         return;
 
@@ -775,3 +793,5 @@ void QwtPlotSpectrogram::draw( QPainter* painter,
         }
     }
 }
+
+#include "moc_qwt_plot_spectrogram.cpp"

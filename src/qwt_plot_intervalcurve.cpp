@@ -922,3 +922,5 @@ QwtGraphic QwtPlotIntervalCurve::legendIcon(
 
     return icon;
 }
+
+#include "moc_qwt_plot_intervalcurve.cpp"

@@ -486,3 +486,4 @@ QwtGraphic QwtPlotShapeItem::legendIcon( int index,
     return icon;
 }
 
+#include "moc_qwt_plot_shapeitem.cpp"

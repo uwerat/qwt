@@ -180,6 +180,30 @@ bool QwtPolarGrid::testDisplayFlag( DisplayFlag flag ) const
 }
 
 /*!
+   Change all display flags
+
+   \param flags Display flags
+   \sa displayFlags(), setDisplayFlag()
+ */
+void QwtPolarGrid::setDisplayFlags( DisplayFlags flags )
+{
+    if ( m_data->displayFlags != flags )
+    {
+        m_data->displayFlags = flags;
+        itemChanged( UpdatePlot );
+    }
+}
+
+/*!
+   \return Display flags
+   \sa setDisplayFlags(), testDisplayFlag()
+ */
+QwtPolarGrid::DisplayFlags QwtPolarGrid::displayFlags() const
+{
+    return m_data->displayFlags;
+}
+
+/*!
    \brief Specify an attribute for the grid
 
    \param attribute Grid attribute
@@ -208,6 +232,30 @@ void QwtPolarGrid::setGridAttribute( GridAttribute attribute, bool on )
 bool QwtPolarGrid::testGridAttribute( GridAttribute attribute ) const
 {
     return m_data->attributes & attribute;
+}
+
+/*!
+   Change all grid attributes
+
+   \param attributes Grid attributes
+   \sa gridAttributes(), setGridAttribute()
+ */
+void QwtPolarGrid::setGridAttributes( GridAttributes attributes )
+{
+    if ( m_data->attributes != attributes )
+    {
+        m_data->attributes = attributes;
+        itemChanged( UpdatePlot );
+    }
+}
+
+/*!
+   \return Grid attributes
+   \sa setGridAttributes(), testGridAttribute()
+ */
+QwtPolarGrid::GridAttributes QwtPolarGrid::gridAttributes() const
+{
+    return m_data->attributes;
 }
 
 /*!
@@ -1128,3 +1176,5 @@ void QwtPolarGrid::setAzimuthScaleDraw( QwtRoundScaleDraw* scaleDraw )
         itemChanged( UpdatePlot );
     }
 }
+
+#include "moc_qwt_polar_grid.cpp"

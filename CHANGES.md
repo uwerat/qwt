@@ -57,7 +57,12 @@ All notable changes to this project will be documented in this file.
 
   Code overriding or calling the old notification methods must be updated.
 
-- Qt meta-object support was exended/imoroved for all Qwt classes
+- Qt meta-object support has been extended and improved for all Qwt classes.
+
+  Plot and polar items are now `Q_GADGET` classes exposing properties,
+  enums and flags through the meta-object system. Aggregate accessors for
+  display modes, magnitude modes, legend attributes, grid and paint
+  attributes were added where needed.
 
 - `QwtScaleMap` now uses shared ownership for its `QwtTransform`.
 

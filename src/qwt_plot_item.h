@@ -67,6 +67,12 @@ template< typename T > class QList;
 
 class QWT_EXPORT QwtPlotItem
 {
+    Q_GADGET
+
+    Q_PROPERTY( QwtText title READ title WRITE setTitle )
+    Q_PROPERTY( double z READ z WRITE setZ )
+    Q_PROPERTY( bool visible READ isVisible WRITE setVisible )
+
   public:
     /*!
         \brief Runtime type information

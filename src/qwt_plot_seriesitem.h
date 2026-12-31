@@ -25,6 +25,10 @@ class QwtScaleDiv;
 class QWT_EXPORT QwtPlotSeriesItem : public QwtPlotItem,
     public virtual QwtAbstractSeriesStore
 {
+    Q_GADGET
+
+    Q_PROPERTY( Qt::Orientation orientation READ orientation WRITE setOrientation )
+
     using Inherited = QwtPlotItem;
 
   public:
