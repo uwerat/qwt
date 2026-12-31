@@ -86,7 +86,10 @@ jobs:
                       runner = "windows-2022"
 
                   elif platform == "macos":
-                      if tuple(map(int, qt.split("."))) < (6, 12):
+                      if qt == "5.15":
+                          # Qt 5.15 ships x86_64 binaries only.
+                          runner = "macos-15-intel"
+                      elif tuple(map(int, qt.split("."))) < (6, 12):
                           runner = "macos-15"
                       else:
                           runner = "macos-latest"
