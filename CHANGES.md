@@ -75,6 +75,10 @@ All notable changes to this project will be documented in this file.
   The functionality of `QwtPlotAbstractGLCanvas` has been merged
   into `QwtPlotOpenGLCanvas`.
 
+- QwtSystemClock removed
+
+  Use QElapsedTimer  instead
+
 - The Qwt 6.1 compatibility API has been removed.
 
 - The following helpers and fallback definitions have been removed
