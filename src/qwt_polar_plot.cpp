@@ -274,12 +274,8 @@ void QwtPolarPlot::insertLegend( QwtAbstractLegend* legend,
  */
 void QwtPolarPlot::updateLegend()
 {
-    const QwtPolarItemList& itmList = itemList();
-    for ( QwtPolarItemIterator it = itmList.begin();
-        it != itmList.end(); ++it )
-    {
-        updateLegend( *it );
-    }
+    for ( auto* item : itemList() )
+        updateLegend( item );
 }
 
 /*!
@@ -946,11 +942,8 @@ void QwtPolarPlot::drawItems( QPainter* painter,
 {
     const QRectF pr = plotRect( canvasRect );
 
-    const QwtPolarItemList& itmList = itemList();
-    for ( QwtPolarItemIterator it = itmList.begin();
-        it != itmList.end(); ++it )
+    for ( auto* item : itemList() )
     {
-        QwtPolarItem* item = *it;
         if ( item && item->isVisible() )
         {
             painter->save();
@@ -1019,11 +1012,8 @@ void QwtPolarPlot::updateScale( int scaleId )
     {
         QwtInterval interval;
 
-        const QwtPolarItemList& itmList = itemList();
-        for ( QwtPolarItemIterator it = itmList.begin();
-            it != itmList.end(); ++it )
+        for ( const auto* item : itemList() )
         {
-            const QwtPolarItem* item = *it;
             if ( item->testItemAttribute( QwtPolarItem::AutoScale ) )
                 interval |= item->boundingInterval( scaleId );
         }
@@ -1045,11 +1035,8 @@ void QwtPolarPlot::updateScale( int scaleId )
 
     const QwtInterval interval = visibleInterval();
 
-    const QwtPolarItemList& itmList = itemList();
-    for ( QwtPolarItemIterator it = itmList.begin();
-        it != itmList.end(); ++it )
+    for ( auto* item : itemList() )
     {
-        QwtPolarItem* item = *it;
         item->updateScaleDiv( *scaleDiv( QwtPolar::Azimuth ),
             *scaleDiv( QwtPolar::Radius ), interval );
     }
@@ -1062,11 +1049,9 @@ void QwtPolarPlot::updateScale( int scaleId )
 int QwtPolarPlot::plotMarginHint() const
 {
     int margin = 0;
-    const QwtPolarItemList& itmList = itemList();
-    for ( QwtPolarItemIterator it = itmList.begin();
-        it != itmList.end(); ++it )
+
+    for ( const auto* item : itemList() )
     {
-        QwtPolarItem* item = *it;
         if ( item && item->isVisible() )
         {
             const int hint = item->marginHint();
@@ -1136,12 +1121,12 @@ QRectF QwtPolarPlot::plotRect( const QRectF& canvasRect ) const
  */
 QwtInterval QwtPolarPlot::visibleInterval() const
 {
-    const QwtScaleDiv* sd = scaleDiv( QwtPolar::Radius );
-
     const QRectF cRect = canvas()->contentsRect();
     const QRectF pRect = plotRect( cRect );
+
     if ( cRect.contains( pRect ) || !cRect.intersects( pRect ) )
     {
+        const auto* sd = scaleDiv( QwtPolar::Radius );
         return QwtInterval( sd->lowerBound(), sd->upperBound() );
     }
 
@@ -1163,9 +1148,9 @@ QwtInterval QwtPolarPlot::visibleInterval() const
         corners[3] = scaleRect.bottomLeft();
 
         dmax = 0.0;
-        for ( int i = 0; i < 4; i++ )
+        for ( const auto& corner : corners )
         {
-            const double dist = qwtEuclideanDistance( pole, corners[i] );
+            const double dist = qwtEuclideanDistance( pole, corner );
             if ( dist > dmax )
                 dmax = dist;
         }

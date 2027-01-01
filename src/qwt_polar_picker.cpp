@@ -179,11 +179,14 @@ bool QwtPolarPicker::end( bool ok )
         case QwtPickerMachine::RectSelection:
         case QwtPickerMachine::PolygonSelection:
         {
-            QVector< QwtPointPolar > polarPoints( points.count() );
-            for ( int i = 0; i < points.count(); i++ )
-                polarPoints[i] = invTransform( points[i] );
+            QVector< QwtPointPolar > polarPoints;
+            polarPoints.reserve( points.count() );
+
+            for ( const auto& point : points )
+                polarPoints += invTransform( point );
 
             Q_EMIT selected( polarPoints );
+            break;
         }
         default:
             break;

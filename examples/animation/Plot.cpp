@@ -235,12 +235,8 @@ void Plot::updateCurves()
     const double speed = 2 * M_PI / 25000.0; // a cycle every 25 seconds
     const double phase = m_timer.elapsed() * speed;
 
-    const QwtPlotItemList& items = itemList();
-    for ( QwtPlotItemIterator it = items.constBegin();
-        it != items.constEnd(); ++it )
+    for ( auto* item : itemList() )
     {
-        QwtPlotItem* item = *it;
-
         if ( item->rtti() == QwtPlotItem::Rtti_PlotCurve )
         {
             Curve* curve = dynamic_cast< Curve* >( item );

@@ -27,10 +27,10 @@ static inline bool isClose( double value1, double value2 )
 
 namespace
 {
-    class AxisData
+    class QwtPolarAxisData
     {
       public:
-        ~AxisData()
+        ~QwtPolarAxisData()
         {
             delete scaleDraw;
         }
@@ -57,7 +57,7 @@ class QwtPolarGrid::PrivateData
 {
   public:
     GridData gridData[QwtPolar::ScaleCount];
-    AxisData axisData[QwtPolar::AxesCount];
+    QwtPolarAxisData axisData[QwtPolar::AxesCount];
     QwtPolarGrid::DisplayFlags displayFlags;
     QwtPolarGrid::GridAttributes attributes;
 };
@@ -75,7 +75,7 @@ QwtPolarGrid::QwtPolarGrid()
 {
     for ( int axisId = 0; axisId < QwtPolar::AxesCount; axisId++ )
     {
-        AxisData& axis = m_data->axisData[axisId];
+        auto& axis = m_data->axisData[axisId];
         switch( axisId )
         {
             case QwtPolar::AxisAzimuth:
@@ -271,7 +271,7 @@ void QwtPolarGrid::setAxisPen( int axisId, const QPen& pen )
     if ( axisId < 0 || axisId >= QwtPolar::AxesCount )
         return;
 
-    AxisData& axisData = m_data->axisData[axisId];
+    auto& axisData = m_data->axisData[axisId];
     if ( axisData.pen != pen )
     {
         axisData.pen = pen;
@@ -360,7 +360,7 @@ void QwtPolarGrid::showAxis( int axisId, bool show )
     if ( axisId < 0 || axisId >= QwtPolar::AxesCount )
         return;
 
-    AxisData& axisData = m_data->axisData[axisId];
+    auto& axisData = m_data->axisData[axisId];
     if ( axisData.isVisible != show )
     {
         axisData.isVisible = show;
@@ -392,9 +392,8 @@ void QwtPolarGrid::setPen( const QPen& pen )
 {
     bool isChanged = false;
 
-    for ( int scaleId = 0; scaleId < QwtPolar::ScaleCount; scaleId++ )
+    for ( auto& grid : m_data->gridData )
     {
-        GridData& grid = m_data->gridData[scaleId];
         if ( grid.majorPen != pen || grid.minorPen != pen )
         {
             grid.majorPen = pen;
@@ -402,9 +401,8 @@ void QwtPolarGrid::setPen( const QPen& pen )
             isChanged = true;
         }
     }
-    for ( int axisId = 0; axisId < QwtPolar::AxesCount; axisId++ )
+    for ( auto& axis : m_data->axisData )
     {
-        AxisData& axis = m_data->axisData[axisId];
         if ( axis.pen != pen )
         {
             axis.pen = pen;
@@ -424,9 +422,8 @@ void QwtPolarGrid::setPen( const QPen& pen )
 void QwtPolarGrid::setFont( const QFont& font )
 {
     bool isChanged = false;
-    for ( int axisId = 0; axisId < QwtPolar::AxesCount; axisId++ )
+    for ( auto& axis : m_data->axisData )
     {
-        AxisData& axis = m_data->axisData[axisId];
         if ( axis.font != font )
         {
             axis.font = font;
@@ -447,9 +444,8 @@ void QwtPolarGrid::setMajorGridPen( const QPen& pen )
 {
     bool isChanged = false;
 
-    for ( int scaleId = 0; scaleId < QwtPolar::ScaleCount; scaleId++ )
+    for ( auto& grid : m_data->gridData )
     {
-        GridData& grid = m_data->gridData[scaleId];
         if ( grid.majorPen != pen )
         {
             grid.majorPen = pen;
@@ -504,9 +500,8 @@ void QwtPolarGrid::setMinorGridPen( const QPen& pen )
 {
     bool isChanged = false;
 
-    for ( int scaleId = 0; scaleId < QwtPolar::ScaleCount; scaleId++ )
+    for ( auto& grid : m_data->gridData )
     {
-        GridData& grid = m_data->gridData[scaleId];
         if ( grid.minorPen != pen )
         {
             grid.minorPen = pen;
@@ -575,7 +570,7 @@ void QwtPolarGrid::setAxisFont( int axisId, const QFont& font )
     if ( axisId < 0 || axisId >= QwtPolar::AxesCount )
         return;
 
-    AxisData& axisData = m_data->axisData[axisId];
+    auto& axisData = m_data->axisData[axisId];
     if ( axisData.font != font )
     {
         axisData.font = font;
@@ -619,7 +614,7 @@ void QwtPolarGrid::draw( QPainter* painter,
         QRegion clipRegion( canvasRect.toRect() );
         for ( int axisId = 0; axisId < QwtPolar::AxesCount; axisId++ )
         {
-            const AxisData& axis = m_data->axisData[axisId];
+            const auto& axis = m_data->axisData[axisId];
             if ( axisId != QwtPolar::AxisAzimuth && axis.isVisible )
             {
                 auto* scaleDraw = static_cast< QwtScaleDraw* >( axis.scaleDraw );
@@ -692,7 +687,7 @@ void QwtPolarGrid::draw( QPainter* painter,
 
     for ( int axisId = 0; axisId < QwtPolar::AxesCount; axisId++ )
     {
-        const AxisData& axis = m_data->axisData[axisId];
+        const auto& axis = m_data->axisData[axisId];
         if ( axis.isVisible )
         {
             painter->save();
@@ -729,25 +724,25 @@ void QwtPolarGrid::drawRays(
                 QwtAbstractScaleDraw::Backbone;
             if ( isClose( azimuth, 0.0 ) )
             {
-                const AxisData& axis = m_data->axisData[QwtPolar::AxisRight];
+                const auto& axis = m_data->axisData[QwtPolar::AxisRight];
                 if ( axis.isVisible && axis.scaleDraw->hasComponent( bone ) )
                     skipLine = true;
             }
             else if ( isClose( azimuth, M_PI / 2 ) )
             {
-                const AxisData& axis = m_data->axisData[QwtPolar::AxisTop];
+                const auto& axis = m_data->axisData[QwtPolar::AxisTop];
                 if ( axis.isVisible && axis.scaleDraw->hasComponent( bone ) )
                     skipLine = true;
             }
             else if ( isClose( azimuth, M_PI ) )
             {
-                const AxisData& axis = m_data->axisData[QwtPolar::AxisLeft];
+                const auto& axis = m_data->axisData[QwtPolar::AxisLeft];
                 if ( axis.isVisible && axis.scaleDraw->hasComponent( bone ) )
                     skipLine = true;
             }
             else if ( isClose( azimuth, 3 * M_PI / 2.0 ) )
             {
-                const AxisData& axis = m_data->axisData[QwtPolar::AxisBottom];
+                const auto& axis = m_data->axisData[QwtPolar::AxisBottom];
                 if ( axis.isVisible && axis.scaleDraw->hasComponent( bone ) )
                     skipLine = true;
             }
@@ -795,7 +790,7 @@ void QwtPolarGrid::drawCircles(
         bool skipLine = false;
         if ( testDisplayFlag( SmartScaleDraw ) )
         {
-            const AxisData& axis = m_data->axisData[QwtPolar::AxisAzimuth];
+            const auto& axis = m_data->axisData[QwtPolar::AxisAzimuth];
             if ( axis.isVisible &&
                 axis.scaleDraw->hasComponent( QwtAbstractScaleDraw::Backbone ) )
             {
@@ -864,7 +859,7 @@ void QwtPolarGrid::drawAxis( QPainter* painter, int axisId ) const
     if ( axisId < 0 || axisId >= QwtPolar::AxesCount )
         return;
 
-    AxisData& axis = m_data->axisData[axisId];
+    auto& axis = m_data->axisData[axisId];
 
     painter->setPen( axis.pen );
     painter->setFont( axis.font );
@@ -901,7 +896,7 @@ void QwtPolarGrid::updateScaleDraws(
 
     for ( int axisId = 0; axisId < QwtPolar::AxesCount; axisId++ )
     {
-        AxisData& axis = m_data->axisData[axisId];
+        auto& axis = m_data->axisData[axisId];
 
         if ( axisId == QwtPolar::AxisAzimuth )
         {
@@ -1008,7 +1003,7 @@ void QwtPolarGrid::updateScaleDiv( const QwtScaleDiv& azimuthScaleDiv,
     bool hasOrigin = false;
     for ( int axisId = 0; axisId < QwtPolar::AxesCount; axisId++ )
     {
-        AxisData& axis = m_data->axisData[axisId];
+        auto& axis = m_data->axisData[axisId];
         if ( axis.isVisible && axis.scaleDraw )
         {
             if ( axisId == QwtPolar::AxisAzimuth )
@@ -1078,7 +1073,7 @@ void QwtPolarGrid::updateScaleDiv( const QwtScaleDiv& azimuthScaleDiv,
  */
 int QwtPolarGrid::marginHint() const
 {
-    const AxisData& axis = m_data->axisData[QwtPolar::AxisAzimuth];
+    const auto& axis = m_data->axisData[QwtPolar::AxisAzimuth];
     if ( axis.isVisible )
     {
         const int extent = axis.scaleDraw->extent( axis.font );
@@ -1131,7 +1126,7 @@ void QwtPolarGrid::setScaleDraw( int axisId, QwtScaleDraw* scaleDraw )
     if ( axisId < QwtPolar::AxisLeft || axisId > QwtPolar::AxisBottom )
         return;
 
-    AxisData& axisData = m_data->axisData[axisId];
+    auto& axisData = m_data->axisData[axisId];
     if ( axisData.scaleDraw != scaleDraw )
     {
         delete axisData.scaleDraw;
@@ -1168,7 +1163,7 @@ QwtRoundScaleDraw* QwtPolarGrid::azimuthScaleDraw()
  */
 void QwtPolarGrid::setAzimuthScaleDraw( QwtRoundScaleDraw* scaleDraw )
 {
-    AxisData& axisData = m_data->axisData[QwtPolar::AxisAzimuth];
+    auto& axisData = m_data->axisData[QwtPolar::AxisAzimuth];
     if ( axisData.scaleDraw != scaleDraw )
     {
         delete axisData.scaleDraw;

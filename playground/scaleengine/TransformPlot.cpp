@@ -80,14 +80,14 @@ void TransformPlot::insertTransformation(
 
 void TransformPlot::legendChecked( const QVariant& itemInfo, bool on )
 {
-    QwtPlotItem* plotItem = infoToItem( itemInfo );
+    auto* plotItem = infoToItem( itemInfo );
 
     setLegendChecked( plotItem );
 
     if ( on && plotItem->rtti() == QwtPlotItem::Rtti_PlotCurve )
     {
-        QwtPlotCurve* curve = static_cast< QwtPlotCurve* >( plotItem );
-        TransformData* curveData = static_cast< TransformData* >( curve->data() );
+        auto* curve = static_cast< QwtPlotCurve* >( plotItem );
+        auto* curveData = static_cast< TransformData* >( curve->data() );
 
         Q_EMIT selected( curveData->transform()->copy() );
     }
@@ -95,15 +95,13 @@ void TransformPlot::legendChecked( const QVariant& itemInfo, bool on )
 
 void TransformPlot::setLegendChecked( QwtPlotItem* plotItem )
 {
-    const QwtPlotItemList items = itemList();
-    for ( int i = 0; i < items.size(); i++ )
+    for ( auto* item : itemList() )
     {
-        QwtPlotItem* item = items[ i ];
         if ( item->testItemAttribute( QwtPlotItem::Legend ) )
         {
-            QwtLegend* lgd = qobject_cast< QwtLegend* >( legend() );
+            auto* lgd = qobject_cast< QwtLegend* >( legend() );
 
-            QwtLegendLabel* label = qobject_cast< QwtLegendLabel* >(
+            auto* label = qobject_cast< QwtLegendLabel* >(
                 lgd->legendWidget( itemToInfo( item ) ) );
             if ( label )
             {

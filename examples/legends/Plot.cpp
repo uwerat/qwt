@@ -225,12 +225,12 @@ void Plot::applySettings( const Settings& settings )
         m_legendItem = nullptr;
     }
 
-    QwtPlotItemList curveList = itemList( QwtPlotItem::Rtti_PlotCurve );
+    auto curveList = itemList( QwtPlotItem::Rtti_PlotCurve );
     if ( curveList.size() != settings.curve.numCurves )
     {
         while ( curveList.size() > settings.curve.numCurves )
         {
-            QwtPlotItem* curve = curveList.takeFirst();
+            auto* curve = curveList.takeFirst();
             delete curve;
         }
 

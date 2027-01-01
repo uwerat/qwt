@@ -20,6 +20,8 @@
 #include <QwtText>
 #include <QwtPlotCanvas>
 
+#include <cmath>
+
 static void logSpace( double* array, int size, double xmin, double xmax )
 {
     if ( ( xmin <= 0.0 ) || ( xmax <= 0.0 ) || ( size <= 0 ) )
@@ -169,7 +171,7 @@ void Plot::setDamp( double damping )
         const ComplexNumber g =
             ComplexNumber( 1.0 ) / ComplexNumber( 1.0 - f * f, 2.0 * damping * f );
 
-        amplitude[i] = 20.0 * log10( std::sqrt( g.real() * g.real() + g.imag() * g.imag() ) );
+        amplitude[i] = 20.0 * log10( std::hypot( g.real(), g.imag() ) );
         phase[i] = std::atan2( g.imag(), g.real() ) * ( 180.0 / M_PI );
 
         if ( ( i3 <= 1 ) && ( amplitude[i] < -3.0 ) )

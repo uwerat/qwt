@@ -115,7 +115,7 @@ MainWindow::MainWindow( QWidget* parent ):
     m_transformPlot->insertTransformation( "At 400",
         QColor( "Crimson" ), new TransformPos( 400.0, 100.0, 1.4 ) );
 
-    const QwtPlotItemList curves =
+    const auto curves =
         m_transformPlot->itemList( QwtPlotItem::Rtti_PlotCurve );
     if ( !curves.isEmpty() )
         m_transformPlot->setLegendChecked( curves[ 2 ] );
