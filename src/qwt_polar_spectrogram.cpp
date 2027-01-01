@@ -20,7 +20,8 @@
 #include <qthread.h>
 #include <qfuture.h>
 #include <qtconcurrentrun.h>
-#include <qnumeric.h>
+
+#include <cmath>
 
 class QwtPolarSpectrogram::TileInfo
 {
@@ -392,7 +393,7 @@ void QwtPolarSpectrogram::renderTile(
             {
                 const double dx = x - pole.x();
 
-                double a = doFastAtan ? qwtFastAtan2( dy, dx ) : qAtan2( dy, dx );
+                double a = doFastAtan ? qwtFastAtan2( dy, dx ) : std::atan2( dy, dx );
 
                 if ( a < 0.0 )
                     a += 2 * M_PI;
@@ -400,13 +401,13 @@ void QwtPolarSpectrogram::renderTile(
                 if ( a < azimuthMap.p1() )
                     a += 2 * M_PI;
 
-                const double r = qSqrt( qwtSqr( dx ) + dy2 );
+                const double r = std::sqrt( qwtSqr( dx ) + dy2 );
 
                 const double azimuth = azimuthMap.invTransform( a );
                 const double radius = radialMap.invTransform( r );
 
                 const double value = m_data->data->value( azimuth, radius );
-                if ( qIsNaN( value ) )
+                if ( std::isnan( value ) )
                 {
                     *line++ = 0u;
                 }
@@ -430,13 +431,13 @@ void QwtPolarSpectrogram::renderTile(
             {
                 const double dx = x - pole.x();
 
-                double a = doFastAtan ? qwtFastAtan2( dy, dx ) : qAtan2( dy, dx );
+                double a = doFastAtan ? qwtFastAtan2( dy, dx ) : std::atan2( dy, dx );
                 if ( a < 0.0 )
                     a += 2 * M_PI;
                 if ( a < azimuthMap.p1() )
                     a += 2 * M_PI;
 
-                const double r = qSqrt( qwtSqr( dx ) + dy2 );
+                const double r = std::sqrt( qwtSqr( dx ) + dy2 );
 
                 const double azimuth = azimuthMap.invTransform( a );
                 const double radius = radialMap.invTransform( r );

@@ -13,6 +13,19 @@ All notable changes to this project will be documented in this file.
 
 - A C++11-compliant compiler is now required.
 
+### Added
+
+- `qwtHypot()` and `qwtEuclideanDistance()` math helpers in
+  `qwt_math_utils.h`.
+
+  `qwtHypot()` provides a fast Euclidean norm implementation based on
+  `std::sqrt( x * x + y * y )`. Unlike `std::hypot()` it does not guard
+  against overflow or underflow for extreme values, but avoids the
+  overhead of the standard implementation in performance-critical code.
+
+  `qwtEuclideanDistance()` provides distance helpers for coordinates and
+  points based on `qwtHypot()`.
+
 ### Changed
 
 - cmake

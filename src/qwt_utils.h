@@ -7,8 +7,8 @@
  * modify it under the terms of the Qwt License, Version 1.0
  *****************************************************************************/
 
-#ifndef QWT_H
-#define QWT_H
+#ifndef QWT_UTILS_H
+#define QWT_UTILS_H
 
 #include "qwt_global.h"
 

@@ -16,19 +16,12 @@
 #include "qwt_round_scale_draw.h"
 #include "qwt_legend.h"
 #include "qwt_dyngrid_layout.h"
+#include "qwt_math_utils.h"
 
 #include <qpointer.h>
 #include <qpaintengine.h>
 #include <qpainter.h>
 #include <qevent.h>
-
-static inline double qwtDistance(
-    const QPointF& p1, const QPointF& p2 )
-{
-    double dx = p2.x() - p1.x();
-    double dy = p2.y() - p1.y();
-    return qSqrt( dx * dx + dy * dy );
-}
 
 namespace
 {
@@ -915,10 +908,10 @@ void QwtPolarPlot::drawCanvas( QPainter* painter,
         painter->setPen( Qt::NoPen );
         painter->setBrush( m_data->canvasBrush );
 
-        if ( qwtDistance( pr.center(), cr.topLeft() ) < radius &&
-            qwtDistance( pr.center(), cr.topRight() ) < radius &&
-            qwtDistance( pr.center(), cr.bottomRight() ) < radius &&
-            qwtDistance( pr.center(), cr.bottomLeft() ) < radius )
+        if ( qwtEuclideanDistance( pr.center(), cr.topLeft() ) < radius &&
+            qwtEuclideanDistance( pr.center(), cr.topRight() ) < radius &&
+            qwtEuclideanDistance( pr.center(), cr.bottomRight() ) < radius &&
+            qwtEuclideanDistance( pr.center(), cr.bottomLeft() ) < radius )
         {
             QwtPainter::drawRect( painter, cr );
         }
@@ -1172,7 +1165,7 @@ QwtInterval QwtPolarPlot::visibleInterval() const
         dmax = 0.0;
         for ( int i = 0; i < 4; i++ )
         {
-            const double dist = qwtDistance( pole, corners[i] );
+            const double dist = qwtEuclideanDistance( pole, corners[i] );
             if ( dist > dmax )
                 dmax = dist;
         }
@@ -1183,51 +1176,51 @@ QwtInterval QwtPolarPlot::visibleInterval() const
         {
             if ( pole.y() < scaleRect.top() )
             {
-                dmin = qwtDistance( pole, scaleRect.topLeft() );
-                dmax = qwtDistance( pole, scaleRect.bottomRight() );
+                dmin = qwtEuclideanDistance( pole, scaleRect.topLeft() );
+                dmax = qwtEuclideanDistance( pole, scaleRect.bottomRight() );
             }
             else if ( pole.y() > scaleRect.bottom() )
             {
-                dmin = qwtDistance( pole, scaleRect.bottomLeft() );
-                dmax = qwtDistance( pole, scaleRect.topRight() );
+                dmin = qwtEuclideanDistance( pole, scaleRect.bottomLeft() );
+                dmax = qwtEuclideanDistance( pole, scaleRect.topRight() );
             }
             else
             {
                 dmin = scaleRect.left() - pole.x();
-                dmax = qMax( qwtDistance( pole, scaleRect.bottomRight() ),
-                    qwtDistance( pole, scaleRect.topRight() ) );
+                dmax = qMax( qwtEuclideanDistance( pole, scaleRect.bottomRight() ),
+                    qwtEuclideanDistance( pole, scaleRect.topRight() ) );
             }
         }
         else if ( pole.x() > scaleRect.right() )
         {
             if ( pole.y() < scaleRect.top() )
             {
-                dmin = qwtDistance( pole, scaleRect.topRight() );
-                dmax = qwtDistance( pole, scaleRect.bottomLeft() );
+                dmin = qwtEuclideanDistance( pole, scaleRect.topRight() );
+                dmax = qwtEuclideanDistance( pole, scaleRect.bottomLeft() );
             }
             else if ( pole.y() > scaleRect.bottom() )
             {
-                dmin = qwtDistance( pole, scaleRect.bottomRight() );
-                dmax = qwtDistance( pole, scaleRect.topLeft() );
+                dmin = qwtEuclideanDistance( pole, scaleRect.bottomRight() );
+                dmax = qwtEuclideanDistance( pole, scaleRect.topLeft() );
             }
             else
             {
                 dmin = pole.x() - scaleRect.right();
-                dmax = qMax( qwtDistance( pole, scaleRect.bottomLeft() ),
-                    qwtDistance( pole, scaleRect.topLeft() ) );
+                dmax = qMax( qwtEuclideanDistance( pole, scaleRect.bottomLeft() ),
+                    qwtEuclideanDistance( pole, scaleRect.topLeft() ) );
             }
         }
         else if ( pole.y() < scaleRect.top() )
         {
             dmin = scaleRect.top() - pole.y();
-            dmax = qMax( qwtDistance( pole, scaleRect.bottomLeft() ),
-                qwtDistance( pole, scaleRect.bottomRight() ) );
+            dmax = qMax( qwtEuclideanDistance( pole, scaleRect.bottomLeft() ),
+                qwtEuclideanDistance( pole, scaleRect.bottomRight() ) );
         }
         else if ( pole.y() > scaleRect.bottom() )
         {
             dmin = pole.y() - scaleRect.bottom();
-            dmax = qMax( qwtDistance( pole, scaleRect.topLeft() ),
-                qwtDistance( pole, scaleRect.topRight() ) );
+            dmax = qMax( qwtEuclideanDistance( pole, scaleRect.topLeft() ),
+                qwtEuclideanDistance( pole, scaleRect.topRight() ) );
         }
     }
 

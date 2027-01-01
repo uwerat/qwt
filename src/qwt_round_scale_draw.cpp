@@ -17,6 +17,8 @@
 #include <qpainter.h>
 #include <qmath.h>
 
+#include <cmath>
+
 class QwtRoundScaleDraw::PrivateData
 {
   public:
@@ -273,7 +275,7 @@ double QwtRoundScaleDraw::extent( const QFont& font ) const
                 double x = off * std::sin( arc );
                 double y = off * std::cos( arc );
 
-                const double dist = std::sqrt( x * x + y * y );
+                const double dist = qwtHypot( x, y );
                 if ( dist > d )
                     d = dist;
             }

@@ -11,10 +11,13 @@
 #define QWT_SPLINE_PARAMETRIZATION_H
 
 #include "qwt_global.h"
+#include "qwt_math_utils.h"
 
 #include <qpoint.h>
 #include <qmath.h>
 #include <qtypeinfo.h>
+
+#include <cmath>
 
 /*!
    \brief Curve parametrization used for a spline interpolation
@@ -174,15 +177,12 @@ constexpr double QwtSplineParametrization::valueIncrementUniform(
    \param point1 First point
    \param point2 Second point
 
-   \return qSqrt( dx * dx + dy * dy );
+   \return euclidean distance
  */
 inline double QwtSplineParametrization::valueIncrementChordal(
     const QPointF& point1, const QPointF& point2 )
 {
-    const double dx = point2.x() - point1.x();
-    const double dy = point2.y() - point1.y();
-
-    return std::sqrt( dx * dx + dy * dy );
+    return qwtEuclideanDistance( point1, point2 );
 }
 
 /*!

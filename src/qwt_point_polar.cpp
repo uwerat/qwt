@@ -9,6 +9,8 @@
 #include "qwt_point_polar.h"
 #include "qwt_math_utils.h"
 
+#include <cmath>
+
 static QwtPointPolar qwtPointToPolar( const QPointF& point )
 {
     return QwtPointPolar( point );
@@ -37,23 +39,22 @@ namespace
 /*!
    Convert and assign values from a point in Cartesian coordinates
 
-   \param p Point in Cartesian coordinates
+   \param pos Point in Cartesian coordinates
    \sa setPoint(), toPoint()
  */
-QwtPointPolar::QwtPointPolar( const QPointF& p ) noexcept
+QwtPointPolar::QwtPointPolar( const QPointF& pos ) noexcept
 {
-    m_radius = std::sqrt( qwtSqr( p.x() ) + qwtSqr( p.y() ) );
-    m_azimuth = std::atan2( p.y(), p.x() );
+    setPoint( pos );
 }
 
 /*!
    Convert and assign values from a point in Cartesian coordinates
    \param p Point in Cartesian coordinates
  */
-void QwtPointPolar::setPoint( const QPointF& p ) noexcept
+void QwtPointPolar::setPoint( const QPointF& pos ) noexcept
 {
-    m_radius = std::sqrt( qwtSqr( p.x() ) + qwtSqr( p.y() ) );
-    m_azimuth = std::atan2( p.y(), p.x() );
+    m_radius = qwtHypot( pos.x(), pos.y() );
+    m_azimuth = std::atan2( pos.y(), pos.x() );
 }
 
 /*!

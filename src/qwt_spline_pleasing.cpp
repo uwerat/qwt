@@ -9,16 +9,9 @@
 
 #include "qwt_spline_pleasing.h"
 #include "qwt_spline_parametrization.h"
+#include "qwt_math_utils.h"
 
 #include <qpainterpath.h>
-
-static inline double qwtChordalLength( const QPointF& point1, const QPointF& point2 )
-{
-    const double dx = point2.x() - point1.x();
-    const double dy = point2.y() - point1.y();
-
-    return std::sqrt( dx * dx + dy * dy );
-}
 
 template< class Param >
 static QPointF qwtVector( Param param,
@@ -178,10 +171,10 @@ static SplineStore qwtSplinePathPleasing( const QPolygonF& points,
 
     if ( isClosed )
     {
-        d13 = qwtChordalLength(p[0], p[2]);
+        d13 = qwtEuclideanDistance(p[0], p[2]);
 
         const Tension t0 = qwtTensionPleasing(
-            qwtChordalLength( p[size - 1], p[1]), qwtChordalLength(p[0], p[1]),
+            qwtEuclideanDistance( p[size - 1], p[1]), qwtEuclideanDistance(p[0], p[1]),
             d13, p[size - 1], p[0], p[1], p[2] );
 
         const QPointF vec0 = qwtVectorCardinal< Param >( param, p[size - 1], p[0], p[1] );
@@ -191,10 +184,10 @@ static SplineStore qwtSplinePathPleasing( const QPolygonF& points,
     }
     else
     {
-        d13 = qwtChordalLength(p[0], p[2]);
+        d13 = qwtEuclideanDistance(p[0], p[2]);
 
         const Tension t0 = qwtTensionPleasing(
-            qwtChordalLength( p[0], p[1]), qwtChordalLength(p[0], p[1]),
+            qwtEuclideanDistance( p[0], p[1]), qwtEuclideanDistance(p[0], p[1]),
             d13,  p[0], p[0], p[1], p[2] );
 
         const QPointF vec0 = 0.5 * qwtVector< Param >( param, p[0], p[1] );
@@ -205,8 +198,8 @@ static SplineStore qwtSplinePathPleasing( const QPolygonF& points,
 
     for ( int i = 1; i < size - 2; i++ )
     {
-        const double d23 = qwtChordalLength( p[i], p[i + 1] );
-        const double d24 = qwtChordalLength( p[i], p[i + 2] );
+        const double d23 = qwtEuclideanDistance( p[i], p[i + 1] );
+        const double d24 = qwtEuclideanDistance( p[i], p[i + 2] );
 
         const QPointF vec2 = qwtVectorCardinal< Param >( param, p[i], p[i + 1], p[i + 2] );
 
@@ -221,17 +214,17 @@ static SplineStore qwtSplinePathPleasing( const QPolygonF& points,
 
     if ( isClosed )
     {
-        const double d24 = qwtChordalLength( p[size - 2], p[0] );
+        const double d24 = qwtEuclideanDistance( p[size - 2], p[0] );
 
         const Tension tn = qwtTensionPleasing(
-            d13, qwtChordalLength( p[size - 2], p[size - 1] ), d24,
+            d13, qwtEuclideanDistance( p[size - 2], p[size - 1] ), d24,
             p[size - 3], p[size - 2], p[size - 1], p[0] );
 
         const QPointF vec2 = qwtVectorCardinal< Param >( param, p[size - 2], p[size - 1], p[0] );
         store.addCubic( p[size - 2] + vec1 * tn.t1, p[size - 1] - vec2 * tn.t2, p[size - 1] );
 
-        const double d34 = qwtChordalLength( p[size - 1], p[0] );
-        const double d35 = qwtChordalLength( p[size - 1], p[1] );
+        const double d34 = qwtEuclideanDistance( p[size - 1], p[0] );
+        const double d35 = qwtEuclideanDistance( p[size - 1], p[1] );
 
         const Tension tc = qwtTensionPleasing( d24, d34, d35, p[size - 2], p[size - 1], p[0], p[1] );
 
@@ -241,10 +234,10 @@ static SplineStore qwtSplinePathPleasing( const QPolygonF& points,
     }
     else
     {
-        const double d24 = qwtChordalLength( p[size - 2], p[size - 1] );
+        const double d24 = qwtEuclideanDistance( p[size - 2], p[size - 1] );
 
         const Tension tn = qwtTensionPleasing(
-            d13, qwtChordalLength( p[size - 2], p[size - 1] ), d24,
+            d13, qwtEuclideanDistance( p[size - 2], p[size - 1] ), d24,
             p[size - 3], p[size - 2], p[size - 1], p[size - 1] );
 
         const QPointF vec2 = 0.5 * qwtVector< Param >( param, p[size - 2], p[size - 1] );

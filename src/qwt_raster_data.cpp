@@ -13,9 +13,10 @@
 
 #include <qrect.h>
 #include <qpolygon.h>
-#include <qnumeric.h>
 #include <qlist.h>
 #include <qmap.h>
+
+#include <cmath>
 
 class QwtRasterData::ContourPlane
 {
@@ -370,7 +371,7 @@ QwtRasterData::ContourLines QwtRasterData::contourLines(
                     zMax = z;
             }
 
-            if ( qIsNaN( zSum ) )
+            if ( std::isnan( zSum ) )
             {
                 // one of the points is NaN
                 continue;

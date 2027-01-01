@@ -11,6 +11,7 @@
 #define QWT_MATH_UTILS_H
 
 #include "qwt_qt_compat.h"
+#include <qpoint.h>
 #include <cmath>
 
 /*
@@ -101,7 +102,7 @@ constexpr qwtsizetype qwtNormalizedIndex( qwtsizetype index ) noexcept
 
     \return Ceiling of value.
  */
-inline int qwtCeil( qreal value )
+inline int qwtCeil( qreal value ) noexcept
 {
 #ifdef QWT_MATH_VALUE_CHECKS
     return qCeil( value );
@@ -116,7 +117,7 @@ inline int qwtCeil( qreal value )
 
     \return Floor of value.
  */
-inline int qwtFloor( qreal value )
+inline int qwtFloor( qreal value ) noexcept
 {
 #ifdef QWT_MATH_VALUE_CHECKS
     return qFloor( value );
@@ -127,5 +128,57 @@ inline int qwtFloor( qreal value )
 }
 
 #undef QWT_MATH_VALUE_CHECKS
+
+/*!
+   \brief Calculate the Euclidean norm of (x, y)
+
+   Returns \c sqrt( x * x + y * y ).
+
+   Unlike std::hypot() this implementation is inlined and usually compiles
+   to a single square root instruction without scaling, branches or special
+   case handling. This makes it significantly faster for performance
+   critical code.
+
+   The trade-off is that x * x + y * y may overflow or underflow for very
+   large or very small values, resulting in inf or 0.
+
+   \param x First component
+   \param y Second component
+   \return Euclidean norm of (x, y)
+ */
+inline double qwtHypot( double x, double y ) noexcept
+{
+    return std::sqrt( x * x + y * y );
+}
+
+/*!
+   \brief Calculate the Euclidean distance between two points
+
+   \param x1 X coordinate of the first point
+   \param y1 Y coordinate of the first point
+   \param x2 X coordinate of the second point
+   \param y2 Y coordinate of the second point
+   \return Euclidean distance between both points
+
+   \sa qwtHypot()
+ */
+inline double qwtEuclideanDistance( double x1, double y1, double x2, double y2 ) noexcept
+{
+    return qwtHypot( x2 - x1, y2 - y1 );
+}
+
+/*!
+   \brief Calculate the Euclidean distance between two points
+
+   \param p1 First point
+   \param p2 Second point
+   \return Euclidean distance between both points
+
+   \sa qwtHypot()
+ */
+inline double qwtEuclideanDistance( const QPointF& p1, const QPointF& p2 ) noexcept
+{
+    return qwtEuclideanDistance( p1.x(), p1.y(), p2.x(), p2.y() );
+}
 
 #endif

@@ -29,22 +29,7 @@
 #endif
 
 #include <algorithm>
-
-static inline bool qwtIsNaN( double d )
-{
-    // qt_is_nan is private header and qIsNaN is not inlined
-    // so we need these code here too
-
-    const uchar* ch = (const uchar*)&d;
-    if ( QSysInfo::ByteOrder == QSysInfo::BigEndian )
-    {
-        return ( ch[0] & 0x7f ) == 0x7f && ch[1] > 0xf0;
-    }
-    else
-    {
-        return ( ch[7] & 0x7f ) == 0x7f && ch[6] > 0xf0;
-    }
-}
+#include <cmath>
 
 class QwtPlotSpectrogram::PrivateData
 {
@@ -154,7 +139,10 @@ bool QwtPlotSpectrogram::testDisplayMode( DisplayMode mode ) const
 }
 
 /*!
-    Set the display modes
+   Change all display modes
+
+   \param modes Display modes
+   \sa displayModes(), setDisplayMode()
  */
 void QwtPlotSpectrogram::setDisplayModes( DisplayModes modes )
 {
@@ -165,7 +153,10 @@ void QwtPlotSpectrogram::setDisplayModes( DisplayModes modes )
     }
 }
 
-//! \return Display modes
+/*!
+   \return Display modes
+   \sa setDisplayModes(), testDisplayMode()
+ */
 QwtPlotSpectrogram::DisplayModes QwtPlotSpectrogram::displayModes() const
 {
     return m_data->displayMode;
@@ -603,7 +594,7 @@ void QwtPlotSpectrogram::renderTile(
 
                 const double value = m_data->data->value( tx, ty );
 
-                if ( hasGaps && qwtIsNaN( value ) )
+                if ( hasGaps && std::isnan( value ) )
                 {
                     *line++ = 0u;
                 }
@@ -634,7 +625,7 @@ void QwtPlotSpectrogram::renderTile(
 
                 const double value = m_data->data->value( tx, ty );
 
-                if ( hasGaps && qwtIsNaN( value ) )
+                if ( hasGaps && std::isnan( value ) )
                 {
                     *line++ = 0;
                 }

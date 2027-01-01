@@ -16,6 +16,8 @@
 #include <qvector.h>
 #include <qmath.h>
 
+#include <cmath>
+
 class QwtWeedingCurveFitter::PrivateData
 {
   public:
@@ -171,7 +173,7 @@ QPolygonF QwtWeedingCurveFitter::simplify( const QPolygonF& points ) const
         const double vecX = p[r.to].x() - p[r.from].x();
         const double vecY = p[r.to].y() - p[r.from].y();
 
-        const double vecLength = std::sqrt( vecX * vecX + vecY * vecY );
+        const double vecLength = qwtHypot( vecX, vecY );
 
         const double unitVecX = ( vecLength != 0.0 ) ? vecX / vecLength : 0.0;
         const double unitVecY = ( vecLength != 0.0 ) ? vecY / vecLength : 0.0;

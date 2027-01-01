@@ -13,11 +13,14 @@
 
 #include "qwt_global.h"
 #include "qwt_math.h"
+#include "qwt_math_utils.h"
 
 #include <qpoint.h>
 #include <qmetatype.h>
 #include <qobjectdefs.h>
 #include <qmath.h>
+
+#include <cmath>
 
 /*!
    \brief A point in polar coordinates
@@ -223,7 +226,7 @@ inline QPointF qwtFastDegree2Pos( const QPointF& pole,
 inline QwtPointPolar qwtFastPos2Polar( const QPointF& pos )
 {
     return QwtPointPolar( qwtFastAtan2( pos.y(), pos.x() ),
-        qSqrt( qwtSqr( pos.x() ) + qwtSqr( pos.y() ) ) );
+        qwtHypot( pos.x(), pos.y() ) );
 }
 
 #endif

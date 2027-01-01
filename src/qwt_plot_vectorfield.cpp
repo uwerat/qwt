@@ -15,10 +15,12 @@
 #include "qwt_text.h"
 #include "qwt_graphic.h"
 #include "qwt_math.h"
+#include "qwt_math_utils.h"
 
 #include <qpainter.h>
 #include <qpainterpath.h>
 #include <qdebug.h>
+#include <cmath>
 #include <cstdlib>
 #include <limits>
 
@@ -27,19 +29,6 @@
 #if DEBUG_RENDER
 #include <qelapsedtimer.h>
 #endif
-
-static inline double qwtVector2Radians( double vx, double vy )
-{
-    if ( vx == 0.0 )
-        return ( vy >= 0 ) ? M_PI_2 : 3 * M_PI_2;
-
-    return std::atan2( vy, vx );
-}
-
-static inline double qwtVector2Magnitude( double vx, double vy )
-{
-    return sqrt( vx * vx + vy * vy );
-}
 
 static QwtInterval qwtMagnitudeRange(
     const QwtSeriesData< QwtVectorFieldSample >* series )
@@ -83,7 +72,7 @@ static inline QTransform qwtSymbolTransformation(
     {
         transform.translate( x, y );
 
-        const double radians = qwtVector2Radians( vx, vy );
+        const double radians = ( magnitude == 0.0 ) ? M_PI_2 : std::atan2( vy, vx );
         transform.rotateRadians( radians );
     }
     else
@@ -595,7 +584,10 @@ bool QwtPlotVectorField::testMagnitudeMode( MagnitudeMode mode ) const
 }
 
 /*!
-   Set the magnitude modes
+   Change all magnitude modes
+
+   \param modes Magnitude modes
+   \sa magnitudeModes(), setMagnitudeMode()
  */
 void QwtPlotVectorField::setMagnitudeModes( MagnitudeModes modes )
 {
@@ -606,7 +598,10 @@ void QwtPlotVectorField::setMagnitudeModes( MagnitudeModes modes )
     }
 }
 
-//! \return Magnitude modes
+/*!
+   \return Magnitude modes
+   \sa setMagnitudeModes(), testMagnitudeMode()
+ */
 QwtPlotVectorField::MagnitudeModes QwtPlotVectorField::magnitudeModes() const
 {
     return m_data->magnitudeModes;
@@ -743,7 +738,7 @@ QRectF QwtPlotVectorField::boundingRect() const
     /*
         The bounding rectangle of the samples comes from the origins
         only, but as we know the scaling factor for the magnitude
-        ( qwtVector2Magnitude ) here, we could try to include it ?
+        here, we could try to include it ?
      */
 #endif
 
@@ -966,7 +961,7 @@ void QwtPlotVectorField::drawSymbols( QPainter* painter,
 void QwtPlotVectorField::drawSymbol( QPainter* painter,
     double x, double y, double vx, double vy ) const
 {
-    const double magnitude = qwtVector2Magnitude( vx, vy );
+    const double magnitude = qwtHypot( vx, vy );
 
     const QTransform oldTransform = painter->transform();
 
