@@ -24,21 +24,6 @@ static inline bool qwtInsidePole( const QwtScaleMap& map, double radius )
     return map.isInverting() ? ( radius > map.s1() ) : ( radius < map.s1() );
 }
 
-static qwtsizetype qwtVerifyRange(
-    qwtsizetype size, qwtsizetype& i1, qwtsizetype& i2 )
-{
-    if ( size < 1 )
-        return 0;
-
-    i1 = qBound<qwtsizetype>( 0, i1, size - 1 );
-    i2 = qBound<qwtsizetype>( 0, i2, size - 1 );
-
-    if ( i1 > i2 )
-        qSwap( i1, i2 );
-
-    return ( i2 - i1 + 1 );
-}
-
 class QwtPolarCurve::PrivateData
 {
   public:
@@ -311,29 +296,34 @@ void QwtPolarCurve::draw( QPainter* painter,
     const QwtScaleMap& azimuthMap, const QwtScaleMap& radialMap,
     const QPointF& pole, qwtsizetype from, qwtsizetype to ) const
 {
-    if ( !painter || dataSize() <= 0 )
+    if ( painter == nullptr || dataSize() <= 0 )
         return;
 
-    if ( to < 0 )
-        to = dataSize() - 1;
+    const auto numSamples = dataSize();
 
-    if ( qwtVerifyRange( dataSize(), from, to ) > 0 )
+    if ( to < 0 )
+        to = numSamples - 1;
+
+    from = qBound<qwtsizetype>( 0, from, numSamples - 1 );
+    to = qBound<qwtsizetype>( 0, to, numSamples - 1 );
+
+    if ( from > to )
+        qSwap( from, to );
+
+    painter->save();
+    painter->setPen( m_data->pen );
+
+    drawCurve( painter, m_data->style,
+        azimuthMap, radialMap, pole, from, to );
+
+    painter->restore();
+
+    if ( m_data->symbol->style() != QwtSymbol::NoSymbol )
     {
         painter->save();
-        painter->setPen( m_data->pen );
-
-        drawCurve( painter, m_data->style,
+        drawSymbols( painter, *m_data->symbol,
             azimuthMap, radialMap, pole, from, to );
-
         painter->restore();
-
-        if ( m_data->symbol->style() != QwtSymbol::NoSymbol )
-        {
-            painter->save();
-            drawSymbols( painter, *m_data->symbol,
-                azimuthMap, radialMap, pole, from, to );
-            painter->restore();
-        }
     }
 }
 

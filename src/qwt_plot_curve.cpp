@@ -59,21 +59,6 @@ static void qwtUpdateLegendIconSize( QwtPlotCurve* curve )
     }
 }
 
-static qwtsizetype qwtVerifyRange(
-    qwtsizetype size, qwtsizetype& i1, qwtsizetype& i2 )
-{
-    if ( size < 1 )
-        return 0;
-
-    i1 = qBound<qwtsizetype>( 0, i1, size - 1 );
-    i2 = qBound<qwtsizetype>( 0, i2, size - 1 );
-
-    if ( i1 > i2 )
-        qSwap( i1, i2 );
-
-    return ( i2 - i1 + 1 );
-}
-
 class QwtPlotCurve::PrivateData
 {
   public:
@@ -380,22 +365,25 @@ void QwtPlotCurve::drawSeries( QPainter* painter,
     if ( to < 0 )
         to = numSamples - 1;
 
-    if ( qwtVerifyRange( numSamples, from, to ) > 0 )
+    from = qBound<qwtsizetype>( 0, from, numSamples - 1 );
+    to = qBound<qwtsizetype>( 0, to, numSamples - 1 );
+
+    if ( from > to )
+        qSwap( from, to );
+
+    painter->save();
+    painter->setPen( m_data->pen );
+
+    drawCurve( painter, m_data->style, xMap, yMap, canvasRect, from, to );
+    painter->restore();
+
+    if ( m_data->symbol &&
+        ( m_data->symbol->style() != QwtSymbol::NoSymbol ) )
     {
         painter->save();
-        painter->setPen( m_data->pen );
-
-        drawCurve( painter, m_data->style, xMap, yMap, canvasRect, from, to );
+        drawSymbols( painter, *m_data->symbol,
+            xMap, yMap, canvasRect, from, to );
         painter->restore();
-
-        if ( m_data->symbol &&
-            ( m_data->symbol->style() != QwtSymbol::NoSymbol ) )
-        {
-            painter->save();
-            drawSymbols( painter, *m_data->symbol,
-                xMap, yMap, canvasRect, from, to );
-            painter->restore();
-        }
     }
 }
 

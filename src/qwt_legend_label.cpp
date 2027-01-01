@@ -22,18 +22,6 @@
 static const int ButtonFrame = 2;
 static const int Margin = 2;
 
-static QSize buttonShift( const QwtLegendLabel* w )
-{
-    QStyleOption option;
-    option.initFrom( w );
-
-    const int ph = w->style()->pixelMetric(
-        QStyle::PM_ButtonShiftHorizontal, &option, w );
-    const int pv = w->style()->pixelMetric(
-        QStyle::PM_ButtonShiftVertical, &option, w );
-    return QSize( ph, pv );
-}
-
 class QwtLegendLabel::PrivateData
 {
   public:
@@ -266,11 +254,26 @@ QSize QwtLegendLabel::sizeHint() const
 
     if ( m_data->itemMode != QwtLegendData::ReadOnly )
     {
-        sz += buttonShift( this );
+        const auto shift = buttonShift();
+        sz += QSize( shift.x(), shift.y() );
         sz = qwtExpandedToGlobalStrut( sz );
     }
 
     return sz;
+}
+
+QPoint QwtLegendLabel::buttonShift() const
+{
+    QStyleOption option;
+    option.initFrom( this );
+
+    const int x = style()->pixelMetric(
+        QStyle::PM_ButtonShiftHorizontal, &option, this );
+
+    const int y = style()->pixelMetric(
+        QStyle::PM_ButtonShiftVertical, &option, this );
+
+    return QPoint( x, y );
 }
 
 //! Paint event
@@ -290,10 +293,7 @@ void QwtLegendLabel::paintEvent( QPaintEvent* e )
     painter.save();
 
     if ( m_data->isDown )
-    {
-        const QSize shiftSize = buttonShift( this );
-        painter.translate( shiftSize.width(), shiftSize.height() );
-    }
+        painter.translate( buttonShift() );
 
     painter.setClipRect( cr );
 

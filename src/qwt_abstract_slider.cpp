@@ -14,32 +14,6 @@
 
 #include <qevent.h>
 
-static double qwtAlignToScaleDiv(
-    const QwtAbstractSlider* slider, double value )
-{
-    const auto& sd = slider->scaleDiv();
-
-    const int tValue = slider->transform( value );
-
-    if ( tValue == slider->transform( sd.lowerBound() ) )
-        return sd.lowerBound();
-
-    if ( tValue == slider->transform( sd.upperBound() ) )
-        return sd.upperBound();
-
-    for ( int i = 0; i < QwtScaleDiv::NTickTypes; i++ )
-    {
-        const auto ticks = sd.ticks( i );
-        for ( const double tick : ticks )
-        {
-            if ( slider->transform( tick ) == tValue )
-                return tick;
-        }
-    }
-
-    return value;
-}
-
 class QwtAbstractSlider::PrivateData
 {
   public:
@@ -221,7 +195,7 @@ void QwtAbstractSlider::mouseMoveEvent( QMouseEvent* event )
             }
             else
             {
-                value = qwtAlignToScaleDiv( this, value );
+                value = alignedToScale( value );
             }
 
             if ( value != m_data->value )
@@ -778,6 +752,31 @@ double QwtAbstractSlider::alignedValue( double value ) const
                 value = upperBound();
             else if ( qFuzzyCompare( value, lowerBound() ) )
                 value = lowerBound();
+        }
+    }
+
+    return value;
+}
+
+double QwtAbstractSlider::alignedToScale( double value ) const
+{
+    const auto& sd = scaleDiv();
+
+    const int tValue = transform( value );
+
+    if ( tValue == transform( sd.lowerBound() ) )
+        return sd.lowerBound();
+
+    if ( tValue == transform( sd.upperBound() ) )
+        return sd.upperBound();
+
+    for ( int i = 0; i < QwtScaleDiv::NTickTypes; i++ )
+    {
+        const auto ticks = sd.ticks( i );
+        for ( const double tick : ticks )
+        {
+            if ( transform( tick ) == tValue )
+                return tick;
         }
     }
 

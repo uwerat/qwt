@@ -24,9 +24,41 @@
 #include <algorithm>
 #include <functional>
 
-static inline void qwtDrawLine( QPainter* painter, int pos,
-    const QColor& color, const QRect& pipeRect, const QRect& liquidRect,
-    Qt::Orientation orientation )
+class QwtThermo::PrivateData
+{
+  public:
+    ~PrivateData()
+    {
+        delete colorMap;
+    }
+
+    void drawLine( QPainter*, int, const QColor&,
+        const QRect&, const QRect& ) const;
+
+    QList< double > tickList( const QwtScaleDiv& ) const;
+
+    Qt::Orientation orientation = Qt::Vertical;
+    ScalePosition scalePosition = TrailingScale;
+
+    int spacing = 3;
+    int borderWidth = 2;
+    int pipeWidth = 10;
+
+    QwtInterval::BorderFlags rangeFlags = QwtInterval::IncludeBorders;
+
+    double alarmLevel = 0.0;
+    bool alarmEnabled = false;
+    bool autoFillPipe = true;
+    OriginMode originMode = OriginMinimum;
+    double origin = 0.0;
+
+    QwtColorMap* colorMap = nullptr;
+
+    double value = 0.0;
+};
+
+void QwtThermo::PrivateData::drawLine( QPainter* painter, int pos,
+    const QColor& color, const QRect& pipeRect, const QRect& liquidRect ) const
 {
     painter->setPen( color );
     if ( orientation == Qt::Horizontal )
@@ -41,9 +73,10 @@ static inline void qwtDrawLine( QPainter* painter, int pos,
     }
 }
 
-static QVector< double > qwtTickList( const QwtScaleDiv& scaleDiv )
+QList< double > QwtThermo::PrivateData::tickList(
+    const QwtScaleDiv& scaleDiv ) const
 {
-    QVector< double > values;
+    QList< double > values;
 
     double lowerLimit = scaleDiv.interval().minValue();
     double upperLimit = scaleDiv.interval().maxValue();
@@ -68,34 +101,6 @@ static QVector< double > qwtTickList( const QwtScaleDiv& scaleDiv )
 
     return values;
 }
-
-class QwtThermo::PrivateData
-{
-  public:
-    ~PrivateData()
-    {
-        delete colorMap;
-    }
-
-    Qt::Orientation orientation = Qt::Vertical;
-    ScalePosition scalePosition = TrailingScale;
-
-    int spacing = 3;
-    int borderWidth = 2;
-    int pipeWidth = 10;
-
-    QwtInterval::BorderFlags rangeFlags = QwtInterval::IncludeBorders;
-
-    double alarmLevel = 0.0;
-    bool alarmEnabled = false;
-    bool autoFillPipe = true;
-    OriginMode originMode = OriginMinimum;
-    double origin = 0.0;
-
-    QwtColorMap* colorMap = nullptr;
-
-    double value = 0.0;
-};
 
 /*!
    Constructor
@@ -537,12 +542,12 @@ void QwtThermo::drawLiquid(
 
     if ( m_data->colorMap != nullptr )
     {
-        const QwtInterval interval = scaleDiv().interval().normalized();
+        const auto interval = scaleDiv().interval().normalized();
 
         // Because the positions of the ticks are rounded
         // we calculate the colors for the rounded tick values
 
-        QVector< double > values = qwtTickList( scaleDraw()->scaleDiv() );
+        auto values = m_data->tickList( scaleDraw()->scaleDiv() );
 
         if ( scaleMap.isInverting() )
             std::sort( values.begin(), values.end(), std::greater< double >() );
@@ -553,9 +558,9 @@ void QwtThermo::drawLiquid(
         if ( !values.isEmpty() )
         {
             from = qRound( scaleMap.transform( values[0] ) );
-            qwtDrawLine( painter, from,
+            m_data->drawLine( painter, from,
                 m_data->colorMap->color( interval, values[0] ),
-                pipeRect, liquidRect, m_data->orientation );
+                pipeRect, liquidRect );
         }
 
         for ( int i = 1; i < values.size(); i++ )
@@ -566,14 +571,14 @@ void QwtThermo::drawLiquid(
             {
                 const double v = scaleMap.invTransform( pos );
 
-                qwtDrawLine( painter, pos,
+                m_data->drawLine( painter, pos,
                     m_data->colorMap->color( interval, v ),
-                    pipeRect, liquidRect, m_data->orientation );
+                    pipeRect, liquidRect );
             }
 
-            qwtDrawLine( painter, to,
+            m_data->drawLine( painter, to,
                 m_data->colorMap->color( interval, values[i] ),
-                pipeRect, liquidRect, m_data->orientation );
+                pipeRect, liquidRect );
 
             from = to;
         }

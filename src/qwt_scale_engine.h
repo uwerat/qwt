@@ -179,6 +179,9 @@ class QWT_EXPORT QwtLinearScaleEngine : public QwtScaleEngine
     void buildMinorTicks( const QList< double >& majorTicks,
         int maxMinorSteps, double stepSize,
         QList< double >& minorTicks, QList< double >& mediumTicks ) const;
+
+  private:
+    double minorStepSize( double stepSize, int maxMinorSteps ) const;
 };
 
 /*!

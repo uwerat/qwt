@@ -26,27 +26,6 @@ class QwtArrowButton::PrivateData
     Qt::ArrowType arrowType;
 };
 
-static QStyleOptionButton styleOpt( const QwtArrowButton* btn )
-{
-    QStyleOptionButton option;
-    option.initFrom( btn );
-    option.features = QStyleOptionButton::None;
-    if ( btn->isFlat() )
-        option.features |= QStyleOptionButton::Flat;
-    if ( btn->menu() )
-        option.features |= QStyleOptionButton::HasMenu;
-    if ( btn->autoDefault() || btn->isDefault() )
-        option.features |= QStyleOptionButton::AutoDefaultButton;
-    if ( btn->isDefault() )
-        option.features |= QStyleOptionButton::DefaultButton;
-    if ( btn->isDown() )
-        option.state |= QStyle::State_Sunken;
-    if ( !btn->isFlat() && !btn->isDown() )
-        option.state |= QStyle::State_Raised;
-
-    return option;
-}
-
 /*!
    \param num Number of arrows
    \param arrowType see Qt::ArrowType in the Qt docs.
@@ -109,9 +88,24 @@ QRect QwtArrowButton::labelRect() const
 
     if ( isDown() )
     {
-        QStyleOptionButton option = styleOpt( this );
+        QStyleOptionButton option;
+        option.initFrom( this );
+        option.features = QStyleOptionButton::None;
+
+        if ( isFlat() )
+            option.features |= QStyleOptionButton::Flat;
+        if ( menu() )
+            option.features |= QStyleOptionButton::HasMenu;
+        if ( autoDefault() || isDefault() )
+            option.features |= QStyleOptionButton::AutoDefaultButton;
+        if ( isDefault() )
+            option.features |= QStyleOptionButton::DefaultButton;
+
+        option.state |= QStyle::State_Sunken;
+
         const int ph = style()->pixelMetric(
             QStyle::PM_ButtonShiftHorizontal, &option, this );
+
         const int pv = style()->pixelMetric(
             QStyle::PM_ButtonShiftVertical, &option, this );
 

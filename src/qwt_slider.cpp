@@ -22,55 +22,29 @@
 #include <qmargins.h>
 #include <qmath.h>
 
-static QSize qwtHandleSize( const QSize& size,
-    Qt::Orientation orientation, bool hasTrough )
-{
-    QSize handleSize = size;
-
-    if ( handleSize.isEmpty() )
-    {
-        const int handleThickness = 16;
-        handleSize.setWidth( 2 * handleThickness );
-        handleSize.setHeight( handleThickness );
-
-        if ( !hasTrough )
-            handleSize.transpose();
-
-        if ( orientation == Qt::Vertical )
-            handleSize.transpose();
-    }
-
-    return handleSize;
-}
-
-static QwtScaleDraw::Alignment qwtScaleDrawAlignment(
-    Qt::Orientation orientation, QwtSlider::ScalePosition scalePos )
-{
-    QwtScaleDraw::Alignment align;
-
-    if ( orientation == Qt::Vertical )
-    {
-        // NoScale lays out like Left
-        if ( scalePos == QwtSlider::LeadingScale )
-            align = QwtScaleDraw::RightScale;
-        else
-            align = QwtScaleDraw::LeftScale;
-    }
-    else
-    {
-        // NoScale lays out like Bottom
-        if ( scalePos == QwtSlider::TrailingScale )
-            align = QwtScaleDraw::TopScale;
-        else
-            align = QwtScaleDraw::BottomScale;
-    }
-
-    return align;
-}
-
 class QwtSlider::PrivateData
 {
   public:
+    inline QSize effectiveHandleSize() const
+    {
+        QSize sz = handleSize;
+
+        if ( sz.isEmpty() )
+        {
+            const int handleThickness = 16;
+            sz.setWidth( 2 * handleThickness );
+            sz.setHeight( handleThickness );
+
+            if ( !hasTrough )
+                sz.transpose();
+
+            if ( orientation == Qt::Vertical )
+                sz.transpose();
+        }
+
+        return sz;
+    }
+
     int repeatTimerId = 0;
     bool timerTick = false;
     int updateInterval = 150;
@@ -132,8 +106,7 @@ QwtSlider::QwtSlider( Qt::Orientation orientation, QWidget* parent )
 
     setAttribute( Qt::WA_WState_OwnSizePolicy, false );
 
-    scaleDraw()->setAlignment(
-        qwtScaleDrawAlignment( orientation, m_data->scalePosition ) );
+    alignScaleDraw();
     scaleDraw()->setLength( 100 );
 
     setScale( 0.0, 100.0 );
@@ -158,8 +131,7 @@ void QwtSlider::setOrientation( Qt::Orientation orientation )
 
     m_data->orientation = orientation;
 
-    scaleDraw()->setAlignment(
-        qwtScaleDrawAlignment( orientation, m_data->scalePosition ) );
+    alignScaleDraw();
 
     if ( !testAttribute( Qt::WA_WState_OwnSizePolicy ) )
     {
@@ -195,8 +167,7 @@ void QwtSlider::setScalePosition( ScalePosition scalePosition )
         return;
 
     m_data->scalePosition = scalePosition;
-    scaleDraw()->setAlignment(
-        qwtScaleDrawAlignment( m_data->orientation, scalePosition ) );
+    alignScaleDraw();
 
     if ( testAttribute( Qt::WA_WState_Polished ) )
         layoutSlider( true );
@@ -407,8 +378,7 @@ void QwtSlider::drawSlider(
 
     if ( m_data->hasGroove )
     {
-        const QSize handleSize = qwtHandleSize( m_data->handleSize,
-            m_data->orientation, m_data->hasTrough );
+        const QSize handleSize = m_data->effectiveHandleSize();
 
         const int slotExtent = 4;
         const int slotMargin = 4;
@@ -725,8 +695,7 @@ void QwtSlider::layoutSlider( bool update_geometry )
     if ( m_data->hasTrough )
         bw = m_data->borderWidth;
 
-    const QSize handleSize = qwtHandleSize( m_data->handleSize,
-        m_data->orientation, m_data->hasTrough );
+    const QSize handleSize = m_data->effectiveHandleSize();
 
     QRect sliderRect = contentsRect();
 
@@ -827,6 +796,30 @@ void QwtSlider::layoutSlider( bool update_geometry )
     }
 }
 
+void QwtSlider::alignScaleDraw()
+{
+    QwtScaleDraw::Alignment align;
+
+    if ( m_data->orientation == Qt::Vertical )
+    {
+        // NoScale lays out like Left
+        if ( m_data->scalePosition == QwtSlider::LeadingScale )
+            align = QwtScaleDraw::RightScale;
+        else
+            align = QwtScaleDraw::LeftScale;
+    }
+    else
+    {
+        // NoScale lays out like Bottom
+        if ( m_data->scalePosition == QwtSlider::TrailingScale )
+            align = QwtScaleDraw::TopScale;
+        else
+            align = QwtScaleDraw::BottomScale;
+    }
+
+    scaleDraw()->setAlignment( align );
+}
+
 /*!
    En/Disable the trough
 
@@ -903,8 +896,7 @@ QSize QwtSlider::minimumSizeHint() const
     if ( !m_data->sizeHintCache.isEmpty() )
         return m_data->sizeHintCache;
 
-    const QSize handleSize = qwtHandleSize( m_data->handleSize,
-        m_data->orientation, m_data->hasTrough );
+    const QSize handleSize = m_data->effectiveHandleSize();
 
     int bw = 0;
     if ( m_data->hasTrough )
@@ -980,8 +972,7 @@ QRect QwtSlider::handleRect() const
         center.setY( markerPos );
 
     QRect rect;
-    rect.setSize( qwtHandleSize( m_data->handleSize,
-        m_data->orientation, m_data->hasTrough ) );
+    rect.setSize( m_data->effectiveHandleSize() );
     rect.moveCenter( center );
 
     return rect;
