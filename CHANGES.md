@@ -83,6 +83,16 @@ All notable changes to this project will be documented in this file.
   via `QwtTransform::copy()`. The built-in transformations are immutable,
   so copies can safely share the same instance.
 
+- `QwtPlotVectorField`
+
+  - `magnitudeRange()` returns the range, that is used for the color map
+    lookups. When no valid range has been assigned, this is the range of
+    the magnitudes of the samples - instead of an invalid interval.
+
+  - A `QwtLinearColorMap` is used by default. Enabling `MagnitudeAsColor`
+    without having assigned a color map no longer results in an empty plot.
+
+  - `setIndicatorOrigin()` now triggers an update of the plot.
 
 ### Removed
 
