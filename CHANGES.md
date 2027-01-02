@@ -94,6 +94,9 @@ All notable changes to this project will be documented in this file.
 
   - `setIndicatorOrigin()` now triggers an update of the plot.
 
+- `QwtSeriesStore::swapData()` now calls `dataChanged()` when the series is
+  replaced, so that caches and plot items depending on the series are updated.
+
 ### Removed
 
 - `QwtPlotGLCanvas` and `QwtPlotAbstractGLCanvas` have been removed.

@@ -117,6 +117,9 @@ class QwtSeriesStore : public virtual QwtAbstractSeriesStore
     /*!
        Replace a series without deleting the previous one
 
+       When the series is replaced dataChanged() is called to notify
+       derived classes and invalidate cached information.
+
        \param series New series
        \return Previously assigned series
      */
@@ -196,7 +199,12 @@ template< typename T >
 QwtSeriesData< T >* QwtSeriesStore< T >::swapData( QwtSeriesData< T >* series )
 {
     QwtSeriesData< T >* swappedSeries = m_series;
-    m_series = series;
+
+    if ( m_series != series )
+    {
+        m_series = series;
+        dataChanged();
+    }
 
     return swappedSeries;
 }
