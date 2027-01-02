@@ -15,12 +15,10 @@
 #include "qwt_round_scale_draw.h"
 
 #include <memory>
+#include <qcontainerfwd.h>
 
 class QwtCompassRose;
 QT_FORWARD_DECLARE_CLASS( QString );
-QT_BEGIN_NAMESPACE
-template< class Key, class T > class QMap;
-QT_END_NAMESPACE
 
 
 /*!

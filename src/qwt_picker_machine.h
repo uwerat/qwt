@@ -11,12 +11,10 @@
 #define QWT_PICKER_MACHINE
 
 #include "qwt_global.h"
+#include <qcontainerfwd.h>
 
 class QwtEventPattern;
 QT_FORWARD_DECLARE_CLASS( QEvent );
-QT_BEGIN_NAMESPACE
-template< typename T > class QList;
-QT_END_NAMESPACE
 
 /*!
    \brief A state machine for QwtPicker selections

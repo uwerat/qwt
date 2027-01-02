@@ -13,7 +13,7 @@
 #include "qwt_global.h"
 
 #include <qrect.h>
-#include <qvector.h>
+#include <qcontainerfwd.h>
 
 QT_FORWARD_DECLARE_CLASS( QSize );
 QT_FORWARD_DECLARE_CLASS( QPoint );

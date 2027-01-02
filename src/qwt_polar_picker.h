@@ -12,7 +12,7 @@
 #include "qwt_global.h"
 #include "qwt_picker.h"
 
-#include <qvector.h>
+#include <qcontainerfwd.h>
 #include <qpainterpath.h>
 
 class QwtPolarPlot;

@@ -15,6 +15,7 @@
 #include "qwt_plot_dict.h"
 
 #include <qframe.h>
+#include <qcontainerfwd.h>
 #include <memory>
 
 class QwtPlotLayout;
@@ -27,9 +28,6 @@ class QwtScaleDraw;
 class QwtTextLabel;
 class QwtInterval;
 class QwtText;
-QT_BEGIN_NAMESPACE
-template< typename T > class QList;
-QT_END_NAMESPACE
 
 /*!
    \brief A 2-D plotting widget

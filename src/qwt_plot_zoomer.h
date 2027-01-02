@@ -14,11 +14,9 @@
 #include "qwt_plot_picker.h"
 
 #include <memory>
+#include <qcontainerfwd.h>
 
 QT_FORWARD_DECLARE_CLASS( QSizeF );
-QT_BEGIN_NAMESPACE
-template< typename T > class QStack;
-QT_END_NAMESPACE
 
 /*!
    \brief QwtPlotZoomer provides stacked zooming for a plot widget

@@ -11,7 +11,6 @@
 #define QWT_BEZIER_H
 
 #include "qwt_global.h"
-#include <qtypeinfo.h>
 
 QT_FORWARD_DECLARE_CLASS( QPointF );
 QT_FORWARD_DECLARE_CLASS( QPolygonF );

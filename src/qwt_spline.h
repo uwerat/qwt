@@ -11,21 +11,15 @@
 #define QWT_SPLINE_H
 
 #include "qwt_global.h"
-#include "qwt_spline.h"
 
 #include <memory>
+#include <qcontainerfwd.h>
 
 class QwtSplineParametrization;
 class QwtSplinePolynomial;
 QT_FORWARD_DECLARE_CLASS( QPainterPath );
 QT_FORWARD_DECLARE_CLASS( QLineF );
 QT_FORWARD_DECLARE_CLASS( QPolygonF );
-
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-QT_BEGIN_NAMESPACE
-template< typename T > class QVector;
-QT_END_NAMESPACE
-#endif
 
 /*!
    \brief Base class for all splines

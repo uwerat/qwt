@@ -15,7 +15,6 @@
 
 #include <qpoint.h>
 #include <qmath.h>
-#include <qtypeinfo.h>
 
 #include <cmath>
 

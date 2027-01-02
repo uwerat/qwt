@@ -12,13 +12,8 @@
 
 #include "qwt_global.h"
 #include "qwt_raster_data.h"
+#include <qcontainerfwd.h>
 #include <memory>
-
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-QT_BEGIN_NAMESPACE
-template< typename T > class QVector;
-QT_END_NAMESPACE
-#endif
 
 /*!
    \brief A class representing a matrix of values as raster data
