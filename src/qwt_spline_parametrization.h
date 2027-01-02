@@ -126,9 +126,7 @@ class QWT_EXPORT QwtSplineParametrization
     const int m_type;
 };
 
-QT_BEGIN_NAMESPACE
-Q_DECLARE_TYPEINFO( QwtSplineParametrization, Q_RELOCATABLE_TYPE );
-QT_END_NAMESPACE
+QWT_DECLARE_TYPEINFO( QwtSplineParametrization, Q_RELOCATABLE_TYPE )
 
 /*!
    \brief Calculate the ParameterX value increment for 2 points

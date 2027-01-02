@@ -79,9 +79,7 @@ class QWT_EXPORT QwtSplinePolynomial
     double c1;
 };
 
-QT_BEGIN_NAMESPACE
-Q_DECLARE_TYPEINFO( QwtSplinePolynomial, Q_PRIMITIVE_TYPE );
-QT_END_NAMESPACE
+QWT_DECLARE_TYPEINFO( QwtSplinePolynomial, Q_PRIMITIVE_TYPE )
 Q_DECLARE_METATYPE( QwtSplinePolynomial )
 
 /*!

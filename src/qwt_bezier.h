@@ -58,8 +58,6 @@ inline double QwtBezier::tolerance() const noexcept
     return m_tolerance;
 }
 
-QT_BEGIN_NAMESPACE
-Q_DECLARE_TYPEINFO( QwtBezier, Q_PRIMITIVE_TYPE );
-QT_END_NAMESPACE
+QWT_DECLARE_TYPEINFO( QwtBezier, Q_PRIMITIVE_TYPE )
 
 #endif
