@@ -15,8 +15,10 @@
 
 #include <memory>
 
-class QSizeF;
+QT_FORWARD_DECLARE_CLASS( QSizeF );
+QT_BEGIN_NAMESPACE
 template< typename T > class QStack;
+QT_END_NAMESPACE
 
 /*!
    \brief QwtPlotZoomer provides stacked zooming for a plot widget

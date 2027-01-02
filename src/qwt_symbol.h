@@ -17,15 +17,15 @@
 #include <qbrush.h>
 #include <memory>
 
-class QPainter;
-class QSize;
-class QBrush;
-class QPen;
-class QColor;
-class QPointF;
-class QPainterPath;
-class QPixmap;
-class QByteArray;
+QT_FORWARD_DECLARE_CLASS( QPainter );
+QT_FORWARD_DECLARE_CLASS( QSize );
+QT_FORWARD_DECLARE_CLASS( QBrush );
+QT_FORWARD_DECLARE_CLASS( QPen );
+QT_FORWARD_DECLARE_CLASS( QColor );
+QT_FORWARD_DECLARE_CLASS( QPointF );
+QT_FORWARD_DECLARE_CLASS( QPainterPath );
+QT_FORWARD_DECLARE_CLASS( QPixmap );
+QT_FORWARD_DECLARE_CLASS( QByteArray );
 class QwtGraphic;
 
 //! A class for drawing symbols

@@ -13,8 +13,10 @@
 #include "qwt_global.h"
 
 class QwtEventPattern;
-class QEvent;
+QT_FORWARD_DECLARE_CLASS( QEvent );
+QT_BEGIN_NAMESPACE
 template< typename T > class QList;
+QT_END_NAMESPACE
 
 /*!
    \brief A state machine for QwtPicker selections

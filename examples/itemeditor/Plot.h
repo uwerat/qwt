@@ -8,9 +8,9 @@
 #include "ShapeFactory.h"
 #include <QwtPlot>
 
-class QColor;
-class QSizeF;
-class QPointF;
+QT_FORWARD_DECLARE_CLASS( QColor );
+QT_FORWARD_DECLARE_CLASS( QSizeF );
+QT_FORWARD_DECLARE_CLASS( QPointF );
 class Editor;
 
 class Plot : public QwtPlot

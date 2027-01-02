@@ -13,9 +13,9 @@
 #include "qwt_global.h"
 #include "qwt_plot_item.h"
 
-#include <memory>
+QT_FORWARD_DECLARE_CLASS( QFont );
 
-class QFont;
+#include <memory>
 
 /*!
    \brief A class which draws a legend inside the plot canvas

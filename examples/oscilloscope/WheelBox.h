@@ -8,8 +8,8 @@
 #include <QWidget>
 
 class QwtWheel;
-class QLabel;
-class QLCDNumber;
+QT_FORWARD_DECLARE_CLASS( QLabel );
+QT_FORWARD_DECLARE_CLASS( QLCDNumber );
 
 class WheelBox : public QWidget
 {

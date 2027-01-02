@@ -9,7 +9,7 @@
 #include <QWidget>
 
 class QwtKnob;
-class QLabel;
+QT_FORWARD_DECLARE_CLASS( QLabel );
 
 class Knob : public QWidget
 {

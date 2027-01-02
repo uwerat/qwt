@@ -15,8 +15,8 @@
 #include <qnamespace.h>
 #include <qvector.h>
 
-class QMouseEvent;
-class QKeyEvent;
+QT_FORWARD_DECLARE_CLASS( QMouseEvent );
+QT_FORWARD_DECLARE_CLASS( QKeyEvent );
 
 /*!
    \brief A collection of event patterns
@@ -216,8 +216,10 @@ class QWT_EXPORT QwtEventPattern
     QVector< KeyPattern > m_keyPattern;
 };
 
+QT_BEGIN_NAMESPACE
 Q_DECLARE_TYPEINFO( QwtEventPattern::MousePattern, Q_PRIMITIVE_TYPE );
 Q_DECLARE_TYPEINFO( QwtEventPattern::KeyPattern, Q_PRIMITIVE_TYPE );
+QT_END_NAMESPACE
 
 //! Compare operator
 constexpr bool operator==( QwtEventPattern::MousePattern b1,

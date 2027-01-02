@@ -8,7 +8,7 @@
 #include "Plot.h"
 #include <QFrame>
 
-class QCheckBox;
+QT_FORWARD_DECLARE_CLASS( QCheckBox );
 
 class SettingsEditor : public QFrame
 {

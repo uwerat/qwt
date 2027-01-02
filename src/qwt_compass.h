@@ -17,8 +17,10 @@
 #include <memory>
 
 class QwtCompassRose;
-class QString;
+QT_FORWARD_DECLARE_CLASS( QString );
+QT_BEGIN_NAMESPACE
 template< class Key, class T > class QMap;
+QT_END_NAMESPACE
 
 
 /*!

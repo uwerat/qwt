@@ -8,7 +8,7 @@
 #include "IncrementalPlot.h"
 #include <QElapsedTimer>
 
-class QTimer;
+QT_FORWARD_DECLARE_CLASS( QTimer );
 
 class RandomPlot : public IncrementalPlot
 {

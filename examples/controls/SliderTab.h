@@ -11,7 +11,7 @@
 
 #include <QWidget>
 
-class QBoxLayout;
+QT_FORWARD_DECLARE_CLASS( QBoxLayout );
 
 class SliderTab : public QWidget
 {

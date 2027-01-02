@@ -8,8 +8,8 @@
 #include <QwtAbstractLegend>
 
 class LegendTreeView;
-class QStandardItem;
-class QModelIndex;
+QT_FORWARD_DECLARE_CLASS( QStandardItem );
+QT_FORWARD_DECLARE_CLASS( QModelIndex );
 class QwtPlotItem;
 
 class Legend : public QwtAbstractLegend

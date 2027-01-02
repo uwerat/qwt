@@ -17,8 +17,8 @@
 #include <memory>
 
 class QwtPainterCommand;
-class QPixmap;
-class QImage;
+QT_FORWARD_DECLARE_CLASS( QPixmap );
+QT_FORWARD_DECLARE_CLASS( QImage );
 
 /*!
     \brief A paint device for scalable graphics

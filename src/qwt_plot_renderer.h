@@ -19,17 +19,18 @@
 
 class QwtPlot;
 class QwtScaleMap;
-class QRectF;
-class QPainter;
-class QPaintDevice;
+
+QT_FORWARD_DECLARE_CLASS( QRectF );
+QT_FORWARD_DECLARE_CLASS( QPainter );
+QT_FORWARD_DECLARE_CLASS( QPaintDevice );
 
 #ifndef QT_NO_PRINTER
-class QPrinter;
+QT_FORWARD_DECLARE_CLASS( QPrinter );
 #endif
 
 #ifndef QWT_NO_SVG
 #ifdef QT_SVG_LIB
-class QSvgGenerator;
+QT_FORWARD_DECLARE_CLASS( QSvgGenerator );
 #endif
 #endif
 

@@ -15,14 +15,14 @@
 #include <qmetatype.h>
 #include <memory>
 
-class QFont;
-class QString;
-class QColor;
-class QPen;
-class QBrush;
-class QSizeF;
-class QRectF;
-class QPainter;
+QT_FORWARD_DECLARE_CLASS( QFont );
+QT_FORWARD_DECLARE_CLASS( QString );
+QT_FORWARD_DECLARE_CLASS( QColor );
+QT_FORWARD_DECLARE_CLASS( QPen );
+QT_FORWARD_DECLARE_CLASS( QBrush );
+QT_FORWARD_DECLARE_CLASS( QSizeF );
+QT_FORWARD_DECLARE_CLASS( QRectF );
+QT_FORWARD_DECLARE_CLASS( QPainter );
 class QwtTextEngine;
 
 /*!

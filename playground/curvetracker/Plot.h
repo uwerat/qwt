@@ -7,7 +7,7 @@
 
 #include <QwtPlot>
 
-class QPolygonF;
+QT_FORWARD_DECLARE_CLASS( QPolygonF );
 
 class Plot : public QwtPlot
 {

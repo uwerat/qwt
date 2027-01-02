@@ -15,7 +15,7 @@
 
 #include <memory>
 
-class QRect;
+QT_FORWARD_DECLARE_CLASS( QRect );
 class QwtText;
 class QwtSymbol;
 

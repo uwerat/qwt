@@ -8,7 +8,7 @@
 #include "Settings.h"
 #include <QTabWidget>
 
-class QComboBox;
+QT_FORWARD_DECLARE_CLASS( QComboBox );
 class SpinBox;
 class CheckBox;
 

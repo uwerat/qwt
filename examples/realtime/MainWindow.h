@@ -10,8 +10,8 @@
 class RandomPlot;
 class Counter;
 
-class QCheckBox;
-class QAction;
+QT_FORWARD_DECLARE_CLASS( QCheckBox );
+QT_FORWARD_DECLARE_CLASS( QAction );
 
 class MainWindow : public QMainWindow
 {

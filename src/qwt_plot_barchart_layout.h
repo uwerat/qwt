@@ -20,7 +20,8 @@ class QwtPlotItem;
 class QwtPlotBarChart;
 class QwtPlotMultiBarChart;
 class QwtScaleMap;
-class QRectF;
+
+QT_FORWARD_DECLARE_CLASS( QRectF );
 
 /*!
    \brief layout properties and calculations shared by

@@ -17,8 +17,8 @@
 #include <memory>
 
 class QwtInterval;
-class QPen;
-class QBrush;
+QT_FORWARD_DECLARE_CLASS( QPen );
+QT_FORWARD_DECLARE_CLASS( QBrush );
 
 /*!
    \brief A plot item, which displays a zone

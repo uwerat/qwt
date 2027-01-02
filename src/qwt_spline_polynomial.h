@@ -79,7 +79,9 @@ class QWT_EXPORT QwtSplinePolynomial
     double c1;
 };
 
+QT_BEGIN_NAMESPACE
 Q_DECLARE_TYPEINFO( QwtSplinePolynomial, Q_PRIMITIVE_TYPE );
+QT_END_NAMESPACE
 Q_DECLARE_METATYPE( QwtSplinePolynomial )
 
 /*!
@@ -262,7 +264,7 @@ constexpr QwtSplinePolynomial QwtSplinePolynomial::fromCurvatures(
 
 #ifndef QT_NO_DEBUG_STREAM
 
-class QDebug;
+QT_FORWARD_DECLARE_CLASS( QDebug );
 QWT_EXPORT QDebug operator<<( QDebug, const QwtSplinePolynomial& );
 
 #endif

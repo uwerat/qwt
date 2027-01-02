@@ -18,7 +18,7 @@
 
 class QwtPlot;
 class QwtInterval;
-class QResizeEvent;
+QT_FORWARD_DECLARE_CLASS( QResizeEvent );
 
 /*!
     \brief QwtPlotRescaler takes care of fixed aspect ratios for plot scales

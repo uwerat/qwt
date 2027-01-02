@@ -14,7 +14,9 @@
 #include <qlayout.h>
 #include <memory>
 
+QT_BEGIN_NAMESPACE
 template< typename T > class QList;
+QT_END_NAMESPACE
 
 /*!
    \brief The QwtDynGridLayout class lays out widgets in a grid,

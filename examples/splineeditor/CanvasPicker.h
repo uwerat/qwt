@@ -9,7 +9,7 @@
 #include <qwt_qt_compat.h>
 #include <QObject>
 
-class QPointF;
+QT_FORWARD_DECLARE_CLASS( QPointF );
 class QwtPlot;
 class QwtPlotCurve;
 

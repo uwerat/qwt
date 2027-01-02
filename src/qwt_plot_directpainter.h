@@ -16,7 +16,7 @@
 #include <qobject.h>
 #include <memory>
 
-class QRegion;
+QT_FORWARD_DECLARE_CLASS( QRegion );
 class QwtPlotSeriesItem;
 
 /*!

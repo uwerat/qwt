@@ -14,8 +14,12 @@
 #include <qframe.h>
 
 class QwtLegendData;
+
+QT_FORWARD_DECLARE_CLASS( QVariant );
+
+QT_BEGIN_NAMESPACE
 template< typename T > class QList;
-class QVariant;
+QT_END_NAMESPACE
 
 /*!
    \brief Abstract base class for legend widgets

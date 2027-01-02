@@ -16,9 +16,9 @@
 #include <qframe.h>
 #include <memory>
 
-class QString;
-class QPaintEvent;
-class QPainter;
+QT_FORWARD_DECLARE_CLASS( QString );
+QT_FORWARD_DECLARE_CLASS( QPaintEvent );
+QT_FORWARD_DECLARE_CLASS( QPainter );
 
 /*!
    \brief A Widget which displays a QwtText

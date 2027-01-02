@@ -21,9 +21,9 @@ class QwtSymbol;
 class QwtCurveFitter;
 template< typename T > class QwtSeriesData;
 class QwtText;
-class QPainter;
-class QPolygonF;
-class QPen;
+QT_FORWARD_DECLARE_CLASS( QPainter );
+QT_FORWARD_DECLARE_CLASS( QPolygonF );
+QT_FORWARD_DECLARE_CLASS( QPen );
 
 /*!
    \brief A plot item, that represents a series of points

@@ -13,8 +13,8 @@
 #include "qwt_global.h"
 #include <memory>
 
-class QPainter;
-class QPainterPath;
+QT_FORWARD_DECLARE_CLASS( QPainter );
+QT_FORWARD_DECLARE_CLASS( QPainterPath );
 
 /*!
     Defines abstract interface for arrow drawing routines.

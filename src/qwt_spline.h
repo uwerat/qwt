@@ -17,12 +17,14 @@
 
 class QwtSplineParametrization;
 class QwtSplinePolynomial;
-class QPainterPath;
-class QLineF;
-class QPolygonF;
+QT_FORWARD_DECLARE_CLASS( QPainterPath );
+QT_FORWARD_DECLARE_CLASS( QLineF );
+QT_FORWARD_DECLARE_CLASS( QPolygonF );
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+QT_BEGIN_NAMESPACE
 template< typename T > class QVector;
+QT_END_NAMESPACE
 #endif
 
 /*!

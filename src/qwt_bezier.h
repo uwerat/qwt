@@ -13,8 +13,8 @@
 #include "qwt_global.h"
 #include <qtypeinfo.h>
 
-class QPointF;
-class QPolygonF;
+QT_FORWARD_DECLARE_CLASS( QPointF );
+QT_FORWARD_DECLARE_CLASS( QPolygonF );
 
 /*!
    \brief An implementation of the de Casteljau’s Algorithm for interpolating
@@ -59,6 +59,8 @@ inline double QwtBezier::tolerance() const noexcept
     return m_tolerance;
 }
 
+QT_BEGIN_NAMESPACE
 Q_DECLARE_TYPEINFO( QwtBezier, Q_PRIMITIVE_TYPE );
+QT_END_NAMESPACE
 
 #endif

@@ -13,7 +13,7 @@
 #include "qwt_global.h"
 #include "qwt_plot_graphicitem.h"
 
-class QByteArray;
+QT_FORWARD_DECLARE_CLASS( QByteArray );
 
 /*!
    \brief A plot item, which displays

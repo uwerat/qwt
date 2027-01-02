@@ -8,10 +8,10 @@
 #include "Settings.h"
 #include <QWidget>
 
-class QCheckBox;
-class QComboBox;
-class QSpinBox;
-class QLineEdit;
+QT_FORWARD_DECLARE_CLASS( QCheckBox );
+QT_FORWARD_DECLARE_CLASS( QComboBox );
+QT_FORWARD_DECLARE_CLASS( QSpinBox );
+QT_FORWARD_DECLARE_CLASS( QLineEdit );
 
 class Panel : public QWidget
 {

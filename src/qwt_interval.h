@@ -110,7 +110,9 @@ class QWT_EXPORT QwtInterval
 
 Q_DECLARE_OPERATORS_FOR_FLAGS( QwtInterval::BorderFlags )
 Q_DECLARE_METATYPE( QwtInterval )
+QT_BEGIN_NAMESPACE
 Q_DECLARE_TYPEINFO( QwtInterval, Q_PRIMITIVE_TYPE );
+QT_END_NAMESPACE
 
 /*!
    \brief Default Constructor

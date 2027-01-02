@@ -18,7 +18,7 @@
 #include <qpolygon.h>
 #include <qpainterpath.h>
 
-class QPainterPath;
+QT_FORWARD_DECLARE_CLASS( QPainterPath );
 
 /*!
    QwtPainterCommand represents the attributes of a paint operation

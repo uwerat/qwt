@@ -17,7 +17,9 @@
 #include <memory>
 
 class QwtColorMap;
+QT_BEGIN_NAMESPACE
 template< typename T > class QList;
+QT_END_NAMESPACE
 
 /*!
    \brief A plot item, which displays a spectrogram

@@ -8,7 +8,7 @@
 #include <QwtGlobal>
 #include <QWidget>
 
-class QSvgRenderer;
+QT_FORWARD_DECLARE_CLASS( QSvgRenderer );
 class QwtGraphic;
 
 class Canvas : public QWidget

@@ -17,8 +17,8 @@
 
 class QwtVectorFieldSymbol;
 class QwtColorMap;
-class QPen;
-class QBrush;
+QT_FORWARD_DECLARE_CLASS( QPen );
+QT_FORWARD_DECLARE_CLASS( QBrush );
 
 /*!
     \brief A plot item, that represents a vector field

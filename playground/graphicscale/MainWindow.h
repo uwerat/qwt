@@ -8,7 +8,7 @@
 #include <QMainWindow>
 
 class Canvas;
-class QPainterPath;
+QT_FORWARD_DECLARE_CLASS( QPainterPath );
 
 class MainWindow : public QMainWindow
 {

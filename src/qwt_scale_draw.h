@@ -16,10 +16,10 @@
 #include <qpoint.h>
 #include <memory>
 
-class QTransform;
-class QSizeF;
-class QRectF;
-class QRect;
+QT_FORWARD_DECLARE_CLASS( QTransform );
+QT_FORWARD_DECLARE_CLASS( QSizeF );
+QT_FORWARD_DECLARE_CLASS( QRectF );
+QT_FORWARD_DECLARE_CLASS( QRect );
 
 /*!
    \brief A class for drawing scales

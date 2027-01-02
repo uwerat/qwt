@@ -15,7 +15,7 @@
 
 #include <memory>
 
-class QPainter;
+QT_FORWARD_DECLARE_CLASS( QPainter );
 class QwtPolarPlot;
 
 /*!

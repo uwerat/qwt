@@ -19,19 +19,20 @@
 class QwtPickerMachine;
 class QwtWidgetOverlay;
 class QwtText;
-class QWidget;
-class QMouseEvent;
-class QWheelEvent;
-class QKeyEvent;
-class QPainter;
-class QPen;
-class QFont;
-class QRegion;
-class QPainterPath;
-class QPoint;
-class QRect;
-class QSize;
-class QPolygon;
+
+QT_FORWARD_DECLARE_CLASS( QWidget );
+QT_FORWARD_DECLARE_CLASS( QMouseEvent );
+QT_FORWARD_DECLARE_CLASS( QWheelEvent );
+QT_FORWARD_DECLARE_CLASS( QKeyEvent );
+QT_FORWARD_DECLARE_CLASS( QPainter );
+QT_FORWARD_DECLARE_CLASS( QPen );
+QT_FORWARD_DECLARE_CLASS( QFont );
+QT_FORWARD_DECLARE_CLASS( QRegion );
+QT_FORWARD_DECLARE_CLASS( QPainterPath );
+QT_FORWARD_DECLARE_CLASS( QPoint );
+QT_FORWARD_DECLARE_CLASS( QRect );
+QT_FORWARD_DECLARE_CLASS( QSize );
+QT_FORWARD_DECLARE_CLASS( QPolygon );
 
 /*!
    \brief QwtPicker provides selections on a widget
