@@ -18,9 +18,9 @@
 #include <qobjectdefs.h>
 #include <memory>
 
-class QPainter;
-class QPalette;
-class QRectF;
+QT_FORWARD_DECLARE_CLASS( QPainter );
+QT_FORWARD_DECLARE_CLASS( QPalette );
+QT_FORWARD_DECLARE_CLASS( QRectF );
 
 /*!
     \brief Directed rectangle representing bounding rectangle and orientation
@@ -151,6 +151,6 @@ class QWT_EXPORT QwtColumnSymbol
 };
 
 Q_DECLARE_METATYPE( QwtColumnRect )
-Q_DECLARE_TYPEINFO( QwtColumnRect, Q_PRIMITIVE_TYPE );
+QWT_DECLARE_TYPEINFO( QwtColumnRect, Q_PRIMITIVE_TYPE )
 
 #endif

@@ -15,14 +15,11 @@
 #include "qwt_axis_id.h"
 
 #include <memory>
+#include <qcontainerfwd.h>
 
 class QwtPlot;
-class QPointF;
-class QRectF;
-
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-template< typename T > class QVector;
-#endif
+QT_FORWARD_DECLARE_CLASS( QPointF );
+QT_FORWARD_DECLARE_CLASS( QRectF );
 
 /*!
    \brief QwtPlotPicker provides selections on a plot canvas

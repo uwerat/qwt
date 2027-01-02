@@ -17,8 +17,8 @@
 #include <memory>
 
 class QwtPlot;
-class QPixmap;
-class QPainterPath;
+QT_FORWARD_DECLARE_CLASS( QPixmap );
+QT_FORWARD_DECLARE_CLASS( QPainterPath );
 
 /*!
    \brief Canvas of a QwtPlot.

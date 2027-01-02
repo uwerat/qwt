@@ -5,9 +5,11 @@
 
 #pragma once
 
-class QPainterPath;
-class QPointF;
-class QSizeF;
+#include <QtGlobal>
+
+QT_FORWARD_DECLARE_CLASS( QPainterPath );
+QT_FORWARD_DECLARE_CLASS( QPointF );
+QT_FORWARD_DECLARE_CLASS( QSizeF );
 
 namespace ShapeFactory
 {

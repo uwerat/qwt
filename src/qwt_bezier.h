@@ -11,10 +11,9 @@
 #define QWT_BEZIER_H
 
 #include "qwt_global.h"
-#include <qtypeinfo.h>
 
-class QPointF;
-class QPolygonF;
+QT_FORWARD_DECLARE_CLASS( QPointF );
+QT_FORWARD_DECLARE_CLASS( QPolygonF );
 
 /*!
    \brief An implementation of the de Casteljau’s Algorithm for interpolating
@@ -59,6 +58,6 @@ inline double QwtBezier::tolerance() const noexcept
     return m_tolerance;
 }
 
-Q_DECLARE_TYPEINFO( QwtBezier, Q_PRIMITIVE_TYPE );
+QWT_DECLARE_TYPEINFO( QwtBezier, Q_PRIMITIVE_TYPE )
 
 #endif

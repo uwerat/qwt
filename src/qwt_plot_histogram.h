@@ -14,15 +14,13 @@
 #include "qwt_plot_seriesitem.h"
 
 #include <memory>
+#include <qcontainerfwd.h>
 
 class QwtColumnSymbol;
 class QwtColumnRect;
-class QColor;
-class QPolygonF;
 
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-template< typename T > class QVector;
-#endif
+QT_FORWARD_DECLARE_CLASS( QColor );
+QT_FORWARD_DECLARE_CLASS( QPolygonF );
 
 /*!
    \brief QwtPlotHistogram represents a series of samples, where an interval

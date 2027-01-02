@@ -11,7 +11,7 @@
 
 #include <QWidget>
 
-class QLabel;
+QT_FORWARD_DECLARE_CLASS( QLabel );
 class QwtSlider;
 
 class SliderBox : public QWidget

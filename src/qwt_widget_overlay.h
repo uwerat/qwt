@@ -15,8 +15,8 @@
 #include <qwidget.h>
 #include <memory>
 
-class QPainter;
-class QRegion;
+QT_FORWARD_DECLARE_CLASS( QPainter );
+QT_FORWARD_DECLARE_CLASS( QRegion );
 
 /*!
    \brief An overlay for a widget

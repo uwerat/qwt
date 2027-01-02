@@ -8,7 +8,7 @@
 #include <QwtPlotPicker>
 
 class QwtPlotCurve;
-class QLineF;
+QT_FORWARD_DECLARE_CLASS( QLineF );
 
 class CurveTracker : public QwtPlotPicker
 {

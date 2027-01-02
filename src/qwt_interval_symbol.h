@@ -14,11 +14,11 @@
 #include <qnamespace.h>
 #include <memory>
 
-class QPainter;
-class QPen;
-class QBrush;
-class QPointF;
-class QColor;
+QT_FORWARD_DECLARE_CLASS( QPainter );
+QT_FORWARD_DECLARE_CLASS( QPen );
+QT_FORWARD_DECLARE_CLASS( QBrush );
+QT_FORWARD_DECLARE_CLASS( QPointF );
+QT_FORWARD_DECLARE_CLASS( QColor );
 
 /*!
    \brief A drawing primitive for displaying an interval like an error bar

@@ -14,6 +14,7 @@
 #include "qwt_axis_id.h"
 
 #include <qmetatype.h>
+#include <qcontainerfwd.h>
 #include <memory>
 
 class QwtScaleMap;
@@ -22,10 +23,10 @@ class QwtPlot;
 class QwtText;
 class QwtGraphic;
 class QwtLegendData;
-class QRectF;
-class QPainter;
-class QString;
-template< typename T > class QList;
+
+QT_FORWARD_DECLARE_CLASS( QRectF );
+QT_FORWARD_DECLARE_CLASS( QPainter );
+QT_FORWARD_DECLARE_CLASS( QString );
 
 /*!
    \brief Base class for items on the plot canvas

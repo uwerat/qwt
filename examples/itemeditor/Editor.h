@@ -15,8 +15,8 @@ class QwtPlot;
 class QwtPlotShapeItem;
 class QwtWidgetOverlay;
 
-class QPainter;
-class QRegion;
+QT_FORWARD_DECLARE_CLASS( QPainter );
+QT_FORWARD_DECLARE_CLASS( QRegion );
 
 class Editor : public QObject
 {

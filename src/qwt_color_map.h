@@ -12,13 +12,10 @@
 
 #include "qwt_global.h"
 #include <qcolor.h>
+#include <qcontainerfwd.h>
 #include <memory>
 
 class QwtInterval;
-
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-template< typename T > class QVector;
-#endif
 
 /*!
    \brief QwtColorMap is used to map values into colors.

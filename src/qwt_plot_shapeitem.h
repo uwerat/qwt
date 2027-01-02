@@ -16,8 +16,8 @@
 #include <qstring.h>
 #include <memory>
 
-class QPainterPath;
-class QPolygonF;
+QT_FORWARD_DECLARE_CLASS( QPainterPath );
+QT_FORWARD_DECLARE_CLASS( QPolygonF );
 
 /*!
    \brief A plot item, which displays any graphical shape,

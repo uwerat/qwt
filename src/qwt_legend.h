@@ -17,7 +17,7 @@
 #include <qvariant.h>
 #include <memory>
 
-class QScrollBar;
+QT_FORWARD_DECLARE_CLASS( QScrollBar );
 
 /*!
    \brief The legend widget

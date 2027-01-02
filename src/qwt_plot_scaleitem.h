@@ -16,7 +16,7 @@
 
 #include <memory>
 
-class QPalette;
+QT_FORWARD_DECLARE_CLASS( QPalette );
 
 /*!
    \brief A class which draws a scale inside the plot canvas

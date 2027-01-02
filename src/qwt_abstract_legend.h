@@ -12,10 +12,11 @@
 
 #include "qwt_global.h"
 #include <qframe.h>
+#include <qcontainerfwd.h>
 
 class QwtLegendData;
-template< typename T > class QList;
-class QVariant;
+
+QT_FORWARD_DECLARE_CLASS( QVariant );
 
 /*!
    \brief Abstract base class for legend widgets

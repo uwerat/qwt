@@ -15,7 +15,6 @@
 
 #include <qpoint.h>
 #include <qmath.h>
-#include <qtypeinfo.h>
 
 #include <cmath>
 
@@ -127,7 +126,7 @@ class QWT_EXPORT QwtSplineParametrization
     const int m_type;
 };
 
-Q_DECLARE_TYPEINFO( QwtSplineParametrization, Q_RELOCATABLE_TYPE );
+QWT_DECLARE_TYPEINFO( QwtSplineParametrization, Q_RELOCATABLE_TYPE )
 
 /*!
    \brief Calculate the ParameterX value increment for 2 points

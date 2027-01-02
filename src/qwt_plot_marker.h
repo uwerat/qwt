@@ -15,10 +15,11 @@
 
 #include <memory>
 
-class QString;
-class QRectF;
 class QwtText;
 class QwtSymbol;
+
+QT_FORWARD_DECLARE_CLASS( QString );
+QT_FORWARD_DECLARE_CLASS( QRectF );
 
 /*!
    \brief A class for drawing markers

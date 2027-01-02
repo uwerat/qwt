@@ -13,6 +13,8 @@
 #include "qwt_picker_machine.h"
 #include "qwt_point_polar.h"
 
+#include <qpainterpath.h>
+
 /*!
    \brief Create a polar plot picker
    \param canvas Plot canvas to observe, also the parent object

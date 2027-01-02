@@ -14,10 +14,12 @@
 #include "qwt_plot_item.h"
 #include <memory>
 
-class QPainter;
-class QPen;
 class QwtScaleMap;
 class QwtScaleDiv;
+
+QT_FORWARD_DECLARE_CLASS( QPainter );
+QT_FORWARD_DECLARE_CLASS( QPen );
+
 
 /*!
    \brief A class which draws a coordinate grid

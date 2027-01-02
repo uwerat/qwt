@@ -14,10 +14,10 @@
 #include <qobject.h>
 #include <memory>
 
-class QWidget;
-class QMouseEvent;
-class QWheelEvent;
-class QKeyEvent;
+QT_FORWARD_DECLARE_CLASS( QWidget );
+QT_FORWARD_DECLARE_CLASS( QMouseEvent );
+QT_FORWARD_DECLARE_CLASS( QWheelEvent );
+QT_FORWARD_DECLARE_CLASS( QKeyEvent );
 
 /*!
    \brief QwtMagnifier provides zooming, by magnifying in steps.

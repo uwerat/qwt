@@ -12,8 +12,8 @@
 
 #include "qwt_global.h"
 
-class QPainterPath;
-class QPolygonF;
+QT_FORWARD_DECLARE_CLASS( QPainterPath );
+QT_FORWARD_DECLARE_CLASS( QPolygonF );
 
 /*!
    \brief Abstract base class for a curve fitter

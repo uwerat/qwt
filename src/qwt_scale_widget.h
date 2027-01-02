@@ -20,7 +20,7 @@
 #include <qstring.h>
 #include <memory>
 
-class QPainter;
+QT_FORWARD_DECLARE_CLASS( QPainter );
 class QwtTransform;
 class QwtScaleDiv;
 class QwtColorMap;

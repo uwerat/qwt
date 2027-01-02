@@ -18,10 +18,10 @@
 #include <qmetatype.h>
 #include <memory>
 
-class QString;
-class QRect;
-class QPointF;
-class QPainter;
+QT_FORWARD_DECLARE_CLASS( QString );
+QT_FORWARD_DECLARE_CLASS( QRect );
+QT_FORWARD_DECLARE_CLASS( QPointF );
+QT_FORWARD_DECLARE_CLASS( QPainter );
 class QwtPolarPlot;
 class QwtScaleMap;
 class QwtScaleDiv;

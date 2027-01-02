@@ -16,12 +16,12 @@
 
 class QwtScaleMap;
 template< typename T > class QwtSeriesData;
-class QPolygonF;
-class QPointF;
-class QRectF;
-class QPolygon;
-class QPen;
-class QImage;
+QT_FORWARD_DECLARE_CLASS( QPolygonF );
+QT_FORWARD_DECLARE_CLASS( QPointF );
+QT_FORWARD_DECLARE_CLASS( QRectF );
+QT_FORWARD_DECLARE_CLASS( QPolygon );
+QT_FORWARD_DECLARE_CLASS( QPen );
+QT_FORWARD_DECLARE_CLASS( QImage );
 
 /*!
    \brief A helper class for translating a series of points

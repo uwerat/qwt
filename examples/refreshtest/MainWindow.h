@@ -8,7 +8,7 @@
 #include <QMainWindow>
 
 class Plot;
-class QLabel;
+QT_FORWARD_DECLARE_CLASS( QLabel );
 class Settings;
 
 class MainWindow : public QMainWindow

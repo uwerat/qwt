@@ -22,6 +22,15 @@
 #define QWT_VERSION       0x060400
 #define QWT_VERSION_STR   "6.4.0"
 
+/*
+   QTypeInfo is part of QT_NAMESPACE, while the Qwt types currently live in
+   the global namespace. Place their specializations in QT_NAMESPACE.
+ */
+#define QWT_DECLARE_TYPEINFO( TYPE, FLAGS ) \
+    QT_BEGIN_NAMESPACE \
+    Q_DECLARE_TYPEINFO( TYPE, FLAGS ); \
+    QT_END_NAMESPACE
+
 #if defined( _MSC_VER ) /* MSVC Compiler */
 /* inherits via dominance */
 #pragma warning(disable: 4250)

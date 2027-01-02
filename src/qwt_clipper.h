@@ -11,17 +11,15 @@
 #define QWT_CLIPPER_H
 
 #include "qwt_global.h"
+#include <qcontainerfwd.h>
 
 class QwtInterval;
-class QPointF;
-class QRect;
-class QRectF;
-class QPolygon;
-class QPolygonF;
 
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-template< typename T > class QVector;
-#endif
+QT_FORWARD_DECLARE_CLASS( QPointF );
+QT_FORWARD_DECLARE_CLASS( QRect );
+QT_FORWARD_DECLARE_CLASS( QRectF );
+QT_FORWARD_DECLARE_CLASS( QPolygon );
+QT_FORWARD_DECLARE_CLASS( QPolygonF );
 
 /*!
    \brief Some clipping algorithms

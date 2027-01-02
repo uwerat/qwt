@@ -8,8 +8,8 @@
 #include "Settings.h"
 #include <QWidget>
 
-class QDateTimeEdit;
-class QSpinBox;
+QT_FORWARD_DECLARE_CLASS( QDateTimeEdit );
+QT_FORWARD_DECLARE_CLASS( QSpinBox );
 
 class Panel : public QWidget
 {

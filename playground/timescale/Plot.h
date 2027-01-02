@@ -8,7 +8,7 @@
 #include <QwtPlot>
 
 class Settings;
-class QTimeZone;
+QT_FORWARD_DECLARE_CLASS( QTimeZone );
 
 class Plot : public QwtPlot
 {

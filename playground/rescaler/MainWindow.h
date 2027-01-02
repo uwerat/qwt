@@ -8,7 +8,7 @@
 #include <QMainWindow>
 
 class QwtPlotRescaler;
-class QLabel;
+QT_FORWARD_DECLARE_CLASS( QLabel );
 class Plot;
 
 class MainWindow : public QMainWindow

@@ -15,7 +15,7 @@ class QwtPlotZoomer;
 class QwtPlotPicker;
 class QwtPlotPanner;
 class Plot;
-class QPolygon;
+QT_FORWARD_DECLARE_CLASS( QPolygon );
 
 class MainWindow : public QMainWindow
 {

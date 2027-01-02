@@ -14,7 +14,7 @@
 #include <qpalette.h>
 #include <memory>
 
-class QPainter;
+QT_FORWARD_DECLARE_CLASS( QPainter );
 
 /*!
    \brief Abstract base class for a compass rose

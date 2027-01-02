@@ -13,7 +13,7 @@
 #include "qwt_global.h"
 #include <qpalette.h>
 
-class QPainter;
+QT_FORWARD_DECLARE_CLASS( QPainter );
 
 /*!
    \brief Base class for needles that can be used in a QwtDial.

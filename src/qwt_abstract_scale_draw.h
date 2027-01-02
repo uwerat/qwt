@@ -16,11 +16,12 @@
 #include <memory>
 
 class QwtText;
-class QPalette;
-class QPainter;
-class QFont;
 class QwtTransform;
 class QwtScaleMap;
+
+QT_FORWARD_DECLARE_CLASS( QPalette );
+QT_FORWARD_DECLARE_CLASS( QPainter );
+QT_FORWARD_DECLARE_CLASS( QFont );
 
 /*!
    \brief A abstract base class for drawing scales

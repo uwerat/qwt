@@ -16,8 +16,8 @@
 
 #include <memory>
 
-class QPainter;
-class QPen;
+QT_FORWARD_DECLARE_CLASS( QPainter );
+QT_FORWARD_DECLARE_CLASS( QPen );
 class QwtScaleMap;
 class QwtScaleDiv;
 class QwtRoundScaleDraw;

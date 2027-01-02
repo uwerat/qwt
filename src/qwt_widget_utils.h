@@ -12,15 +12,15 @@
 
 #include "qwt_global.h"
 
-#include <qrect.h>
-#include <qvector.h>
+#include <qcontainerfwd.h>
 
-class QSize;
-class QPoint;
-class QFont;
-class QWheelEvent;
-class QWidget;
-class QPainter;
+QT_FORWARD_DECLARE_CLASS( QSize );
+QT_FORWARD_DECLARE_CLASS( QRectF );
+QT_FORWARD_DECLARE_CLASS( QPoint );
+QT_FORWARD_DECLARE_CLASS( QFont );
+QT_FORWARD_DECLARE_CLASS( QWheelEvent );
+QT_FORWARD_DECLARE_CLASS( QWidget );
+QT_FORWARD_DECLARE_CLASS( QPainter );
 
 namespace QwtWidgetUtils
 {

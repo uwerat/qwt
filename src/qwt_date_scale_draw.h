@@ -16,7 +16,7 @@
 
 #include <memory>
 
-class QTimeZone;
+QT_FORWARD_DECLARE_CLASS( QTimeZone );
 
 /*!
    \brief A class for drawing datetime scales

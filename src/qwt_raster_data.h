@@ -13,14 +13,13 @@
 #include "qwt_global.h"
 
 #include <qnamespace.h>
+#include <qcontainerfwd.h>
 #include <memory>
 
 class QwtInterval;
-class QPolygonF;
-class QRectF;
-class QSize;
-template< typename T > class QList;
-template< class Key, class T > class QMap;
+QT_FORWARD_DECLARE_CLASS( QPolygonF );
+QT_FORWARD_DECLARE_CLASS( QRectF );
+QT_FORWARD_DECLARE_CLASS( QSize );
 
 /*!
    \brief QwtRasterData defines an interface to any type of raster data.

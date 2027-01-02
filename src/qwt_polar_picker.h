@@ -12,12 +12,12 @@
 #include "qwt_global.h"
 #include "qwt_picker.h"
 
-#include <qvector.h>
-#include <qpainterpath.h>
+#include <qcontainerfwd.h>
 
 class QwtPolarPlot;
 class QwtPolarCanvas;
 class QwtPointPolar;
+QT_FORWARD_DECLARE_CLASS( QPainterPath );
 
 /*!
    \brief QwtPolarPicker provides selections on a plot canvas

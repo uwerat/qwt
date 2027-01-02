@@ -15,10 +15,10 @@
 #include <qsize.h>
 #include <memory>
 
-class QFont;
-class QRectF;
-class QString;
-class QPainter;
+QT_FORWARD_DECLARE_CLASS( QFont );
+QT_FORWARD_DECLARE_CLASS( QRectF );
+QT_FORWARD_DECLARE_CLASS( QString );
+QT_FORWARD_DECLARE_CLASS( QPainter );
 
 /*!
    \brief Abstract base class for rendering text strings

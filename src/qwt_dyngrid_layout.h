@@ -12,9 +12,8 @@
 
 #include "qwt_global.h"
 #include <qlayout.h>
+#include <qcontainerfwd.h>
 #include <memory>
-
-template< typename T > class QList;
 
 /*!
    \brief The QwtDynGridLayout class lays out widgets in a grid,

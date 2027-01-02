@@ -20,15 +20,15 @@ class QwtScaleMap;
 class QwtColorMap;
 class QwtInterval;
 
-class QPainter;
-class QBrush;
-class QWidget;
-class QImage;
-class QPixmap;
-class QFontMetrics;
-class QFontMetricsF;
-class QTextDocument;
-class QPainterPath;
+QT_FORWARD_DECLARE_CLASS( QPainter );
+QT_FORWARD_DECLARE_CLASS( QBrush );
+QT_FORWARD_DECLARE_CLASS( QWidget );
+QT_FORWARD_DECLARE_CLASS( QImage );
+QT_FORWARD_DECLARE_CLASS( QPixmap );
+QT_FORWARD_DECLARE_CLASS( QFontMetrics );
+QT_FORWARD_DECLARE_CLASS( QFontMetricsF );
+QT_FORWARD_DECLARE_CLASS( QTextDocument );
+QT_FORWARD_DECLARE_CLASS( QPainterPath );
 
 /*!
    \brief A collection of QPainter workarounds

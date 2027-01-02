@@ -14,8 +14,8 @@
 #include <qwidget.h>
 #include <memory>
 
-class QCursor;
-class QPixmap;
+QT_FORWARD_DECLARE_CLASS( QCursor );
+QT_FORWARD_DECLARE_CLASS( QPixmap );
 
 /*!
    \brief QwtPanner provides panning of a widget

@@ -15,8 +15,8 @@
 
 #include <memory>
 
-class QPointF;
-class QRectF;
+QT_FORWARD_DECLARE_CLASS( QPointF );
+QT_FORWARD_DECLARE_CLASS( QRectF );
 
 /*!
    \brief A scale map

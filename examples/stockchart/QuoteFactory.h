@@ -9,7 +9,7 @@
 #include <QVector>
 
 class QwtOHLCSample;
-class QString;
+QT_FORWARD_DECLARE_CLASS( QString );
 
 namespace QuoteFactory
 {
