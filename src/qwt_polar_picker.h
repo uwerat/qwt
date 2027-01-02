@@ -13,11 +13,11 @@
 #include "qwt_picker.h"
 
 #include <qcontainerfwd.h>
-#include <qpainterpath.h>
 
 class QwtPolarPlot;
 class QwtPolarCanvas;
 class QwtPointPolar;
+QT_FORWARD_DECLARE_CLASS( QPainterPath );
 
 /*!
    \brief QwtPolarPicker provides selections on a plot canvas

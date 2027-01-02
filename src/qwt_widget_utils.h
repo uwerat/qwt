@@ -12,10 +12,10 @@
 
 #include "qwt_global.h"
 
-#include <qrect.h>
 #include <qcontainerfwd.h>
 
 QT_FORWARD_DECLARE_CLASS( QSize );
+QT_FORWARD_DECLARE_CLASS( QRectF );
 QT_FORWARD_DECLARE_CLASS( QPoint );
 QT_FORWARD_DECLARE_CLASS( QFont );
 QT_FORWARD_DECLARE_CLASS( QWheelEvent );
