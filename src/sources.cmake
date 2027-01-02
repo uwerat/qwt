@@ -59,11 +59,10 @@ set(QWT_HEADERS
 
 # Internal headers: used to build Qwt, but not installed.
 set(QWT_PRIVATE_HEADERS
-    qwt_utils.h
+    qwt_widget_utils.h
 )
 
 set(QWT_SOURCES
-    qwt_utils.cpp
     qwt_abstract_scale_draw.cpp
     qwt_bezier.cpp
     qwt_clipper.cpp
@@ -106,6 +105,7 @@ set(QWT_SOURCES
     qwt_text.cpp
     qwt_transform.cpp
     qwt_widget_overlay.cpp
+    qwt_widget_utils.cpp
 )
 
 if(QWT_ENABLE_PLOT)

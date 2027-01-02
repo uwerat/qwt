@@ -185,6 +185,12 @@ jobs:
             CMAKE_ARGS+=(
               -DQWT_ENABLE_DESIGNER_SELF_CONTAINED=OFF
             )
+
+            if [ "${{ matrix.qt }}" = "6.8" ]; then
+              CMAKE_ARGS+=(
+                -DCMAKE_UNITY_BUILD=ON
+              )
+            fi
           fi
 
           CMAKE_ARGS+=("-DCMAKE_PREFIX_PATH=$QT_PREFIX")

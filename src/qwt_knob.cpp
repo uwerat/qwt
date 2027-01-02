@@ -13,7 +13,7 @@
 #include "qwt_scale_map.h"
 #include "qwt_math_utils.h"
 #include "qwt_math.h"
-#include "qwt_utils.h"
+#include "qwt_widget_utils.h"
 
 #include <qpainter.h>
 #include <qpalette.h>
@@ -819,7 +819,7 @@ int QwtKnob::markerSize() const
 QSize QwtKnob::sizeHint() const
 {
     const QSize hint = m_data->sizeHint( this, 50 );
-    return qwtExpandedToGlobalStrut( hint );
+    return QwtWidgetUtils::expandedToGlobalStrut( hint );
 }
 
 /*!

@@ -11,7 +11,7 @@
 #include "qwt_legend_data.h"
 #include "qwt_graphic.h"
 #include "qwt_painter.h"
-#include "qwt_utils.h"
+#include "qwt_widget_utils.h"
 
 #include <qpainter.h>
 #include <qdrawutil.h>
@@ -19,12 +19,15 @@
 #include <qevent.h>
 #include <qstyleoption.h>
 
-static const int ButtonFrame = 2;
-static const int Margin = 2;
-
 class QwtLegendLabel::PrivateData
 {
   public:
+    enum
+    {
+        ButtonFrame = 2,
+        Margin = 2
+    };
+
     QwtLegendData::Mode itemMode = QwtLegendData::ReadOnly;
     QwtLegendData legendData;
     bool isDown = false;
@@ -74,8 +77,10 @@ QwtLegendLabel::QwtLegendLabel( QWidget* parent )
     : QwtTextLabel( parent )
     , m_data( new PrivateData )
 {
-    setMargin( Margin );
-    setIndent( Margin );
+    using P = PrivateData;
+
+    setMargin( P::Margin );
+    setIndent( P::Margin );
 }
 
 //! Destructor
@@ -109,6 +114,8 @@ void QwtLegendLabel::setText( const QwtText& text )
  */
 void QwtLegendLabel::setItemMode( QwtLegendData::Mode mode )
 {
+    using P = PrivateData;
+
     if ( mode != m_data->itemMode )
     {
         m_data->itemMode = mode;
@@ -116,7 +123,7 @@ void QwtLegendLabel::setItemMode( QwtLegendData::Mode mode )
 
         setFocusPolicy( ( mode != QwtLegendData::ReadOnly )
             ? Qt::TabFocus : Qt::NoFocus );
-        setMargin( ButtonFrame + Margin );
+        setMargin( P::ButtonFrame + P::Margin );
 
         updateGeometry();
     }
@@ -256,7 +263,7 @@ QSize QwtLegendLabel::sizeHint() const
     {
         const auto shift = buttonShift();
         sz += QSize( shift.x(), shift.y() );
-        sz = qwtExpandedToGlobalStrut( sz );
+        sz = QwtWidgetUtils::expandedToGlobalStrut( sz );
     }
 
     return sz;
@@ -279,6 +286,8 @@ QPoint QwtLegendLabel::buttonShift() const
 //! Paint event
 void QwtLegendLabel::paintEvent( QPaintEvent* e )
 {
+    using P = PrivateData;
+
     const QRect cr = contentsRect();
 
     QPainter painter( this );
@@ -304,7 +313,7 @@ void QwtLegendLabel::paintEvent( QPaintEvent* e )
         QRect iconRect = cr;
         iconRect.setX( iconRect.x() + margin() );
         if ( m_data->itemMode != QwtLegendData::ReadOnly )
-            iconRect.setX( iconRect.x() + ButtonFrame );
+            iconRect.setX( iconRect.x() + P::ButtonFrame );
 
         const qreal devicePixelRatio = QwtPainter::devicePixelRatio( &m_data->icon );
         iconRect.setSize( m_data->icon.size() / devicePixelRatio );

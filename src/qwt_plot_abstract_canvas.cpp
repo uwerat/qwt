@@ -11,6 +11,7 @@
 #include "qwt_plot.h"
 #include "qwt_painter.h"
 #include "qwt_null_paintdevice.h"
+#include "qwt_widget_utils.h"
 #include "qwt_math_utils.h"
 
 #include <qpainter.h>
@@ -227,72 +228,6 @@ static void qwtDrawBackground( QPainter* painter, QWidget* canvas )
     painter->restore();
 }
 
-static inline void qwtDrawStyledBackground(
-    QWidget* w, QPainter* painter )
-{
-    QStyleOption opt;
-    opt.initFrom(w);
-    w->style()->drawPrimitive( QStyle::PE_Widget, &opt, painter, w);
-}
-
-static QWidget* qwtBackgroundWidget( QWidget* w )
-{
-    if ( w->parentWidget() == nullptr )
-        return w;
-
-    if ( w->autoFillBackground() )
-    {
-        const QBrush brush = w->palette().brush( w->backgroundRole() );
-        if ( brush.color().alpha() > 0 )
-            return w;
-    }
-
-    if ( w->testAttribute( Qt::WA_StyledBackground ) )
-    {
-        QImage image( 1, 1, QImage::Format_ARGB32 );
-        image.fill( Qt::transparent );
-
-        QPainter painter( &image );
-        painter.translate( -w->rect().center() );
-        qwtDrawStyledBackground( w, &painter );
-        painter.end();
-
-        if ( qAlpha( image.pixel( 0, 0 ) ) != 0 )
-            return w;
-    }
-
-    return qwtBackgroundWidget( w->parentWidget() );
-}
-
-static void qwtFillBackground( QPainter* painter,
-    QWidget* widget, const QVector< QRectF >& fillRects )
-{
-    if ( fillRects.isEmpty() )
-        return;
-
-    QRegion clipRegion;
-    if ( painter->hasClipping() )
-        clipRegion = painter->transform().map( painter->clipRegion() );
-    else
-        clipRegion = widget->contentsRect();
-
-    // Try to find out which widget fills
-    // the unfilled areas of the styled background
-
-    QWidget* bgWidget = qwtBackgroundWidget( widget->parentWidget() );
-
-    for ( const auto& fillRect : fillRects )
-    {
-        const auto rect = fillRect.toAlignedRect();
-        if ( clipRegion.intersects( rect ) )
-        {
-            QPixmap pm( rect.size() );
-            QwtPainter::fillPixmap( bgWidget, pm, widget->mapTo( bgWidget, rect.topLeft() ) );
-            painter->drawPixmap( rect, pm );
-        }
-    }
-}
-
 static void qwtFillBackground( QPainter* painter, QWidget* canvas )
 {
     QVector< QRectF > rects;
@@ -302,7 +237,7 @@ static void qwtFillBackground( QPainter* painter, QWidget* canvas )
         QwtStyleSheetRecorder recorder( canvas->size() );
 
         QPainter p( &recorder );
-        qwtDrawStyledBackground( canvas, &p );
+        QwtWidgetUtils::drawStyledBackground( canvas, &p );
         p.end();
 
         if ( recorder.background.brush.isOpaque() )
@@ -325,7 +260,7 @@ static void qwtFillBackground( QPainter* painter, QWidget* canvas )
         }
     }
 
-    qwtFillBackground( painter, canvas, rects);
+    QwtWidgetUtils::fillBackground( painter, canvas, rects);
 }
 
 static inline void qwtRevertPath( QPainterPath& path )

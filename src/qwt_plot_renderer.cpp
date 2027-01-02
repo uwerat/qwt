@@ -17,7 +17,7 @@
 #include "qwt_scale_map.h"
 #include "qwt_text.h"
 #include "qwt_text_label.h"
-#include "qwt_utils.h"
+#include "qwt_widget_utils.h"
 #include "qwt_math_utils.h"
 
 #include <qpainter.h>
@@ -96,7 +96,7 @@ static QPainterPath qwtCanvasClip(
 
 static inline QFont qwtResolvedWidgetFont( const QWidget* widget )
 {
-    return qwtResolvedFont( widget->font() );
+    return QwtWidgetUtils::resolvedFont( widget->font() );
 }
 
 class QwtPlotRenderer::PrivateData

@@ -9,53 +9,15 @@
 #include "qwt_polar_canvas.h"
 #include "qwt_polar_plot.h"
 #include "qwt_painter.h"
+#include "qwt_widget_utils.h"
 
 #include <qpainter.h>
 #include <qevent.h>
 #include <qpixmap.h>
-#include <qstyle.h>
-#include <qstyleoption.h>
 
 #ifdef Q_WS_X11
 #include <qx11info_x11.h>
 #endif
-
-static inline void qwtDrawStyledBackground(
-    QWidget* widget, QPainter* painter )
-{
-    QStyleOption opt;
-    opt.initFrom( widget );
-    widget->style()->drawPrimitive( QStyle::PE_Widget, &opt, painter, widget );
-}
-
-static QWidget* qwtBackgroundWidget( QWidget* w )
-{
-    if ( w->parentWidget() == nullptr )
-        return w;
-
-    if ( w->autoFillBackground() )
-    {
-        const QBrush brush = w->palette().brush( w->backgroundRole() );
-        if ( brush.color().alpha() > 0 )
-            return w;
-    }
-
-    if ( w->testAttribute( Qt::WA_StyledBackground ) )
-    {
-        QImage image( 1, 1, QImage::Format_ARGB32 );
-        image.fill( Qt::transparent );
-
-        QPainter painter( &image );
-        painter.translate( -w->rect().center() );
-        qwtDrawStyledBackground( w, &painter );
-        painter.end();
-
-        if ( qAlpha( image.pixel( 0, 0 ) ) != 0 )
-            return w;
-    }
-
-    return qwtBackgroundWidget( w->parentWidget() );
-}
 
 class QwtPolarCanvas::PrivateData
 {
@@ -195,7 +157,7 @@ void QwtPolarCanvas::paintEvent( QPaintEvent* event )
             if ( testAttribute( Qt::WA_StyledBackground ) )
             {
                 p.begin( &bs );
-                qwtDrawStyledBackground( this, &p );
+                QwtWidgetUtils::drawStyledBackground( this, &p );
             }
             else
             {
@@ -206,7 +168,7 @@ void QwtPolarCanvas::paintEvent( QPaintEvent* event )
                 }
                 else
                 {
-                    QWidget* bgWidget = qwtBackgroundWidget( plot() );
+                    QWidget* bgWidget = QwtWidgetUtils::backgroundWidget( plot() );
 
                     QwtPainter::fillPixmap( bgWidget, bs,
                         mapTo( bgWidget, rect().topLeft() ) );
@@ -225,7 +187,7 @@ void QwtPolarCanvas::paintEvent( QPaintEvent* event )
     }
     else
     {
-        qwtDrawStyledBackground( this, &painter );
+        QwtWidgetUtils::drawStyledBackground( this, &painter );
 
         plot()->drawCanvas( &painter, contentsRect() );
 

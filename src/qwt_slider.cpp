@@ -11,7 +11,7 @@
 #include "qwt_painter.h"
 #include "qwt_scale_draw.h"
 #include "qwt_scale_map.h"
-#include "qwt_utils.h"
+#include "qwt_widget_utils.h"
 #include "qwt_math_utils.h"
 
 #include <qevent.h>
@@ -884,7 +884,7 @@ bool QwtSlider::hasGroove() const
 QSize QwtSlider::sizeHint() const
 {
     const QSize hint = minimumSizeHint();
-    return qwtExpandedToGlobalStrut( hint );
+    return QwtWidgetUtils::expandedToGlobalStrut( hint );
 }
 
 /*!

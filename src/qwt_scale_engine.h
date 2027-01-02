@@ -21,17 +21,16 @@ class QwtTransform;
 /*!
    \brief Arithmetic including a tolerance
  */
-class QWT_EXPORT QwtScaleArithmetic
+namespace QwtScaleArithmetic
 {
-  public:
-    static double ceilEps( double value, double intervalSize );
-    static double floorEps( double value, double intervalSize );
+    QWT_EXPORT double ceilEps( double value, double intervalSize );
+    QWT_EXPORT double floorEps( double value, double intervalSize );
 
-    static double divideEps( double intervalSize, double numSteps );
+    QWT_EXPORT double divideEps( double intervalSize, double numSteps );
 
-    static double divideInterval( double intervalSize,
+    QWT_EXPORT double divideInterval( double intervalSize,
         int numSteps, uint base );
-};
+}
 
 /*!
    \brief Base class for scale engines.

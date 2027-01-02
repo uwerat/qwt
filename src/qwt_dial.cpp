@@ -14,7 +14,7 @@
 #include "qwt_scale_map.h"
 #include "qwt_round_scale_draw.h"
 #include "qwt_painter.h"
-#include "qwt_utils.h"
+#include "qwt_widget_utils.h"
 
 #include <qpainter.h>
 #include <qpalette.h>
@@ -677,7 +677,7 @@ QSize QwtDial::sizeHint() const
 
     QSize hint( d, d );
     if ( !isReadOnly() )
-        hint = qwtExpandedToGlobalStrut( hint );
+        hint = QwtWidgetUtils::expandedToGlobalStrut( hint );
 
     return hint;
 }
@@ -815,7 +815,7 @@ void QwtDial::changeEvent( QEvent* event )
  */
 void QwtDial::wheelEvent( QWheelEvent* event )
 {
-    const QPoint wheelPos = qwtWheelPosition( event );
+    const QPoint wheelPos = QwtWidgetUtils::wheelPosition( event );
 
     const QRegion region( innerRect(), QRegion::Ellipse );
     if ( region.contains( wheelPos ) )

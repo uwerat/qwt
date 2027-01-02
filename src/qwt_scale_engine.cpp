@@ -96,7 +96,10 @@ double QwtLinearScaleEngine::minorStepSize(
 
 #endif
 
-static const double _eps = 1.0e-6;
+namespace QwtScaleArithmetic
+{
+    constexpr double _eps = 1.0e-6;
+}
 
 /*!
    Ceil a value, relative to an interval
