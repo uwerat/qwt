@@ -33,7 +33,7 @@
 static QwtInterval qwtMagnitudeRange(
     const QwtSeriesData< QwtVectorFieldSample >* series )
 {
-    if ( series->size() == 0 )
+    if ( series == nullptr || series->size() == 0 )
         return QwtInterval( 0, 1 );
 
     const QwtVectorFieldSample s0 = series->sample( 0 );
@@ -231,6 +231,7 @@ class QwtPlotVectorField::PrivateData
     PrivateData()
     {
         symbol = new QwtVectorFieldThinArrow();
+        colorMap = new QwtLinearColorMap();
     }
 
     ~PrivateData()
@@ -248,10 +249,11 @@ class QwtPlotVectorField::PrivateData
 
     /*
         Stores the range of magnitudes to be used for the color map.
-        If invalid (min=max or negative values), the range is determined
-        from the data samples themselves.
+        If invalid, the range is determined from the data samples themselves.
      */
     QwtInterval magnitudeRange;
+
+    // range of the samples, calculated on demand
     QwtInterval boundingMagnitudeRange;
 
     qreal magnitudeScaleFactor = 1.0;
@@ -527,9 +529,12 @@ void QwtPlotVectorField::setSamples( QwtVectorFieldData* data )
    The color map is used to map the magnitude of a sample into
    a color using a known range for the magnitudes.
 
+   The default setting is a QwtLinearColorMap from Qt::blue to Qt::yellow.
+
    \param colorMap Color Map
 
    \sa colorMap(), magnitudeRange()
+   \note Has no effect when QwtPlotVectorField::MagnitudeAsColor is not enabled
  */
 void QwtPlotVectorField::setColorMap( QwtColorMap* colorMap )
 {
@@ -610,10 +615,13 @@ QwtPlotVectorField::MagnitudeModes QwtPlotVectorField::magnitudeModes() const
 /*!
    Sets the min/max magnitudes to be used for color map lookups.
 
-   If invalid (min=max=0 or negative values), the range is determined from
-   the current range of magnitudes in the vector samples.
+   If the interval is invalid, the range is determined from the current range
+   of magnitudes in the vector samples. This is the default setting, that can
+   be restored by passing QwtInterval().
 
-   \sa magnitudeRange(), colorMap()
+   \param magnitudeRange Range of magnitudes, or an invalid interval
+
+   \sa magnitudeRange(), colorMap(), QwtInterval::isValid()
  */
 void QwtPlotVectorField::setMagnitudeRange( const QwtInterval& magnitudeRange )
 {
@@ -625,12 +633,23 @@ void QwtPlotVectorField::setMagnitudeRange( const QwtInterval& magnitudeRange )
 }
 
 /*!
-    \return min/max magnitudes to be used for color map lookups
+   \return min/max magnitudes to be used for color map lookups
+
+   When no valid range has been assigned by setMagnitudeRange(), the range
+   is determined from the magnitudes of the vector samples. Without any
+   samples the interval [0, 1] is returned.
+
    \sa setMagnitudeRange(), colorMap()
  */
 QwtInterval QwtPlotVectorField::magnitudeRange() const
 {
-    return m_data->magnitudeRange;
+    if ( m_data->magnitudeRange.isValid() )
+        return m_data->magnitudeRange;
+
+    if ( !m_data->boundingMagnitudeRange.isValid() )
+        m_data->boundingMagnitudeRange = qwtMagnitudeRange( data() );
+
+    return m_data->boundingMagnitudeRange;
 }
 
 /*!
@@ -842,14 +861,7 @@ void QwtPlotVectorField::drawSymbols( QPainter* painter,
 
     const QwtSeriesData< QwtVectorFieldSample >* series = data();
 
-    if ( m_data->magnitudeModes & MagnitudeAsColor )
-    {
-        // user input error, can't draw without color map
-        // TODO: Discuss! Without colormap, silently fall back to uniform colors?
-        if ( m_data->colorMap == nullptr)
-            return;
-    }
-    else
+    if ( !( m_data->magnitudeModes & MagnitudeAsColor ) )
     {
         painter->setPen( m_data->pen );
         painter->setBrush( m_data->brush );
@@ -993,18 +1005,7 @@ void QwtPlotVectorField::drawSymbol( QPainter* painter,
     if ( m_data->magnitudeModes & MagnitudeAsColor )
     {
         // Determine color for arrow if colored by magnitude.
-
-        QwtInterval range = m_data->magnitudeRange;
-
-        if ( !range.isValid() )
-        {
-            if ( !m_data->boundingMagnitudeRange.isValid() )
-                m_data->boundingMagnitudeRange = qwtMagnitudeRange( data() );
-
-            range = m_data->boundingMagnitudeRange;
-        }
-
-        const QColor c = m_data->colorMap->rgb( range, magnitude );
+        const QColor c = m_data->colorMap->rgb( magnitudeRange(), magnitude );
 
 #if 1
         painter->setBrush( c );
