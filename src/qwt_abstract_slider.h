@@ -163,6 +163,7 @@ class QWT_EXPORT QwtAbstractSlider : public QwtAbstractScale
   private:
     double alignedValue( double ) const;
     double boundedValue( double ) const;
+    double alignedToScale( double ) const;
 
     class PrivateData;
     std::unique_ptr< PrivateData > m_data;

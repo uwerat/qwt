@@ -76,6 +76,8 @@ class QWT_EXPORT QwtLegendLabel : public QwtTextLabel
     void keyReleaseEvent( QKeyEvent* ) override;
 
   private:
+    QPoint buttonShift() const;
+
     class PrivateData;
     std::unique_ptr< PrivateData > m_data;
 };

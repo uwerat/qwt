@@ -14,8 +14,6 @@
 
 #include <qpainter.h>
 
-static const int LabelDist = 2;
-
 class QwtPolarMarker::PrivateData
 {
   public:
@@ -96,7 +94,6 @@ void QwtPolarMarker::draw( QPainter* painter,
 
     const QPointF pos = qwtPolar2Pos( pole, r, a );
 
-
     // draw symbol
     QSize sSym( 0, 0 );
     if ( m_data->symbol->style() != QwtSymbol::NoSymbol )
@@ -108,13 +105,15 @@ void QwtPolarMarker::draw( QPainter* painter,
     // draw label
     if ( !m_data->label.isEmpty() )
     {
+        const int labelDist = 2;
+
         int xlw = qMax( int( m_data->pen.width() ), 1 );
         int ylw = xlw;
 
-        int xlw1 = qMax( ( xlw + 1 ) / 2, ( sSym.width() + 1 ) / 2 ) + LabelDist;
-        xlw = qMax( xlw / 2, ( sSym.width() + 1 ) / 2 ) + LabelDist;
-        int ylw1 = qMax( ( ylw + 1 ) / 2, ( sSym.height() + 1 ) / 2 ) + LabelDist;
-        ylw = qMax( ylw / 2, ( sSym.height() + 1 ) / 2 ) + LabelDist;
+        int xlw1 = qMax( ( xlw + 1 ) / 2, ( sSym.width() + 1 ) / 2 ) + labelDist;
+        xlw = qMax( xlw / 2, ( sSym.width() + 1 ) / 2 ) + labelDist;
+        int ylw1 = qMax( ( ylw + 1 ) / 2, ( sSym.height() + 1 ) / 2 ) + labelDist;
+        ylw = qMax( ylw / 2, ( sSym.height() + 1 ) / 2 ) + labelDist;
 
         QRect tr( QPoint( 0, 0 ), m_data->label.textSize( painter->font() ).toSize() );
         tr.moveCenter( QPoint( 0, 0 ) );

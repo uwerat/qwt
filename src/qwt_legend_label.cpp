@@ -11,7 +11,7 @@
 #include "qwt_legend_data.h"
 #include "qwt_graphic.h"
 #include "qwt_painter.h"
-#include "qwt_utils.h"
+#include "qwt_widget_utils.h"
 
 #include <qpainter.h>
 #include <qdrawutil.h>
@@ -19,24 +19,15 @@
 #include <qevent.h>
 #include <qstyleoption.h>
 
-static const int ButtonFrame = 2;
-static const int Margin = 2;
-
-static QSize buttonShift( const QwtLegendLabel* w )
-{
-    QStyleOption option;
-    option.initFrom( w );
-
-    const int ph = w->style()->pixelMetric(
-        QStyle::PM_ButtonShiftHorizontal, &option, w );
-    const int pv = w->style()->pixelMetric(
-        QStyle::PM_ButtonShiftVertical, &option, w );
-    return QSize( ph, pv );
-}
-
 class QwtLegendLabel::PrivateData
 {
   public:
+    enum
+    {
+        ButtonFrame = 2,
+        Margin = 2
+    };
+
     QwtLegendData::Mode itemMode = QwtLegendData::ReadOnly;
     QwtLegendData legendData;
     bool isDown = false;
@@ -86,8 +77,10 @@ QwtLegendLabel::QwtLegendLabel( QWidget* parent )
     : QwtTextLabel( parent )
     , m_data( new PrivateData )
 {
-    setMargin( Margin );
-    setIndent( Margin );
+    using P = PrivateData;
+
+    setMargin( P::Margin );
+    setIndent( P::Margin );
 }
 
 //! Destructor
@@ -121,6 +114,8 @@ void QwtLegendLabel::setText( const QwtText& text )
  */
 void QwtLegendLabel::setItemMode( QwtLegendData::Mode mode )
 {
+    using P = PrivateData;
+
     if ( mode != m_data->itemMode )
     {
         m_data->itemMode = mode;
@@ -128,7 +123,7 @@ void QwtLegendLabel::setItemMode( QwtLegendData::Mode mode )
 
         setFocusPolicy( ( mode != QwtLegendData::ReadOnly )
             ? Qt::TabFocus : Qt::NoFocus );
-        setMargin( ButtonFrame + Margin );
+        setMargin( P::ButtonFrame + P::Margin );
 
         updateGeometry();
     }
@@ -266,16 +261,33 @@ QSize QwtLegendLabel::sizeHint() const
 
     if ( m_data->itemMode != QwtLegendData::ReadOnly )
     {
-        sz += buttonShift( this );
-        sz = qwtExpandedToGlobalStrut( sz );
+        const auto shift = buttonShift();
+        sz += QSize( shift.x(), shift.y() );
+        sz = QwtWidgetUtils::expandedToGlobalStrut( sz );
     }
 
     return sz;
 }
 
+QPoint QwtLegendLabel::buttonShift() const
+{
+    QStyleOption option;
+    option.initFrom( this );
+
+    const int x = style()->pixelMetric(
+        QStyle::PM_ButtonShiftHorizontal, &option, this );
+
+    const int y = style()->pixelMetric(
+        QStyle::PM_ButtonShiftVertical, &option, this );
+
+    return QPoint( x, y );
+}
+
 //! Paint event
 void QwtLegendLabel::paintEvent( QPaintEvent* e )
 {
+    using P = PrivateData;
+
     const QRect cr = contentsRect();
 
     QPainter painter( this );
@@ -290,10 +302,7 @@ void QwtLegendLabel::paintEvent( QPaintEvent* e )
     painter.save();
 
     if ( m_data->isDown )
-    {
-        const QSize shiftSize = buttonShift( this );
-        painter.translate( shiftSize.width(), shiftSize.height() );
-    }
+        painter.translate( buttonShift() );
 
     painter.setClipRect( cr );
 
@@ -304,7 +313,7 @@ void QwtLegendLabel::paintEvent( QPaintEvent* e )
         QRect iconRect = cr;
         iconRect.setX( iconRect.x() + margin() );
         if ( m_data->itemMode != QwtLegendData::ReadOnly )
-            iconRect.setX( iconRect.x() + ButtonFrame );
+            iconRect.setX( iconRect.x() + P::ButtonFrame );
 
         const qreal devicePixelRatio = QwtPainter::devicePixelRatio( &m_data->icon );
         iconRect.setSize( m_data->icon.size() / devicePixelRatio );

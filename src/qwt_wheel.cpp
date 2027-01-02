@@ -10,7 +10,7 @@
 #include "qwt_wheel.h"
 #include "qwt_math_utils.h"
 #include "qwt_painter.h"
-#include "qwt_utils.h"
+#include "qwt_widget_utils.h"
 
 #include <qevent.h>
 #include <qdrawutil.h>
@@ -294,8 +294,8 @@ void QwtWheel::timerEvent( QTimerEvent* event )
  */
 void QwtWheel::wheelEvent( QWheelEvent* event )
 {
-    const QPoint wheelPos = qwtWheelPosition( event );
-    const int wheelDelta = qwtWheelDelta( event );
+    const QPoint wheelPos = QwtWidgetUtils::wheelPosition( event );
+    const int wheelDelta = QwtWidgetUtils::wheelDelta( event );
 
     if ( !wheelRect().contains( wheelPos ) )
     {
@@ -915,7 +915,7 @@ int QwtWheel::wheelWidth() const
 QSize QwtWheel::sizeHint() const
 {
     const QSize hint = minimumSizeHint();
-    return qwtExpandedToGlobalStrut( hint );
+    return QwtWidgetUtils::expandedToGlobalStrut( hint );
 }
 
 /*!

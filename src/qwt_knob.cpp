@@ -13,7 +13,7 @@
 #include "qwt_scale_map.h"
 #include "qwt_math_utils.h"
 #include "qwt_math.h"
-#include "qwt_utils.h"
+#include "qwt_widget_utils.h"
 
 #include <qpainter.h>
 #include <qpalette.h>
@@ -22,20 +22,6 @@
 #include <qevent.h>
 #include <qmargins.h>
 #include <qmath.h>
-
-static QSize qwtKnobSizeHint( const QwtKnob* knob, int min )
-{
-    int knobWidth = knob->knobWidth();
-    if ( knobWidth <= 0 )
-        knobWidth = qMax( 3 * knob->markerSize(), min );
-
-    // Add the scale radial thickness to the knobWidth
-    const int extent = qwtCeil( knob->scaleDraw()->extent( knob->font() ) );
-    const int d = 2 * ( extent + 4 ) + knobWidth;
-
-    const QMargins m = knob->contentsMargins();
-    return QSize( d + m.left() + m.right(), d + m.top() + m.bottom() );
-}
 
 static inline double qwtToScaleAngle( double angle )
 {
@@ -59,6 +45,8 @@ static double qwtToDegrees( double value )
 class QwtKnob::PrivateData
 {
   public:
+    QSize sizeHint( const QwtKnob* knob, int minSize ) const;
+
     KnobStyle knobStyle = Raised;
     MarkerStyle markerStyle = Notch;
 
@@ -74,6 +62,20 @@ class QwtKnob::PrivateData
 
     double mouseOffset = 0.0;
 };
+
+QSize QwtKnob::PrivateData::sizeHint( const QwtKnob* knob, int minSize ) const
+{
+    int knobWidth = this->knobWidth;
+    if ( knobWidth <= 0 )
+        knobWidth = qMax( 3 * markerSize, minSize );
+
+    // Add the scale radial thickness to the knobWidth
+    const int extent = qwtCeil( knob->scaleDraw()->extent( knob->font() ) );
+    const int d = 2 * ( extent + 4 ) + knobWidth;
+
+    const QMargins m = knob->contentsMargins();
+    return QSize( d + m.left() + m.right(), d + m.top() + m.bottom() );
+}
 
 /*!
    \brief Constructor
@@ -816,8 +818,8 @@ int QwtKnob::markerSize() const
  */
 QSize QwtKnob::sizeHint() const
 {
-    const QSize hint = qwtKnobSizeHint( this, 50 );
-    return qwtExpandedToGlobalStrut( hint );
+    const QSize hint = m_data->sizeHint( this, 50 );
+    return QwtWidgetUtils::expandedToGlobalStrut( hint );
 }
 
 /*!
@@ -826,7 +828,7 @@ QSize QwtKnob::sizeHint() const
  */
 QSize QwtKnob::minimumSizeHint() const
 {
-    return qwtKnobSizeHint( this, 20 );
+    return m_data->sizeHint( this, 20 );
 }
 
 #include "moc_qwt_knob.cpp"

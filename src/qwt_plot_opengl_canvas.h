@@ -121,6 +121,7 @@ class QWT_EXPORT QwtPlotOpenGLCanvas : public QOpenGLWidget, public QwtPlotAbstr
 
   private:
     void clearBackingStore();
+    void updateContentsRect();
 
     class PrivateData;
     std::unique_ptr< PrivateData > m_data;

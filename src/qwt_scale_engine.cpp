@@ -18,15 +18,13 @@
 
 #include <limits>
 
-static inline double qwtLog( double base, double value )
-{
-    return std::log( value ) / std::log( base );
-}
-
 static inline QwtInterval qwtLogInterval( double base, const QwtInterval& interval )
 {
-    return QwtInterval( qwtLog( base, interval.minValue() ),
-        qwtLog( base, interval.maxValue() ) );
+    const double logBase = std::log( base );
+
+    return QwtInterval(
+        std::log( interval.minValue() ) / logBase,
+        std::log( interval.maxValue() ) / logBase );
 }
 
 static inline QwtInterval qwtPowInterval( double base, const QwtInterval& interval )
@@ -38,22 +36,22 @@ static inline QwtInterval qwtPowInterval( double base, const QwtInterval& interv
 #if 1
 
 // this version often doesn't find the best ticks: f.e for 15: 5, 10
-static double qwtStepSize( double intervalSize, int maxSteps, uint base )
+double QwtLinearScaleEngine::minorStepSize(
+    double stepSize, int maxMinorSteps ) const
 {
-    const double minStep =
-        QwtScaleArithmetic::divideInterval( intervalSize, maxSteps, base );
+    const double minStep = divideInterval( stepSize, maxMinorSteps );
 
     if ( minStep != 0.0 )
     {
         // # ticks per interval
-        const int numTicks = qwtCeil( qAbs( intervalSize / minStep ) ) - 1;
+        const int numTicks = qwtCeil( qAbs( stepSize / minStep ) ) - 1;
 
         // Do the minor steps fit into the interval?
         if ( qwtFuzzyCompare( ( numTicks + 1 ) * qAbs( minStep ),
-            qAbs( intervalSize ), intervalSize ) > 0 )
+            qAbs( stepSize ), stepSize ) > 0 )
         {
             // The minor steps doesn't fit into the interval
-            return 0.5 * intervalSize;
+            return 0.5 * stepSize;
         }
     }
 
@@ -62,40 +60,46 @@ static double qwtStepSize( double intervalSize, int maxSteps, uint base )
 
 #else
 
-static double qwtStepSize( double intervalSize, int maxSteps, uint base )
+double QwtLinearScaleEngine::minorStepSize(
+    double stepSize, int maxMinorSteps ) const
 {
-    if ( maxSteps <= 0 )
+    if ( maxMinorSteps <= 0 )
         return 0.0;
 
-    if ( maxSteps > 2 )
-    {
-        for ( int numSteps = maxSteps; numSteps > 1; numSteps-- )
-        {
-            const double stepSize = intervalSize / numSteps;
+    const uint base = this->base();
 
-            const double p = std::floor( std::log( stepSize ) / std::log( base ) );
+    if ( maxMinorSteps > 2 )
+    {
+        for ( int numSteps = maxMinorSteps; numSteps > 1; numSteps-- )
+        {
+            const double minorStep = stepSize / numSteps;
+
+            const double p = std::floor( std::log( minorStep ) / std::log( base ) );
             const double fraction = std::pow( base, p );
 
             for ( uint n = base; n > 1; n /= 2 )
             {
-                if ( qFuzzyCompare( stepSize, n * fraction ) )
-                    return stepSize;
+                if ( qFuzzyCompare( minorStep, n * fraction ) )
+                    return minorStep;
 
                 if ( n == 3 && ( base % 2 ) == 0 )
                 {
-                    if ( qFuzzyCompare( stepSize, 2 * fraction ) )
-                        return stepSize;
+                    if ( qFuzzyCompare( minorStep, 2 * fraction ) )
+                        return minorStep;
                 }
             }
         }
     }
 
-    return intervalSize * 0.5;
+    return stepSize * 0.5;
 }
 
 #endif
 
-static const double _eps = 1.0e-6;
+namespace QwtScaleArithmetic
+{
+    constexpr double _eps = 1.0e-6;
+}
 
 /*!
    Ceil a value, relative to an interval
@@ -169,7 +173,7 @@ double QwtScaleArithmetic::divideInterval(
     if ( v == 0.0 )
         return 0.0;
 
-    const double lx = qwtLog( base, std::fabs( v ) );
+    const double lx = std::log( std::fabs( v ) ) / std::log( base );
     const double p = std::floor( lx );
 
     const double fraction = std::pow( base, lx - p );
@@ -686,7 +690,7 @@ void QwtLinearScaleEngine::buildMinorTicks(
     QList< double >& minorTicks,
     QList< double >& mediumTicks ) const
 {
-    double minStep = qwtStepSize( stepSize, maxMinorSteps, base() );
+    double minStep = minorStepSize( stepSize, maxMinorSteps );
     if ( minStep == 0.0 )
         return;
 

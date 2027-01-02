@@ -10,6 +10,8 @@
 #include "qwt_scale_div.h"
 #include "qwt_interval.h"
 
+#include <algorithm>
+
 /*!
    Construct a division without ticks
 
@@ -225,16 +227,8 @@ void QwtScaleDiv::invert()
 {
     qSwap( m_lowerBound, m_upperBound );
 
-    for ( int i = 0; i < NTickTypes; i++ )
-    {
-        QList< double >& ticks = m_ticks[i];
-
-        const int size = ticks.count();
-        const int size2 = size / 2;
-
-        for ( int j = 0; j < size2; j++ )
-            qSwap( ticks[j], ticks[size - 1 - j] );
-    }
+    for ( auto& ticks : m_ticks )
+        std::reverse( ticks.begin(), ticks.end() );
 }
 
 /*!
@@ -269,9 +263,9 @@ QwtScaleDiv QwtScaleDiv::bounded(
     QwtScaleDiv sd;
     sd.setInterval( lowerBound, upperBound );
 
-    for ( int tickType = 0; tickType < QwtScaleDiv::NTickTypes; tickType++ )
+    for ( int tickType = 0; tickType < NTickTypes; tickType++ )
     {
-        const auto& ticks = m_ticks[ tickType ];
+        const auto& ticks = m_ticks[tickType];
 
         QList< double > boundedTicks;
         for ( const double tick : ticks )
@@ -284,7 +278,6 @@ QwtScaleDiv QwtScaleDiv::bounded(
     }
 
     return sd;
-
 }
 
 /*!

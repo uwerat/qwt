@@ -12,7 +12,7 @@
 #include "qwt_dyngrid_layout.h"
 #include "qwt_painter.h"
 #include "qwt_graphic.h"
-#include "qwt_utils.h"
+#include "qwt_widget_utils.h"
 #include "qwt_math_utils.h"
 #include "qwt_qt_compat.h"
 
@@ -748,7 +748,7 @@ void QwtLegend::renderItem( QPainter* painter,
         QRectF titleRect = rect;
         titleRect.setX( iconRect.right() + 2 * label->spacing() );
 
-        painter->setFont( qwtResolvedFont( label->font() ) );
+        painter->setFont( QwtWidgetUtils::resolvedFont( label->font() ) );
         painter->setPen( label->palette().color( QPalette::Text ) );
 
         label->drawText( painter, titleRect );

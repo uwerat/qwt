@@ -127,6 +127,7 @@ class QWT_EXPORT QwtSlider : public QwtAbstractSlider
     QwtScaleDraw* scaleDraw();
 
     void layoutSlider( bool );
+    void alignScaleDraw();
 
     class PrivateData;
     std::unique_ptr< PrivateData > m_data;

@@ -336,8 +336,8 @@ double QwtAbstractScaleDraw::tickLength( QwtScaleDiv::TickType tickType ) const
 double QwtAbstractScaleDraw::maxTickLength() const
 {
     double length = 0.0;
-    for ( int i = 0; i < QwtScaleDiv::NTickTypes; i++ )
-        length = qwtMaxF( length, m_data->tickLength[i] );
+    for ( const double tickLength : m_data->tickLength )
+        length = qwtMaxF( length, tickLength );
 
     return length;
 }

@@ -17,12 +17,6 @@
 #include <qopenglframebufferobject.h>
 #include <qopenglpaintdevice.h>
 
-static void qwtUpdateContentsRect( int fw, QwtPlotOpenGLCanvas* canvas )
-{
-    canvas->setContentsMargins( fw, fw, fw, fw );
-    canvas->update();
-}
-
 class QwtPlotOpenGLCanvas::PrivateData
 {
   public:
@@ -67,7 +61,7 @@ QwtPlotOpenGLCanvas::QwtPlotOpenGLCanvas( int numSamples, QwtPlot* plot )
     , QwtPlotAbstractCanvas( this )
     , m_data( new PrivateData )
 {
-    qwtUpdateContentsRect( frameWidth(), this );
+    updateContentsRect();
 
     if ( numSamples < -1 )
         numSamples = -1;
@@ -141,7 +135,7 @@ void QwtPlotOpenGLCanvas::setFrameStyle( int style )
     if ( style != m_data->frameStyle )
     {
         m_data->frameStyle = style;
-        qwtUpdateContentsRect( frameWidth(), this );
+        updateContentsRect();
     }
 }
 
@@ -208,7 +202,7 @@ void QwtPlotOpenGLCanvas::setLineWidth( int width )
     if ( width != m_data->lineWidth )
     {
         m_data->lineWidth = qMax( width, 0 );
-        qwtUpdateContentsRect( frameWidth(), this );
+        updateContentsRect();
     }
 }
 
@@ -235,7 +229,7 @@ void QwtPlotOpenGLCanvas::setMidLineWidth( int width )
     if ( width != m_data->midLineWidth )
     {
         m_data->midLineWidth = width;
-        qwtUpdateContentsRect( frameWidth(), this );
+        updateContentsRect();
     }
 }
 
@@ -459,6 +453,14 @@ void QwtPlotOpenGLCanvas::paintGL()
 void QwtPlotOpenGLCanvas::resizeGL( int, int )
 {
     // nothing to do
+}
+
+void QwtPlotOpenGLCanvas::updateContentsRect()
+{
+    const int fw = frameWidth();
+
+    setContentsMargins( fw, fw, fw, fw );
+    update();
 }
 
 #include "moc_qwt_plot_opengl_canvas.cpp"

@@ -12,7 +12,7 @@
 #include "qwt_painter.h"
 #include "qwt_widget_overlay.h"
 #include "qwt_text.h"
-#include "qwt_utils.h"
+#include "qwt_widget_utils.h"
 #include "qwt_math_utils.h"
 #include "qwt_qt_compat.h"
 
@@ -1080,7 +1080,7 @@ void QwtPicker::widgetMouseDoubleClickEvent( QMouseEvent* mouseEvent )
  */
 void QwtPicker::widgetWheelEvent( QWheelEvent* wheelEvent )
 {
-    const QPoint wheelPos = qwtWheelPosition( wheelEvent );
+    const QPoint wheelPos = QwtWidgetUtils::wheelPosition( wheelEvent );
 
     if ( pickArea().contains( wheelPos ) )
         m_data->trackerPosition = wheelPos;

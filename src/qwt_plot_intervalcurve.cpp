@@ -340,40 +340,38 @@ namespace
     }
 }
 
-static void qwtDrawTubeLines(
-    const QwtPlotIntervalCurve* curve, QPainter* painter,
-    const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to)
+void QwtPlotIntervalCurve::drawTubeLines(
+    QPainter* painter, const QwtScaleMap& xMap, const QwtScaleMap& yMap,
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
-    LinesRenderer renderer( curve->orientation(), xMap, yMap, canvasRect );
-    renderer.addSamples( curve->data(), from, to );
+    LinesRenderer renderer( orientation(), xMap, yMap, canvasRect );
+    renderer.addSamples( data(), from, to );
 
-    if ( curve->brush().style() != Qt::NoBrush )
+    if ( brush().style() != Qt::NoBrush )
     {
         painter->save();
 
-        painter->setPen( curve->brush().color() );
+        painter->setPen( brush().color() );
         painter->setRenderHint( QPainter::Antialiasing, false );
         painter->drawLines( renderer.fillLines );
 
         painter->restore();
     }
 
-    if ( curve->pen().style() != Qt::NoPen )
+    if ( pen().style() != Qt::NoPen )
     {
         painter->save();
 
-        painter->setPen( curve->pen() );
+        painter->setPen( pen() );
         painter->drawLines( renderer.borderLines );
 
         painter->restore();
     }
 }
 
-static void qwtDrawTube(
-    const QwtPlotIntervalCurve* curve, QPainter* painter,
-    const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to )
+void QwtPlotIntervalCurve::drawTubePolygon(
+    QPainter* painter, const QwtScaleMap& xMap, const QwtScaleMap& yMap,
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     const bool doAlign = QwtPainter::roundingAlignment( painter );
 
@@ -388,8 +386,8 @@ static void qwtDrawTube(
         QPointF& minValue = points[i];
         QPointF& maxValue = points[2 * size - 1 - i];
 
-        const QwtIntervalSample intervalSample = curve->sample( from + i );
-        if ( curve->orientation() == Qt::Vertical )
+        const QwtIntervalSample intervalSample = sample( from + i );
+        if ( orientation() == Qt::Vertical )
         {
             double x = xMap.transform( intervalSample.value );
             double y1 = yMap.transform( intervalSample.interval.minValue() );
@@ -427,12 +425,12 @@ static void qwtDrawTube(
         }
     }
 
-    const bool doClip = curve->testPaintAttribute( QwtPlotIntervalCurve::ClipPolygons );
+    const bool doClip = testPaintAttribute( QwtPlotIntervalCurve::ClipPolygons );
 
-    if ( curve->brush().style() != Qt::NoBrush )
+    if ( brush().style() != Qt::NoBrush )
     {
         painter->setPen( QPen( Qt::NoPen ) );
-        painter->setBrush( curve->brush() );
+        painter->setBrush( brush() );
 
         if ( doClip )
         {
@@ -448,9 +446,9 @@ static void qwtDrawTube(
         }
     }
 
-    if ( curve->pen().style() != Qt::NoPen )
+    if ( pen().style() != Qt::NoPen )
     {
-        painter->setPen( curve->pen() );
+        painter->setPen( pen() );
         painter->setBrush( Qt::NoBrush );
 
         if ( doClip )
@@ -787,9 +785,9 @@ void QwtPlotIntervalCurve::drawTube(
         && QwtPainter::roundingAlignment( painter );
 
     if ( useLines )
-        qwtDrawTubeLines( this, painter, xMap, yMap, canvasRect, from, to );
+        drawTubeLines( painter, xMap, yMap, canvasRect, from, to );
     else
-        qwtDrawTube( this, painter, xMap, yMap, canvasRect, from, to );
+        drawTubePolygon( painter, xMap, yMap, canvasRect, from, to );
 }
 
 /*!

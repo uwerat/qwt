@@ -19,30 +19,6 @@
 #include <qtextdocument.h>
 #include <qabstracttextdocumentlayout.h>
 
-static QString taggedRichText( const QString& text, int flags )
-{
-    QString richText = text;
-
-    // By default QSimpleRichText is Qt::AlignLeft
-    if ( flags & Qt::AlignJustify )
-    {
-        richText.prepend( QLatin1String( "<div align=\"justify\">" ) );
-        richText.append( QLatin1String ( "</div>" ) );
-    }
-    else if ( flags & Qt::AlignRight )
-    {
-        richText.prepend( QLatin1String ( "<div align=\"right\">" ) );
-        richText.append( QLatin1String ( "</div>" ) );
-    }
-    else if ( flags & Qt::AlignHCenter )
-    {
-        richText.prepend( QLatin1String ( "<div align=\"center\">" ) );
-        richText.append( QLatin1String ( "</div>" ) );
-    }
-
-    return richText;
-}
-
 namespace
 {
     class QwtRichTextDocument : public QTextDocument
@@ -320,7 +296,26 @@ void QwtRichTextEngine::draw( QPainter* painter, const QRectF& rect,
  */
 QString QwtRichTextEngine::taggedText( const QString& text, int flags ) const
 {
-    return taggedRichText( text, flags );
+    QString richText = text;
+
+    // By default QSimpleRichText is Qt::AlignLeft
+    if ( flags & Qt::AlignJustify )
+    {
+        richText.prepend( QLatin1String( "<div align=\"justify\">" ) );
+        richText.append( QLatin1String ( "</div>" ) );
+    }
+    else if ( flags & Qt::AlignRight )
+    {
+        richText.prepend( QLatin1String ( "<div align=\"right\">" ) );
+        richText.append( QLatin1String ( "</div>" ) );
+    }
+    else if ( flags & Qt::AlignHCenter )
+    {
+        richText.prepend( QLatin1String ( "<div align=\"center\">" ) );
+        richText.append( QLatin1String ( "</div>" ) );
+    }
+
+    return richText;
 }
 
 /*!

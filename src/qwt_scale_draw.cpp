@@ -372,17 +372,17 @@ void QwtScaleDraw::getBorderDistHint(
     double maxTick = minTick;
     double maxPos = minPos;
 
-    for ( int i = 1; i < ticks.count(); i++ )
+    for ( const auto tick : ticks )
     {
-        const double tickPos = scaleMap().transform( ticks[i] );
+        const auto tickPos = scaleMap().transform( tick );
         if ( tickPos < minPos )
         {
-            minTick = ticks[i];
+            minTick = tick;
             minPos = tickPos;
         }
         if ( tickPos > scaleMap().transform( maxTick ) )
         {
-            maxTick = ticks[i];
+            maxTick = tick;
             maxPos = tickPos;
         }
     }

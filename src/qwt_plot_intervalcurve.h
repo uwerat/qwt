@@ -156,6 +156,14 @@ class QWT_EXPORT QwtPlotIntervalCurve
         const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const;
 
   private:
+    void drawTubeLines( QPainter*,
+        const QwtScaleMap& xMap, const QwtScaleMap& yMap,
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const;
+
+    void drawTubePolygon( QPainter*,
+        const QwtScaleMap& xMap, const QwtScaleMap& yMap,
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const;
+
     class PrivateData;
     std::unique_ptr< PrivateData > m_data;
 };

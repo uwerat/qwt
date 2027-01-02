@@ -8,44 +8,26 @@
  *****************************************************************************/
 
 #include "qwt_arrow_button.h"
-#include "qwt_utils.h"
+#include "qwt_widget_utils.h"
 
 #include <qpainter.h>
 #include <qstyle.h>
 #include <qstyleoption.h>
 #include <qevent.h>
 
-static const int MaxNum = 3;
-static const int Margin = 2;
-static const int Spacing = 1;
-
 class QwtArrowButton::PrivateData
 {
   public:
+    enum
+    {
+        MaxNum = 3,
+        Margin = 2,
+        Spacing = 1
+    };
+
     int num;
     Qt::ArrowType arrowType;
 };
-
-static QStyleOptionButton styleOpt( const QwtArrowButton* btn )
-{
-    QStyleOptionButton option;
-    option.initFrom( btn );
-    option.features = QStyleOptionButton::None;
-    if ( btn->isFlat() )
-        option.features |= QStyleOptionButton::Flat;
-    if ( btn->menu() )
-        option.features |= QStyleOptionButton::HasMenu;
-    if ( btn->autoDefault() || btn->isDefault() )
-        option.features |= QStyleOptionButton::AutoDefaultButton;
-    if ( btn->isDefault() )
-        option.features |= QStyleOptionButton::DefaultButton;
-    if ( btn->isDown() )
-        option.state |= QStyle::State_Sunken;
-    if ( !btn->isFlat() && !btn->isDown() )
-        option.state |= QStyle::State_Raised;
-
-    return option;
-}
 
 /*!
    \param num Number of arrows
@@ -56,7 +38,9 @@ QwtArrowButton::QwtArrowButton( int num, Qt::ArrowType arrowType, QWidget* paren
     : QPushButton( parent )
     , m_data( new PrivateData )
 {
-    m_data->num = qBound( 1, num, MaxNum );
+    using P = PrivateData;
+
+    m_data->num = qBound<int>( 1, num, P::MaxNum );
     m_data->arrowType = arrowType;
 
     setAutoRepeat( true );
@@ -101,7 +85,9 @@ int QwtArrowButton::num() const
  */
 QRect QwtArrowButton::labelRect() const
 {
-    const int m = Margin;
+    using P = PrivateData;
+
+    const int m = P::Margin;
 
     QRect r = rect();
     r.setRect( r.x() + m, r.y() + m,
@@ -109,9 +95,24 @@ QRect QwtArrowButton::labelRect() const
 
     if ( isDown() )
     {
-        QStyleOptionButton option = styleOpt( this );
+        QStyleOptionButton option;
+        option.initFrom( this );
+        option.features = QStyleOptionButton::None;
+
+        if ( isFlat() )
+            option.features |= QStyleOptionButton::Flat;
+        if ( menu() )
+            option.features |= QStyleOptionButton::HasMenu;
+        if ( autoDefault() || isDefault() )
+            option.features |= QStyleOptionButton::AutoDefaultButton;
+        if ( isDefault() )
+            option.features |= QStyleOptionButton::DefaultButton;
+
+        option.state |= QStyle::State_Sunken;
+
         const int ph = style()->pixelMetric(
             QStyle::PM_ButtonShiftHorizontal, &option, this );
+
         const int pv = style()->pixelMetric(
             QStyle::PM_ButtonShiftVertical, &option, this );
 
@@ -140,6 +141,8 @@ void QwtArrowButton::paintEvent( QPaintEvent* event )
  */
 void QwtArrowButton::drawButtonLabel( QPainter* painter )
 {
+    using P = PrivateData;
+
     const bool isVertical = m_data->arrowType == Qt::UpArrow ||
         m_data->arrowType == Qt::DownArrow;
 
@@ -149,7 +152,7 @@ void QwtArrowButton::drawButtonLabel( QPainter* painter )
         boundingSize.transpose();
 
     const int w =
-        ( boundingSize.width() - ( MaxNum - 1 ) * Spacing ) / MaxNum;
+        ( boundingSize.width() - ( P::MaxNum - 1 ) * P::Spacing ) / P::MaxNum;
 
     QSize arrow = arrowSize( Qt::RightArrow,
         QSize( w, boundingSize.height() ) );
@@ -161,14 +164,14 @@ void QwtArrowButton::drawButtonLabel( QPainter* painter )
     if ( m_data->arrowType == Qt::LeftArrow || m_data->arrowType == Qt::RightArrow )
     {
         contentsSize.setWidth( m_data->num * arrow.width()
-            + ( m_data->num - 1 ) * Spacing );
+            + ( m_data->num - 1 ) * P::Spacing );
         contentsSize.setHeight( arrow.height() );
     }
     else
     {
         contentsSize.setWidth( arrow.width() );
         contentsSize.setHeight( m_data->num * arrow.height()
-            + ( m_data->num - 1 ) * Spacing );
+            + ( m_data->num - 1 ) * P::Spacing );
     }
 
     QRect arrowRect( contentsSize );
@@ -184,9 +187,9 @@ void QwtArrowButton::drawButtonLabel( QPainter* painter )
         int dy = 0;
 
         if ( isVertical )
-            dy = arrow.height() + Spacing;
+            dy = arrow.height() + P::Spacing;
         else
-            dx = arrow.width() + Spacing;
+            dx = arrow.width() + P::Spacing;
 
         arrowRect.translate( dx, dy );
     }
@@ -257,7 +260,7 @@ void QwtArrowButton::drawArrow( QPainter* painter,
 QSize QwtArrowButton::sizeHint() const
 {
     const QSize hint = minimumSizeHint();
-    return qwtExpandedToGlobalStrut( hint );
+    return QwtWidgetUtils::expandedToGlobalStrut( hint );
 }
 
 /*!
@@ -265,11 +268,13 @@ QSize QwtArrowButton::sizeHint() const
  */
 QSize QwtArrowButton::minimumSizeHint() const
 {
+    using P = PrivateData;
+
     const QSize asz = arrowSize( Qt::RightArrow, QSize() );
 
     QSize sz(
-        2 * Margin + ( MaxNum - 1 ) * Spacing + MaxNum * asz.width(),
-        2 * Margin + asz.height()
+        2 * P::Margin + ( P::MaxNum - 1 ) * P::Spacing + P::MaxNum * asz.width(),
+        2 * P::Margin + asz.height()
         );
 
     if ( m_data->arrowType == Qt::UpArrow || m_data->arrowType == Qt::DownArrow )
